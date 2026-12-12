@@ -1,0 +1,36 @@
+meta {
+  name: dragonGuestStaysFeatures
+  type: graphql
+  seq: 2
+}
+
+post {
+  url: https://{{host}}/v1/graph/query/{{requestName}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query dragonGuestStaysFeatures($customerId: ID!) {
+    customer(id: $customerId) {
+      id
+      featuresByGroup {
+        preferencesFeatures {
+          feature {
+            description
+            code
+            enumCode
+          }
+          value
+        }
+      }
+    }
+  }
+  
+}
+
+body:graphql:vars {
+  {
+    "customerId": "{{alternateCustomerId}}"
+  }
+}

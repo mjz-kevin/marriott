@@ -1,0 +1,516 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="HardcodedText">
+
+    <data>
+
+        <variable
+            name="gql"
+            type="com.marriott.mrt.v10.core.config.EndpointConstants.GQL" />
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.common.debug.sub_features.debug_menu.view_model.DebugMenuViewModel" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="@dimen/space_xlarge">
+
+        <!-- APP & DEVICE INFO -->
+        <com.google.android.material.textview.MaterialTextView
+            style="@style/Text.Overline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingEnd="@dimen/space_xlarge"
+            android:text="App &amp; Device Info" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type6"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:bodyText="@{viewModel.viewState.appVersion}"
+            app:headerOneText="App Version" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type6"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:bodyText="@{viewModel.viewState.device}"
+            app:headerOneText="Device" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type6"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:bodyText="@{viewModel.viewState.androidOS}"
+            app:headerOneText="Android OS" />
+
+        <!-- TOOLS -->
+        <com.google.android.material.textview.MaterialTextView
+            style="@style/Text.Overline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_demi_xlarge"
+            android:paddingEnd="@dimen/space_xlarge"
+            android:text="Tools" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> viewModel.onClickDSAPClusterCode()}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:bodyText="@{viewModel.viewState.dsapClusterCodeDescription}"
+            app:headerOneText="DSAP Cluster Code" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> viewModel.onClickCmsHost()}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            android:visibility="@{viewModel.viewState.showCmsOptions}"
+            app:bodyText="@{viewModel.viewState.cmsHostDescription}"
+            app:headerOneText="CMS Host" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> viewModel.onClickCmsSlug()}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            android:visibility="@{viewModel.viewState.showCmsOptions}"
+            app:bodyText="@{viewModel.viewState.cmsSlug}"
+            app:headerOneText="CMS Slug" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> viewModel.onClickFeatureFlags()}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:headerOneText="Feature Flags" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> viewModel.onClickConfigOverrides()}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:headerOneText="Config Overrides" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> viewModel.onAdobeOverrides()}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:headerOneText="Adobe Parameter Override" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> viewModel.onClickWebsiteOverrides()}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:headerOneText="Website Overrides" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> viewModel.onClickVirtualizedServices()}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:headerOneText="Virtualized Services" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> viewModel.onClickDemoVideo()}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:headerOneText="Demo Video Player" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> viewModel.onClickBuildPropertyDB()}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:headerOneText="Build Property DB" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> viewModel.onClickThemeDemo()}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:headerOneText="Theme Demo" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> viewModel.onClickComposeThemeDemo()}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:headerOneText="Compose Theme Demo" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> viewModel.onClickLoggingURL()}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:bodyText="@{viewModel.viewState.loggingURLDescription}"
+            app:headerOneText="Logging URL" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> viewModel.onClickClearRoomDB()}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:headerOneText="Clear RoomDB Table" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListSwitchView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/space_small"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            android:visibility="@{viewModel.viewState.showDeviceNetworkMonitoringOption}"
+            app:bodyText="Enable on device network monitoring."
+            app:controlSwitchChecked="@{viewModel.viewState.isDeviceNetworkMonitoringEnabled}"
+            app:headingText="Enable Device Network Monitoring"
+            app:mListSwitchViewOnCheckedChangeListener="@{(switch, isChecked) -> viewModel.onEnableDeviceNetworkMonitoring(isChecked)}" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListSwitchView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/space_small"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            android:visibility="@{viewModel.viewState.showUXLForceSafelistingOption}"
+            app:bodyText="Force UXL to verify signature headers in lower environments."
+            app:controlSwitchChecked="@{viewModel.viewState.uxlForceSafelistingEnabled}"
+            app:headingText="UXL Force Safelisting"
+            app:mListSwitchViewOnCheckedChangeListener="@{(switch, isChecked) -> viewModel.onUXLForceSafelistingIndicatorCheckChanged(isChecked)}" />
+
+        <RadioGroup
+            android:id="@+id/uxl_test_environment_radio_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/space_small"
+            android:paddingHorizontal="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:visibility="@{viewModel.viewState.showUXLCIOption}">
+
+            <com.google.android.material.textview.MaterialTextView
+                style="@style/Text.SubTitle.Large"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingBottom="@dimen/space_medium"
+                android:text="UXL Test Environment" />
+
+            <com.google.android.material.textview.MaterialTextView
+                style="@style/Text.Body.Small"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_semi_large"
+                android:text="Changes UXL calls to target the different test environments (ex. v1/graph/*/query)." />
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/uxl_none_radio_button"
+                style="@style/Input.RadioButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checked="@{viewModel.viewState.uxlNoTestEnvironmentEnabled}"
+                android:onClick="@{() -> viewModel.removeUXLOptionalEnvPath()}"
+                android:text="NONE (v1/graph/query)" />
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/uxl_ci_radio_button"
+                style="@style/Input.RadioButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checked="@{viewModel.viewState.uxlCIEnabled}"
+                android:onClick="@{() -> viewModel.updateUXLOptionalEnvPath(gql.GQL_CI)}"
+                android:text="CI (v1/graph/ci/query)" />
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/uxl_ci_exp_radio_button"
+                style="@style/Input.RadioButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checked="@{viewModel.viewState.uxlCIExperimentalEnabled}"
+                android:onClick="@{() -> viewModel.updateUXLOptionalEnvPath(gql.GQL_CI_EXPERIMENTAL)}"
+                android:text="CI Experimental (v1/graph/ci-experimental/query)" />
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/uxl_exp_radio_button"
+                style="@style/Input.RadioButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_large"
+                android:checked="@{viewModel.viewState.uxlExperimentalEnabled}"
+                android:onClick="@{() -> viewModel.updateUXLOptionalEnvPath(gql.GQL_EXPERIMENTAL)}"
+                android:text="Experimental (v1/graph/experimental/query)" />
+
+            <View
+                android:id="@+id/uxl_test_environment_bottom_divider"
+                style="@style/Divider.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/border_width_thin" />
+        </RadioGroup>
+
+        <com.marriott.mrt.v10.ui.common.views.MListSwitchView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/space_small"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:bodyText="Ignore cached models and their specified caching policies and force fresh network calls."
+            app:controlSwitchChecked="@{viewModel.viewState.modelCachingDisabled}"
+            app:headingText="Disable Model Caching"
+            app:mListSwitchViewOnCheckedChangeListener="@{(switch, isChecked) -> viewModel.onEnableNetworkCacheBypass(isChecked)}" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListSwitchView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/space_small"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:bodyText="Blue = Local resource\nGreen = Memory cache\nYellow = Disk cache\nRed = Remote load"
+            app:controlSwitchChecked="@{viewModel.viewState.imageSourceIndicatorEnabled}"
+            app:headingText="Image Source Indicator"
+            app:mListSwitchViewOnCheckedChangeListener="@{(switch, isChecked) -> viewModel.onImageSourceIndicatorCheckChanged(isChecked)}" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> viewModel.onClickImageCacheManagement()}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:headerOneText="Image Cache Management" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListSwitchView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/space_small"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:bodyText="Allow Adobe Analytics to Batch and Delay up to 10 seconds"
+            app:controlSwitchChecked="@{viewModel.viewState.isAnalyticsBatchingEnabled}"
+            app:headingText="Enable Analytics Batching"
+            app:mListSwitchViewOnCheckedChangeListener="@{(switch, isChecked) -> viewModel.onToggleAnalyticsCheckChanged(isChecked)}" />
+
+        <!-- TOKENS & IDs -->
+        <com.google.android.material.textview.MaterialTextView
+            style="@style/Text.Overline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_demi_xlarge"
+            android:paddingEnd="@dimen/space_xlarge"
+            android:text="Tokens &amp; IDs" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> viewModel.onClickTokenExpiration()}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            android:visibility="@{viewModel.viewState.tokenExpirationDetails}"
+            app:bodyText="@{viewModel.viewState.tokenExpirationDetails}"
+            app:headerOneText="Bearer Token Expiration" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> viewModel.onClickBearerToken()}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            android:visibility="@{viewModel.viewState.bearerToken}"
+            app:bodyText="@{viewModel.viewState.bearerToken}"
+            app:headerOneText="Bearer Token" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> viewModel.onClickRefreshToken()}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            android:visibility="@{viewModel.viewState.refreshToken}"
+            app:bodyText="@{viewModel.viewState.refreshToken}"
+            app:headerOneText="Refresh Token" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> viewModel.onClickShare(viewModel.viewState.deviceID)}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:bodyText="@{viewModel.viewState.deviceID}"
+            app:headerOneText="Android Device ID" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> viewModel.onClickShare(viewModel.viewState.generatedDeviceID)}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:bodyText="@{viewModel.viewState.generatedDeviceID}"
+            app:headerOneText="Generated Device / Embrace ID" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> viewModel.onClickShare(viewModel.viewState.customerId)}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:bodyText="@{viewModel.viewState.customerId}"
+            app:headerOneText="Customer ID" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> viewModel.onClickShare(viewModel.viewState.guestServiceID)}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:bodyText="@{viewModel.viewState.guestServiceID}"
+            app:headerOneText="Guest Service ID" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> viewModel.onClickPushNotification()}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:headerOneText="Push notification" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListSwitchView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/space_small"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:bodyText="Load Target data from local default JSON."
+            app:controlSwitchChecked="@{viewModel.viewState.isLoadLocalTargetDefaultDataEnabled}"
+            app:headingText="Use Local Default Target Data"
+            app:mListSwitchViewOnCheckedChangeListener="@{(switch, isChecked) -> viewModel.onToggleLoadLocalDefaultTargetDataChanged(isChecked)}" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListSwitchView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/space_small"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:bodyText="Sends uxl-mgp header for DTT calls if enabled"
+            app:controlSwitchChecked="@{viewModel.viewState.isEnableDTTUXLMGPHeader}"
+            app:headingText="Enable/Disable uxl-mgp DTT header"
+            app:mListSwitchViewOnCheckedChangeListener="@{(switch, isChecked) -> viewModel.onToggleSendUXLMGPDTTHeaderChanged(isChecked)}" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListSwitchView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/space_small"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:bodyText="Show or hide the debug menu."
+            app:controlSwitchChecked="@{viewModel.viewState.isDebugMenuEnabled}"
+            app:headingText="Enable/Disable Debug Menu"
+            app:mListSwitchViewOnCheckedChangeListener="@{(switch, isChecked) -> viewModel.onToggleDebugMenuCheckChanged(isChecked)}" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListSwitchView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/space_small"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:bodyText="Enable or disable the Quick Tracking SDK monitor."
+            app:controlSwitchChecked="@{viewModel.viewState.isQtMonitorEnabled}"
+            app:headingText="Enable/Disable QT Monitor"
+            app:mListSwitchViewOnCheckedChangeListener="@{(switch, isChecked) -> viewModel.onToggleQtMonitorCheckChanged(isChecked)}" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> viewModel.onClickJsBridge()}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:headerOneText="JSBridge Test" />
+    </LinearLayout>
+</layout>

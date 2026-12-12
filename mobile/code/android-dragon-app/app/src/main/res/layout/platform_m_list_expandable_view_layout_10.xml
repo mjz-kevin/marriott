@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.ui.common.views.MListExpandableView" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/list_expandable_view_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:colorBackground="@{item.colorBackground}"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:paddingBottomResId="@{item.paddingBottom}"
+        app:paddingLeftResId="@{item.paddingLeft}"
+        app:paddingRightResId="@{item.paddingRight}"
+        app:paddingTopResId="@{item.paddingTop}">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/list_expandable_view_title"
+            style="@style/Text.SubTitle.Large"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:focusable="true"
+            android:text="@{item.title}"
+            app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Bar Moxy" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/list_expandable_accessibility_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:focusable="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/list_expandable_view_title">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/list_expandable_view_subtitle"
+                style="@style/Text.Body.Small"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:layout_marginBottom="@dimen/space_small"
+                app:textWithVisibility="@{item.subtitle}"
+                tools:text="Summer Savings"
+                tools:visibility="visible"/>
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/list_expandable_view_description"
+                style="@style/Text.Body.Small"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                app:autoSizeTextType="none"
+                android:maxLines="@{item.expanded ? Integer.MAX_VALUE : item.maxLines}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/list_expandable_view_subtitle"
+                app:textWithVisibility="@{item.description}"
+                tools:text="Offer includes daily self-parking and a late checkout based on availability. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum." />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/list_expandable_more_less_text_view"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/space_medium"
+            android:paddingRight="@dimen/space_large"
+            android:focusable="true"
+            android:onClick="@{() -> item.changeShowMoreLess()}"
+            android:text="@{item.showMore}"
+            android:visibility="@{item.moreLessVisibility}"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/list_expandable_accessibility_group"
+            tools:text="Less" />
+
+        <View
+            android:id="@+id/list_expandable_underline"
+            style="@style/Divider.Horizontal.Bold"
+            android:layout_width="0dp"
+            android:layout_height="2dp"
+            android:layout_marginTop="-2dp"
+            android:layout_marginRight="@dimen/space_large"
+            android:importantForAccessibility="no"
+            android:visibility="@{item.moreLessVisibility}"
+            app:layout_constraintEnd_toEndOf="@id/list_expandable_more_less_text_view"
+            app:layout_constraintStart_toStartOf="@id/list_expandable_more_less_text_view"
+            app:layout_constraintTop_toBottomOf="@id/list_expandable_more_less_text_view" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

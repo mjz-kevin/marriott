@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.guest_experience.view_model.nested_view_model.dining_and_activities.adapter_model.GuestExperienceDiningCardItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.guest_experience.view_model.nested_view_model.dining_and_activities.adapter_model.DiningCardTileActions" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/guest_experience_dining_card_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@{item.title}"
+        android:foreground="?android:attr/selectableItemBackground">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/guest_experience_dining_card_view"
+            style="@style/Card.Type1"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:importantForAccessibility="yes"
+            android:onClick="@{() -> adapterAction.onDiningCardClicked()}"
+            app:accessibilityRole="@{@string/IMAGE_ROLE_ADA}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/guest_experience_dining_card_title"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/guest_experience_dining_card_image_view"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                app:alternateDrawableRes="@{item.defaultImageRes}"
+                app:enableLogging="@{true}"
+                app:errorDrawableRes="@{R.drawable.default_image_blank_10}"
+                app:glideImageUrl="@{item.imageUrl}"
+                app:skeletonLoader="@{guestExperienceDiningCardSkeletonView}"
+                tools:src="@drawable/mbop_default_01" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/guest_experience_dining_card_skeleton_view"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                app:cardCornerRadius="@dimen/border_radius_card_sharp"
+                app:skeleton_background="@color/card_border_default" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/guest_experience_dining_card_title"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:ellipsize="end"
+            android:importantForAccessibility="no"
+            android:lines="2"
+            android:paddingTop="@dimen/space_large"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:text="@{item.title}"
+            tools:text="Recreation and Fitness" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

@@ -1,0 +1,22 @@
+query androidFolios($input: FolioInput!) {
+    folios(input: $input) {
+        ... on FolioConnection {
+            total
+            edges {
+                id
+                basicInformation {
+                    ...FolioBasicInformation
+                }
+                accomodations {
+                    ...FolioAccommodations
+                }
+                total {
+                    ...MonetaryAmountValues
+                }
+                splits {
+                    ...FolioSplit
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/space_xlarge">
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/wish_list_property_image_skeleton_view"
+            android:layout_width="match_parent"
+            android:layout_height="176dp"
+            android:layout_marginTop="@dimen/space_large"
+            app:cardCornerRadius="@dimen/space_large"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/wish_list_property_name_skeleton_view"
+            android:layout_width="156dp"
+            android:layout_height="12dp"
+            android:layout_marginTop="@dimen/space_large"
+            app:cardCornerRadius="@dimen/space_large"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/wish_list_property_image_skeleton_view"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/wish_list_property_count_skeleton_view"
+            android:layout_width="78dp"
+            android:layout_height="12dp"
+            android:layout_marginTop="@dimen/space_medium"
+            android:layout_marginBottom="@dimen/space_demi_xlarge"
+            app:cardCornerRadius="@dimen/space_large"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/wish_list_property_name_skeleton_view"
+            app:skeleton_background="@color/card_border_default" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

@@ -1,0 +1,4848 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 35,
+    "identityHash": "38b5b04efb72db6ed448e290b9f9212f",
+    "entities": [
+      {
+        "tableName": "UserInfoModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`customerId` TEXT NOT NULL, `givenName` TEXT NOT NULL, `lastName` TEXT NOT NULL, `localizedGivenName` TEXT, `localizedLastName` TEXT, `isEmailSubscribed` INTEGER NOT NULL, `isNotificationSubscribed` INTEGER NOT NULL, `savedPropertyIds` TEXT NOT NULL, `addresses` TEXT NOT NULL, `phones` TEXT NOT NULL, `emails` TEXT NOT NULL, `isSubscribedForOffer` INTEGER NOT NULL, `communicationOptions` TEXT, `featuresByGroup` TEXT, `roomPreferences` TEXT NOT NULL, `userRelationships` TEXT, `preferredLanguageCode` TEXT NOT NULL, `birthday` TEXT NOT NULL, `gender` TEXT, `mfaOptIn` INTEGER NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`customerId`))",
+        "fields": [
+          {
+            "fieldPath": "customerId",
+            "columnName": "customerId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "givenName",
+            "columnName": "givenName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastName",
+            "columnName": "lastName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "localizedGivenName",
+            "columnName": "localizedGivenName",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "localizedLastName",
+            "columnName": "localizedLastName",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "isEmailSubscribed",
+            "columnName": "isEmailSubscribed",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isNotificationSubscribed",
+            "columnName": "isNotificationSubscribed",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "savedPropertyIds",
+            "columnName": "savedPropertyIds",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "addresses",
+            "columnName": "addresses",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "phones",
+            "columnName": "phones",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "emails",
+            "columnName": "emails",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isSubscribedForOffer",
+            "columnName": "isSubscribedForOffer",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "communicationOptions",
+            "columnName": "communicationOptions",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "featuresByGroup",
+            "columnName": "featuresByGroup",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "roomPreferences",
+            "columnName": "roomPreferences",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "userRelationships",
+            "columnName": "userRelationships",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "preferredLanguageCode",
+            "columnName": "preferredLanguageCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "birthday",
+            "columnName": "birthday",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "gender",
+            "columnName": "gender",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "mfaOptIn",
+            "columnName": "mfaOptIn",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "customerId"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "PaymentMethodsModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `paymentMethods` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "paymentMethods",
+            "columnName": "paymentMethods",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "id"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "UserRewardsModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`altCustomerId` TEXT NOT NULL, `currentLevelCode` TEXT NOT NULL, `currentLevelDescription` TEXT NOT NULL, `nextLevelCode` TEXT NOT NULL, `nextLevelDescription` TEXT NOT NULL, `nextLifeTimeLevel` INTEGER NOT NULL, `currentLevelType` TEXT NOT NULL, `nextLevelTypeCode` TEXT NOT NULL, `preferredEarnCurrencyCode` TEXT NOT NULL, `preferredEarnCurrencyDescription` TEXT NOT NULL, `totalRevenue` INTEGER NOT NULL, `eliteNightsToRenewCurrent` INTEGER NOT NULL, `programCode` TEXT NOT NULL, `isActive` INTEGER NOT NULL, `availablePoints` INTEGER NOT NULL, `rewardsSummaryYear` INTEGER NOT NULL, `totalNightsThisYear` INTEGER NOT NULL, `stayNightsThisYear` INTEGER NOT NULL, `paidNightsThisYear` INTEGER NOT NULL, `redemptionNightsThisYear` INTEGER NOT NULL, `enrollmentDate` TEXT, `totalNonStayNights` INTEGER NOT NULL, `promotional` INTEGER NOT NULL, `creditCardRewards` INTEGER NOT NULL, `rewardsEvents` INTEGER NOT NULL, `eliteNightsToAchieveNext` INTEGER NOT NULL, `nightsRequired` INTEGER NOT NULL, `currentLevelTypeDescription` TEXT NOT NULL, `nextLevelTypeDescription` TEXT NOT NULL, `eliteLifetimeCode` TEXT NOT NULL, `totalLifeTimeNights` INTEGER, `rewardsNumber` TEXT NOT NULL, `totalSNAPoints` INTEGER NOT NULL, `totalFNCPoints` INTEGER, `nextLifeTimeLevelNights` INTEGER, `eliteTenure` TEXT, `eliteLifeTimeLevelCode` TEXT, `eliteLifeTimeLevelDescription` TEXT, `eliteLifeTimeLevel` TEXT, `nightsForNextLevel` INTEGER NOT NULL, `availableSNA` TEXT, `expiredSNA` TEXT, `expiredDate` TEXT, `lastQualifyingActivityDate` TEXT, `certificates` TEXT, `partner` TEXT, `vistanaPointsExpired` INTEGER, `achieveLevelReasonCode` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`altCustomerId`))",
+        "fields": [
+          {
+            "fieldPath": "altCustomerId",
+            "columnName": "altCustomerId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "currentLevelCode",
+            "columnName": "currentLevelCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "currentLevelDescription",
+            "columnName": "currentLevelDescription",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nextLevelCode",
+            "columnName": "nextLevelCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nextLevelDescription",
+            "columnName": "nextLevelDescription",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nextLifeTimeLevel",
+            "columnName": "nextLifeTimeLevel",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "currentLevelType",
+            "columnName": "currentLevelType",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nextLevelTypeCode",
+            "columnName": "nextLevelTypeCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "preferredEarnCurrencyCode",
+            "columnName": "preferredEarnCurrencyCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "preferredEarnCurrencyDescription",
+            "columnName": "preferredEarnCurrencyDescription",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "totalRevenue",
+            "columnName": "totalRevenue",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "eliteNightsToRenewCurrent",
+            "columnName": "eliteNightsToRenewCurrent",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "programCode",
+            "columnName": "programCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isActive",
+            "columnName": "isActive",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "availablePoints",
+            "columnName": "availablePoints",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rewardsSummaryYear",
+            "columnName": "rewardsSummaryYear",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "totalNightsThisYear",
+            "columnName": "totalNightsThisYear",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stayNightsThisYear",
+            "columnName": "stayNightsThisYear",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "paidNightsThisYear",
+            "columnName": "paidNightsThisYear",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "redemptionNightsThisYear",
+            "columnName": "redemptionNightsThisYear",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "enrollmentDate",
+            "columnName": "enrollmentDate",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "totalNonStayNights",
+            "columnName": "totalNonStayNights",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "promotional",
+            "columnName": "promotional",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "creditCardRewards",
+            "columnName": "creditCardRewards",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rewardsEvents",
+            "columnName": "rewardsEvents",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "eliteNightsToAchieveNext",
+            "columnName": "eliteNightsToAchieveNext",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nightsRequired",
+            "columnName": "nightsRequired",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "currentLevelTypeDescription",
+            "columnName": "currentLevelTypeDescription",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nextLevelTypeDescription",
+            "columnName": "nextLevelTypeDescription",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "eliteLifetimeCode",
+            "columnName": "eliteLifetimeCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "totalLifeTimeNights",
+            "columnName": "totalLifeTimeNights",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "rewardsNumber",
+            "columnName": "rewardsNumber",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "totalSNAPoints",
+            "columnName": "totalSNAPoints",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "totalFNCPoints",
+            "columnName": "totalFNCPoints",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "nextLifeTimeLevelNights",
+            "columnName": "nextLifeTimeLevelNights",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "eliteTenure",
+            "columnName": "eliteTenure",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "eliteLifeTimeLevelCode",
+            "columnName": "eliteLifeTimeLevelCode",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "eliteLifeTimeLevelDescription",
+            "columnName": "eliteLifeTimeLevelDescription",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "eliteLifeTimeLevel",
+            "columnName": "eliteLifeTimeLevel",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "nightsForNextLevel",
+            "columnName": "nightsForNextLevel",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "availableSNA",
+            "columnName": "availableSNA",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "expiredSNA",
+            "columnName": "expiredSNA",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "expiredDate",
+            "columnName": "expiredDate",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "lastQualifyingActivityDate",
+            "columnName": "lastQualifyingActivityDate",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "certificates",
+            "columnName": "certificates",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "partner",
+            "columnName": "partner",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "vistanaPointsExpired",
+            "columnName": "vistanaPointsExpired",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "achieveLevelReasonCode",
+            "columnName": "achieveLevelReasonCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "altCustomerId"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "UserAccountActivityModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`customerId` TEXT NOT NULL, `nightsThisYear` INTEGER NOT NULL, `monthlyBalances` TEXT NOT NULL, `details` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`customerId`))",
+        "fields": [
+          {
+            "fieldPath": "customerId",
+            "columnName": "customerId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nightsThisYear",
+            "columnName": "nightsThisYear",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "monthlyBalances",
+            "columnName": "monthlyBalances",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "details",
+            "columnName": "details",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "customerId"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "UserFiltersModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`customerId` TEXT NOT NULL, `sortOrder` TEXT NOT NULL, `showAvailableOnly` INTEGER NOT NULL, `priceFilters` TEXT, `amenities` TEXT NOT NULL, `brands` TEXT NOT NULL, `propertyTypes` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`customerId`))",
+        "fields": [
+          {
+            "fieldPath": "customerId",
+            "columnName": "customerId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sortOrder",
+            "columnName": "sortOrder",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "showAvailableOnly",
+            "columnName": "showAvailableOnly",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "priceFilters",
+            "columnName": "priceFilters",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "amenities",
+            "columnName": "amenities",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "brands",
+            "columnName": "brands",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "propertyTypes",
+            "columnName": "propertyTypes",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "customerId"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "FeatureFlagModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`flagName` TEXT NOT NULL, `flagBoolean` INTEGER, `flagValue` TEXT, `localValue` TEXT, `remoteSource` TEXT NOT NULL, `remoteRawValue` TEXT, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`flagName`))",
+        "fields": [
+          {
+            "fieldPath": "flagName",
+            "columnName": "flagName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "flagBoolean",
+            "columnName": "flagBoolean",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "flagValue",
+            "columnName": "flagValue",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "localValue",
+            "columnName": "localValue",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "remoteSource",
+            "columnName": "remoteSource",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "remoteRawValue",
+            "columnName": "remoteRawValue",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "flagName"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "ConfigModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`primaryKey` TEXT NOT NULL, `configLastModified` TEXT, `contentLastModified` TEXT, `lateCheckoutDisabledPropertiesLastModified` TEXT, `enhancedUrgentUpdate` TEXT, `urgentUpdate` TEXT, `softUpdate` TEXT, `lastShownSoftUpdateVersion` TEXT, `notification` TEXT, `lastShownNotificationVersion` TEXT, `noRewardsParticipationProperties` TEXT NOT NULL, `welcomeGiftMessages` TEXT NOT NULL, `adultOnlyProperties` TEXT NOT NULL, `brandForfeitingProperties` TEXT NOT NULL, `hotelShuttleTrackerProperties` TEXT NOT NULL, `luxuryBrandCodes` TEXT NOT NULL, `numberOfDaysInRedemptionWindow` INTEGER NOT NULL, `lateCheckoutDisabledPropertiesUrl` TEXT, `lateCheckoutDisabledProperties` TEXT NOT NULL, `flexibleDatesCodes` TEXT NOT NULL, `qrCodePoolSize` INTEGER NOT NULL, `baseUrl` TEXT NOT NULL, `baseUrlZh` TEXT NOT NULL, `memberCardDiningLinkUrl` TEXT NOT NULL, `ccpaLinkUrl` TEXT NOT NULL, `mNativeAppPhoneNumbers` TEXT, `mobileNativeAppLinks` TEXT NOT NULL, `mobilePasswordRulesHashMap` TEXT, `noComplimentaryUpgradeBrands` TEXT NOT NULL, `noWelcomeGiftBrands` TEXT NOT NULL, `noComplimentaryUpgradeProperties` TEXT NOT NULL, `noEliteGiftUpgradeProperties` TEXT NOT NULL, `summaryOfChargesUrl` TEXT NOT NULL, `onityExclusionListForMobileKey` TEXT NOT NULL, `excludeExtraNonGuaranteedPreferenceList` TEXT NOT NULL, `maxWishlistAllowed` INTEGER NOT NULL, `maxPropertiesAllowedPerWishlist` INTEGER NOT NULL, `currentTripsTabForceRefreshThreshold` INTEGER NOT NULL, `activeTripDetailsCardForceRefreshThreshold` INTEGER NOT NULL, `stayDetailsForceRefreshThreshold` INTEGER NOT NULL, `rewardsAccountRequiredLevelRevenue` TEXT NOT NULL, `nightDetailsBearWithUsMessagingDate_mm_dd_yyyy` TEXT NOT NULL, `nightsDetailBearWithUsMessagingTitle` TEXT NOT NULL, `nightsDetailBearWithUsMessagingSubTitle` TEXT NOT NULL, `hiddenUIBrandIdentifiers` TEXT NOT NULL, `californiaPrivacyActStmtUrl` TEXT NOT NULL, `creditCardsUrl` TEXT NOT NULL, `lookUpsExpiry` INTEGER NOT NULL, `propertyDetailsExpiry` INTEGER NOT NULL, `fraudMitigationAgeRangeLowerBound` INTEGER NOT NULL, `fraudMitigationAgeRangeUpperBound` INTEGER NOT NULL, `fraudMitigationNewAccountDays` INTEGER NOT NULL, `fraudMitigationMaxPaymentMethods` INTEGER NOT NULL, `fraudMitigationMaxFutureTrips` INTEGER NOT NULL, `anaheimDisclaimerProperties` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`primaryKey`))",
+        "fields": [
+          {
+            "fieldPath": "primaryKey",
+            "columnName": "primaryKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "configLastModified",
+            "columnName": "configLastModified",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "contentLastModified",
+            "columnName": "contentLastModified",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "lateCheckoutDisabledPropertiesLastModified",
+            "columnName": "lateCheckoutDisabledPropertiesLastModified",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "enhancedUrgentUpdate",
+            "columnName": "enhancedUrgentUpdate",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "urgentUpdate",
+            "columnName": "urgentUpdate",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "softUpdate",
+            "columnName": "softUpdate",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "lastShownSoftUpdateVersion",
+            "columnName": "lastShownSoftUpdateVersion",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "notification",
+            "columnName": "notification",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "lastShownNotificationVersion",
+            "columnName": "lastShownNotificationVersion",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "noRewardsParticipationProperties",
+            "columnName": "noRewardsParticipationProperties",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "welcomeGiftMessages",
+            "columnName": "welcomeGiftMessages",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "adultOnlyProperties",
+            "columnName": "adultOnlyProperties",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "brandForfeitingProperties",
+            "columnName": "brandForfeitingProperties",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hotelShuttleTrackerProperties",
+            "columnName": "hotelShuttleTrackerProperties",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "luxuryBrandCodes",
+            "columnName": "luxuryBrandCodes",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "numberOfDaysInRedemptionWindow",
+            "columnName": "numberOfDaysInRedemptionWindow",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lateCheckoutDisabledPropertiesUrl",
+            "columnName": "lateCheckoutDisabledPropertiesUrl",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "lateCheckoutDisabledProperties",
+            "columnName": "lateCheckoutDisabledProperties",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "flexibleDatesCodes",
+            "columnName": "flexibleDatesCodes",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "qrCodePoolSize",
+            "columnName": "qrCodePoolSize",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "baseUrl",
+            "columnName": "baseUrl",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "baseUrlZh",
+            "columnName": "baseUrlZh",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "memberCardDiningLinkUrl",
+            "columnName": "memberCardDiningLinkUrl",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ccpaLinkUrl",
+            "columnName": "ccpaLinkUrl",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "mNativeAppPhoneNumbers",
+            "columnName": "mNativeAppPhoneNumbers",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "mobileNativeAppLinks",
+            "columnName": "mobileNativeAppLinks",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "mobilePasswordRulesHashMap",
+            "columnName": "mobilePasswordRulesHashMap",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "noComplimentaryUpgradeBrands",
+            "columnName": "noComplimentaryUpgradeBrands",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "noWelcomeGiftBrands",
+            "columnName": "noWelcomeGiftBrands",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "noComplimentaryUpgradeProperties",
+            "columnName": "noComplimentaryUpgradeProperties",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "noEliteGiftUpgradeProperties",
+            "columnName": "noEliteGiftUpgradeProperties",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "summaryOfChargesUrl",
+            "columnName": "summaryOfChargesUrl",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "onityExclusionListForMobileKey",
+            "columnName": "onityExclusionListForMobileKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "excludeExtraNonGuaranteedPreferenceList",
+            "columnName": "excludeExtraNonGuaranteedPreferenceList",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "maxWishlistAllowed",
+            "columnName": "maxWishlistAllowed",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "maxPropertiesAllowedPerWishlist",
+            "columnName": "maxPropertiesAllowedPerWishlist",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "currentTripsTabForceRefreshThreshold",
+            "columnName": "currentTripsTabForceRefreshThreshold",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "activeTripDetailsCardForceRefreshThreshold",
+            "columnName": "activeTripDetailsCardForceRefreshThreshold",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stayDetailsForceRefreshThreshold",
+            "columnName": "stayDetailsForceRefreshThreshold",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rewardsAccountRequiredLevelRevenue",
+            "columnName": "rewardsAccountRequiredLevelRevenue",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nightDetailsBearWithUsMessagingDate_mm_dd_yyyy",
+            "columnName": "nightDetailsBearWithUsMessagingDate_mm_dd_yyyy",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nightsDetailBearWithUsMessagingTitle",
+            "columnName": "nightsDetailBearWithUsMessagingTitle",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nightsDetailBearWithUsMessagingSubTitle",
+            "columnName": "nightsDetailBearWithUsMessagingSubTitle",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hiddenUIBrandIdentifiers",
+            "columnName": "hiddenUIBrandIdentifiers",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "californiaPrivacyActStmtUrl",
+            "columnName": "californiaPrivacyActStmtUrl",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "creditCardsUrl",
+            "columnName": "creditCardsUrl",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lookUpsExpiry",
+            "columnName": "lookUpsExpiry",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "propertyDetailsExpiry",
+            "columnName": "propertyDetailsExpiry",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fraudMitigationAgeRangeLowerBound",
+            "columnName": "fraudMitigationAgeRangeLowerBound",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fraudMitigationAgeRangeUpperBound",
+            "columnName": "fraudMitigationAgeRangeUpperBound",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fraudMitigationNewAccountDays",
+            "columnName": "fraudMitigationNewAccountDays",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fraudMitigationMaxPaymentMethods",
+            "columnName": "fraudMitigationMaxPaymentMethods",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fraudMitigationMaxFutureTrips",
+            "columnName": "fraudMitigationMaxFutureTrips",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "anaheimDisclaimerProperties",
+            "columnName": "anaheimDisclaimerProperties",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "primaryKey"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "KillSwitchModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`primaryKey` TEXT NOT NULL, `lastModified` TEXT, `killSwitch` INTEGER NOT NULL, `killSwitchByLanguage` TEXT NOT NULL, `killTiers` TEXT NOT NULL, `killFlags` TEXT NOT NULL, `killFlagsTiers` TEXT NOT NULL, `killFlagsMessages` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`primaryKey`))",
+        "fields": [
+          {
+            "fieldPath": "primaryKey",
+            "columnName": "primaryKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastModified",
+            "columnName": "lastModified",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "killSwitch",
+            "columnName": "killSwitch",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "killSwitchByLanguage",
+            "columnName": "killSwitchByLanguage",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "killTiers",
+            "columnName": "killTiers",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "killFlags",
+            "columnName": "killFlags",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "killFlagsTiers",
+            "columnName": "killFlagsTiers",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "killFlagsMessages",
+            "columnName": "killFlagsMessages",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "primaryKey"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "BookingModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`bookingPrimaryKey` TEXT NOT NULL, `search` TEXT NOT NULL, `staging` TEXT NOT NULL, `roomRate` TEXT NOT NULL, `reservation` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`bookingPrimaryKey`))",
+        "fields": [
+          {
+            "fieldPath": "bookingPrimaryKey",
+            "columnName": "bookingPrimaryKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "search",
+            "columnName": "search",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "staging",
+            "columnName": "staging",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "roomRate",
+            "columnName": "roomRate",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reservation",
+            "columnName": "reservation",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "bookingPrimaryKey"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "IATAModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`iataNumber` TEXT NOT NULL, `customerId` TEXT NOT NULL, `expiryDate` INTEGER NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`iataNumber`))",
+        "fields": [
+          {
+            "fieldPath": "iataNumber",
+            "columnName": "iataNumber",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "customerId",
+            "columnName": "customerId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "expiryDate",
+            "columnName": "expiryDate",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "iataNumber"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "RateTypeModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`code` TEXT NOT NULL, `displayName` TEXT NOT NULL, `expiredCode` TEXT NOT NULL, `displayPriority` INTEGER NOT NULL, `locale` TEXT NOT NULL, `customerId` TEXT NOT NULL, `isDefault` INTEGER NOT NULL, `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "code",
+            "columnName": "code",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "displayName",
+            "columnName": "displayName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "expiredCode",
+            "columnName": "expiredCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "displayPriority",
+            "columnName": "displayPriority",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "locale",
+            "columnName": "locale",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "customerId",
+            "columnName": "customerId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isDefault",
+            "columnName": "isDefault",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "id"
+          ],
+          "autoGenerate": true
+        },
+        "indices": [
+          {
+            "name": "index_RateTypeModel_code_customerId_locale",
+            "unique": true,
+            "columnNames": [
+              "code",
+              "customerId",
+              "locale"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_RateTypeModel_code_customerId_locale` ON `${TABLE_NAME}` (`code`, `customerId`, `locale`)"
+          }
+        ],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "DefaultRateTypesModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`locale` TEXT NOT NULL, `rateTypes` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`locale`))",
+        "fields": [
+          {
+            "fieldPath": "locale",
+            "columnName": "locale",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rateTypes",
+            "columnName": "rateTypes",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "locale"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "SearchLocationsModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`queryText` TEXT NOT NULL, `suggestions` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`queryText`))",
+        "fields": [
+          {
+            "fieldPath": "queryText",
+            "columnName": "queryText",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "suggestions",
+            "columnName": "suggestions",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "queryText"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "LocationModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`locationPrimaryKey` TEXT NOT NULL, `locationName` TEXT NOT NULL, `latitude` REAL, `longitude` REAL, `distance` REAL, `propertyCode` TEXT, `countryCode` TEXT, `stateCode` TEXT, `isCurrentLocation` INTEGER NOT NULL, `shouldSaveToRecentSearches` INTEGER NOT NULL, `isCountrySearch` INTEGER NOT NULL, `isAutoSuggestion` INTEGER NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`locationPrimaryKey`))",
+        "fields": [
+          {
+            "fieldPath": "locationPrimaryKey",
+            "columnName": "locationPrimaryKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "locationName",
+            "columnName": "locationName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "latitude",
+            "columnName": "latitude",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "longitude",
+            "columnName": "longitude",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "distance",
+            "columnName": "distance",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "propertyCode",
+            "columnName": "propertyCode",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "countryCode",
+            "columnName": "countryCode",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "stateCode",
+            "columnName": "stateCode",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "isCurrentLocation",
+            "columnName": "isCurrentLocation",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "shouldSaveToRecentSearches",
+            "columnName": "shouldSaveToRecentSearches",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isCountrySearch",
+            "columnName": "isCountrySearch",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isAutoSuggestion",
+            "columnName": "isAutoSuggestion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "locationPrimaryKey"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "LookupModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`typeId` TEXT NOT NULL, `dataItemList` TEXT NOT NULL, `label` TEXT, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`typeId`))",
+        "fields": [
+          {
+            "fieldPath": "typeId",
+            "columnName": "typeId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dataItemList",
+            "columnName": "dataItemList",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "label",
+            "columnName": "label",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "typeId"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "GPCLookupsModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`label` TEXT NOT NULL, `dataItem` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`label`))",
+        "fields": [
+          {
+            "fieldPath": "label",
+            "columnName": "label",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dataItem",
+            "columnName": "dataItem",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "label"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "DEMModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`adobeTargetKey` TEXT NOT NULL, `sourceSystem` TEXT, `sourceIdentifier` TEXT NOT NULL, `sourceSubIdentifier` TEXT NOT NULL, `position` INTEGER NOT NULL, `isCobrandModel` INTEGER NOT NULL, `demContentList` TEXT NOT NULL, `contentLocale` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`adobeTargetKey`, `contentLocale`))",
+        "fields": [
+          {
+            "fieldPath": "adobeTargetKey",
+            "columnName": "adobeTargetKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceSystem",
+            "columnName": "sourceSystem",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "sourceIdentifier",
+            "columnName": "sourceIdentifier",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceSubIdentifier",
+            "columnName": "sourceSubIdentifier",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isCobrandModel",
+            "columnName": "isCobrandModel",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "demContentList",
+            "columnName": "demContentList",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "contentLocale",
+            "columnName": "contentLocale",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "adobeTargetKey",
+            "contentLocale"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "PropertyInfoModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`propertyCode` TEXT NOT NULL, `propertyName` TEXT NOT NULL, `bookable` INTEGER NOT NULL, `isResort` INTEGER NOT NULL, `hasGolf` INTEGER NOT NULL, `hasSpa` INTEGER NOT NULL, `hasFitness` INTEGER NOT NULL, `brandCode` TEXT, `brandName` TEXT, `openingDate` TEXT, `hasUniqueLogo` INTEGER NOT NULL, `latitude` REAL, `longitude` REAL, `timeZone` TEXT, `gmtOffset` TEXT NOT NULL, `currency` TEXT, `participatesInRewardsProgram` INTEGER NOT NULL, `category` INTEGER, `maxNumberInRooms` INTEGER, `countryCode` TEXT, `phones` TEXT NOT NULL, `addressLine1` TEXT, `addressCity` TEXT, `addressStateProvinceCode` TEXT, `addressStateProvince` TEXT, `addressPostalCode` TEXT, `addressCountryDescription` TEXT, `description` TEXT NOT NULL, `shortDescription` TEXT NOT NULL, `longDescription` TEXT NOT NULL, `descriptionHeaderMessage` TEXT NOT NULL, `hasResortFee` INTEGER NOT NULL, `hasDestinationFee` INTEGER NOT NULL, `isMaxHotel` INTEGER NOT NULL, `creditCards` TEXT NOT NULL, `acceptedPaymentMethods` TEXT NOT NULL, `averageOverallRating` REAL, `totalReviewCount` INTEGER, `amenitiesFlags` INTEGER NOT NULL, `localizedPropertyName` TEXT, `localizedCityName` TEXT, `defaultImageUrl` TEXT, `imageFocalPoint` TEXT, `imageSize` TEXT, `inStayImageUrl` TEXT, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, `photoCategoryCode` TEXT, `photoCategoryDescription` TEXT, `imageModel` TEXT, PRIMARY KEY(`propertyCode`))",
+        "fields": [
+          {
+            "fieldPath": "propertyCode",
+            "columnName": "propertyCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "propertyName",
+            "columnName": "propertyName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bookable",
+            "columnName": "bookable",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isResort",
+            "columnName": "isResort",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hasGolf",
+            "columnName": "hasGolf",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hasSpa",
+            "columnName": "hasSpa",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hasFitness",
+            "columnName": "hasFitness",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "brandCode",
+            "columnName": "brandCode",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "brandName",
+            "columnName": "brandName",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "openingDate",
+            "columnName": "openingDate",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "hasUniqueLogo",
+            "columnName": "hasUniqueLogo",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "latitude",
+            "columnName": "latitude",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "longitude",
+            "columnName": "longitude",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "timeZone",
+            "columnName": "timeZone",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "gmtOffset",
+            "columnName": "gmtOffset",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "currency",
+            "columnName": "currency",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "participatesInRewardsProgram",
+            "columnName": "participatesInRewardsProgram",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "category",
+            "columnName": "category",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "maxNumberInRooms",
+            "columnName": "maxNumberInRooms",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "countryCode",
+            "columnName": "countryCode",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "phones",
+            "columnName": "phones",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "addressLine1",
+            "columnName": "addressLine1",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "addressCity",
+            "columnName": "addressCity",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "addressStateProvinceCode",
+            "columnName": "addressStateProvinceCode",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "addressStateProvince",
+            "columnName": "addressStateProvince",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "addressPostalCode",
+            "columnName": "addressPostalCode",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "addressCountryDescription",
+            "columnName": "addressCountryDescription",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "description",
+            "columnName": "description",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "shortDescription",
+            "columnName": "shortDescription",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "longDescription",
+            "columnName": "longDescription",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "descriptionHeaderMessage",
+            "columnName": "descriptionHeaderMessage",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hasResortFee",
+            "columnName": "hasResortFee",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hasDestinationFee",
+            "columnName": "hasDestinationFee",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isMaxHotel",
+            "columnName": "isMaxHotel",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "creditCards",
+            "columnName": "creditCards",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "acceptedPaymentMethods",
+            "columnName": "acceptedPaymentMethods",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "averageOverallRating",
+            "columnName": "averageOverallRating",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "totalReviewCount",
+            "columnName": "totalReviewCount",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "amenitiesFlags",
+            "columnName": "amenitiesFlags",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "localizedPropertyName",
+            "columnName": "localizedPropertyName",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "localizedCityName",
+            "columnName": "localizedCityName",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "defaultImageUrl",
+            "columnName": "defaultImageUrl",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "imageFocalPoint",
+            "columnName": "imageFocalPoint",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "imageSize",
+            "columnName": "imageSize",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "inStayImageUrl",
+            "columnName": "inStayImageUrl",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "primaryImageModel.photoCategoryCode",
+            "columnName": "photoCategoryCode",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "primaryImageModel.photoCategoryDescription",
+            "columnName": "photoCategoryDescription",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "primaryImageModel.imageModel",
+            "columnName": "imageModel",
+            "affinity": "TEXT",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "propertyCode"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "PropertyPhotosModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`propertyCode` TEXT NOT NULL, `images` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`propertyCode`))",
+        "fields": [
+          {
+            "fieldPath": "propertyCode",
+            "columnName": "propertyCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "images",
+            "columnName": "images",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "propertyCode"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "PropertyAmenitiesModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`propertyCode` TEXT NOT NULL, `attributeCode` TEXT NOT NULL, `amenityHeader` TEXT NOT NULL, `name` TEXT, `typeCode` TEXT, `typeDescription` TEXT, `description` TEXT, `attributeCategory` TEXT, `feeDetailsOriginCurrency` TEXT, `feeDetailsOriginValue` TEXT, `feeDetailsOriginValueDecimalPoint` INTEGER, `feeDetailsDescription` TEXT, `fee` TEXT, `groupId` TEXT, `groupName` TEXT, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`propertyCode`, `attributeCode`))",
+        "fields": [
+          {
+            "fieldPath": "propertyCode",
+            "columnName": "propertyCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "attributeCode",
+            "columnName": "attributeCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "amenityHeader",
+            "columnName": "amenityHeader",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "typeCode",
+            "columnName": "typeCode",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "typeDescription",
+            "columnName": "typeDescription",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "description",
+            "columnName": "description",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "attributeCategory",
+            "columnName": "attributeCategory",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "feeDetailsOriginCurrency",
+            "columnName": "feeDetailsOriginCurrency",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "feeDetailsOriginValue",
+            "columnName": "feeDetailsOriginValue",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "feeDetailsOriginValueDecimalPoint",
+            "columnName": "feeDetailsOriginValueDecimalPoint",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "feeDetailsDescription",
+            "columnName": "feeDetailsDescription",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "fee",
+            "columnName": "fee",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "groupId",
+            "columnName": "groupId",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "groupName",
+            "columnName": "groupName",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "propertyCode",
+            "attributeCode"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "PropertyTransportationModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`propertyCode` TEXT NOT NULL, `transportationList` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`propertyCode`))",
+        "fields": [
+          {
+            "fieldPath": "propertyCode",
+            "columnName": "propertyCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "transportationList",
+            "columnName": "transportationList",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "propertyCode"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "PropertyPoliciesModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`propertyCode` TEXT NOT NULL, `checkInTime` TEXT, `checkOutTime` TEXT, `petsAllowed` INTEGER NOT NULL, `petsPolicyDescription` TEXT, `petsPolicyRefundableFee` REAL, `petsPolicyNonRefundableFee` REAL, `petsPolicyAdditionalFee` REAL, `petsPolicyNumberAllowed` INTEGER, `petsPolicyMaxWeight` INTEGER, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`propertyCode`))",
+        "fields": [
+          {
+            "fieldPath": "propertyCode",
+            "columnName": "propertyCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "checkInTime",
+            "columnName": "checkInTime",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "checkOutTime",
+            "columnName": "checkOutTime",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "petsAllowed",
+            "columnName": "petsAllowed",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "petsPolicyDescription",
+            "columnName": "petsPolicyDescription",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "petsPolicyRefundableFee",
+            "columnName": "petsPolicyRefundableFee",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "petsPolicyNonRefundableFee",
+            "columnName": "petsPolicyNonRefundableFee",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "petsPolicyAdditionalFee",
+            "columnName": "petsPolicyAdditionalFee",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "petsPolicyNumberAllowed",
+            "columnName": "petsPolicyNumberAllowed",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "petsPolicyMaxWeight",
+            "columnName": "petsPolicyMaxWeight",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "propertyCode"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "PropertySpaModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`propertyCode` TEXT NOT NULL, `spaList` TEXT NOT NULL, `total` INTEGER NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`propertyCode`))",
+        "fields": [
+          {
+            "fieldPath": "propertyCode",
+            "columnName": "propertyCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "spaList",
+            "columnName": "spaList",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "total",
+            "columnName": "total",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "propertyCode"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "PropertyFitnessModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`propertyCode` TEXT NOT NULL, `fitnessList` TEXT NOT NULL, `total` INTEGER NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`propertyCode`))",
+        "fields": [
+          {
+            "fieldPath": "propertyCode",
+            "columnName": "propertyCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fitnessList",
+            "columnName": "fitnessList",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "total",
+            "columnName": "total",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "propertyCode"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "PropertySwimmingModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`propertyCode` TEXT NOT NULL, `swimmingList` TEXT NOT NULL, `total` INTEGER NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`propertyCode`))",
+        "fields": [
+          {
+            "fieldPath": "propertyCode",
+            "columnName": "propertyCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "swimmingList",
+            "columnName": "swimmingList",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "total",
+            "columnName": "total",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "propertyCode"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "PropertyMessagesModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`propertyCode` TEXT NOT NULL, `propertyMessages` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`propertyCode`))",
+        "fields": [
+          {
+            "fieldPath": "propertyCode",
+            "columnName": "propertyCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "propertyMessages",
+            "columnName": "propertyMessages",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "propertyCode"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "PropertyDiningModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`propertyCode` TEXT NOT NULL, `diningList` TEXT NOT NULL, `total` INTEGER NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`propertyCode`))",
+        "fields": [
+          {
+            "fieldPath": "propertyCode",
+            "columnName": "propertyCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "diningList",
+            "columnName": "diningList",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "total",
+            "columnName": "total",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "propertyCode"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "PropertyAttractionsModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`propertyCode` TEXT NOT NULL, `attractionsList` TEXT NOT NULL, `total` INTEGER NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`propertyCode`))",
+        "fields": [
+          {
+            "fieldPath": "propertyCode",
+            "columnName": "propertyCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "attractionsList",
+            "columnName": "attractionsList",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "total",
+            "columnName": "total",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "propertyCode"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "PropertyAirportModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`propertyCode` TEXT NOT NULL, `airports` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`propertyCode`))",
+        "fields": [
+          {
+            "fieldPath": "propertyCode",
+            "columnName": "propertyCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "airports",
+            "columnName": "airports",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "propertyCode"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "PropertyOfferModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`propertyCode` TEXT NOT NULL, `offers` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`propertyCode`))",
+        "fields": [
+          {
+            "fieldPath": "propertyCode",
+            "columnName": "propertyCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "offers",
+            "columnName": "offers",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "propertyCode"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "PropertyHousekeepingModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`propertyCode` TEXT NOT NULL, `housekeepingList` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`propertyCode`))",
+        "fields": [
+          {
+            "fieldPath": "propertyCode",
+            "columnName": "propertyCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "housekeepingList",
+            "columnName": "housekeepingList",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "propertyCode"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "OfferModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `title` TEXT NOT NULL, `offerUrl` TEXT NOT NULL, `offerCategory` TEXT, `offerType` TEXT, `descriptionTeaser` TEXT, `imageUrl` TEXT, `imageCaptionText` TEXT, `participatingProperties` TEXT NOT NULL, `brandCode` TEXT, `termsAndConditions` TEXT, `additionalTerms` TEXT, `needToKnow` TEXT, `description` TEXT, `minimumStay` INTEGER, `stayStartDate` INTEGER NOT NULL, `stayEndDate` INTEGER NOT NULL, `bookingStartDate` INTEGER NOT NULL, `bookingEndDate` INTEGER NOT NULL, `clusterCode` TEXT, `applicablePropertiesCount` INTEGER, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "offerUrl",
+            "columnName": "offerUrl",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "offerCategory",
+            "columnName": "offerCategory",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "offerType",
+            "columnName": "offerType",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "descriptionTeaser",
+            "columnName": "descriptionTeaser",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "imageUrl",
+            "columnName": "imageUrl",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "imageCaptionText",
+            "columnName": "imageCaptionText",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "participatingProperties",
+            "columnName": "participatingProperties",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "brandCode",
+            "columnName": "brandCode",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "termsAndConditions",
+            "columnName": "termsAndConditions",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "additionalTerms",
+            "columnName": "additionalTerms",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "needToKnow",
+            "columnName": "needToKnow",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "description",
+            "columnName": "description",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "minimumStay",
+            "columnName": "minimumStay",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "stayStartDate",
+            "columnName": "stayStartDate",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stayEndDate",
+            "columnName": "stayEndDate",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bookingStartDate",
+            "columnName": "bookingStartDate",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bookingEndDate",
+            "columnName": "bookingEndDate",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "clusterCode",
+            "columnName": "clusterCode",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "applicablePropertiesCount",
+            "columnName": "applicablePropertiesCount",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "id"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "RecentBookingSearchModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `location` TEXT NOT NULL, `startDate` INTEGER, `endDate` INTEGER, `flexibleDate` INTEGER NOT NULL, `travelerDetails` TEXT NOT NULL, `rateNameCodes` TEXT NOT NULL, `currency` TEXT, `customerId` TEXT, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "location",
+            "columnName": "location",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startDate",
+            "columnName": "startDate",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "endDate",
+            "columnName": "endDate",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "flexibleDate",
+            "columnName": "flexibleDate",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "travelerDetails",
+            "columnName": "travelerDetails",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rateNameCodes",
+            "columnName": "rateNameCodes",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "currency",
+            "columnName": "currency",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "customerId",
+            "columnName": "customerId",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "id"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "RecentViewedModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`propertyCode` TEXT NOT NULL, `customerId` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`propertyCode`, `customerId`))",
+        "fields": [
+          {
+            "fieldPath": "propertyCode",
+            "columnName": "propertyCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "customerId",
+            "columnName": "customerId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "propertyCode",
+            "customerId"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "TripsModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`status` TEXT NOT NULL, `trips` TEXT NOT NULL, `lastUpdateTime` INTEGER NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`status`))",
+        "fields": [
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "trips",
+            "columnName": "trips",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastUpdateTime",
+            "columnName": "lastUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "status"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "UserCommunicationPreferencesModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`customerId` TEXT NOT NULL, `communicationTypes` TEXT NOT NULL, `availableLanguages` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`customerId`))",
+        "fields": [
+          {
+            "fieldPath": "customerId",
+            "columnName": "customerId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "communicationTypes",
+            "columnName": "communicationTypes",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "availableLanguages",
+            "columnName": "availableLanguages",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "customerId"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "TripDetailsModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`confirmationNumber` TEXT NOT NULL, `customerId` TEXT NOT NULL, `status` TEXT NOT NULL, `stayStatus` TEXT NOT NULL, `lengthOfStay` INTEGER NOT NULL, `numberOfRooms` INTEGER NOT NULL, `productId` TEXT NOT NULL, `roomDetails` TEXT NOT NULL, `productDetails` TEXT NOT NULL, `primaryGuestInfo` TEXT NOT NULL, `cancellationNumber` TEXT NOT NULL, `creatorId` TEXT NOT NULL, `isRedemption` INTEGER NOT NULL, `certificatesAttached` INTEGER NOT NULL, `isCancellable` INTEGER NOT NULL, `isModifiable` INTEGER NOT NULL, `isVistana` INTEGER NOT NULL, `isOTA` INTEGER NOT NULL, `agentId` TEXT NOT NULL, `isFliggyReservation` INTEGER NOT NULL, `isMobileDiningEnabled` INTEGER NOT NULL, `hasUserSetCheckOutTime` INTEGER NOT NULL, `isLateCheckoutConfirmed` INTEGER NOT NULL, `estimatedTimeOfArrival` TEXT NOT NULL, `estimatedTimeOfDeparture` TEXT NOT NULL, `pms` TEXT NOT NULL, `accertifyTransactionId` TEXT, `paymentMethods` TEXT NOT NULL, `serviceRequests` TEXT NOT NULL, `guestServices` TEXT NOT NULL, `parkingOptions` TEXT NOT NULL, `currencyCode` TEXT NOT NULL, `altCurrencyCode` TEXT NOT NULL, `isTripMPGLinked` INTEGER NOT NULL, `housekeeping` TEXT NOT NULL, `mobileKeySupported` INTEGER NOT NULL, `mobileKeyRegistrationStatus` TEXT, `isInStayMobileKeyEligible` INTEGER NOT NULL, `oldRates` INTEGER NOT NULL, `fees` TEXT, `updates` TEXT NOT NULL, `pointsGrandTotal` TEXT, `grandTotal` TEXT, `totalTaxes` TEXT, `isNewServiceRequestAvailable` INTEGER NOT NULL, `nonRoomAccessInformation` TEXT NOT NULL, `isKeyShareEligible` INTEGER NOT NULL, `maxKeyShareLimit` INTEGER NOT NULL, `sharedKeyTokenExpirationPeriod` TEXT NOT NULL, `sharedKeys` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`confirmationNumber`))",
+        "fields": [
+          {
+            "fieldPath": "confirmationNumber",
+            "columnName": "confirmationNumber",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "customerId",
+            "columnName": "customerId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stayStatus",
+            "columnName": "stayStatus",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lengthOfStay",
+            "columnName": "lengthOfStay",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "numberOfRooms",
+            "columnName": "numberOfRooms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "productId",
+            "columnName": "productId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "roomDetails",
+            "columnName": "roomDetails",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "productDetails",
+            "columnName": "productDetails",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "primaryGuestInfo",
+            "columnName": "primaryGuestInfo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cancellationNumber",
+            "columnName": "cancellationNumber",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "creatorId",
+            "columnName": "creatorId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isRedemption",
+            "columnName": "isRedemption",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "certificatesAttached",
+            "columnName": "certificatesAttached",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isCancellable",
+            "columnName": "isCancellable",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isModifiable",
+            "columnName": "isModifiable",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isVistana",
+            "columnName": "isVistana",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isOTA",
+            "columnName": "isOTA",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "agentId",
+            "columnName": "agentId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isFliggyReservation",
+            "columnName": "isFliggyReservation",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isMobileDiningEnabled",
+            "columnName": "isMobileDiningEnabled",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hasUserSetCheckOutTime",
+            "columnName": "hasUserSetCheckOutTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isLateCheckoutConfirmed",
+            "columnName": "isLateCheckoutConfirmed",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "estimatedTimeOfArrival",
+            "columnName": "estimatedTimeOfArrival",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "estimatedTimeOfDeparture",
+            "columnName": "estimatedTimeOfDeparture",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pms",
+            "columnName": "pms",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "accertifyTransactionId",
+            "columnName": "accertifyTransactionId",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "paymentMethods",
+            "columnName": "paymentMethods",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "serviceRequests",
+            "columnName": "serviceRequests",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "guestServices",
+            "columnName": "guestServices",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "parkingOptions",
+            "columnName": "parkingOptions",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "currencyCode",
+            "columnName": "currencyCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "altCurrencyCode",
+            "columnName": "altCurrencyCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isTripMPGLinked",
+            "columnName": "isTripMPGLinked",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "housekeeping",
+            "columnName": "housekeeping",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "mobileKeySupported",
+            "columnName": "mobileKeySupported",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "mobileKeyRegistrationStatus",
+            "columnName": "mobileKeyRegistrationStatus",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "isInStayMobileKeyEligible",
+            "columnName": "isInStayMobileKeyEligible",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "oldRates",
+            "columnName": "oldRates",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fees",
+            "columnName": "fees",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "updates",
+            "columnName": "updates",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pointsGrandTotal",
+            "columnName": "pointsGrandTotal",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "grandTotal",
+            "columnName": "grandTotal",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "totalTaxes",
+            "columnName": "totalTaxes",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "isNewServiceRequestAvailable",
+            "columnName": "isNewServiceRequestAvailable",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nonRoomAccessInformation",
+            "columnName": "nonRoomAccessInformation",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isKeyShareEligible",
+            "columnName": "isKeyShareEligible",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "maxKeyShareLimit",
+            "columnName": "maxKeyShareLimit",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sharedKeyTokenExpirationPeriod",
+            "columnName": "sharedKeyTokenExpirationPeriod",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sharedKeys",
+            "columnName": "sharedKeys",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "confirmationNumber"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "TripDetailsLineupModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "id"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "ExchangeRateModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`destinationCurrency` TEXT NOT NULL, `originCurrency` TEXT NOT NULL, `exchangeRate` REAL NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`destinationCurrency`, `originCurrency`))",
+        "fields": [
+          {
+            "fieldPath": "destinationCurrency",
+            "columnName": "destinationCurrency",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "originCurrency",
+            "columnName": "originCurrency",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "exchangeRate",
+            "columnName": "exchangeRate",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "destinationCurrency",
+            "originCurrency"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "ProductDetailsModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`productId` TEXT NOT NULL, `rateSegments` TEXT NOT NULL, `productTerms` TEXT NOT NULL, `productPaymentInformation` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`productId`))",
+        "fields": [
+          {
+            "fieldPath": "productId",
+            "columnName": "productId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rateSegments",
+            "columnName": "rateSegments",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "productTerms",
+            "columnName": "productTerms",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "productPaymentInformation",
+            "columnName": "productPaymentInformation",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "productId"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "UserPromotionsModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`customerId` TEXT NOT NULL, `promotions` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`customerId`))",
+        "fields": [
+          {
+            "fieldPath": "customerId",
+            "columnName": "customerId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "promotions",
+            "columnName": "promotions",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "customerId"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "RoomDetailsModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`productId` TEXT NOT NULL, `roomDescriptionList` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`productId`))",
+        "fields": [
+          {
+            "fieldPath": "productId",
+            "columnName": "productId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "roomDescriptionList",
+            "columnName": "roomDescriptionList",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "productId"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "UserTempPreferencesModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`customerId` TEXT NOT NULL, `tempRoomPreferencesModel` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`customerId`))",
+        "fields": [
+          {
+            "fieldPath": "customerId",
+            "columnName": "customerId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tempRoomPreferencesModel",
+            "columnName": "tempRoomPreferencesModel",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "customerId"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "QRModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`freedomPayResponse` TEXT, `expirationDateTime` INTEGER NOT NULL, `isUsed` INTEGER NOT NULL, `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "freedomPayResponse",
+            "columnName": "freedomPayResponse",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "expirationDateTime",
+            "columnName": "expirationDateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isUsed",
+            "columnName": "isUsed",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "id"
+          ],
+          "autoGenerate": true
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "ChatModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`confirmationNumber` TEXT NOT NULL, `caseId` TEXT NOT NULL, `feedId` TEXT NOT NULL, `lastReadTime` INTEGER NOT NULL, `messages` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`confirmationNumber`))",
+        "fields": [
+          {
+            "fieldPath": "confirmationNumber",
+            "columnName": "confirmationNumber",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "caseId",
+            "columnName": "caseId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "feedId",
+            "columnName": "feedId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastReadTime",
+            "columnName": "lastReadTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "messages",
+            "columnName": "messages",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "confirmationNumber"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "SNATripStatusModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`tripId` TEXT NOT NULL, `status` TEXT NOT NULL, `upgradeOptions` TEXT NOT NULL, `hideSNAStatus` INTEGER NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`tripId`))",
+        "fields": [
+          {
+            "fieldPath": "tripId",
+            "columnName": "tripId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "upgradeOptions",
+            "columnName": "upgradeOptions",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hideSNAStatus",
+            "columnName": "hideSNAStatus",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "tripId"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "RoomTypeDetailsModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`propertyCode` TEXT NOT NULL, `roomType` TEXT NOT NULL, `name` TEXT, `description` TEXT, `roomDescriptionList` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`propertyCode`, `roomType`))",
+        "fields": [
+          {
+            "fieldPath": "propertyCode",
+            "columnName": "propertyCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "roomType",
+            "columnName": "roomType",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "description",
+            "columnName": "description",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "roomDescriptionList",
+            "columnName": "roomDescriptionList",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "propertyCode",
+            "roomType"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "BrandModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`brandCode` TEXT NOT NULL, `locale` TEXT NOT NULL, `localizedBrandName` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`brandCode`, `locale`))",
+        "fields": [
+          {
+            "fieldPath": "brandCode",
+            "columnName": "brandCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "locale",
+            "columnName": "locale",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "localizedBrandName",
+            "columnName": "localizedBrandName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "brandCode",
+            "locale"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "UserWishlistModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`customerId` TEXT NOT NULL, `httpStatusCode` INTEGER, `shouldConvertFavorites` INTEGER NOT NULL, `wishlistList` TEXT, `pendingChanges` INTEGER NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`customerId`))",
+        "fields": [
+          {
+            "fieldPath": "customerId",
+            "columnName": "customerId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "httpStatusCode",
+            "columnName": "httpStatusCode",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "shouldConvertFavorites",
+            "columnName": "shouldConvertFavorites",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "wishlistList",
+            "columnName": "wishlistList",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "pendingChanges",
+            "columnName": "pendingChanges",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "customerId"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "RecipientSharedKeysModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`recipientSharedKeyPrimaryKey` TEXT NOT NULL, `sharedKeys` TEXT NOT NULL, `count` INTEGER NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`recipientSharedKeyPrimaryKey`))",
+        "fields": [
+          {
+            "fieldPath": "recipientSharedKeyPrimaryKey",
+            "columnName": "recipientSharedKeyPrimaryKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sharedKeys",
+            "columnName": "sharedKeys",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "count",
+            "columnName": "count",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "recipientSharedKeyPrimaryKey"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "RecipientSharedKeyDetailsModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`sharedKeyToken` TEXT NOT NULL, `roomNumber` TEXT, `lockVendor` TEXT NOT NULL, `digitalKeyStatus` TEXT, `keyIssuedTimestamp` TEXT, `sharedKeyRegistrationStatus` TEXT NOT NULL, `sharedKeyStatus` TEXT NOT NULL, `isPhotoIdRequired` INTEGER NOT NULL, `isRoomNumberHidden` INTEGER NOT NULL, `nonRoomAccessInformation` TEXT NOT NULL, `directions` TEXT, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`sharedKeyToken`))",
+        "fields": [
+          {
+            "fieldPath": "sharedKeyToken",
+            "columnName": "sharedKeyToken",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "roomNumber",
+            "columnName": "roomNumber",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "lockVendor",
+            "columnName": "lockVendor",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "digitalKeyStatus",
+            "columnName": "digitalKeyStatus",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "keyIssuedTimestamp",
+            "columnName": "keyIssuedTimestamp",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "sharedKeyRegistrationStatus",
+            "columnName": "sharedKeyRegistrationStatus",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sharedKeyStatus",
+            "columnName": "sharedKeyStatus",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isPhotoIdRequired",
+            "columnName": "isPhotoIdRequired",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isRoomNumberHidden",
+            "columnName": "isRoomNumberHidden",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nonRoomAccessInformation",
+            "columnName": "nonRoomAccessInformation",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "directions",
+            "columnName": "directions",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "sharedKeyToken"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "AmbassadorServiceModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`customerId` TEXT NOT NULL, `contactMethod` TEXT, `contactTimes` TEXT NOT NULL, `favoriteBusinessBrands` TEXT NOT NULL, `favoriteLeisureBrands` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`customerId`))",
+        "fields": [
+          {
+            "fieldPath": "customerId",
+            "columnName": "customerId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "contactMethod",
+            "columnName": "contactMethod",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "contactTimes",
+            "columnName": "contactTimes",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "favoriteBusinessBrands",
+            "columnName": "favoriteBusinessBrands",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "favoriteLeisureBrands",
+            "columnName": "favoriteLeisureBrands",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "customerId"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "AmbassadorServiceLookUpsModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`label` TEXT NOT NULL, `contactMethodOptions` TEXT NOT NULL, `contactTimeOptions` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`label`))",
+        "fields": [
+          {
+            "fieldPath": "label",
+            "columnName": "label",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "contactMethodOptions",
+            "columnName": "contactMethodOptions",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "contactTimeOptions",
+            "columnName": "contactTimeOptions",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "label"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "AmbassadorExperienceModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`label` TEXT NOT NULL, `experienceItems` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`label`))",
+        "fields": [
+          {
+            "fieldPath": "label",
+            "columnName": "label",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "experienceItems",
+            "columnName": "experienceItems",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "label"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "AmbassadorUserSelectedExperience",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`label` TEXT NOT NULL, `events` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`label`))",
+        "fields": [
+          {
+            "fieldPath": "label",
+            "columnName": "label",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "events",
+            "columnName": "events",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "label"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "AmbassadorPersonalInfoModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`customerId` TEXT NOT NULL, `preferredName` TEXT, `partner` TEXT, `industryOccupation` TEXT, `pets` TEXT, `children` TEXT, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`customerId`))",
+        "fields": [
+          {
+            "fieldPath": "customerId",
+            "columnName": "customerId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "preferredName",
+            "columnName": "preferredName",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "partner",
+            "columnName": "partner",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "industryOccupation",
+            "columnName": "industryOccupation",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "pets",
+            "columnName": "pets",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "children",
+            "columnName": "children",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "customerId"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "AmbassadorPersonalInfoLookUpsModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`label` TEXT NOT NULL, `industryOccupationList` TEXT NOT NULL, `petTypeList` TEXT NOT NULL, `petOptions` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`label`))",
+        "fields": [
+          {
+            "fieldPath": "label",
+            "columnName": "label",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "industryOccupationList",
+            "columnName": "industryOccupationList",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "petTypeList",
+            "columnName": "petTypeList",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "petOptions",
+            "columnName": "petOptions",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "label"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "AmbassadorConciergeAgentModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`customerId` TEXT NOT NULL, `agentName` TEXT NOT NULL, `agentEmail` TEXT NOT NULL, `agentNumber` TEXT NOT NULL, `agentSupportTime` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`customerId`))",
+        "fields": [
+          {
+            "fieldPath": "customerId",
+            "columnName": "customerId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "agentName",
+            "columnName": "agentName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "agentEmail",
+            "columnName": "agentEmail",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "agentNumber",
+            "columnName": "agentNumber",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "agentSupportTime",
+            "columnName": "agentSupportTime",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "customerId"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "SharedKeyInvitesModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`confirmationNumber` TEXT NOT NULL, `pendingInvites` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`confirmationNumber`))",
+        "fields": [
+          {
+            "fieldPath": "confirmationNumber",
+            "columnName": "confirmationNumber",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pendingInvites",
+            "columnName": "pendingInvites",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "confirmationNumber"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "FlexibleLineupModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`customerId` TEXT NOT NULL, `lineup` TEXT NOT NULL, `analyticsCategory` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`customerId`))",
+        "fields": [
+          {
+            "fieldPath": "customerId",
+            "columnName": "customerId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lineup",
+            "columnName": "lineup",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "analyticsCategory",
+            "columnName": "analyticsCategory",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "customerId"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "AvailableRoomsModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`searchKey` TEXT NOT NULL, `rooms` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`searchKey`))",
+        "fields": [
+          {
+            "fieldPath": "searchKey",
+            "columnName": "searchKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rooms",
+            "columnName": "rooms",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "searchKey"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "BCVideoModel",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `posterImageUrl` TEXT, `thumbImageUrl` TEXT, `videoContent` TEXT NOT NULL, `modelVersion` INTEGER NOT NULL, `modelLanguage` TEXT, `modelUpdateTime` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "posterImageUrl",
+            "columnName": "posterImageUrl",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "thumbImageUrl",
+            "columnName": "thumbImageUrl",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "videoContent",
+            "columnName": "videoContent",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelLanguage",
+            "columnName": "modelLanguage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "modelUpdateTime",
+            "columnName": "modelUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "id"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      }
+    ],
+    "views": [],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '38b5b04efb72db6ed448e290b9f9212f')"
+    ]
+  }
+}

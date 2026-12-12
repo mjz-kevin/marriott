@@ -1,0 +1,10 @@
+mutation iOSChinaCreateOrderMutation($input: CommerceCreateOrderInput!) {
+    commerce {
+        order {
+            createOrder(input: $input) {
+                ...iOSChinaCreateCommerceOrderFragment
+                ...iOSChinaDttResponseStatusFragment
+            }
+        }
+    }
+}

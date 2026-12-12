@@ -1,0 +1,506 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-feature android:name="android.hardware.camera" />
+    <uses-feature android:name="android.hardware.bluetooth" />
+    <uses-feature android:name="android.hardware.bluetooth_le" />
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission
+        android:name="android.permission.ACCESS_COARSE_LOCATION"
+        tools:node="replace" />
+    <uses-permission
+        android:name="android.permission.ACCESS_FINE_LOCATION"
+        tools:node="replace" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
+    <!-- Mobile Key Permissions < API 30 -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_ADMIN"
+        android:maxSdkVersion="30" />
+    <!-- Mobile Key Permissions - API 31+ -->
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation"
+        tools:targetApi="s" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+    <!-- Accertify Permission -->
+    <uses-permission
+        android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS"
+        tools:ignore="HighSamplingRate" />
+    <uses-permission
+        android:name="android.permission.ACCESS_BACKGROUND_LOCATION"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        tools:node="remove" />
+    <!--Added in the MK Assa Abloy AAR and it's not needed for our implementation.
+    Removing to avoid Play Store requirements for Android 14-->
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE"
+        tools:node="remove" />
+    <!-- Needed for Branch.io to access Advertising ID -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+    <!-- Note: This is the beginning of permission required by Mi Push -->
+    <permission
+        android:name="${applicationId}.permission.MIPUSH_RECEIVE"
+        android:protectionLevel="signature" />
+    <!-- Here, change application package name to the actual application package name -->
+    <uses-permission android:name="${applicationId}.permission.MIPUSH_RECEIVE" />
+    <!-- Here, change application package name to the actual application package name -->
+    <!-- Note: This is the end of the permissions required by Mi Push -->
+    <!-- Note: This is the beginning of the permissions required by OPPO Push -->
+    <uses-permission android:name="com.coloros.mcs.permission.RECIEVE_MCS_MESSAGE"/>
+    <uses-permission android:name="com.heytap.mcs.permission.RECIEVE_MCS_MESSAGE"/>
+    <uses-permission android:name="android.permission.ACTIVITY_MANAGER"/>
+    <!-- Note: This is the end of the permissions required by OPPO Push -->
+    <application
+        android:name=".MainApplication"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:hardwareAccelerated="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:largeHeap="true"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MarriottSplashScreen"
+        android:usesCleartextTraffic="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        tools:ignore="LockedOrientationActivity"
+        tools:replace="android:dataExtractionRules,android:fullBackupContent"
+        tools:targetApi="s">
+        <!--
+        Our  goal is to use Guangzhou endpoint in production. We are having connectivity issues with Guangzhou endpoint, therefore, we are using
+        Singapore endpoint only for development purpose. Once development is done we will switch back to Guangzhou endpoint by commenting out
+        following block. We will also need to change XG_ACCESS_ID & XG_ACCESS_KEY in app's build.gradle -->
+        <!-- <meta-data
+             android:name="XG_SERVER_SUFFIX"
+             android:value="tpns.sgp.tencent.com" />-->
+        <receiver
+            android:name="com.marriott.mrt.v10.core.push_notification.receiver.TPNSPushReceiver"
+            android:exported="true">
+            <intent-filter>
+                <!-- Receive in-app messages -->
+                <action android:name="com.tencent.android.xg.vip.action.PUSH_MESSAGE" />
+                <!-- Listen for results of registration, unregistration, tag setting/deletion, and notification clicks -->
+                <action android:name="com.tencent.android.xg.vip.action.FEEDBACK" />
+            </intent-filter>
+        </receiver>
+
+        <!-- For CN App compliance issue in MlKit sdk -->
+        <provider
+            android:name="com.google.mlkit.common.internal.MlKitInitProvider"
+            android:authorities="${applicationId}.mlkitinitprovider"
+            android:exported="false"
+            android:enabled="false"
+            android:initOrder="99" />
+
+        <!--  For Huawei Devices  -->
+        <service
+            android:name="com.huawei.android.hms.tpns.HWHmsMessageService"
+            android:enabled="true"
+            android:exported="true"
+            tools:replace="android:exported">
+            <intent-filter>
+                <action android:name="com.huawei.push.action.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <provider
+            android:name="com.huawei.hms.aaid.InitProvider"
+            android:authorities="${applicationId}.aaidinitprovider"
+            android:exported="false"
+            android:enabled="false"
+            android:initOrder="500" />
+
+        <!-- Xiaomi channel -->
+        <service
+            android:name="com.xiaomi.push.service.XMPushService"
+            android:enabled="true"
+            android:process=":pushservice" />
+        <service
+            android:name="com.xiaomi.push.service.XMJobService"
+            android:enabled="true"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:process=":pushservice" />
+        <!-- Note: This service must be added for version 3.0.1 and higher -->
+        <service
+            android:name="com.xiaomi.mipush.sdk.PushMessageHandler"
+            android:enabled="true"
+            android:exported="true" />
+        <service
+            android:name="com.xiaomi.mipush.sdk.MessageHandleService"
+            android:enabled="true" />
+        <!-- Note: This service must be added for version 2.2.5 and higher -->
+        <receiver
+            android:name="com.xiaomi.push.service.receivers.NetworkStatusReceiver"
+            android:exported="true"/>
+        <receiver
+            android:name="com.xiaomi.push.service.receivers.PingReceiver"
+            android:exported="false"
+            android:process=":pushservice">
+            <intent-filter>
+                <action android:name="com.xiaomi.push.PING_TIMER" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name="com.tencent.android.mipush.XMPushMessageReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.xiaomi.mipush.RECEIVE_MESSAGE" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.xiaomi.mipush.MESSAGE_ARRIVED" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.xiaomi.mipush.ERROR" />
+            </intent-filter>
+        </receiver>
+
+        <!--  For OPPO Devices  -->
+        <service
+            android:name="com.heytap.msp.push.service.CompatibleDataMessageCallbackService"
+            android:permission="com.coloros.mcs.permission.SEND_MCS_MESSAGE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.coloros.mcs.action.RECEIVE_MCS_MESSAGE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name="com.heytap.msp.push.service.DataMessageCallbackService"
+            android:permission="com.heytap.mcs.permission.SEND_PUSH_MESSAGE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.heytap.mcs.action.RECEIVE_MCS_MESSAGE" />
+                <action android:name="com.heytap.msp.push.RECEIVE_MCS_MESSAGE" />
+            </intent-filter>
+        </service>
+
+        <!-- We must now  include the following within the application tag to fully comply the app with Android P
+         This is required if APP or any library in the app using Apache libraries.
+         -->
+        <uses-library
+            android:name="org.apache.http.legacy"
+            android:required="false" />
+
+        <!--TODO: Ensure the key is generated under the right conditions-->
+        <!-- MAPS - Google OR Baidu -->
+        <meta-data
+            android:name="${map_name}"
+            android:value="${map_key}" />
+
+        <!--For Disabling Accertify Pre-Emptive Processing-->
+        <meta-data
+            android:name="inmobile_preempt"
+            android:value="false" />
+
+        <!--Bazaar has a dep on Google ADS Services even though we don't use a variant of the
+        sdk that uses the ADS Services. However, since they have a reference to it we have to include it
+        The ADS Service requires an app pub id to run. We do not want ads or want that tracking.
+
+        As a result, we add a fake id to prevent the error even though the id is never used.
+
+        the id below is fake and stops the error from happening and prevents unwanted ADS work.
+        -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-3940256099942544~3347511713"/>
+
+        <!-- All application Activities -->
+
+        <!--Adding an alias so that we can swap the splash for China-->
+        <activity-alias
+            android:name=".v10.features.common.splash_screen.SplashScreenActivity"
+            android:targetActivity="com.marriott.mrt.v10.features.common.splash_screen.MainSplashScreenActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity
+            android:name=".v10.features.common.splash_screen.MainSplashScreenActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.MarriottSplashScreen"
+            android:windowSoftInputMode="stateHidden">
+            <intent-filter>
+                <action android:name="${applicationId}.RESTART_APPLICATION" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <!-- For push notification -->
+                <data android:scheme="${global_scheme}"/>
+                <data android:scheme="${cn_scheme}"/>
+                <data android:host="${pushNotificationHostName}"/>
+                <data android:host="${cnPushHostName}"/>
+                <!-- For Web deeplinking -->
+                <data android:host="${webHostName}"/>
+            </intent-filter>
+            <!--  App indexing support -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <!-- Enable app links for all searches -->
+                <!-- Example URL: https://www.marriott.com/hotel-search/richmond.hotels.va.us.travel/ -->
+                <data android:scheme="http"/>
+                <data android:scheme="https"/>
+                <data android:host="www.marriott.com"/>
+                <data android:path="/hotel-search"/>
+                <data android:pathPattern="/hotel-search/.*\\.hotels..*\\..*\\.travel.*"/>
+                <!-- Enable app links for all properties -->
+                <!-- Example URL: https://www.marriott.com/hotels/travel/ricrl-courtyard-richmond-downtown/ -->
+                <data android:path="/hotels/travel"/>
+                <data android:pathPattern="/hotels/travel/.*"/>
+            </intent-filter>
+            <!-- Deeplink for reset password -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https"/>
+                <data android:host="www.marriott.com"/>
+                <data android:pathPattern="/.*/loyalty/myAccount/newPasswordForm.mi" />
+                <data android:pathPrefix="/loyalty/myAccount/newPasswordForm.mi" />
+            </intent-filter>
+            <!-- Branch.io Filters [[ -->
+            <!-- Branch App Links (optional) -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https"/>
+                <data android:host="${branch_io_link}"/>
+                <data android:host="${branch_io_alternate_link}"/>
+                <data android:host="${branch_io_subdomain_link}"/>
+            </intent-filter>
+            <!-- ]] -->
+
+        </activity>
+        <activity
+            android:name=".v10.features.common.debug.DebugActivity"
+            android:enabled="@bool/debug_menu_enabled_default"
+            android:exported="true"
+            android:label="@string/debug_app_name"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:taskAffinity=".debug_menu"
+            android:theme="@style/Theme.MarriottSplashScreen"
+            android:windowSoftInputMode="stateHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".v10.features.common.cn_browse_mode.view.CnBrowseModeActivity"
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.LightDark"
+            android:windowSoftInputMode="stateHidden" />
+
+        <activity
+            android:name=".v10.ui.demo.kotlin.ThemeDemoActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.LightDark"
+            android:windowSoftInputMode="stateHidden" />
+        <activity
+            android:name=".v10.features.common.main.MainActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.LightDark"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".v10.features.common.kill_switch.KillSwitchActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.LightDark"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".bonvoy_components.demo.BonvoyComponentDemoActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.LightDark"
+            android:windowSoftInputMode="stateHidden" />
+
+        <activity
+            android:name=".v10.features.common.launch_ads.view.LaunchScreenAdsActivity"
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.LightDark"
+            android:windowSoftInputMode="stateHidden" />
+
+        <!--Third Party Licensing-->
+        <activity
+            android:name="com.google.android.gms.oss.licenses.OssLicensesMenuActivity"
+            android:theme="@style/Theme.ThirdParty.Licenses" />
+        <activity
+            android:name="com.google.android.gms.oss.licenses.OssLicensesActivity"
+            android:theme="@style/Theme.ThirdParty.Licenses" />
+
+        <!-- The application Content Provider -->
+        <provider
+            android:name="com.marriott.mrt.core.persistence.MarriottContentProvider"
+            android:authorities="@string/provider_authority"
+            android:enabled="true"
+            android:exported="false" />
+        <!--This is for sharing the hotel bill pdf generated through intent. Authority should be
+        same as the value of FILE_PROVIDER_AUTHORITY in CustomBottomSheetDialog-->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths" />
+        </provider>
+
+        <!-- Following provider disables the auto-initialization of WorkManager.
+        Note: Embrace is dependent on some AppStartup APIs, so we are intentionally only disabling
+        auto-initialization of WorkManager here and not all AppStartup APIs.
+        https://developer.android.com/topic/libraries/architecture/workmanager/advanced/custom-configuration#on-demand -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
+        </provider>
+
+        <receiver android:name=".v10.core.actionable_share.ActionableShareReceiver" />
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+            android:exported="false"
+            tools:node="mergeOnlyAttributes">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+        <!-- Branch init -->
+        <meta-data
+            android:name="io.branch.sdk.BranchKey"
+            android:value="key_live_jlOdk0lZqmew10LqP43TtdhaxDeFwnIj" />
+        <meta-data
+            android:name="io.branch.sdk.BranchKey.test"
+            android:value="key_test_nhSpn5eZqdju3WUtYpnnDgbbyvdxwmQz" />
+        <meta-data
+            android:name="io.branch.sdk.TestMode"
+            android:value="${branch_io_test_mode}" /> <!-- Set to true to use Branch_Test_Key -->
+
+        <!-- Activity to modify the debug settings before the application launch -->
+        <activity android:name=".v10.features.common.debug.InvisibleDebugActivity"
+            android:theme="@style/Theme.Transparent.NoActionBar"
+            android:launchMode="singleInstance"
+            android:noHistory="true"
+            android:exported="true"
+            android:enabled="${hiddenDebugEnabled}">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="${global_scheme}"/>
+                <data android:scheme="${cn_scheme}"/>
+                <data android:host="mobile-debug-${buildType}"/>
+                <data android:pathPrefix="/enable"/>
+                <data android:pathPrefix="/ff"/>
+                <data android:pathPrefix="/config"/>
+                <data android:pathPrefix="/uxl"/>
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name="${applicationId}.wxapi.WXEntryActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:taskAffinity="${applicationId}"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <activity
+            android:name="${applicationId}.wxapi.WXPayEntryActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:taskAffinity="${applicationId}"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+    </application>
+    <!--Adding queries for the required intents to open external applications. This is required for
+    devices running Android 11 or higher, for querying apps which supports intent using
+    resolveActivity() or queryIntentActivities()-->
+    <queries>
+        <!--For supporting Browser intents-->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:mimeType="text/plain" />
+        </intent>
+        <!--For supporting Map, PDF intents-->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+        </intent>
+        <!--For supporting Phone dialer intents-->
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+        </intent>
+        <!--For supporting Add to Calendar intents-->
+        <intent>
+            <action android:name="android.intent.action.INSERT" />
+            <data android:mimeType="vnd.android.cursor.item/event" />
+        </intent>
+        <intent>
+            <action android:name="android.support.customtabs.action.CustomTabsService" />
+        </intent>
+        <!-- Mail -->
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="mailto" />
+            <category android:name="android.intent.category.DEFAULT" />
+        </intent>
+        <!-- For supporting custom SMS share sheet-->
+        <intent>
+            <action android:name="android.intent.action.SENDTO"/>
+            <data android:scheme="smsto" android:host="*" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+            <data android:mimeType="text/plain" />
+        </intent>
+
+        <package android:name="com.tencent.mm" />
+        <!--For supporting Baidu, AMap and Tencent map intent-->
+        <package android:name="com.baidu.BaiduMap" />
+        <package android:name="com.autonavi.minimap" />
+        <package android:name="com.tencent.map" />
+    </queries>
+</manifest>

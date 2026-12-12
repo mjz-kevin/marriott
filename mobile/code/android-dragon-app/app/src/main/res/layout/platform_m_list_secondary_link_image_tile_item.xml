@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tool="http://schemas.android.com/tools">
+
+    <data>
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.ui.common.views.MListSecondaryLinkImageTileItemActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.ui.common.views.MListSecondaryLinkImageTileItem" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/m_list_secondary_link_image_tile_item_rootview"
+        android:layout_width="match_parent"
+        android:onClick= "@{() -> adapterAction.onMListSecondaryLinkImageTileItemClicked()}"
+        android:layout_height="wrap_content"
+        android:paddingVertical="@dimen/space_large">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/small_square_tile_property_image_view"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:importantForAccessibility="no"
+            app:imageUrl="@{item.imageUrl}"
+            android:scaleType="centerCrop"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Image.Rounded.Medium"
+            tool:src="@drawable/mbop_default_01" />
+
+        <TextView
+            android:id="@+id/subtitle_text"
+            style="@style/Text.SubTitle.Medium"
+            android:text="@{item.title}"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_large"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toEndOf="@id/small_square_tile_property_image_view"
+            app:layout_constraintEnd_toStartOf="@+id/_clear_image_view"
+            tool:text="Orlando World Center..."
+            />
+
+        <TextView
+            android:id="@+id/body_text"
+            style="@style/Text.Body.XSmall"
+            android:text="@{item.bodyText}"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_large"
+            android:layout_marginTop="@dimen/space_small"
+            app:layout_constraintTop_toBottomOf="@id/subtitle_text"
+            app:layout_constraintStart_toEndOf="@id/small_square_tile_property_image_view"
+            app:layout_constraintEnd_toStartOf="@+id/_clear_image_view"
+            tool:text="Jan 30–Feb 10 • 2 Rooms, 4 Guests"
+            />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_tertiary"
+            style="@style/Button.Text.Arrow"
+            android:text="@{item.buttonText}"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/space_large"
+            android:layout_marginTop="@dimen/space_medium"
+            android:clickable="false"
+            android:paddingStart="0dp"
+            app:iconPadding="@dimen/space_small"
+            app:layout_constraintStart_toEndOf="@id/small_square_tile_property_image_view"
+            app:layout_constraintTop_toBottomOf="@+id/body_text"
+            tool:text="Continue Your Booking"
+            />
+
+        <ImageView
+            android:id="@+id/_clear_image_view"
+            android:layout_width="@dimen/space_large"
+            android:layout_height="@dimen/space_large"
+            android:contentDescription="@string/CLEAR_ADA"
+            android:onClick="@{() -> adapterAction.onClearButtonClicked()}"
+            android:src="@drawable/ic_close_10"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:tint="@color/action_disabled_alternate_light"
+            app:touchPadding="@{@dimen/space_large}"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

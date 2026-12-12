@@ -1,0 +1,25 @@
+---
+appImage:
+  image: artifactory-globalcn.edge.ali.marriott.com/<+artifact.imagePath>
+  tag: <+artifact.tag>
+
+build:
+  varName: "HARNESS_DEPLOYMENT_BUILD"
+  url: <+pipeline.execution.url>
+
+appProxy:
+  enabled: false
+
+vault:
+  vault_operator_enabled: true
+
+certManager:
+  enabled: true
+
+appProxy:
+  enabled: false
+
+servicemesh:
+  enabled: true
+  ambient:
+    enabled: true

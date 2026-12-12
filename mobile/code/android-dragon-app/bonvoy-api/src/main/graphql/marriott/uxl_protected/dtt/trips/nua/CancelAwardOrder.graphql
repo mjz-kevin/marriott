@@ -1,0 +1,9 @@
+mutation androidDttCancelAwardOrder($input: CommerceCancelOrderLineItemAwardRequestInput!) {
+    commerce {
+        order {
+            cancelOrderLineItemAwardRequest(input: $input) {
+                ...AndroidDttResponseStatus
+            }
+        }
+    }
+}

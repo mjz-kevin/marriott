@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.booking.sub_features.upsell.room_upgrade.view_model.adapter_model.RoomUpgradeCardItem" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/room_upgrade_item_root_view"
+        style="@style/Card.Type1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:horizontalMargin="@{item.horizontalMargin}"
+        android:layout_marginTop="@dimen/space_medium"
+        android:layout_marginBottom="@dimen/space_large"
+        android:contentDescription="@{item.cardContentDescription}"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/room_upgrade_item_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/room_upgrade_item_image_view"
+                android:layout_width="match_parent"
+                android:layout_height="148dp"
+                android:adjustViewBounds="true"
+                android:contentDescription="@string/EXPLORE_PHOTOS_TITLE"
+                android:importantForAccessibility="yes"
+                android:onClick="@{() -> item.onRoomUpgradeImageClicked()}"
+                android:scaleType="centerCrop"
+                app:accessibilityRole="@{@string/IMAGE_ROLE_ADA}"
+                app:errorDrawableRes="@{R.drawable.default_image_blank_10}"
+                app:imageUrl="@{item.imageUrl}"
+                app:layout_constraintDimensionRatio="H,2:0.8"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:src="@drawable/mbop_default_01" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/room_upgrade_room_details_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/ROOM_DETAILS_HEADER"
+                android:importantForAccessibility="yes"
+                android:onClick="@{() -> item.onRoomUpgradeDetailsClicked()}"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/room_upgrade_item_image_view">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/room_upgrade_item_description_text_view"
+                    style="@style/Text.SubTitle.Medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_large"
+                    android:layout_marginTop="@dimen/space_large"
+                    android:layout_marginEnd="@dimen/space_large"
+                    android:importantForAccessibility="no"
+                    android:text="@{item.description}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:text="Guest Room, 1 Queen" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/room_upgrade_item_room_details_text_view"
+                    style="@style/Text.Button.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_medium"
+                    android:drawableEnd="@drawable/ic_right_carrot_10"
+                    android:drawableTint="@color/icon_default"
+                    android:importantForAccessibility="no"
+                    android:text="@string/ROOM_DETAILS_HEADER"
+                    app:layout_constraintStart_toStartOf="@+id/room_upgrade_item_description_text_view"
+                    app:layout_constraintTop_toBottomOf="@id/room_upgrade_item_description_text_view"
+                    tools:text="Room details" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <View
+                android:id="@+id/room_upgrade_item_view_divider"
+                style="@style/Divider.Horizontal"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/border_width_medium"
+                android:layout_marginHorizontal="@dimen/space_large"
+                android:layout_marginTop="@dimen/space_large"
+                android:paddingTop="@dimen/space_small"
+                android:paddingBottom="@dimen/space_medium"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/room_upgrade_room_details_container" />
+
+            <!--
+                    onClick is here for ADA so that the whole row is clickable for ADA purpose.
+                    If you need to change onClick change it on the button as well.
+                 -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/room_upgrade_item_rate_info_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:contentDescription="@{item.upgradeButtonContentDescription}"
+                android:importantForAccessibility="yes"
+                android:onClick="@{() -> item.onRoomUpgradeButtonClicked()}"
+                android:padding="@dimen/space_large"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/room_upgrade_item_view_divider">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/room_upgrade_rate_and_currency_container"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:importantForAccessibility="no"
+                    android:paddingVertical="@dimen/space_small"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/room_upgrade_item_upgrade_button"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/room_upgrade_item_rate_difference_text_view"
+                        style="@style/Text.Price.Active"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:importantForAccessibility="no"
+                        android:text="@{item.formattedRateDifference}"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:text="+305.8k" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/room_upgrade_item_rate_currency_text_view"
+                        style="@style/Text.Label.XSmall.Alternate"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:gravity="bottom"
+                        android:importantForAccessibility="no"
+                        android:maxLines="1"
+                        android:paddingStart="@dimen/space_small"
+                        android:text="@{item.formattedCurrencyDescription}"
+                        app:layout_constraintBaseline_toBaselineOf="@id/room_upgrade_item_rate_difference_text_view"
+                        app:layout_constraintBottom_toBottomOf="@id/room_upgrade_item_rate_difference_text_view"
+                        app:layout_constraintStart_toEndOf="@id/room_upgrade_item_rate_difference_text_view"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        tools:text="USD/Night" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!--
+                        onClick is here because the MProgressButton turns onClick on any time loading
+                        is set to false even if the XML is set to false. If you need to change
+                        onClick change it on the whole constraint as well.
+                     -->
+                <com.marriott.mrt.v10.ui.common.views.MProgressButton
+                    android:id="@+id/room_upgrade_item_upgrade_button"
+                    style="@style/Button.Primary.Group.Small"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:importantForAccessibility="no"
+                    android:lines="1"
+                    android:onClick="@{() -> item.onRoomUpgradeButtonClicked()}"
+                    app:buttonMaxWidth="144dp"
+                    app:buttonText="@string/ROOM_UPGRADE_BUTTON_LABEL"
+                    app:contentDescriptionLoading="@string/GENERAL_LOADING_BUTTON"
+                    app:isLoading="@{item.viewState.processing}"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:buttonText="Upgrade" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+</layout>

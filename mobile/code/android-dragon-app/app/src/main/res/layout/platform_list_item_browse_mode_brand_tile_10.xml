@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.common.cn_browse_mode.view_model.adapter.BrandTileItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.common.cn_browse_mode.view_model.BrowseModeAction" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/list_search_results_filter_brand_tile_root_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:onClick="@{()-> adapterAction.onClicked()}"
+        app:cardBackgroundColorRes="@{item.backgroundColorResId}"
+        app:cardCornerRadius="@dimen/border_radius_m"
+        app:strokeColorRes="@{@color/card_border_default}"
+        app:strokeWidth="@dimen/border_width_thin">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="92dp"
+            android:layout_height="80dp"
+            android:padding="@dimen/space_large">
+
+            <ImageView
+                android:id="@+id/list_search_results_filter_brand_icon_image_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:srcWithVisibility="@{item.iconResId}"
+                app:tint="@{item.iconColorResId}"
+                tools:src="@drawable/ic_brand_ac_10"
+                tools:tint="@color/brand_action" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</layout>

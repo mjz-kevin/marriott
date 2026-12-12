@@ -1,0 +1,67 @@
+query androidProductByIdTermsAndConditions($productId: ID!) {
+    commerce {
+        product {
+            productById(id: $productId) {
+                ...AndroidTermsAndConditions
+                ...AndroidDttResponseStatus
+            }
+        }
+    }
+}
+
+fragment AndroidTermsAndConditions on HotelRoom {
+    termsAndConditions {
+        cancelFee {
+            ...AndroidRateAmountCash
+        }
+        cancellationPolicy {
+            amountPercent {
+                ...AndroidHotelRoomTermsAndConditionsAmountPercent
+            }
+            deadline {
+                ...AndroidHotelRoomTermsAndConditionsDeadline
+            }
+            isRefundable
+        }
+        certificationRequired
+        depositPolicy {
+            amountPercent {
+                ...AndroidHotelRoomTermsAndConditionsAmountPercent
+            }
+            descriptions {
+                ...AndroidHotelRoomTermsAndConditionsPolicyDescription
+            }
+            deadline {
+                ...AndroidHotelRoomTermsAndConditionsDeadline
+            }
+            isRequired
+        }
+        freeCancellationUntil
+        guaranteePolicy {
+            deadline {
+                ...AndroidHotelRoomTermsAndConditionsDeadline
+            }
+            descriptions {
+                ...AndroidHotelRoomTermsAndConditionsPolicyDescription
+            }
+            isRequired
+        }
+        maximumOccupancy
+        mustAcceptTermsAndConditions
+        rewardBenefit {
+            descriptions
+            invoked
+        }
+        rules {
+            dateTime
+            descriptions
+            isModifiable
+            nonRefundable
+            ordinal
+            type {
+                ...AndroidLookup
+            }
+        }
+        verificationRequired
+    }
+}

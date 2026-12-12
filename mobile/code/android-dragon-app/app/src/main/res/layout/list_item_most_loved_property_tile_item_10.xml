@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.wishlist.adapter.MostLovedPropertyTileActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.wishlist.adapter.MostLovedPropertyTileItem" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Card.Type1"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:onClick="@{()-> adapterAction.onMostLovedPropertyItemClicked(item.propertyCode)}"
+        app:clickAnimation="@{true}"
+        tools:layout_height="156dp"
+        tools:layout_width="171dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/most_loved_property_image_view"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                app:errorDrawableRes="@{R.drawable.default_image_blank_10}"
+                app:glideImageUrl="@{item.imageUrl}"
+                app:layout_constraintHeight_percent=".63"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:skeletonLoader="@{skeletonMostLovedPropertyImageView}"
+                tools:src="@drawable/mbop_default_01" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/skeleton_most_loved_property_image_view"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:importantForAccessibility="no"
+                app:cardCornerRadius="@dimen/border_radius_card_sharp"
+                app:layout_constraintBottom_toBottomOf="@id/most_loved_property_image_view"
+                app:layout_constraintEnd_toEndOf="@id/most_loved_property_image_view"
+                app:layout_constraintStart_toStartOf="@id/most_loved_property_image_view"
+                app:layout_constraintTop_toTopOf="@id/most_loved_property_image_view"
+                app:skeleton_background="@color/card_border_default" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/most_loved_property_save_image_view"
+                style="@style/Button.Primary.Square"
+                android:layout_width="@dimen/space_xlarge"
+                android:layout_height="@dimen/space_xlarge"
+                android:layout_marginHorizontal="@dimen/space_large"
+                android:layout_marginTop="@dimen/space_large"
+                android:contentDescription="@string/SAVE_TO_WISHLIST_TITLE"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:icon="@drawable/ic_heart_outlined_wishlist_10"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:srcWithVisibility="@{item.wishlistPropertyLiveData}" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/most_loved_property_title_text_view"
+                style="@style/Text.Label.XSmall"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:background="@color/card_background"
+                android:ellipsize="end"
+                android:gravity="bottom"
+                android:importantForAccessibility="no"
+                android:includeFontPadding="false"
+                android:maxLines="2"
+                android:paddingHorizontal="@dimen/space_demi_xlarge"
+                android:text="@{item.propertyName}"
+                app:autoSizeTextType="@integer/auto_text_size_enabled"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/most_loved_property_image_view"
+                app:layout_constraintVertical_chainStyle="packed"
+                tools:text="Marriott Hotels\n test" />
+
+            <FrameLayout
+                android:id="@+id/bottom_image_guide_view"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layout_constraintBottom_toBottomOf="@id/most_loved_property_image_view"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/white_section_barrier"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="top"
+                app:constraint_referenced_ids="bottom_image_guide_view, most_loved_property_title_text_view" />
+
+            <ImageView
+                android:id="@+id/most_loved_property_icon_image_view"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_large"
+                android:layout_marginBottom="@dimen/space_medium"
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no"
+                android:scaleType="centerInside"
+                android:src="@{item.propertyLogoImageRes}"
+                app:layout_constraintBottom_toTopOf="@id/white_section_barrier"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintWidth_percent=".37"
+                tools:src="@drawable/ic_brand_autograph_10" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+</layout>

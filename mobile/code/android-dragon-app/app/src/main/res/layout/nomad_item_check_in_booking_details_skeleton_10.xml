@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/guest_experience_header_highlight_skeleton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/space_xlarge">
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/check_in_booking_details_header_one_skeleton"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/space_semi_large"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            app:cardCornerRadius="@dimen/border_radius_lg"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/check_in_booking_details_header_two_skeleton"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/space_semi_large"
+            android:layout_marginHorizontal="@dimen/space_xxlarge"
+            android:layout_marginTop="@dimen/space_semi_large"
+            app:cardCornerRadius="@dimen/border_radius_lg"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/check_in_booking_details_header_one_skeleton"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/check_in_booking_details_benefits_button_skeleton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_xlarge"
+            app:cardCornerRadius="@dimen/border_radius_lg"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/check_in_booking_details_header_two_skeleton"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/check_in_booking_details_brand_logo_skeleton"
+            android:layout_width="@dimen/check_in_brand_logo_container_max_width"
+            android:layout_height="@dimen/check_in_brand_logo_container_max_height"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_xlarge"
+            app:cardCornerRadius="@dimen/border_radius_sm"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/check_in_booking_details_benefits_button_skeleton"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/check_in_booking_details_property_name_skeleton"
+            android:layout_width="156dp"
+            android:layout_height="@dimen/space_semi_large"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_semi_large"
+            app:cardCornerRadius="@dimen/border_radius_lg"
+            app:layout_constraintStart_toEndOf="@id/check_in_booking_details_brand_logo_skeleton"
+            app:layout_constraintTop_toTopOf="@id/check_in_booking_details_brand_logo_skeleton"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/check_in_booking_details_stay_dates_and_nights_skeleton"
+            android:layout_width="156dp"
+            android:layout_height="@dimen/space_medium"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_semi_large"
+            app:cardCornerRadius="@dimen/border_radius_lg"
+            app:layout_constraintStart_toEndOf="@id/check_in_booking_details_brand_logo_skeleton"
+            app:layout_constraintTop_toBottomOf="@id/check_in_booking_details_property_name_skeleton"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/check_in_booking_details_more_details_button_skeleton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_margin="@dimen/space_xlarge"
+            app:cardCornerRadius="@dimen/border_radius_lg"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/check_in_booking_details_brand_logo_skeleton"
+            app:skeleton_background="@color/card_border_default" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

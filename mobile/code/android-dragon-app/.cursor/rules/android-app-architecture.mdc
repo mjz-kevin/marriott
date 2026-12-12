@@ -1,0 +1,31 @@
+---
+description: Enforces layered architecture (Compose UI → ViewModel → Repository → data sources), Hilt DI, immutable state, and prohibited anti-patterns such as Context in ViewModels and logic in composables
+alwaysApply: true
+---
+
+# Android App Architecture
+
+- Prefer a layered Android structure: Compose UI, ViewModel, domain/use cases, repositories, data sources, Room DAOs/entities, Retrofit services/models, and Hilt modules.
+- Keep packages grouped by feature when practical, with clear subpackages such as `ui`, `viewmodel`, `domain`, `data`, `local`, `remote`, and `di`.
+- UI code should render state and send user events. Business rules, network calls, database access, and mapping between layers should live outside composables.
+- ViewModels should expose immutable UI state, accept dependencies through Hilt constructor injection, and coordinate use cases or repositories.
+- Repositories should own data orchestration between Retrofit and Room. Avoid calling Retrofit services or DAOs directly from UI or ViewModels when a repository boundary exists.
+- Room entities should model persistence concerns; Retrofit DTOs should model API concerns. Map them to domain or UI models instead of leaking transport or storage details across layers.
+- Hilt modules should provide framework, Retrofit, Room, and binding dependencies. Prefer constructor injection for app-owned classes.
+
+# Anti-Patterns
+
+- Do not reference Android `Context` from ViewModels. Pass resolved values, inject application-safe abstractions only when necessary, or move Android framework work behind a dependency.
+- Do not create ViewModels inside sub-composable components. Create or obtain the ViewModel at the screen or navigation destination level, then pass state and event callbacks down.
+- Do not place navigation, persistence, or networking logic inside reusable composables.
+- Do not share mutable collections or mutable state across layers. Expose immutable models and flows where possible.
+
+# Common Commands
+
+- Fresh build and install the app: `./gradlew clean installOneTstDebug --stacktrace --no-build-cache`
+- Build and install the app: `./gradlew installOneTstDebug`
+
+# Code Review
+
+- When the user asks to review code or check recent changes, always delegate to the `code-reviewer` subagent via `Task(subagent_type="code-reviewer")`. Do not perform inline code review yourself.
+- The `code-reviewer` subagent handles the full workflow autonomously: it detects whether a PR URL was provided or the review is against local changes, performs the review, and then either posts inline comments on the remote PR (via `gh api`) or presents and applies fixes locally. No follow-up action from the main agent is needed.

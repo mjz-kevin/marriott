@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/m_progress_bar_over_line_text_view"
+            style="@style/Text.Overline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:importantForAccessibility="no"
+            tools:text="Nights Stayed" />
+
+        <ProgressBar
+            android:importantForAccessibility="no"
+            android:id="@+id/m_progress_bar_progress_view"
+            style="@style/ProgressBar.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="8dp"
+            android:progressTintMode="screen"
+            android:layout_below="@id/m_progress_bar_over_line_text_view"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="5dp"
+            tools:progress="50" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/m_progress_bar_current_value_text_view"
+            style="@style/Text.SubTitle.XLarge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/m_progress_bar_progress_view"
+            android:layout_alignParentStart="true"
+            android:importantForAccessibility="no"
+            tools:text="125" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/m_progress_bar_max_value_text_view"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/m_progress_bar_progress_view"
+            android:layout_alignParentEnd="true"
+            android:importantForAccessibility="no"
+            tools:text="250" />
+    </RelativeLayout>
+
+</layout>

@@ -1,0 +1,63 @@
+# params/20261014-112157_t4_harness-invoke-params.yaml
+# 本次触发交给 harness-invoke 的完整参数集（C3：触发前落盘）
+run_id: cms-cncms-test-main
+trigger: 4
+invoked_skill: harness-invoke
+invoked_path: scripts/stage_run.py     # 沿用 t3 成功路径；MCP pipeline.run 无 stage 选择能力
+invoked_at: 2026-10-14T11:21:57+0800
+invoked_by: cicd-agent
+
+profile: cms-test
+
+target_selection:
+  app: cncms
+  target_env: test                     # 用户确认；不在 high_risk_envs[stg, prod] → 低环境，免人工确认门禁
+
+source:
+  kind: branch
+  ref: main
+  head_sha: f5377692ccd2960c8dbb7335caffb14830a06b6c
+  head_sha_verified: true              # 2026-10-14 经 GitHub MCP get_branch 核实远端 main
+
+pipeline_match:
+  id: cncms_cicd_custom_migration
+  name: cncms-CICD-Migration
+  base_url: https://marriott.harness.io
+  org_id: cnexperience
+  project_id: cncms
+
+stage_execution:                       # skill 从流水线历史执行 stagesExecuted 反查（两次互证），本 Agent 不猜键名
+  stages: [CI, Setup_CD_App, Setup_CD_Migration, Deploy_Test_Migration, Deploy_Test]
+  source: harness_execution_history
+  dry_run_confirmed: true
+  endpoint: POST /pipeline/api/pipeline/execute/{pipelineId}/stages
+
+runtime_inputs:
+  source: input_set testdeploy         # skill 按环境匹配；dry-run 唯一命中
+  overrides:
+    placeholder_replaced: changeme -> test20261014   # CI customtag + 两个 service 的 artifact tag
+    codebase_branch: main
+  unresolved_in_executing_stages: optional_inserts_and_cd_extras
+  secrets: none                        # 本次无凭据类输入
+
+cli:
+  command: >-
+    stage_run.py --profile cms-test --app cncms --env test
+    --branch main --tag test20261014 --execute --wait
+  high_risk_flag: not_required
+
+high_env:
+  required: false
+  confirmation_record: null
+
+poll:
+  as_resolved_by_skill: true
+  mode: server_wait
+  timeout_seconds: 3600
+  interval_seconds: 30
+
+notes: >-
+  用户确认目标环境=test、不回写 Jira、随后「继续」。
+  t1/t2 经 MCP 被拒于建计划；t3 走 stage_run.py 成功（seq 175）。
+  t4 沿用同一路径；dry-run 已核验 changeme 零残留、branch=main、
+  生产 stage 不在执行子集。Jira 回写关闭。

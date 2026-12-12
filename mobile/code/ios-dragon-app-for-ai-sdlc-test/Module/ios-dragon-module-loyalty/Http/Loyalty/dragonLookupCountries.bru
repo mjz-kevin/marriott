@@ -1,0 +1,39 @@
+meta {
+  name: dragonLookupCountries
+  type: graphql
+  seq: 5
+}
+
+post {
+  url: https://{{host}}/v1/graph/query/{{requestName}}
+  body: graphql
+  auth: basic
+}
+
+headers {
+  Accept-Language: zh-CN
+}
+
+auth:basic {
+  username: {{client_id}}
+  password: {{client_secret}}
+}
+
+body:graphql {
+  query dragonLookupCountries {
+    lookupsByTypes(types: [LANGUAGES]) {
+      label
+      lookups {
+        ...fragmentLookup
+      }
+    }
+  }
+  
+  fragment fragmentLookup on Lookup {
+    code
+    description
+    enumCode
+    label
+  }
+  
+}

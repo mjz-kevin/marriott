@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="&quot;Microsoft YaHei&quot;, Arial, sans-serif" data-pptx-page-role="content">
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#F2F4F7"/>
+  <rect id="header-band" data-pptx-role="decoration" x="0" y="0" width="1280" height="200" fill="#00338D"/>
+
+  <g id="header" data-pptx-bounds="60 48 900 140">
+    <rect x="64" y="58" width="6" height="128" fill="#00B8F5"/>
+    <text x="88" y="76" font-size="16" font-weight="bold" fill="#00B8F5">03 AI 身份</text>
+    <text x="88" y="134" font-size="38" font-weight="bold" fill="#FFFFFF">AI 专用 token：知道是 AI，也知道是谁申请的</text>
+    <text x="88" y="176" font-size="22" fill="#C9D9F0">token 标明申请人和 AI 客户端，凭证加密封装，可一键吊销</text>
+  </g>
+
+  <g id="chapter-tracker" data-pptx-bounds="984 56 240 48">
+    <line x1="1000" y1="70" x2="1200" y2="70" stroke="#5C7AB8" stroke-width="2"/>
+    <g fill="#C9D9F0"><circle cx="1000" cy="70" r="6"/><circle cx="1050" cy="70" r="6"/></g>
+    <circle cx="1100" cy="70" r="6" fill="#00B8F5"/>
+    <g fill="#FFFFFF" stroke="#5C7AB8" stroke-width="2"><circle cx="1150" cy="70" r="6"/><circle cx="1200" cy="70" r="6"/></g>
+    <g font-size="14" fill="#C9D9F0" text-anchor="middle">
+      <text x="1000" y="96">背景</text><text x="1050" y="96">方案</text><text x="1100" y="96" fill="#00B8F5">身份</text><text x="1150" y="96">可行性</text><text x="1200" y="96">排期</text>
+    </g>
+  </g>
+
+  <g id="token-fields" data-pptx-bounds="60 212 572 404">
+    <text x="64" y="232" font-size="16" font-weight="bold" fill="#5B6675">token 里记录了什么</text>
+    <rect x="64" y="248" width="564" height="360" fill="#FFFFFF"/>
+    <g font-size="14" fill="#5B6675">
+      <text x="84" y="280">字段</text><text x="264" y="280">示例</text><text x="420" y="280">含义</text>
+    </g>
+    <g stroke="#C9D2DD" stroke-width="1">
+      <line x1="84" y1="294" x2="608" y2="294"/><line x1="84" y1="366" x2="608" y2="366"/>
+      <line x1="84" y1="438" x2="608" y2="438"/><line x1="84" y1="510" x2="608" y2="510"/>
+    </g>
+    <g font-size="16" font-weight="bold" fill="#005EB8" font-family="Consolas, &quot;Microsoft YaHei&quot;, monospace">
+      <text x="84" y="336">sub / email</text><text x="84" y="408">act.sub</text><text x="84" y="480">sub_profile</text><text x="84" y="552">bound</text>
+    </g>
+    <g font-size="16" fill="#1B1F24" font-family="Consolas, &quot;Microsoft YaHei&quot;, monospace">
+      <text x="264" y="336">alice</text><text x="264" y="408">agent-cursor</text><text x="264" y="480">ai_agent</text><text x="264" y="552">harness</text>
+    </g>
+    <g font-size="18" fill="#1B1F24">
+      <text x="420" y="337"><tspan font-weight="bold">申请人</tspan>（谁）</text>
+      <text x="420" y="409">哪个 <tspan font-weight="bold">AI 客户端</tspan></text>
+      <text x="420" y="481">标记为 <tspan font-weight="bold">AI 调用</tspan></text>
+      <text x="420" y="553">可访问的系统</text>
+    </g>
+    <text x="84" y="590" font-size="14" fill="#5B6675">网关和审计日志都据此识别：这是 AI 在调用、替谁调用</text>
+  </g>
+
+  <g id="apply-flow" data-pptx-bounds="652 212 572 190">
+    <text x="660" y="232" font-size="16" font-weight="bold" fill="#5B6675">如何申请</text>
+    <g fill="#005EB8"><circle cx="676" cy="272" r="14"/><circle cx="676" cy="324" r="14"/><circle cx="676" cy="376" r="14"/></g>
+    <g font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><text x="676" y="278">1</text><text x="676" y="330">2</text><text x="676" y="382">3</text></g>
+    <g font-size="18" fill="#1B1F24">
+      <text x="704" y="279">门户申请，或在 Cursor 点 Connect 一键登录</text>
+      <text x="704" y="331">逐个校验 PAT 属于本人（邮箱比对）</text>
+      <text x="704" y="383">签发 AI 专用 token，PAT 加密封装在其中</text>
+    </g>
+  </g>
+
+  <g id="controls" data-pptx-bounds="652 416 572 200">
+    <text x="660" y="436" font-size="16" font-weight="bold" fill="#5B6675">如何管控</text>
+    <g fill="#FFFFFF">
+      <rect x="660" y="452" width="272" height="68"/><rect x="944" y="452" width="272" height="68"/>
+      <rect x="660" y="532" width="272" height="68"/><rect x="944" y="532" width="272" height="68"/>
+    </g>
+    <use data-icon="tabler-outline/clock-hour-4" x="676" y="472" width="28" height="28" fill="#005EB8" stroke-width="2"/>
+    <use data-icon="tabler-outline/refresh" x="960" y="472" width="28" height="28" fill="#005EB8" stroke-width="2"/>
+    <use data-icon="tabler-outline/ban" x="676" y="552" width="28" height="28" fill="#005EB8" stroke-width="2"/>
+    <use data-icon="tabler-outline/eye" x="960" y="552" width="28" height="28" fill="#005EB8" stroke-width="2"/>
+    <g font-size="18" fill="#1B1F24">
+      <text x="716" y="492">access token 1 小时</text><text x="1000" y="492">refresh 轮换</text>
+      <text x="716" y="572">一键吊销</text><text x="1000" y="572">每次调用写审计</text>
+    </g>
+    <g font-size="14" fill="#5B6675">
+      <text x="716" y="512">到期自动续期</text><text x="1000" y="512">重放即吊销全部会话</text>
+      <text x="716" y="592">所有 token 立即失效</text><text x="1000" y="592">谁 · 哪个 AI · 调了什么</text>
+    </g>
+  </g>
+
+  <g id="footer" data-pptx-bounds="60 640 1164 44">
+    <line x1="64" y1="648" x2="1216" y2="648" stroke="#C9D2DD" stroke-width="1"/>
+    <text x="64" y="676" font-size="14" fill="#5B6675">来源：MCP Gateway 原型（token 签发与校验）</text>
+    <text x="1216" y="676" font-size="14" fill="#5B6675" text-anchor="end">03</text>
+  </g>
+</svg>

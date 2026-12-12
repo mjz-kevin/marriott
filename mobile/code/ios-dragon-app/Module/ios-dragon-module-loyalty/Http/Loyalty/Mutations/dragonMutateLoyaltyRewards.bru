@@ -1,0 +1,88 @@
+meta {
+  name: dragonMutateLoyaltyRewards
+  type: graphql
+  seq: 3
+}
+
+post {
+  url: https://{{host}}/v1/graph/query/{{requestName}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation dragonMutateLoyaltyRewards($input: UpdateLoyaltyRewardsInput!) {
+    updateLoyaltyRewards(input: $input) {
+      revisionToken
+      rewards {
+        currency {
+          code
+          description
+        }
+        programs {
+          code
+          description
+        }
+        partners {
+          account
+          code
+          description
+          preferred
+        }
+      }
+      status {
+        __typename
+        ...responseStatus
+      }
+    }
+  }
+  fragment responseMessage on ResponseMessage {
+    details
+    field
+    id
+    message
+    type
+  }
+  fragment responseStatus on ResponseStatus {
+    code
+    httpStatus
+    messages {
+      dev {
+        __typename
+        ...responseMessage
+      }
+      user {
+        __typename
+        ...responseMessage
+      }
+      ops {
+        __typename
+        ...responseMessage
+      }
+    }
+  }
+  
+}
+
+body:graphql:vars {
+  {
+    "input": {
+      "rewards": {
+        "currency": "MI",
+        "partners": [
+          {
+            "account": "9111833175",
+            "preferred": true,
+            "code": "DE"
+          }
+        ]
+      },
+      "customerId": "{{alternateCustomerId}}",
+      "revisionToken": "{{revisionToken}}"
+    }
+  }
+}
+
+vars:post-response {
+  revisionToken: res.body.data.updateLoyaltyRewards.revisionToken
+}

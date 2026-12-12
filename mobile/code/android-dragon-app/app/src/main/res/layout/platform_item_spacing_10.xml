@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.SpacingItem" />
+    </data>
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_height="@{item.height}"
+        app:layout_width="@{item.width}" />
+</layout>

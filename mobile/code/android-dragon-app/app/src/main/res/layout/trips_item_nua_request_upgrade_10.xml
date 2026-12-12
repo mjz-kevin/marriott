@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.nua.adapter.NUAUpgradeItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.nua.adapter.NUARequestBaseItem.NUARequestActions" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/list_item_nua_upgrade_card_root_view"
+        style="@style/Card.Type1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/space_xlarge"
+        android:layout_marginTop="@dimen/space_demi_xlarge">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/list_item_nua_upgrade_card_room_image_view"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/space_xxxlarge"
+                android:contentDescription="@{item.roomDetails}"
+                android:scaleType="centerCrop"
+                app:errorDrawable="@{@drawable/error_image_10}"
+                app:imageUrl="@{item.imageUrl}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:placeHolderDrawable="@{@drawable/error_image_10}"
+                tools:src="@drawable/mbop_default_01" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/upgrade_image_skeleton_loader"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="@{item.imageUrl==null}"
+                app:layout_constraintBottom_toBottomOf="@id/list_item_nua_upgrade_card_room_image_view"
+                app:layout_constraintEnd_toEndOf="@id/list_item_nua_upgrade_card_room_image_view"
+                app:layout_constraintStart_toStartOf="@id/list_item_nua_upgrade_card_room_image_view"
+                app:layout_constraintTop_toTopOf="@id/list_item_nua_upgrade_card_room_image_view"
+                app:skeleton_background="@color/card_border_default" />
+
+            <com.google.android.material.checkbox.MaterialCheckBox
+                android:id="@+id/upgrade_request_checkbox"
+                style="@style/Input.CheckBox"
+                android:gravity="center"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                app:touchPadding="@{@dimen/space_medium}"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_xlarge"
+                android:checked="@{item.isSelected()}"
+                android:paddingEnd="6dp"
+                android:onClick="@{() -> item.toggleSelection()}"
+                app:layout_constraintBottom_toBottomOf="@id/list_item_nua_upgrade_card_room_name_text_view"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/list_item_nua_upgrade_card_room_name_text_view" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/list_item_nua_upgrade_card_room_name_text_view"
+                style="@style/Text.SubTitle.Small"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:drawableEnd="@drawable/ic_right_arrow_10"
+                android:drawablePadding="@dimen/space_large"
+                android:drawableTint="@color/icon_default"
+                android:gravity="center_vertical"
+                android:foreground="?android:attr/selectableItemBackground"
+                android:onClick="@{() -> adapterAction.viewUpgradeRoomDetails(item.roomTypeId)}"
+                android:paddingTop="@dimen/space_large"
+                android:paddingEnd="@dimen/space_demi_xlarge"
+                android:paddingBottom="@dimen/space_large"
+                android:text="@{item.roomDetails}"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/upgrade_request_checkbox"
+                app:layout_constraintTop_toBottomOf="@id/list_item_nua_upgrade_card_room_image_view"
+                tools:text="Guest Room," />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/upgrade_details_skeleton_loader"
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:visibility="@{item.roomDetails==null}"
+                app:cardCornerRadius="4dp"
+                app:layout_constraintBottom_toBottomOf="@id/list_item_nua_upgrade_card_room_name_text_view"
+                app:layout_constraintStart_toStartOf="@id/list_item_nua_upgrade_card_room_name_text_view"
+                app:layout_constraintTop_toTopOf="@id/list_item_nua_upgrade_card_room_name_text_view"
+                app:layout_constraintWidth_percent=".4"
+                app:skeleton_background="@color/card_border_default" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+</layout>

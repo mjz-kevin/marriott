@@ -1,0 +1,74 @@
+diff --git a/dist/hooks/createWorkflow.js b/dist/hooks/createWorkflow.js
+index 190779203729722c4ce4930929956cc410b5faa6..1a4cf51f7c2ca6a5e85a67b59a65ec91533977e0 100644
+--- a/dist/hooks/createWorkflow.js
++++ b/dist/hooks/createWorkflow.js
+@@ -8,9 +8,18 @@ export const getCreateWorkflowHook = ({ steps })=>async ({ collection, doc, oper
+                 collection: 'reviews',
+                 req,
+                 where: {
+-                    'relatedDoc.value': {
+-                        equals: doc.id
+-                    }
++                    and: [
++                        {
++                            'relatedDoc.value': {
++                                equals: doc.id
++                            }
++                        },
++                        {
++                            'relatedDoc.relationTo': {
++                                equals: collection.slug
++                            }
++                        }
++                    ]
+                 }
+             });
+             if (!existingReviews.totalDocs) {
+diff --git a/dist/steps/Review/endpoints/getRequestReview.js b/dist/steps/Review/endpoints/getRequestReview.js
+index b3e523fa0a4b24d8648ae32e8133f3934e84673c..06b2d53c088d33437040eaeb3c221dcb5856466a 100644
+--- a/dist/steps/Review/endpoints/getRequestReview.js
++++ b/dist/steps/Review/endpoints/getRequestReview.js
+@@ -93,9 +93,18 @@ export const getRequestReviewHandler = (args)=>async (req)=>{
+                 req,
+                 sort: '-createdAt',
+                 where: {
+-                    'relatedDoc.value': {
+-                        equals: relatedDocID
+-                    }
++                    and: [
++                        {
++                            'relatedDoc.value': {
++                                equals: relatedDocID
++                            }
++                        },
++                        {
++                            'relatedDoc.relationTo': {
++                                equals: relatedCollection
++                            }
++                        }
++                    ]
+                 }
+             });
+             if (!existingReview.docs.length) {
+@@ -124,9 +133,18 @@ export const getRequestReviewHandler = (args)=>async (req)=>{
+                     req,
+                     sort: '-createdAt',
+                     where: {
+-                        'relatedDoc.value': {
+-                            equals: relatedDocID
+-                        }
++                        and: [
++                            {
++                                'relatedDoc.value': {
++                                    equals: relatedDocID
++                                }
++                            },
++                            {
++                                'relatedDoc.relationTo': {
++                                    equals: relatedCollection
++                                }
++                            }
++                        ]
+                     }
+                 });
+             }

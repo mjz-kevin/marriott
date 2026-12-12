@@ -1,0 +1,22 @@
+query iOSChinaTripsReservationFoliosQuery(
+    $input: PmsReservationInput!
+) {
+    hotelOperations {
+        pms {
+            reservationFolios(input: $input) {
+                folioId
+                folioNumber
+                balance {
+                    ...iOSChinaTripsPmsMonetaryAmountFragment
+                }
+                totalChargeAmt {
+                    ...iOSChinaTripsPmsMonetaryAmountFragment
+                }
+                totalCreditAmt {
+                    ...iOSChinaTripsPmsMonetaryAmountFragment
+                }
+                folioStatus
+            }
+        }
+    }
+}

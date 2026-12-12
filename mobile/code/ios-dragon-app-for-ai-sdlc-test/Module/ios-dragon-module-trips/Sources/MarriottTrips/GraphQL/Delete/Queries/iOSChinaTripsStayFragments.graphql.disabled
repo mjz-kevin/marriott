@@ -1,0 +1,99 @@
+fragment iOSChinaTripsStayFragment on Stay {
+  pms
+  cms
+  estimatedTimeOfArrival
+  estimatedTimeOfDeparture
+  hasUserSetCheckOutTime
+  isLateCheckoutConfirmed
+  mobileDiningEnabled
+  digitalKeyEnabled
+  digitalKeyStatus {
+    ...iOSChinaTripsLookupFragment
+  }
+  digitalKeyRegistrationStatus {
+    ...iOSChinaTripsLookupFragment
+  }
+  deviceLinked
+  smsTermsNConditions
+  status {
+    ...iOSChinaTripsLookupFragment
+  }
+  stayStatus {
+    ...iOSChinaTripsLookupFragment
+  }
+  currencyOption {
+    ...iOSChinaTripsLookupFragment
+  }
+  altPropertyCurrencyOption {
+    ...iOSChinaTripsLookupFragment
+  }
+  inStayMobileKeyEligible
+  roomInformation {
+    ...iOSChinaRoomInformationTypeFragment
+  }
+  nonRoomAccessInformation
+  parkingOptions {
+    ...iOSChinaParkingOptionsFragment
+  }
+  housekeeping {
+    ...iOSChinaHousekeepingTypeFragment
+  }
+  maxKeyShareLimit
+  isKeyShareEligible
+  sharedKeyTokenExpirationPeriod
+  sharedKeyInformation {
+    ...iOSChinaSharedKeyInformationsFragment
+  }
+  phoneNumber {
+    ...iOSChinaPhoneNumberFragment
+  }
+}
+
+fragment iOSChinaTripsRoomInformationTypeFragment on RoomInformationType {
+  key {
+    ...iOSChinaTripsLookupFragment
+  }
+  value
+}
+
+fragment iOSChinaTripsSharedKeyInformationsFragment on SharedKeyInformations {
+  sharedKeyToken
+  recipientNickName
+  recipientGivenName
+  recipientSurname
+  sharedKeyStatus
+  sharedKeyDownloaded
+  sharedKeyUsed
+  sharedKeyFirstDownloadDateTime
+  sharedKeyFirstUseDateTime
+}
+
+fragment iOSChinaTripsPhoneNumberFragment on PhoneNumber {
+  countryCode
+  original
+  international
+  national
+  display
+  areaCityCode
+  extension
+  number
+}
+
+fragment iOSChinaTripsHousekeepingTypeFragment on HousekeepingType {
+  optionSelected
+  source
+  serviceLevel {
+    ...iOSChinaTripsLookupFragment
+  }
+  frequency {
+    ...iOSChinaTripsLookupFragment
+  }
+}
+
+fragment iOSChinaTripsParkingOptionsFragment on ParkingOptions {
+  code
+  location
+  description
+  price
+  selected
+}

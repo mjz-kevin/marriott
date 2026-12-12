@@ -1,0 +1,137 @@
+@use '../Theme/theme.scss' as *;
+
+.banner {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  color: #1e293b;
+}
+
+.header {
+  text-align: center;
+  margin: 0 30px;
+
+  @media screen and (max-width: 380px) {
+    margin: 0 15px;
+  }
+}
+
+.title {
+  font-weight: 300;
+  font-size: 24px;
+  letter-spacing: 0px;
+  height: 36px;
+}
+
+.description {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  text-align: center;
+  color: #707070;
+}
+
+// text block
+.text {
+  display: flex;
+  text-align: center;
+  margin-top: 12px;
+  line-height: 100%;
+  color: rgba(112, 112, 112, 1);
+  font-size: 10px;
+  margin: 12px 10px 0px 10px;
+  padding: 0 40px;
+
+  .richTextWrapper {
+    padding: 0;
+    margin: 0;
+    width: 100%;
+  }
+
+  p {
+    margin: 2px 0;
+    line-height: 16px;
+    font-size: 10px;
+    text-align: center;
+  }
+
+  ul {
+    list-style-position: inside;
+    list-style-type: '*  ';
+    padding-left: 0;
+    margin: 0;
+  }
+
+  li {
+    text-align: center;
+    line-height: 16px;
+  }
+}
+
+/* Slide width for PromoCarousel track */
+.carouselItem {
+  flex: 0 0 min(85vw, 253px);
+  scroll-snap-align: start;
+  border: 0px solid;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.promoImage {
+  margin-top: 20px;
+  padding: 0 40px;
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  vertical-align: middle;
+}
+
+.footer {
+  margin-top: 20px;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.footnote {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: #64748b;
+  white-space: pre-line;
+}
+
+.ddLinkBtn {
+  width: auto;
+  min-height: 40px;
+  border-radius: 100px;
+  background-color: #1c1c1c;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  cursor: pointer;
+
+  .linkLabel {
+    font-size: 14px;
+    font-weight: 500;
+
+    text-transform: uppercase;
+    line-height: 100%;
+  }
+}
+
+.ddLinkInactiveBtn {
+  background-color: #c4c4c4;
+  pointer-events: none;
+}

@@ -1,0 +1,32 @@
+name: SBOM Scan
+  
+on:
+  workflow_dispatch
+    
+permissions:
+    contents: write
+  
+env:
+  OUTPUT_ARTIFACT_WORK_DIR: /tmp/output-artifact-work
+    
+jobs:
+    Anchore-Build-Scan:
+      permissions:
+        contents: write
+      runs-on: self-hosted
+      steps:
+        - name: Checkout the code
+          uses: actions/checkout@v3
+          
+          
+        - name: spdx
+          uses: anchore/sbom-action@v0
+          with:
+            format: spdx-json
+            artifact-name: spdx.json
+            
+        - name: cdx
+          uses: anchore/sbom-action@v0
+          with:
+            format: cyclonedx-json
+            artifact-name: cdx.json

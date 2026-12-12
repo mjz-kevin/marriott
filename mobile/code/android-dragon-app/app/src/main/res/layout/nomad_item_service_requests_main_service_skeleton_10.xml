@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Card.Type2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/space_xlarge"
+        android:layout_marginTop="@dimen/space_xlarge"
+        android:layout_marginBottom="@dimen/space_small"
+        android:background="@color/content_background"
+        android:contentDescription="@string/GENERAL_LOADING_BUTTON"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:paddingVertical="18dp"
+            android:paddingStart="@dimen/space_large"
+            android:paddingEnd="@dimen/space_demi_xlarge">
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/list_item_service_requests_main_service_icon_skeleton"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                app:cardCornerRadius="@dimen/border_radius_lg"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:skeleton_background="@color/card_border_default" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/list_item_service_requests_main_service_button_skeleton"
+                android:layout_width="0dp"
+                android:layout_height="8dp"
+                android:layout_marginStart="@dimen/space_large"
+                app:cardCornerRadius="@dimen/border_radius_sm"
+                app:layout_constraintBottom_toBottomOf="@+id/list_item_service_requests_main_service_icon_skeleton"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/list_item_service_requests_main_service_icon_skeleton"
+                app:layout_constraintTop_toTopOf="@+id/list_item_service_requests_main_service_icon_skeleton"
+                app:skeleton_background="@color/card_border_default" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+</layout>

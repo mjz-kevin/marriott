@@ -1,0 +1,28 @@
+query androidOffer($offerId: String!, $limit: Int, $isMediaFromDac: Boolean!, $facets: OffersSearchFacetInput, $offset: Int!) {
+    offer(id: $offerId) {
+        ...Offer
+        url
+        offerType
+        parentOfferType
+        descriptionTeaser
+        termsAndConditions
+        additionalTerms
+        needToKnow
+        description
+        minimumStay
+        stayStartDate
+        stayEndDate
+        clusterCode
+        participatingProperties(limit: $limit, facets: $facets, offset: $offset) {
+            properties {
+                id
+                basicInformation {
+                    brand {
+                        id
+                    }
+                }
+            }
+        }
+    }
+}
+

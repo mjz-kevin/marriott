@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.common.debug.sub_features.demo_video.DemoAmbientVideoItem" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/video_demo_view_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.marriott.components.media.MRTMediaPlayer
+            android:id="@+id/home_hero_video_view"
+            style="@style/AmbientPlayer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:cacheKey="@{item.videoId}"
+            app:layout_constraintDimensionRatio="2:3"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:mediaType="@{item.videoType}"
+            app:mediaUri="@{item.videoUrl}"
+            app:onAudioStateChange="@{item.onAudioCallback}"
+            app:onMediaPlayingChange="@{item.onMediaCallback}" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/pause_play_button"
+            style="@style/Button.Primary.Square"
+            android:layout_width="@dimen/size_button_square"
+            android:layout_height="@dimen/size_button_square"
+            android:layout_margin="@dimen/space_large"
+            app:cornerRadius="24dp"
+            app:layout_constraintBottom_toBottomOf="@id/home_hero_video_view"
+            app:layout_constraintStart_toStartOf="@id/home_hero_video_view"
+            app:buttonIconWithVisibility="@{item.pausePlayButton}"
+            tools:icon="@drawable/ic_mute" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/mute_button"
+            style="@style/Button.Primary.Square"
+            android:layout_width="@dimen/size_button_square"
+            android:layout_height="@dimen/size_button_square"
+            android:layout_margin="@dimen/space_large"
+            app:cornerRadius="24dp"
+            app:layout_constraintBottom_toBottomOf="@id/home_hero_video_view"
+            app:layout_constraintEnd_toEndOf="@id/home_hero_video_view"
+            app:buttonIconWithVisibility="@{item.muteButton}"
+            tools:icon="@drawable/ic_mute" />
+
+        <ImageView
+            android:id="@+id/home_hero_image_view"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:visibility="@{item.defaultImageVisibility}"
+            app:errorDrawable="@{@drawable/default_home_hero_251225}"
+            app:imageUrl="@{item.defaultImageURL}"
+            app:layout_constraintBottom_toBottomOf="@id/home_hero_video_view"
+            app:layout_constraintDimensionRatio="2:3"
+            app:layout_constraintEnd_toEndOf="@id/home_hero_video_view"
+            app:layout_constraintStart_toStartOf="@id/home_hero_video_view"
+            app:layout_constraintTop_toTopOf="@id/home_hero_video_view"
+            app:placeHolderDrawable="@{@drawable/ic_gray_loading}" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

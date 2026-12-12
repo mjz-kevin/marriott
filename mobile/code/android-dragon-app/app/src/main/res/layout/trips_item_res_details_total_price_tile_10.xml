@@ -1,0 +1,57 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.reservation_details_legacy.adapter.ReservationDetailsTotalPriceTileItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:focusable="true">
+
+        <View
+            android:id="@+id/rate_variations_divider"
+            style="@style/Divider.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/border_width_thin"
+            android:layout_marginTop="@dimen/space_large"
+            android:visibility="@{item.dividerVisible}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:visibility="gone" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/rate_variations_average_text_view"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            android:gravity="start"
+            android:importantForAccessibility="no"
+            android:text="@{item.description}"
+            app:layout_constraintEnd_toStartOf="@id/rate_variations_average_rate_text_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/rate_variations_divider"
+            tools:text="Total Stay" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/rate_variations_average_rate_text_view"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            android:gravity="end"
+            android:importantForAccessibility="no"
+            android:text="@{item.amount}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/rate_variations_divider"
+            tools:text="332.00 USD" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

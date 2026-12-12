@@ -1,0 +1,46 @@
+meta {
+  name: dragonGuestRoomPreferences
+  type: graphql
+  seq: 2
+}
+
+post {
+  url: https://{{host}}/v1/graph/query/{{requestName}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query dragonGuestRoomPreferences($customerId: ID!) {
+  	customer(id: $customerId) {
+  		revisionToken
+  		preferences {
+  			roomPreferencePriority {
+  				code
+  				label
+  			}
+  			preferences {
+  				category {
+  					code
+  				}
+  				description
+  				id
+  				scope {
+  					type {
+  						code
+  						description
+  					}
+  					value
+  				}
+  			}
+  		}
+  	}
+  }
+  
+}
+
+body:graphql:vars {
+  {
+    "customerId": "{{alternateCustomerId}}"
+  }
+}

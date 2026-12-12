@@ -1,0 +1,58 @@
+FROM artifactory.marriott.com/icd/icd-baseimages-node:22.22.0-bookworm-slim AS base
+
+WORKDIR /app
+
+FROM base AS builder
+ARG BUILD_TARGET=didi
+ARG MEDIA_ASSETS_BASE_URL
+ENV MEDIA_ASSETS_BASE_URL=$MEDIA_ASSETS_BASE_URL
+# Toolchain: enable pnpm as root, then use non-root for the rest
+USER root
+RUN COREPACK_ENABLE_DOWNLOAD_PROMPT=0 corepack enable pnpm
+
+# Production/runtime defaults
+ENV NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV HOSTNAME=0.0.0.0
+ENV PORT=3000
+
+RUN chown -R node:node /app
+
+USER node
+
+COPY --chown=node:node . .
+RUN --mount=type=secret,id=ARTIFACTORY_TOKEN,env=ARTIFACTORY_TOKEN \
+  set -eu; \
+  export NPM_CONFIG_USERCONFIG=/tmp/.npmrc; \
+  trap 'rm -f "$NPM_CONFIG_USERCONFIG"' EXIT; \
+  { \
+    printf 'registry=https://artifactory.marriott.com/artifactory/api/npm/npm/\n'; \
+    printf '//artifactory.marriott.com/artifactory/api/npm/npm/:_authToken=%s\n' "$ARTIFACTORY_TOKEN"; \
+    printf 'always-auth=true\n'; \
+  } > "$NPM_CONFIG_USERCONFIG"; \
+  pnpm i --frozen-lockfile --ignore-scripts && \
+  pnpm run build:$BUILD_TARGET
+
+FROM base AS runner
+ARG TARGET_APP_FOLDER=didi-partnership-app
+
+COPY --from=builder /app/apps/campaigns/$TARGET_APP_FOLDER/public ./apps/campaigns/$TARGET_APP_FOLDER/public
+COPY --from=builder /app/apps/campaigns/$TARGET_APP_FOLDER/.next/standalone ./
+COPY --from=builder /app/apps/campaigns/$TARGET_APP_FOLDER/.next/static ./apps/campaigns/$TARGET_APP_FOLDER/.next/static
+
+USER root
+RUN mkdir -p /app/apps/campaigns/$TARGET_APP_FOLDER/.next/cache && \
+    chown node:node /app/apps/campaigns/$TARGET_APP_FOLDER/.next/cache
+
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV HOSTNAME=0.0.0.0
+ENV PORT=3000
+EXPOSE 3000
+RUN echo "exec node apps/campaigns/$TARGET_APP_FOLDER/server.js" > /app/start.sh && \
+    cat /app/start.sh
+
+USER node
+
+CMD ["/bin/sh", "/app/start.sh"]

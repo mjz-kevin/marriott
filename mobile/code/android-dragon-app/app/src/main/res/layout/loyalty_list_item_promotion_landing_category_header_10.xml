@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.promotions.view.adapter_model.PromotionLandingCategoryHeaderItem" />
+    </data>
+
+    <com.google.android.material.textview.MaterialTextView
+        style="@style/Text.Overline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_xlarge"
+        android:layout_marginTop="@dimen/space_large"
+        android:text="@{item.promotionCategoryHeader}"
+        app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+        tools:text="Promotions" />
+
+</layout>

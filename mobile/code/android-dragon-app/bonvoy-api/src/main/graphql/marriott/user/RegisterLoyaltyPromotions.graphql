@@ -1,0 +1,19 @@
+mutation androidRegisterLoyaltyPromotions($input: RegisterLoyaltyPromotionsInput!) {
+    registerLoyaltyPromotions(input: $input) {
+        status {
+            ...responseStatus
+        }
+        promotions {
+            total
+            edges {
+                node {
+                    id
+                    state {
+                        code
+                        description
+                    }
+                }
+            }
+        }
+    }
+}

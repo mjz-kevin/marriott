@@ -1,0 +1,112 @@
+appEnv:
+  - name: AUTH_TRUST_HOST
+    value: "true"
+  - name: AUTH_URL
+    value: https://travelpartner-perf.marriott.com.cn/didi
+  - name: AUTH_SECRET
+    valueFrom:
+      secretKeyRef:
+        key: AUTH_SECRET
+        name: perf-didi-renderer
+  - name: DIDI_CHANNEL_CLIENT_ID
+    value: marriott_mcom
+  - name: DIDI_CHANNEL_CLIENT_SECRET
+    valueFrom:
+      secretKeyRef:
+        key: DIDI_CHANNEL_CLIENT_SECRET
+        name: perf-didi-renderer
+  - name: AUTH_API_URL
+    value: https://travelpartner-api-perf.marriott.com.cn
+  - name: NEXT_PUBLIC_CMS_SERVER_URL
+    value: https://dxp-dev.marriott.com.cn
+  - name: NEXT_PUBLIC_CMS_JSON_PAGE_SLUG
+    value: didi-campaign-d187w9
+  - name: NEXT_PUBLIC_CMS_CACHE_TTL
+    value: "180"
+  - name: NEXT_PUBLIC_SERVER_URL
+    value: https://travelpartner-perf.marriott.com.cn/didi
+  - name: MEDIA_ASSETS_BASE_URL
+    value: https://media.middleware.dev.marriott.com.cn
+  - name: REDIS_HOST
+    value: r-6nnz41636p3lwmpug8.redis.rds.aliyuncs.com
+  - name: REDIS_PORT
+    value: 6379
+  - name: REDIS_USER
+    value: r-6nnz41636p3lwmpug8
+  - name: REDIS_PASSWORD
+    valueFrom:
+      secretKeyRef:
+        key: REDIS_PASSWORD
+        name: perf-didi-renderer
+  - name: API_BASE_URL
+    value: http://didi-gateway.cnprt-cnprtch-perf.svc.cluster.local
+  - name: TRACKING_APP_KEY
+    valueFrom:
+      secretKeyRef:
+        key: TRACKING_APP_KEY
+        name: perf-didi-renderer
+  - name: TRACKING_TRACK_DOMAIN
+    value: https://quickaplus-he-api-cn-shanghai.aliyuncs.com
+  - name: API_TIMEOUT_SECONDS
+    value: "12"
+
+# FIXME: 2026-04-28 turn off probe for now, ask dev team for actual endpoint
+appReadinessProbe:
+  enabled: false
+
+appLivenessProbe:
+  enabled: false
+
+vault:
+  enabled: true
+  endpoint: "auth/cncms-nonprod/login"
+  engine_type: kv-v2
+  # credential_provider is the secret engine mount path (usually `${project-name}-${environment}`)
+  # secret_path is the secret path in secret engine
+  # here means the secret will be found in this path in vault
+  # cnpartnerch-nonprod/dev/partnership-service
+  credential_provider: "cncms-nonprod"
+  secret_path: "perf/didi-renderer"
+  kube_namespace: "cnexp-cncms-perf"
+  vaultAuthRef: cncms-nonprod-auth
+
+# certManager:
+#   enabled: true
+#
+# appProxy:
+#   enabled: false
+#
+# servicemesh:
+#   enabled: true
+#   ambient:
+#     enabled: true
+
+appResources:
+  limits:
+    noCpuLimit: true
+    memory: 3096Mi
+  requests:
+    cpu: 200m
+    memory: 1024Mi
+autoscaling:
+  apiVersion: autoscaling/v2
+  enabled: true
+  maxReplicas: 5
+  minReplicas: 1
+  targetCPUUtilizationPercentage: 70
+
+ingress:
+  backendProtocol: http
+  enabled: true
+  hostname: didi-renderer.cnexp-cncms-perf.perf-sh.ali.marriott.com
+  port: 3000
+  sslPassthrough: false
+  tlsDisabled: true
+
+appImage:
+  port: 3000
+  containerPort: 3000
+  targetPort: 3000
+
+nameOverride: didi-renderer
+fullnameOverride: didi-renderer

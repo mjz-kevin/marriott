@@ -1,0 +1,52 @@
+query androidGuestServicesAndServiceRequests($orderId: ID!) {
+    order(id: $orderId) {
+        items {
+            serviceRequests {
+                edges {
+                    node {
+                        ... ServiceRequestLineItem
+                    }
+                }
+            }
+            guestServices {
+                edges {
+                    node {
+                        ... GuestServiceLineItem
+                    }
+                }
+            }
+        }
+    }
+}
+
+fragment ServiceRequestLineItem on LineItemServiceRequest {
+    id
+    issueDate
+    dueDate
+    quantity
+    service {
+        id
+        description
+        category {
+            code
+            description
+        }
+    }
+    status {
+        code
+        description
+    }
+}
+
+fragment GuestServiceLineItem on LineItemGuestService {
+    id
+    description
+    guestVisible
+    category {
+        ...codeDescriptionFields
+    }
+    dueDateAllowed
+    commentRequired
+    minCount
+    maxCount
+}

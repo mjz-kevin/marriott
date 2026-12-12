@@ -1,0 +1,104 @@
+pipeline:
+  name: Android Security Scan
+  identifier: Android_Security_Scan
+  projectIdentifier: cnmobile
+  orgIdentifier: cnexperience
+  tags:
+    android: ""
+  properties:
+    ci:
+      codebase:
+        connectorRef: gittemp
+        repoName: android-dragon-app
+        build: <+input>
+        sparseCheckout: []
+  stages:
+    - stage:
+        name: Security Scan
+        identifier: Security_Scan
+        description: ""
+        type: CI
+        spec:
+          cloneCodebase: true
+          caching:
+            enabled: true
+            override: false
+          platform:
+            os: Linux
+            arch: Amd64
+          runtime:
+            type: Cloud
+            spec:
+              size: xlarge
+              nestedVirtualization: true
+              imageSpec:
+                imageName: ubuntu-24
+          execution:
+            steps:
+              - step:
+                  type: Run
+                  name: Decode Keys
+                  identifier: Decode_Keys
+                  spec:
+                    shell: Bash
+                    command: echo '<+secrets.getValue("hashicorpvault://Vault_Android/secret_android_api_keys/<+pipeline.variables.apiClientId>")>' > secret_android_api_keys.json
+                  description: Decode Vault Keys
+              - step:
+                  type: Run
+                  name: CodeQL
+                  identifier: CodeQL
+                  spec:
+                    shell: Bash
+                    command: |-
+                      echo "****************************************************************"
+                      echo "Set up env"
+                      echo "****************************************************************"
+                      export PATH=$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin
+                      export HTTPS_PROXY=$HARNESS_HTTPS_PROXY
+                      export HTTP_PROXY=$HARNESS_HTTPS_PROXY
+                      git config --global http.proxy $HTTPS_PROXY
+                      update-java-alternatives --set /usr/lib/jvm/temurin-17-jdk-amd64
+                      export JAVA_HOME=$JAVA_HOME_17_X64
+                      echo "JAVA_HOME: "$JAVA_HOME
+
+                      echo "****************************************************************"
+                      echo "Downloading CodeQL CLI"
+                      echo "****************************************************************"
+                      wget -nv https://github.com/github/codeql-action/releases/latest/download/codeql-bundle-linux64.tar.gz -O ../codeql-bundle-linux64.tar.gz
+                      tar xzf ../codeql-bundle-linux64.tar.gz -C ../
+                      rm ../codeql-bundle-linux64.tar.gz
+                      export PATH=$(cd ..; pwd)/codeql:$PATH
+
+                      echo "****************************************************************"
+                      echo "Creating CodeQL DB"
+                      echo "****************************************************************"
+                      codeql database create --language=java --command './gradlew assembleOneTstDebug --no-daemon --no-build-cache' db
+
+                      echo "****************************************************************"
+                      echo "Analyzing Database"
+                      echo "****************************************************************"
+                      codeql database analyze db java-security-extended.qls --format=sarif-latest --output=scanResults.sarif
+                      
+                      echo "****************************************************************"
+                      echo "Construct and Make Upload API Call"
+                      echo "****************************************************************"
+                      gzip -c scanResults.sarif | base64 | tr -d \\n > sarif.txt
+                      jq -Rs . sarif.txt > sarif.json
+                      jq -n -c --arg commit_sha $DRONE_COMMIT_SHA --arg ref "refs/heads/<+pipeline.properties.ci.codebase.build.spec.branch>" --slurpfile sarif sarif.json '$ARGS.named' > temp.json
+                      jq '.sarif |= join(",")' temp.json > sarif.json
+                      curl -L \
+                        -X POST \
+                        -H "Accept: application/vnd.github+json" \
+                        -H "Authorization: token ${GITHUB_TOKEN}" \
+                        -H "X-GitHub-Api-Version: 2022-11-28" \
+                        https://git.marriott.com/api/v3/repos/cnexperience/<+pipeline.properties.ci.codebase.repoName>/code-scanning/sarifs \
+                        -d @sarif.json \
+                        --proxy $HTTPS_PROXY
+                    envVariables:
+                      GITHUB_TOKEN: <+secrets.getValue("GitHubPAT")>
+  variables:
+    - name: apiClientId
+      type: String
+      description: ""
+      required: true
+      value: <+input>.default(marriott_android).selectOneFrom(cn_marriott_android,marriott_android)

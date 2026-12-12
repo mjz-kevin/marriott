@@ -1,0 +1,13 @@
+fragment iOSChinaHotelRoomAttributeFragment on HotelRoomAttribute {
+    id
+    attributes {
+        accommodationCategory {
+            ...iOSChinaLookupFragment
+        }
+        category {
+            ...iOSChinaLookupFragment
+        }
+        description
+        id
+    }
+}

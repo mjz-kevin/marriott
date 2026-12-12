@@ -1,0 +1,506 @@
+template:
+  name: CD_Full
+  identifier: CD_Full
+  type: Stage
+  tags: {}
+  spec:
+    type: Deployment
+    spec:
+      deploymentType: Kubernetes
+      execution:
+        steps:
+          - parallel:
+              - stepGroup:
+                  name: VerifyCR
+                  identifier: VerifyCR
+                  template:
+                    templateRef: account.Verify_Change_Request
+                    versionLabel: 1.0.4
+                    templateInputs:
+                      variables:
+                        - name: chg_number
+                          type: String
+                          value: <+input>
+                contextType: StageTemplate
+              - stepGroup:
+                  name: cap_scan
+                  identifier: cap_scan
+                  steps:
+                    - parallel:
+                        - step:
+                            name: CAP Verification
+                            identifier: cap
+                            template:
+                              templateRef: account.cap_security_verification
+                              versionLabel: 1.0.3
+                              templateInputs:
+                                type: Run
+                                spec:
+                                  envVariables:
+                                    imagepath: <+artifact.imagePath>
+                                    imagetag: <+artifact.tag>
+                        - step:
+                            name: Verify Image Signature
+                            identifier: verify_image_signature
+                            template:
+                              templateRef: account.Verify_Docker_Image_Signature
+                              versionLabel: 1.0.1
+                              templateInputs:
+                                type: Run
+                                spec:
+                                  envVariables:
+                                    imagename: <+variable.account.artifactory>/<+artifact.imagePath>
+                                    imagetag: <+artifact.tag>
+                  stepGroupInfra:
+                    type: KubernetesDirect
+                    spec:
+                      connectorRef: account.aaddevopsharness
+                      namespace: aad-devops-harness
+              - step:
+                  type: Policy
+                  name: Helm_Version
+                  identifier: Helm_Version
+                  spec:
+                    policySets:
+                      - account.helm_test
+                    type: Custom
+                    policySpec:
+                      payload: |-
+                        {
+                            "version": <+manifests.<+manifestConfig.primaryManifestId>.helm.version>,
+                            "name": <+manifests.<+manifestConfig.primaryManifestId>.helm.name>,
+                            "manifests": <+manifests.<+manifestConfig.primaryManifestId>>
+                        }
+                  timeout: 10m
+                  failureStrategies:
+                    - onFailure:
+                        errors:
+                          - PolicyEvaluationFailure
+                        action:
+                          type: Ignore
+                  when:
+                    stageStatus: Success
+                    condition: <+manifests.<+manifestConfig.primaryManifestId>.type> == "HelmChart"
+          - parallel:
+              - stepGroup:
+                  name: cap_email_sg
+                  identifier: cap_email_sg
+                  steps:
+                    - step:
+                        type: Email
+                        name: cap_send_email
+                        identifier: cap_send_email
+                        spec:
+                          to: application-security@marriott.com
+                          cc: jonathan.schiff@marriott.com, <+<+pipeline.triggerType>=="MANUAL"?<+pipeline.triggeredBy.email>:<+codebase.gitUserEmail>>
+                          subject: "<+env.name>: CAP Failure"
+                          body: |-
+                            <+pipeline.executionUrl> 
+                            <br /><br /> 
+                            <+execution.steps.cap_scan.steps.cap.output.outputVariables.maildata>
+                          delegateSelectors:
+                            - deploy-delegate-east-prod
+                          fireAndForget: false
+                        timeout: 10m
+                        failureStrategies:
+                          - onFailure:
+                              errors:
+                                - AllErrors
+                              action:
+                                type: Retry
+                                spec:
+                                  retryCount: 3
+                                  retryIntervals:
+                                    - 10s
+                                  onRetryFailure:
+                                    action:
+                                      type: Ignore
+                  when:
+                    stageStatus: Success
+                    condition: <+execution.steps.cap_scan.steps.cap.output.outputVariables.sendmail> == "yes"
+          - step:
+              name: BigPanda-start
+              identifier: BigPandastart
+              template:
+                templateRef: account.BigPanda_Change
+                versionLabel: 1.0.0
+                templateInputs:
+                  type: ShellScript
+                  spec:
+                    environmentVariables:
+                      - name: url
+                        type: String
+                        value: https://api.bigpanda.io/data/changes
+                      - name: phase
+                        type: String
+                        value: start
+          - step:
+              name: Promote Image to Prod
+              identifier: Promote_to_Prod
+              template:
+                templateRef: account.promote_image_prod
+                versionLabel: 4.1.3
+                templateInputs:
+                  type: ShellScript
+                  spec:
+                    environmentVariables:
+                      - name: imagepath
+                        type: String
+                        value: <+artifact.imagePath>
+                      - name: imagetag
+                        type: String
+                        value: <+artifact.tag>
+          - step:
+              name: Distribute Release Bundle
+              identifier: Distribute_Release_Bundle
+              template:
+                templateRef: account.distribute_release_bundle
+                versionLabel: 2.0.0
+                templateInputs:
+                  type: ShellScript
+                  spec:
+                    environmentVariables:
+                      - name: imagepath
+                        type: String
+                        value: <+artifact.imagePath>
+                      - name: imagetag
+                        type: String
+                        value: <+artifact.tag>
+          - parallel:
+              - step:
+                  type: K8sDryRun
+                  name: K8sDryRun
+                  identifier: K8sDryRun
+                  spec:
+                    encryptYamlOutput: false
+                  timeout: 10m
+              - stepGroup:
+                  name: Create Monitored Service
+                  identifier: Create_Monitored_Service
+                  template:
+                    templateRef: account.Create_Monitored_Service
+                    versionLabel: 1.0.0
+                    templateInputs:
+                      variables:
+                        - name: create_monitored_service_enabled
+                          type: String
+                          value: <+input>.default(false).allowedValues(true,false)
+                        - name: dynatrace_key_requests
+                          type: String
+                          value: <+input>
+          - parallel:
+              - step:
+                  type: ShellScript
+                  name: Parse DryRun Manifest
+                  identifier: Parse_DryRun_Manifest
+                  spec:
+                    shell: Bash
+                    executionTarget: {}
+                    source:
+                      type: Inline
+                      spec:
+                        script: |-
+                          curl -u <+secrets.getValue("org.svc_username")>:<+secrets.getValue("org.artifactory_token")> -o /tmp/yq https://artifactory.marriott.com/artifactory/aad/binaries/yq/yq_v4.2.0
+                          chmod +x /tmp/yq
+
+                          echo '<+<+execution.steps.K8sDryRun.k8s.manifestDryRun>.replaceAll('(\')', '"')>' > /tmp/manifest.yaml
+                          /tmp/yq eval '.kind' /tmp/manifest.yaml > /tmp/workloads
+                          workloadCount=`egrep 'Deployment|StatefulSet' /tmp/workloads | wc -l`
+                          echo "Workloads found: "
+                          cat /tmp/workloads
+                          echo "Workload count: $workloadCount"
+
+                          echo "Checking for replicas in the Deployment and HorizontalPodAutoscaler K8S resources.  If 0, then will skip Canary"
+                          replicas=`/tmp/yq eval 'select(.kind == "Deployment") | .spec.replicas' /tmp/manifest.yaml`
+                          maxreplicas=`/tmp/yq eval 'select(.kind == "HorizontalPodAutoscaler") | .spec.maxReplicas' /tmp/manifest.yaml`
+                          echo "Deployment replica count: $replicas"
+                          echo "HPA max replica count: $maxreplicas"
+                          echo "========================================"
+
+                          if [[ ($replicas -ne 0 || $maxreplicas -ne 0) && $workloadCount -eq 1 ]]; then
+                            echo "Found single workload and replicas are NOT 0"
+                            echo "Canary can be used if applicable for this deployment"
+                            export DEPLOYWORKLOAD=TRUE
+                          else
+                            echo "Looking for exactly 1 workload (K8S Kind is a 'Deployment' or 'StatefulSet').  Found: $workloadCount"
+                            echo "Looking for replicas to NOT be 0.  Found $replicas replicas and $maxreplicas maxreplicas"
+                            echo "Canary will be skipped if applicable.  Only rolling will be used."
+                            export DEPLOYWORKLOAD=FALSE
+                          fi
+                    environmentVariables: []
+                    outputVariables:
+                      - name: DEPLOYWORKLOAD
+                        type: String
+                        value: DEPLOYWORKLOAD
+                  timeout: 10m
+              - step:
+                  type: ShellScript
+                  name: Servicemesh Check
+                  identifier: Servicemesh_Check
+                  spec:
+                    shell: Bash
+                    executionTarget: {}
+                    source:
+                      type: Inline
+                      spec:
+                        script: |
+                          export KUBECONFIG=${HARNESS_KUBE_CONFIG_PATH}
+                          set +e
+
+                          DEPLOYMENT="<+infra.releaseName>-mi-microservice"
+                          NAMESPACE="<+infra.namespace>"
+
+                          echo  "Deployment name $DEPLOYMENT"
+                          echo "NAMESPACE name $NAMESPACE"
+
+
+
+                          yaml=$(kubectl get deployment "$DEPLOYMENT" -n "$NAMESPACE" -o yaml)
+
+                          if echo "$yaml" | grep -q '"istio.io/dataplane-mode":"ambient"'; then
+                            echo "servicemesh enabled (ambient mode)"
+                          elif echo "$yaml" | grep -q 'sidecar.istio.io/inject: "true"'; then
+                           echo "servicemesh enabled (sidecar mode) — please upgrade to ambient"
+                            echo "Refer: https://docs.cld.marriott.com/docs/service-mesh/onboarding-playbook/"
+                          else
+                            echo "servicemesh disabled"
+                            echo "Refer: https://docs.cld.marriott.com/docs/service-mesh/onboarding-playbook/"
+                            exit 1
+
+                          fi
+                    environmentVariables: []
+                    outputVariables: []
+                  timeout: 10m
+                  failureStrategies:
+                    - onFailure:
+                        errors:
+                          - AllErrors
+                        action:
+                          type: Ignore
+          - stepGroup:
+              name: Canary Deployment
+              identifier: Canary_Deployment
+              steps:
+                - step:
+                    type: K8sCanaryDeploy
+                    name: Canary Deploy
+                    identifier: Canary_Deploy
+                    spec:
+                      skipDryRun: true
+                      instanceSelection:
+                        spec:
+                          percentage: <+repeat.item>
+                        type: Percentage
+                    timeout: <+stage.variables.deploy_timeout>
+                    failureStrategies:
+                      - onFailure:
+                          errors:
+                            - AllErrors
+                          action:
+                            type: StageRollback
+                - parallel:
+                    - step:
+                        type: Verify
+                        name: Verify Canary
+                        identifier: Verify_Canary
+                        spec:
+                          isMultiServicesOrEnvs: true
+                          type: Canary
+                          monitoredService:
+                            type: Default
+                            spec: {}
+                          spec:
+                            sensitivity: LOW
+                            duration: 15m
+                        timeout: 2h
+                        failureStrategies:
+                          - onFailure:
+                              errors:
+                                - Verification
+                              action:
+                                type: ManualIntervention
+                                spec:
+                                  timeout: 2h
+                                  onTimeout:
+                                    action:
+                                      type: StageRollback
+                          - onFailure:
+                              errors:
+                                - Unknown
+                              action:
+                                type: ManualIntervention
+                                spec:
+                                  timeout: 2h
+                                  onTimeout:
+                                    action:
+                                      type: Ignore
+                    - insert:
+                        name: Canary Insert
+                        identifier: Canary_Insert
+                        steps: <+input>
+                - step:
+                    type: K8sCanaryDelete
+                    name: Canary Delete
+                    identifier: Canary_Delete
+                    spec: {}
+                    timeout: 10m
+              when:
+                stageStatus: Success
+                condition: <+execution.steps.Parse_DryRun_Manifest.output.outputVariables.DEPLOYWORKLOAD> == "TRUE" && (<+env.type> == "Production" || <+env.identifier> == "stg" || <+env.identifier> == "perf")
+              strategy:
+                repeat:
+                  items: <+stage.variables.canary_increment_list.split(',')>
+                  maxConcurrency: 1
+              delegateSelectors:
+                - deploy-delegate-east-prod
+          - step:
+              type: K8sRollingDeploy
+              name: Rolling Deployment
+              identifier: Rolling_Deployment
+              spec:
+                skipDryRun: true
+                pruningEnabled: true
+                delegateSelectors:
+                  - deploy-delegate-east-prod
+              timeout: <+stage.variables.deploy_timeout>
+              when:
+                stageStatus: Success
+          - insert:
+              name: Post Deployment Insert
+              identifier: Post_Deployment_Insert
+              steps: <+input>
+          - stepGroup:
+              name: Tosca
+              identifier: Tosca
+              template:
+                templateRef: account.Tosca
+                versionLabel: 1.0.1
+                templateInputs:
+                  variables:
+                    - name: run_events
+                      type: String
+                      value: <+input>
+                    - name: tosca_enabled
+                      type: String
+                      value: <+input>.default(false).allowedValues(true,false)
+          - step:
+              name: BigPanda-end
+              identifier: BigPandaend
+              template:
+                templateRef: account.BigPanda_Change
+                versionLabel: 1.0.0
+                templateInputs:
+                  type: ShellScript
+                  spec:
+                    environmentVariables:
+                      - name: url
+                        type: String
+                        value: https://api.bigpanda.io/data/changes
+                      - name: phase
+                        type: String
+                        value: end
+          - step:
+              name: Send Deployment Results
+              identifier: Send_Deployment_Results
+              template:
+                templateRef: account.Send_Results
+                versionLabel: 1.0.0
+                templateInputs:
+                  type: Email
+                  spec:
+                    cc: <+input>
+          - step:
+              type: ShellScript
+              name: Check Tosca Status
+              identifier: Check_Tosca_Status
+              spec:
+                shell: Bash
+                executionTarget: {}
+                source:
+                  type: Inline
+                  spec:
+                    script: |-
+                      echo "Checking Tosca Status..."
+
+                      if [[ <+execution.steps.Tosca.steps.Extract_Tosca_Results.output.outputVariables.test_status> == "failed" ]]; then
+                        echo "Tosca test cases failed. Rolling back deployment..."
+                        exit 1
+                      fi
+                environmentVariables: []
+                outputVariables: []
+              timeout: 10m
+              when:
+                stageStatus: Success
+                condition: <+execution.steps.Tosca.variables.tosca_enabled> == "true"
+        rollbackSteps:
+          - step:
+              name: BigPanda-fail
+              identifier: BigPandafail
+              template:
+                templateRef: account.BigPanda_Change
+                versionLabel: 1.0.0
+                templateInputs:
+                  type: ShellScript
+                  spec:
+                    environmentVariables:
+                      - name: url
+                        type: String
+                        value: https://api.bigpanda.io/data/changes
+                      - name: phase
+                        type: String
+                        value: fail
+          - stepGroup:
+              name: Canary Rollback
+              identifier: Canary_Rollback
+              steps:
+                - step:
+                    type: K8sCanaryDelete
+                    name: K8s Canary Delete
+                    identifier: K8s_Canary_Delete
+                    spec: {}
+                    timeout: 10m
+                    when:
+                      stageStatus: All
+              strategy:
+                repeat:
+                  items: <+stage.variables.canary_increment_list.split(',')>
+                  maxConcurrency: 1
+              when:
+                stageStatus: All
+                condition: <+execution.steps.Parse_DryRun_Manifest.output.outputVariables.DEPLOYWORKLOAD> == "TRUE"
+          - step:
+              type: K8sRollingRollback
+              name: K8s Rolling Rollback
+              identifier: K8s_Rolling_Rollback
+              spec:
+                pruningEnabled: true
+              timeout: 10m
+      environments:
+        metadata:
+          parallel: true
+        values: <+input>
+      service:
+        serviceRef: <+input>
+        serviceInputs: <+input>
+    failureStrategies:
+      - onFailure:
+          errors:
+            - AllErrors
+          action:
+            type: StageRollback
+    variables:
+      - name: canary_increment_list
+        type: String
+        default: "27"
+        description: "Canary only optional: increasing looping percentage(s)"
+        required: true
+        value: <+input>.default(27)
+      - name: deploy_timeout
+        type: String
+        default: 10m
+        description: Time Harness waits for a deployment to complete
+        required: true
+        value: <+input>.default(10m).allowedValues(10m,15m,20m,25m,1m,140m,200m)
+    delegateSelectors:
+      - deploy-delegate-prod
+  versionLabel: 1.1.20-cnconsole-no-approval

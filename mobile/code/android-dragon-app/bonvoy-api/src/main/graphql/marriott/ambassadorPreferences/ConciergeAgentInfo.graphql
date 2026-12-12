@@ -1,0 +1,16 @@
+query androidAmbassadorConcierge($customerId: ID!) {
+    customer(id: $customerId) {
+            loyaltyInformation {
+                rewards {
+                    ambassadorInfo {
+                        email
+                        name
+                        phone
+                        workHours {
+                                schedule
+                            }
+                        }
+                }
+            }
+    }
+}

@@ -1,0 +1,44 @@
+.review-feedback-display {
+  margin-top: 12px;
+  border: 1px solid var(--theme-elevation-150, #e2e2e2);
+  border-radius: 4px;
+  padding: 12px;
+
+  &__header {
+    margin-bottom: 8px;
+  }
+
+  &__title {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--theme-elevation-800, #333);
+  }
+
+  &__empty {
+    font-size: 13px;
+    color: var(--theme-elevation-500, #888);
+    margin: 0;
+  }
+
+  &__toggle {
+    cursor: pointer;
+    margin-bottom: 8px;
+
+    &--open svg {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__list {
+    ol {
+      margin: 8px 0 0;
+      padding-left: 20px;
+
+      li {
+        font-size: 13px;
+        margin-bottom: 4px;
+        color: var(--theme-elevation-800, #333);
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+meta {
+  name: dragonMutateGuestAuthPreferences
+  type: graphql
+  seq: 2
+}
+
+post {
+  url: https://{{host}}/v1/graph/query/{{requestName}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation dragonMutateGuestAuthPreferences(
+    $input: HrtUpdateCustomerAuthPreferenceInput!
+  ) {
+    highRiskTransaction {
+      updateCustomerAuthPreference(input: $input) {
+        ... on HrtUpdateCustomerAuthPreferenceSuccessResponse {
+          __typename
+          mfaOptIn
+        }
+        ...fragmentResponseStatus
+        ...elevatedTokenRequiredError
+      }
+    }
+  }
+  
+  fragment fragmentResponseStatus on ResponseStatus {
+    code
+    httpStatus
+  }
+  
+  fragment elevatedTokenRequiredError on ElevatedTokenRequiredError {
+    __typename
+    emailAddress
+    mfaOptions
+    phones {
+      number {
+        countryCode
+        original
+        international
+        national
+        display
+        areaCityCode
+        extension
+        number
+      }
+      type {
+        code
+      }
+    }
+    sessionId
+  }
+  
+}
+
+body:graphql:vars {
+  {
+    "input": {
+      "customerId": "{{alternateCustomerId}}",
+      "mfaOptIn": false
+    }
+  }
+}
+
+vars:post-response {
+  : 
+}
+
+script:post-response {
+  const mainData = res.body.data.highRiskTransaction.updateCustomerAuthPreference;
+  
+  const typename = mainData.__typename
+  
+  if (typename == "ElevatedTokenRequiredError") {
+    bru.setVar('mfaEmailAddress', mainData.emailAddress);
+    // get phones just in case 
+    const phone = mainData.phones.filter((phone) => { return phone.type.code == "MT" });
+    if (phone) {
+      console.log(`Phone: ${JSON.stringify(phone)}`);
+      bru.setVar('mfaPhoneNumber', phone[0].number.number);
+    }  
+  }
+  
+  bru.setVar('mfaSessionId', mainData.sessionId);
+  
+}

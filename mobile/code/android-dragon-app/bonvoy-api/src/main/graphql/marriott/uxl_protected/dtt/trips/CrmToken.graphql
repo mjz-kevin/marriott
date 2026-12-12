@@ -1,0 +1,17 @@
+query androidCrmToken($input: HotelOpsCrmTokenInput!) {
+    hotelOperations {
+        guestServices {
+            crmToken(input: $input) {
+                ... on HotelOpsCrmToken {
+                    expiresIn
+                    token
+                }
+                ... on HotelOpsCrmTokenResponseErrors {
+                    errors {
+                        ...AndroidDttResponseStatus
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,1257 @@
+fragment iOSChinaTripsCommerceOrderProductHotelRoomRateDetailsFragment on CommerceOrderProductHotelRoomRateDetails {
+  awardDetails {
+    awardNumber
+    awardTypeCode
+  }
+  id
+  name
+  description
+  rate {
+    ...iOSChinaTripsCommerceOrderProductHrrdRateFragment
+  }
+  isFna
+  isFreeNight
+  isRedemption
+  lengthOfStay
+  startDate
+  endDate
+  fnaTopOffPoints
+  upgradePoints
+  ratePlanCategory
+  ratePlanType
+  ratePlanTypeDescription
+}
+
+fragment iOSChinaTripsCommerceOrderProductHrrdRateFragment on CommerceOrderProductHrrdRate {
+  ... on RateAmountCash {
+    ...iOSChinaTripsRateAmountCashFragment
+  }
+  ... on RateAmountCashAndPoints {
+    ...iOSChinaTripsRateAmountCashAndPointsFragment
+  }
+  ... on RateAmountPoints {
+    ...iOSChinaTripsRateAmountPointsFragment
+  }
+}
+
+fragment iOSChinaTripsCommerceOrderProductHotelRoomTotalPricingFragment on CommerceOrderProductHotelRoomTotalPricing {
+  feeDetails {
+    ...iOSChinaTripsCommerceTaxAndFeeDetailFragment
+  }
+  fees {
+    ...iOSChinaTripsMonetaryAmountFragment
+  }
+  subtotal {
+    ...iOSChinaTripsMonetaryAmountFragment
+  }
+  taxDetails {
+    ...iOSChinaTripsCommerceTaxAndFeeDetailFragment
+  }
+  taxes {
+    ...iOSChinaTripsMonetaryAmountFragment
+  }
+  total {
+    ...iOSChinaTripsMonetaryAmountFragment
+  }
+}
+
+fragment iOSChinaTripsCommerceOrderProductHotelRoomRateFragment on CommerceOrderProductHotelRoomRate {
+  name
+  description
+  ratePlanCode
+  ratePlanType {
+    ...iOSChinaTripsLookupFragment
+  }
+}
+
+fragment iOSChinaTripsCommerceTaxAndFeeDetailFragment on CommerceTaxAndFeeDetail {
+  amount {
+    ...iOSChinaTripsMonetaryAmountFragment
+  }
+  code
+  description
+}
+
+fragment iOSChinaTripsCommerceOrderAddOnFragment on CommerceOrderAddOn {
+  id
+  category {
+    ...iOSChinaTripsLookupFragment
+  }
+  description
+  endDate
+  guestRoomType
+  isGuestViewable
+  maxAllowableRequests
+  numberOfRequestSlots
+  requestCode
+  startDate
+  status
+}
+
+fragment iOSChinaTripsCommerceOrderAddOnsFragment on CommerceOrder {
+  items {
+    productType {
+      ... on CommerceOrderItemProductTypeHotelRoom {
+        segments {
+          addOns {
+            ...iOSChinaTripsCommerceOrderAddOnFragment
+          }
+        }
+      }
+    }
+  }
+}
+
+fragment iOSChinaTripsCommerceOrderTotalPricingFragment on CommerceOrderTotalPricing {
+  fees {
+    ...iOSChinaTripsMonetaryAmountFragment
+  }
+  grandTotal {
+    ...iOSChinaTripsMonetaryAmountFragment
+  }
+  subtotal {
+    ...iOSChinaTripsMonetaryAmountFragment
+  }
+  taxes {
+    ...iOSChinaTripsMonetaryAmountFragment
+  }
+}
+
+fragment iOSChinaTripsCommerceOrderItemPricingFragment on CommerceOrderItem {
+  totalPricing {
+    ...iOSChinaTripsCommerceOrderItemTotalPricingFragment
+  }
+  productType {
+    ... on CommerceOrderItemProductTypeHotelRoom {
+      sleepingRoomSegment {
+        product {
+          totalPricing {
+            ...iOSChinaTripsCommerceOrderProductHotelRoomTotalPricingFragment
+          }
+        }
+      }
+    }
+  }
+}
+
+fragment iOSChinaTripsCommerceOrderPricingFragment on CommerceOrder {
+  totalPricing {
+    ...iOSChinaTripsCommerceOrderTotalPricingFragment
+  }
+  items {
+    ...iOSChinaTripsCommerceOrderItemPricingFragment
+  }
+}
+
+fragment iOSChinaTripsCommerceOrderItemProductTypeHotelRoomFragment on CommerceOrderItemProductTypeHotelRoom {
+  reservationType
+  ... @include(if: $includeSleepingRoomSegment) {
+    sleepingRoomSegment {
+      ...iOSChinaTripsCommerceOrderItemProductHotelSleepingRoomSegmentFragment
+    }
+  }
+  ... @include(if: $includeHotelOperations) {
+    hotelOperations(
+      source: MOBILE
+      guestDeviceId: $guestDeviceId
+      stayRequestedBy: $stayRequestedBy
+    ) {
+      ...iOSChinaTripsCommerceOrderItemProductHotelOpsFragment
+    }
+  }
+}
+
+# fragment iOSChinaTripsMonetaryAmountValuesFragment on MonetaryAmountValues {
+#   locale {
+#     ...iOSChinaMonetaryAmountFragment
+#   }
+#   origin {
+#     ...iOSChinaMonetaryAmountFragment
+#   }
+# }
+
+fragment iOSChinaTripsRateAmountCashFragment on RateAmountCash {
+  amount {
+    ...iOSChinaTripsMonetaryAmountFragment
+  }
+}
+
+fragment iOSChinaTripsRateAmountPointsFragment on RateAmountPoints {
+  freeNights
+  freeNightsPoints
+  isSeasonalRedemption
+  points
+  pointsSaved
+}
+
+fragment iOSChinaTripsRateAmountCashAndPointsFragment on RateAmountCashAndPoints {
+  amount {
+    ...iOSChinaTripsMonetaryAmountFragment
+  }
+  freeNights
+  freeNightsPoints
+  isSeasonalRedemption
+  points
+  pointsSaved
+}
+
+# fragment iOSChinaRateAmountFragment on RateAmount {
+#   rateMode {
+#     ...iOSChinaTripsLookupFragment
+#   }
+#   rateUnit {
+#     ...iOSChinaTripsLookupFragment
+#   }
+#   amount {
+#     ...iOSChinaTripsMonetaryAmountValuesFragment
+#   }
+#   fees {
+#     ...iOSChinaTripsMonetaryAmountValuesFragment
+#   }
+#   taxes {
+#     ...iOSChinaTripsMonetaryAmountValuesFragment
+#   }
+#   totalAmount {
+#     ...iOSChinaTripsMonetaryAmountValuesFragment
+#   }
+#   points
+#   pointsSaved
+#   freeNights
+#   freeNightsPoints
+#   isSeasonalRedemption
+#   pointsToPurchase
+#   amountPlusMandatoryFees {
+#     ...iOSChinaTripsMonetaryAmountValuesFragment
+#   }
+#   mandatoryFees {
+#     ...iOSChinaTripsMonetaryAmountValuesFragment
+#   }
+#   nonFreeNightPoints
+# }
+
+# fragment iOSChinaTripsCommerceTaxAndFeeDetailFragment on CommerceTaxAndFeeDetail {
+#   amount {
+#     ...iOSChinaMonetaryAmountFragment
+#   }
+#   code
+#   description
+# }
+
+fragment iOSChinaTripsLookupFragment on Lookup {
+  code
+  label
+  description
+  enumCode
+}
+
+fragment iOSChinaTripsCommerceGuestCountFragment on CommerceGuestCount {
+  childAges
+  numberInParty
+  numberOfAdults
+  numberOfChildren
+}
+
+fragment iOSChinaTripsCommerceProductImageConnectionFragment on CommerceProductImageConnection {
+  edges {
+    node {
+      ...iOSChinaTripsCommerceProductImageFragment
+    }
+  }
+}
+
+fragment iOSChinaTripsCommerceOrderItemProductHotelSleepingRoomSegmentFragment on CommerceOrderItemProductHotelSleepingRoomSegment {
+  id
+  product {
+    id
+    basicInformation {
+      ...iOSChinaTripsCommerceOrderProductHotelRoomBasicInformationFragment
+    }
+    media {
+      photoGallery(limit: $hotelRoomPhotoGalleryLimit) {
+        ...iOSChinaTripsCommerceProductImageConnectionFragment
+      }
+    }
+    termsAndConditions {
+      ...iOSChinaTripsHotelRoomTermsAndConditionsFragment
+    }
+    quantity
+    rate {
+      ...iOSChinaTripsCommerceOrderProductHotelRoomRateFragment
+    }
+    rateDetails {
+      ...iOSChinaTripsCommerceOrderProductHotelRoomRateDetailsFragment
+    }
+    totalPricing {
+      ...iOSChinaTripsCommerceOrderProductHotelRoomTotalPricingFragment
+    }
+    guestCount {
+      childAges
+      numberInParty
+      numberOfAdults
+      numberOfChildren
+    }
+    totalRate {
+      rateAmountsByMode {
+        average {
+          fees {
+            ...iOSChinaTripsMonetaryAmountFragment
+          }
+          subtotal {
+            ...iOSChinaTripsMonetaryAmountFragment
+          }
+          taxes {
+            ...iOSChinaTripsMonetaryAmountFragment
+          }
+          total {
+            ...iOSChinaTripsMonetaryAmountFragment
+          }
+        }
+      }
+    }
+  }
+  startDate
+  endDate
+  hasNonRoomProductAddOns
+  addOns {
+    id
+    status
+    startDate
+    endDate
+    description
+    category {
+      ...iOSChinaTripsLookupFragment
+    }
+    maxAllowableRequests
+    numberOfRequestSlots
+    requestCode
+  }
+}
+
+fragment iOSChinaTripsCommerceOrderProductHotelRoomBasicInformationFragment on CommerceOrderProductHotelRoomBasicInformation {
+  name
+  endDate
+  description
+  startDate
+  roomsRequested
+  isRedemption
+  lengthOfStay
+  longDescription
+  sourceOfRate
+  type
+}
+
+fragment iOSChinaTripsHotelRoomTermsAndConditionsFragment on HotelRoomTermsAndConditions {
+  cancelFee {
+    ...iOSChinaTripsRateAmountCashFragment
+  }
+  cancellationPolicy {
+    amountPercent {
+      amount {
+        ...iOSChinaTripsMonetaryAmountFragment
+      }
+    }
+    deadline {
+      ...iOSChinaTripsHotelRoomTermsAndConditionsDeadlineFragment
+    }
+    isRefundable
+  }
+  certificationRequired
+  depositPolicy {
+    amountPercent {
+      amount {
+        ...iOSChinaTripsMonetaryAmountFragment
+      }
+    }
+    deadline {
+      ...iOSChinaTripsHotelRoomTermsAndConditionsDeadlineFragment
+    }
+    descriptions {
+      ...iOSChinaTripsHotelRoomTermsAndConditionsPolicyDescriptionFragment
+    }
+    isRequired
+  }
+  freeCancellationUntil
+  guaranteePolicy {
+    deadline {
+      ...iOSChinaTripsHotelRoomTermsAndConditionsDeadlineFragment
+    }
+    descriptions {
+      ...iOSChinaTripsHotelRoomTermsAndConditionsPolicyDescriptionFragment
+    }
+    isRequired
+  }
+  maximumOccupancy
+  mustAcceptTermsAndConditions
+  rewardBenefit {
+    descriptions
+    invoked
+  }
+  rules {
+    ...iOSChinaTripsHotelRoomRuleFragment
+  }
+  verificationRequired
+}
+
+fragment iOSChinaTripsHotelRoomRuleFragment on HotelRoomRule {
+  dateTime
+  descriptions
+  isModifiable
+  nonRefundable
+  ordinal
+  type {
+    ...iOSChinaTripsLookupFragment
+  }
+  feeBasis {
+    type {
+      ...iOSChinaTripsLookupFragment
+    }
+    value
+  }
+  includesTax
+  depositMethod {
+    ...iOSChinaTripsLookupFragment
+  }
+  mailPaymentTo
+  stayPortion {
+    ...iOSChinaTripsLookupFragment
+  }
+  mustStay {
+    type {
+      ...iOSChinaTripsLookupFragment
+    }
+    value
+  }
+  mustArriveOnDaysOfWeek
+  mustStayOverDaysOfWeek
+  timeOffset {
+    ...iOSChinaHotelRoomTimeOffsetFragment
+  }
+  autocancel
+}
+
+fragment iOSChinaHotelRoomTimeOffsetFragment on HotelRoomTimeOffset {
+  offset {
+    ...iOSChinaTripsLookupFragment
+  }
+  time
+  days
+}
+
+fragment iOSChinaTripsHotelRoomTermsAndConditionsPolicyDescriptionFragment on HotelRoomTermsAndConditionsPolicyDescription {
+  locale {
+    countryCode
+    languageCode
+  }
+  text
+  type
+}
+
+fragment iOSChinaTripsHotelRoomTermsAndConditionsDeadlineFragment on HotelRoomTermsAndConditionsDeadline {
+  absoluteDateTime
+  time
+}
+
+fragment iOSChinaTripsCommerceOrderItemPaymentMethodFragment on CommerceOrderItemPaymentMethod {
+  id
+  asPayment
+  creditCards {
+    ...iOSChinaTripsCommercePaymentCreditCardFragment
+  }
+  description
+  endDate
+  startDate
+  type {
+    description
+  }
+  typeCode
+  typeEnum
+}
+
+fragment iOSChinaTripsCommercePaymentCreditCardFragment on CommercePaymentCreditCard {
+  cardHolderName
+  expirationDate {
+    ...iOSChinaTripsCommercePaymentCreditCardExpirationDateFragment
+  }
+  lastFourDigits
+  number
+  type {
+    description
+    typeCode
+    typeEnum
+  }
+  creditCardDescription
+}
+
+fragment iOSChinaTripsCommercePaymentCreditCardExpirationDateFragment on CommercePaymentCreditCardExpirationDate {
+  month
+  year
+}
+
+fragment iOSChinaTripsHotelOpsEligibilityInfoFragment on HotelOpsEligibilityInfo {
+  isCurrencyChangeAllowed
+  isHouseKeepingServiceOffered
+  isParkingOfferedAtProperty
+  isCheckOutEligible
+  isDeviceRegistered
+  canRequestDigitalKey
+  isMobileDiningEnabled
+  isServiceRequestEnabled
+}
+
+fragment iOSChinaTripsHotelOpsStayStatusFragment on HotelOpsStayStatus {
+  status
+  skipTheDeskStatus
+  reservationStatus
+  hasGuestSkippedTheDesk
+}
+
+fragment iOSChinaTripsResponseStatusWarningFragment on ResponseStatusWarning {
+  code
+  message
+  fields {
+    key
+    value
+  }
+}
+
+fragment iOSChinaTripsResponseStatusErrorFragment on ResponseStatusError {
+  code
+  message
+}
+
+fragment iOSChinaTripsHotelOpsDigitalKeyDetailFragment on HotelOpsDigitalKeyDetail {
+  key {
+    ...iOSChinaTripsHotelOpsDigitalKeyFragment
+  }
+  sharedKeys {
+    ...iOSChinaTripsHotelOpsSharedDigitalKeyFragment
+  }
+}
+
+fragment iOSChinaTripsCommerceOrderItemProductHotelOpsFragment on CommerceOrderItemProductHotelOps {
+  ... @include(if: $includeDigitalKey) {
+    digitalKey {
+      ... on HotelOpsDigitalKeyDetail {
+        ...iOSChinaTripsHotelOpsDigitalKeyDetailFragment
+      }
+    }
+    key {
+      ...iOSChinaTripsCommerceOrderItemProductHotelOpsKeyFragment
+    }
+  }
+  ... @include(if: $includeStay) {
+    stay {
+      ... on HotelOpsStay {
+        ...iOSChinaTripsHotelOpsStayFragment
+      }
+    }
+  }
+}
+
+fragment iOSChinaTripsHotelOpsStayFragment on HotelOpsStay {
+  id
+  requestedBy
+  ... @include(if: $includeStayStatus) {
+    stayStatus {
+      ...iOSChinaTripsHotelOpsStayStatusFragment
+    }
+  }
+  ... @include(if: $includeCheckIn) {
+    ...iOSChinaTripsHotelOpsStayCheckInFragment
+  }
+  ... @include(if: $includeCheckOut) {
+    ...iOSChinaTripsHotelOpsStayCheckOutFragment
+  }
+  ... @include(if: $includeCurrency) {
+    ...iOSChinaTripsHotelOpsStayCurrencyFragment
+  }
+  ... @include(if: $includeDigitalKey) {
+    ...iOSChinaTripsHotelOpsStayDigitalKeyFragment
+  }
+  ... @include(if: $includeDigitalRoom) {
+    ...iOSChinaTripsHotelOpsStayDigitalRoomFragment
+  }
+  ... @include(if: $includeEligibilityInfo) {
+    ...iOSChinaTripsHotelOpsStayEligibilityInfoFragment
+  }
+  ... @include(if: $includeServices) {
+    ...iOSChinaTripsHotelOpsStayGuestServicesFragment
+  }
+  ... @include(if: $includeHousekeeping) {
+    ...iOSChinaTripsHotelOpsStayHousekeepingFragment
+  }
+  ... @include(if: $includeParking) {
+    ...iOSChinaTripsHotelOpsStayParkingFragment
+  }
+}
+
+fragment iOSChinaTripsCommerceOrderItemProductHotelOpsKeyFragment on CommerceOrderItemProductHotelOpsKey {
+  guestDeviceId
+  arrivalDate
+  confirmationNumber
+  propertyCode
+  source
+  stayRequestedBy
+}
+
+fragment iOSChinaTripsResponseErrorFragment on ResponseError {
+  code
+  httpStatus
+  errors {
+    ...iOSChinaTripsResponseStatusErrorFragment
+  }
+  warnings {
+    ...iOSChinaTripsResponseStatusWarningFragment
+  }
+}
+
+fragment iOSChinaTripsNUAPropertyRoomTypeFragment on PropertyRoomType {
+  id
+  description
+  longDescription
+  name
+  roomTypeCode
+  categoryCode
+  details {
+    type {
+      code
+      description
+    }
+    descriptions
+  }
+  photoGallery(limit: $propertyRoomTypePhotoGalleryLimit) {
+    ... on HotelRoomProductImageConnection {
+      edges {
+        node {
+          ...iOSChinaTripsProductImageFragment
+        }
+      }
+    }
+  }
+}
+
+fragment iOSChinaTripsCommerceProductImageFragment on CommerceProductImage {
+  imageUrls {
+    ...iOSChinaTripsImageRenditionFragment
+  }
+  isPrimary
+  caption
+  alternateDescription
+  title
+  marketingCaption
+  defaultImage
+}
+
+fragment iOSChinaTripsHotelOpsStayCheckInFragment on HotelOpsStay {
+  checkIn {
+    ...iOSChinaTripsHotelOpsCheckInFragment
+  }
+}
+
+fragment iOSChinaTripsHotelOpsStayCheckOutFragment on HotelOpsStay {
+  checkOut {
+    ...iOSChinaTripsHotelOpsCheckOutFragment
+  }
+  eligibilityInfo {
+    isCheckOutEligible
+  }
+}
+
+fragment iOSChinaTripsHotelOpsStayHousekeepingFragment on HotelOpsStay {
+  houseKeeping {
+    ...iOSChinaTripsHotelOpsHouseKeepingFragment
+  }
+  eligibilityInfo {
+    isHouseKeepingServiceOffered
+  }
+}
+
+fragment iOSChinaTripsHotelOpsStayGuestServicesFragment on HotelOpsStay {
+  serviceRequests {
+    edges {
+      node {
+        ...iOSChinaTripsHotelOpsActiveStayServiceRequestFragment
+      }
+    }
+    total
+  }
+  stayPropertyFeatures {
+    guestServices {
+      edges {
+        node {
+          ...iOSChinaTripsHotelOpsServiceFragment
+        }
+      }
+      total
+    }
+    cmsInfo {
+      isChatEnabled
+      cmsVendor
+    }
+  }
+  eligibilityInfo {
+    isMobileDiningEnabled
+    isServiceRequestEnabled
+  }
+}
+
+fragment iOSChinaTripsHotelOpsStayCurrencyFragment on HotelOpsStay {
+  currencyOption {
+    ...iOSChinaTripsHotelOpsCurrencyOptionFragment
+  }
+  stayPropertyFeatures {
+    currencyOptions {
+      ...iOSChinaTripsHotelOpsCurrencyOptionFragment
+    }
+  }
+  eligibilityInfo {
+    isCurrencyChangeAllowed
+  }
+}
+
+fragment iOSChinaTripsHotelOpsStayParkingFragment on HotelOpsStay {
+  parkingOption {
+    ...iOSChinaTripsHotelOpsParkingOptionFragment
+  }
+  stayPropertyFeatures {
+    parkingOptions {
+      ...iOSChinaTripsHotelOpsParkingOptionFragment
+    }
+  }
+  eligibilityInfo {
+    isParkingOfferedAtProperty
+  }
+}
+
+fragment iOSChinaTripsHotelOpsStayDigitalKeyFragment on HotelOpsStay {
+  digitalKeyInfo {
+    ...iOSChinaTripsHotelOpsDigitalKeyInfoFragment
+  }
+  eligibilityInfo {
+    isDeviceRegistered
+    canRequestDigitalKey
+  }
+}
+
+fragment iOSChinaTripsHotelOpsStayDigitalRoomFragment on HotelOpsStay {
+  digitalRooms {
+    ...iOSChinaTripsHotelOpsDigitalRoomFragment
+  }
+}
+
+fragment iOSChinaTripsHotelOpsStayEligibilityInfoFragment on HotelOpsStay {
+  eligibilityInfo {
+    ...iOSChinaTripsHotelOpsEligibilityInfoFragment
+  }
+}
+
+fragment iOSChinaTripsHotelOpsServiceFragment on HotelOpsService {
+  code
+  description
+  category {
+    code
+    description
+  }
+  isGuestVisible
+  isDueDateAllowed
+  isRequestNoteRequired
+  minCount
+  maxCount
+}
+
+fragment iOSChinaTripsHotelOpsCheckInFragment on HotelOpsCheckIn {
+  estimatedArrivalDate
+  estimatedArrivalTime
+  isLateCheckOutRequested
+  lateCheckOutTime
+  isLateCheckOutConfirmed
+}
+
+fragment iOSChinaTripsHotelOpsCheckOutFragment on HotelOpsCheckOut {
+  departureTime
+  email {
+    address
+    isTermsAndConditionsAccepted
+  }
+}
+
+fragment iOSChinaTripsHotelOpsCurrencyOptionFragment on HotelOpsCurrencyOption {
+  code
+  description
+}
+
+fragment iOSChinaTripsHotelOpsDigitalKeyInfoFragment on HotelOpsDigitalKeyInfo {
+  keyStatus
+  vendor
+  version
+}
+
+fragment iOSChinaTripsHotelOpsDigitalRoomFragment on HotelOpsDigitalRoom {
+  directionsToElevatorsFromFrontEntrance
+  friendlyRoom
+  roomNumber
+  isPrimary
+}
+
+fragment iOSChinaTripsHotelOpsHouseKeepingFragment on HotelOpsHouseKeeping {
+  optionSelected
+  serviceLevel
+  frequency
+  source
+  isModifiable
+  plan
+}
+
+fragment iOSChinaTripsHotelOpsParkingOptionFragment on HotelOpsParkingOption {
+  code
+  location
+  description
+  price
+  isSelected
+}
+
+fragment iOSChinaTripsHotelOpsActiveStayServiceRequestFragment on HotelOpsActiveStayServiceRequest {
+  id
+  issueDate
+  dueDate
+  quantity
+  service {
+    id
+    code
+    description
+    category {
+      code
+      description
+    }
+  }
+  status {
+    code
+    description
+  }
+}
+
+fragment iOSChinaTripsHotelOpsDigitalKeyFragment on HotelOpsDigitalKey {
+  id
+  deviceId
+  issuedAt
+  lockVendor
+  status
+  validityStartAt
+  isKeyDownloaded
+  isKeyIssued
+  isEligibleForKeyShare
+  expiresAt
+  downloadedAt
+  isTermsAndConditionsAccepted
+  maxSharedDigitalRoomKeys
+  remainingSharedDigitalRoomKeys
+  additionalAccessInformation {
+    id
+    name
+  }
+  keyShareTokenValidityPeriod
+  isKeyLinkedToDevice
+}
+
+fragment iOSChinaTripsHotelOpsSharedDigitalKeyFragment on HotelOpsSharedDigitalKey {
+  id
+  recipient {
+    id
+    givenName
+    surName
+    nickName
+    rewardsNumber
+  }
+  status
+  token
+  tokenExpiresAt
+}
+
+fragment iOSChinaTripsCommerceOrderItemTotalPricingFragment on CommerceOrderItemTotalPricing {
+  fees {
+    ...iOSChinaTripsMonetaryAmountFragment
+  }
+  grandTotal {
+    ...iOSChinaTripsMonetaryAmountFragment
+  }
+  points
+  subtotal {
+    ...iOSChinaTripsMonetaryAmountFragment
+  }
+  taxes {
+    ...iOSChinaTripsMonetaryAmountFragment
+  }
+}
+
+fragment iOSChinaTripsMonetaryAmountFragment on MonetaryAmount {
+  amount
+  currency
+  decimalPoint
+}
+
+fragment iOSChinaTripsHotelFragment on Hotel {
+  id
+  basicInformation {
+    ... on HotelBasicInformation {
+      ...iOSChinaTripsHotelBasicInformationFragment
+    }
+  }
+}
+
+fragment iOSChinaTripsHotelBasicInformationFragment on HotelBasicInformation {
+  brand {
+    name
+    id
+    code
+    description
+  }
+  # name
+  # gmtOffset
+  offsetFromET
+  timeZone {
+    ...iOSChinaTripsIdValueFragment
+  }
+}
+
+fragment iOSChinaTripsIdValueFragment on IdValue {
+  code
+  description
+}
+
+fragment iOSChinaTripsCommerceOrderGuestListFragment on CommerceOrderGuestList {
+  primaryGuest {
+    ...iOSChinaTripsCommerceGuestInfoFragment
+  }
+  additionalGuests {
+    ...iOSChinaTripsCommerceGuestInfoFragment
+  }
+  rewardsNumber
+}
+
+fragment iOSChinaTripsGuestInfoFragment on CommerceOrderItem {
+  guestList {
+    ...iOSChinaTripsCommerceOrderGuestListFragment
+  }
+  guestCount {
+    ...iOSChinaTripsCommerceGuestCountFragment
+  }
+}
+
+fragment iOSChinaTripsCommerceGuestInfoFragment on CommerceGuestInfo {
+  id
+  isPrimary
+  rewardsNumber
+  addresses {
+    ...iOSChinaTripsCommerceGuestAddressFragment
+  }
+  name {
+    givenName
+    surname
+    title
+    local {
+      givenName
+      surname
+      localeCode
+    }
+  }
+  emails {
+    address
+    isPrimary
+  }
+  phones {
+    number {
+      countryCode
+      original
+      international
+      national
+      display
+      areaCityCode
+      extension
+      number
+    }
+    typeCode
+    typeEnum
+  }
+}
+
+fragment iOSChinaTripsCommerceGuestAddressFragment on CommerceGuestAddress {
+  typeCode
+  typeEnum
+  isPrimary
+  line1
+  line2
+  city
+  stateProvinceCode
+  postalCode
+  countryCode
+  local {
+    ...iOSChinaTripsCommerceGuestAddressLocalFragment
+  }
+}
+
+fragment iOSChinaTripsCommerceGuestAddressLocalFragment on CommerceGuestAddressLocal {
+  line1
+  line2
+  line3
+  city
+  stateProvinceCode
+  postalCode
+  countryCode
+  localeCode
+}
+
+fragment iOSChinaTripsCommerceOrderItemBasicInformationFragment on CommerceOrderItemBasicInformation {
+  id
+  confirmationNumber
+  cancellationNumber
+  startDate
+  endDate
+  creationDate
+  creatorChannelId
+  bookingLanguage
+  status {
+    ...iOSChinaTripsLookupFragment
+  }
+  isCancellable
+  isCertificateAttached
+  isInHouse
+  isModifiable
+  isOta
+  isPlatinumOverride
+  isRedemption
+  isSvoOwner
+  lengthOfStay
+  numberOfNights
+  sourceOfRate
+}
+
+fragment iOSChinaTripsCommerceOrderItemNuaInformationFragment on CommerceOrderItemNuaInformation {
+  confirmationNumber
+  nuaEligibilityStatus {
+    edges {
+      node {
+        id
+        index
+        roomInformation {
+          ...iOSChinaTripsNUAPropertyRoomTypeFragment
+        }
+      }
+    }
+    eligibleForNuaUpgrade
+    nuaTokensRequired
+  }
+  nuaRequestStatus {
+    nuaTokensAttached
+    requestDate
+    roomTypes {
+      id
+      roomInformation {
+        ...iOSChinaTripsNUAPropertyRoomTypeFragment
+      }
+    }
+    status
+  }
+}
+
+fragment iOSChinaTripsProductImageFragment on ProductImage {
+  id
+  imageSrc
+  imageUrls {
+    ...iOSChinaTripsImageRenditionFragment
+  }
+  isPrimary
+  propertyId
+  title
+  sortOrder
+  caption
+}
+
+fragment iOSChinaTripsImageRenditionFragment on ImageRendition {
+  panoramicHorizontal
+  panoramicVertical
+  wideHorizontal
+  wideVertical
+  featureHorizontal
+  featureVertical
+  classicHorizontal
+  classicVertical
+  square
+}
+
+fragment iOSChinaTripsPageInfoFragment on PageInfo {
+  currentOffset
+  hasNextPage
+  hasPreviousPage
+  nextOffset
+  previousOffset
+}
+
+fragment iOSChinaTripsCommerceOrderConnectionFragment on CommerceOrderConnection {
+  edges {
+    node {
+      ...iOSChinaTripsCommerceOrderFragment
+    }
+  }
+  pageInfo {
+    ...iOSChinaTripsPageInfoFragment
+  }
+  total
+}
+
+fragment iOSChinaTripsCommerceOrderFragment on CommerceOrder {
+  id
+  cartId
+  items {
+    ...iOSChinaTripsCommerceOrderItemFragment
+  }
+  gmtOffset
+  name
+  orderRevisionNumber
+  status
+  # totalPricing { }
+  numberOfRooms
+  ... @include(if: $includeAddOns) {
+    ...iOSChinaTripsCommerceOrderAddOnsFragment
+  }
+  ... @include(if: $includePricing) {
+    ...iOSChinaTripsCommerceOrderPricingFragment
+  }
+}
+
+fragment iOSChinaTripsCommerceOrderItemFragment on CommerceOrderItem {
+  id
+  orderId
+  quantity
+  requestedBy
+  reserverCustomerId
+  reservationRevisionNumber
+  # cartLineItemId
+
+  basicInformation {
+    ...iOSChinaTripsCommerceOrderItemBasicInformationFragment
+  }
+
+  # Awards
+  ... @include(if: $includeAwards) {
+    nuaInformation {
+      ...iOSChinaTripsCommerceOrderItemNuaInformationFragment
+    }
+  }
+  # GuestInfo
+  ... @include(if: $includeGuestInfo) {
+    ...iOSChinaTripsGuestInfoFragment
+  }
+  # Property
+  ... @include(if: $includeHotel) {
+    property {
+      ... on Hotel {
+        ...iOSChinaTripsHotelFragment
+      }
+    }
+  }
+  # Hotel Room
+  ... @include(if: $includeProductType) {
+    productType {
+      ... on CommerceOrderItemProductTypeHotelRoom {
+        ...iOSChinaTripsCommerceOrderItemProductTypeHotelRoomFragment
+      }
+    }
+  }
+  # Payment Methods
+  ... @include(if: $includePaymentMethod) {
+    paymentMethods {
+      ...iOSChinaTripsCommerceOrderItemPaymentMethodFragment
+    }
+  }
+}
+
+query iOSChinaTripsQuery(
+  $customerId: ID!
+  $statuses: [CommerceOrderSearchStatusInput!]
+  $limit: Int
+  $offset: Int
+  $sortBy: CommerceOrderByStatusSortOrder
+  $filter: CommerceOrderByStatusFilterInput
+  $guestDeviceId: String
+  $stayRequestedBy: String
+  $hotelRoomPhotoGalleryLimit: Int! = 5
+  $propertyRoomTypePhotoGalleryLimit: Int = 5
+  $includeAddOns: Boolean! = false
+  $includeAwards: Boolean! = false
+  $includeCheckIn: Boolean! = false
+  $includeCheckOut: Boolean! = false
+  $includeCurrency: Boolean! = false
+  $includeDigitalKey: Boolean! = false
+  $includeDigitalRoom: Boolean! = false
+  $includeEligibilityInfo: Boolean! = false
+  $includeGuestInfo: Boolean! = false
+  $includeHotel: Boolean! = false
+  $includeHotelOperations: Boolean! = false
+  $includeHousekeeping: Boolean! = false
+  $includeParking: Boolean! = false
+  $includePaymentMethod: Boolean! = false
+  $includePricing: Boolean! = false
+  $includeProductType: Boolean! = false
+  $includeServices: Boolean! = false
+  $includeSleepingRoomSegment: Boolean! = false
+  $includeStay: Boolean! = false
+  $includeStayStatus: Boolean! = false
+) {
+  customer(id: $customerId) {
+    ordersByStatus(
+      statuses: $statuses
+      limit: $limit
+      offset: $offset
+      sortBy: $sortBy
+      filter: $filter
+    ) {
+      ... on CommerceOrderConnection {
+        ...iOSChinaTripsCommerceOrderConnectionFragment
+      }
+      ... on ResponseError {
+        ...iOSChinaTripsResponseErrorFragment
+      }
+    }
+  }
+}
+
+query iOSChinaTripQuery(
+  $input: CommerceOrderByConfirmationNumberInput!
+  $guestDeviceId: String
+  $stayRequestedBy: String
+  $hotelRoomPhotoGalleryLimit: Int! = 5
+  $propertyRoomTypePhotoGalleryLimit: Int = 5
+  $includeAddOns: Boolean! = false
+  $includeAwards: Boolean! = false
+  $includeCheckIn: Boolean! = false
+  $includeCheckOut: Boolean! = false
+  $includeCurrency: Boolean! = false
+  $includeDigitalKey: Boolean! = false
+  $includeDigitalRoom: Boolean! = false
+  $includeEligibilityInfo: Boolean! = false
+  $includeGuestInfo: Boolean! = false
+  $includeHotel: Boolean! = false
+  $includeHotelOperations: Boolean! = false
+  $includeHousekeeping: Boolean! = false
+  $includeParking: Boolean! = false
+  $includePaymentMethod: Boolean! = false
+  $includePricing: Boolean! = false
+  $includeProductType: Boolean! = false
+  $includeServices: Boolean! = false
+  $includeSleepingRoomSegment: Boolean! = false
+  $includeStay: Boolean! = false
+  $includeStayStatus: Boolean! = false
+) {
+  commerce {
+    order {
+      orderByConfirmationNumber(input: $input) {
+        ... on CommerceOrder {
+          ...iOSChinaTripsCommerceOrderFragment
+        }
+        ... on ResponseError {
+          ...iOSChinaTripsResponseErrorFragment
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.reservation_details.adapter_model.ReservationDetailsBasicInfoItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/space_xlarge"
+        android:paddingVertical="@dimen/space_large">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/res_details_basic_confirmation_number_text_view"
+            style="@style/Text.Overline.Default"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:text="@{@string/CONFIRMATION_NUMBER_SHORT_FORMAT (item.confirmationNumber)}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="CONFIRMATION NO. 12345678" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/res_details_basic_hotel_name_text_view"
+            style="@style/Text.Body.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            android:text="@{item.hotelName}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/res_details_basic_confirmation_number_text_view"
+            tools:text="Fairfield by Marriott Montreal Downtown" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/res_details_basic_hotel_name_skeleton"
+            android:layout_width="200dp"
+            android:layout_height="12dp"
+            android:visibility="@{item.hotelName == null}"
+            app:cardCornerRadius="@dimen/border_radius_sm"
+            app:layout_constraintBottom_toBottomOf="@+id/res_details_basic_hotel_name_text_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/res_details_basic_hotel_name_text_view"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/res_details_basic_dates_text_view"
+            style="@style/Text.Body.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_small"
+            android:text="@{item.dates}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/res_details_basic_hotel_name_text_view"
+            tools:text="June 3-7, 4 nights" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/res_details_basic_dates_skeleton"
+            android:layout_width="156dp"
+            android:layout_height="@dimen/space_medium"
+            android:visibility="@{item.dates == null}"
+            app:cardCornerRadius="@dimen/border_radius_sm"
+            app:layout_constraintBottom_toBottomOf="@+id/res_details_basic_dates_text_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/res_details_basic_dates_text_view"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/res_details_basic_room_and_guests_text_view"
+            style="@style/Text.Body.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_small"
+            android:importantForAccessibility="yes"
+            android:text="@{item.roomAndGuests}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/res_details_basic_dates_text_view"
+            tools:text="2 Rooms, 2 Guests Per Room" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/res_details_basic_room_and_guests_skeleton"
+            android:layout_width="156dp"
+            android:layout_height="@dimen/space_medium"
+            android:visibility="@{item.roomAndGuests == null}"
+            app:cardCornerRadius="@dimen/border_radius_sm"
+            app:layout_constraintBottom_toBottomOf="@+id/res_details_basic_room_and_guests_text_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/res_details_basic_room_and_guests_text_view"
+            app:skeleton_background="@color/card_border_default" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

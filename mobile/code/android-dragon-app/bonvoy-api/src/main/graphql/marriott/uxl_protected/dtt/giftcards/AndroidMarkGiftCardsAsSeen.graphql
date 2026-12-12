@@ -1,0 +1,21 @@
+mutation androidMarkGiftCardsAsSeen($input: CommercePaymentGiftCardMarkCardsAsSeenInput!) {
+    commerce {
+        payment {
+            giftcard {
+                markCardsAsSeen(input: $input) {
+                    ... on CommercePaymentGiftCardMarkCardsAsSeenSuccess {
+                        success
+                    }
+                    ... on ResponseError {
+                        code
+                        httpStatus
+                        errors {
+                            code
+                            message
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

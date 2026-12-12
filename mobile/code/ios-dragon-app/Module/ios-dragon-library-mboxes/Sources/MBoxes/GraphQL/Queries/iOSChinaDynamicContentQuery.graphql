@@ -1,0 +1,45 @@
+query iOSChinaDynamicContentQuery($input: DCADynamicContentInput!){
+    dynamicContentByChannelAndMboxes(input: $input){
+        mboxes {
+            bullet1
+            bullet2
+            bullet3
+            callToActionText1
+            callToActionText2
+            caption
+            captionUrl
+            descriptionLong
+            descriptionMedium
+            descriptionShort
+            destinationUrl1
+            destinationUrl2
+            eyebrowText
+            headerLong
+            headerMedium
+            headerShort
+            image {
+                ...iOSChinaMBoxDacImageFragment
+            }
+            imageAssetId
+            legalLong
+            legalShort
+            localeOfContent
+            logo {
+                ...iOSChinaMBoxDacImageFragment
+            }
+            logoAssetId
+            mathLabel1
+            mathLabel2
+            mathLabel3
+            mathTitle
+            mathType
+            mathValue
+            mboxName
+            metadata
+            promotionalTag
+            responseTokens
+        }
+    }
+}
+
+

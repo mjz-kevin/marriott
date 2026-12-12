@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.guest_experience.view_model.nested_view_model.stay_info.adapter_model.GuestExperienceQuickActionsListItem" />
+    </data>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/guest_experience_quick_action_carousel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:nestedScrollingEnabled="false"
+        android:orientation="horizontal"
+        android:overScrollMode="never"
+        android:paddingHorizontal="@dimen/space_xlarge"
+        android:paddingVertical="@dimen/space_demi_xlarge"
+        android:scaleType="center"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:setTileItems="@{item.quickActionItems}"
+        app:spaceDecoration="@{@dimen/action_space}"
+        tools:listitem="@layout/trips_item_guest_experience_quick_action_item_10" />
+
+</layout>

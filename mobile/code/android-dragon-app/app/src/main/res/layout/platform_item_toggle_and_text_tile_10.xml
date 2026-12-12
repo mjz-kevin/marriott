@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.booking.adapter_model.ToggleAndTextTileItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/list_toggle_and_text_tile_root_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/space_large"
+        android:focusable="false"
+        android:paddingVertical="@dimen/space_medium">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/list_item_full_price_room_type_text_view"
+            style="@style/Text.Body.XSmall.Alternate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:focusable="true"
+            android:maxLines="2"
+            android:text="@{item.roomTypesText}"
+            app:accessibilityRole="@{@string/SECTION_ROLE_ADA}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/list_toggle_and_text_tile_heading"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_max="wrap"
+            app:layout_constraintWidth_percent="0.4"
+            app:touchPadding="@{@dimen/space_large}"
+            tools:text="6 Room Types" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/list_toggle_and_text_tile_heading"
+            style="@style/Text.Button.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/space_small"
+            android:ellipsize="end"
+            android:gravity="end"
+            android:importantForAccessibility="no"
+            android:maxLines="2"
+            android:paddingStart="@dimen/space_medium"
+            android:text="@{item.labelResId}"
+            android:visibility="@{!item.hideToggle}"
+            app:layout_constraintBaseline_toBaselineOf="@+id/list_toggle_and_text_tile_switch"
+            app:layout_constraintEnd_toStartOf="@id/list_toggle_and_text_tile_switch"
+            app:layout_constraintStart_toEndOf="@id/list_item_full_price_room_type_text_view"
+            app:layout_constraintTop_toTopOf="@id/list_toggle_and_text_tile_switch"
+            tools:text="@string/FULL_PRICE_DISPLAY_TOGGLE_LABEL" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/list_toggle_and_text_tile_switch"
+            style="@style/Input.Switch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="@{item.isChecked}"
+            android:clickable="false"
+            android:importantForAccessibility="no"
+            android:visibility="@{!item.hideToggle}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:checked="true" />
+
+        <View
+            android:id="@+id/list_toggle_layout"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:contentDescription="@{item.getToggleContentDescription()}"
+            android:focusable="true"
+            android:onClick="@{() -> item.onToggleChanged()}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/list_toggle_and_text_tile_switch"
+            app:layout_constraintStart_toStartOf="@+id/list_toggle_and_text_tile_heading"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.ui.common.views.MListLinkItemAction" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.ui.common.views.MListLinkLargeItem" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/m_list_link_large_rootview"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:onClick= "@{() -> adapterAction.onMListLinkItemClicked()}"
+        android:layout_marginHorizontal="@dimen/space_xlarge"
+        android:layout_marginTop="@dimen/space_xlarge"
+        android:layout_marginBottom="@dimen/space_large">
+
+        <TextView
+            android:id="@+id/m_list_link_large_over_line_text_view"
+            style="@style/Text.Overline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:importantForAccessibility="no"
+            android:text="@{item.overline}"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:text="Overline"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/m_list_link_view_header_one_text_view"
+            style="@style/Text.SubTitle.Large"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:importantForAccessibility="no"
+            android:text="@{item.header}"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:layout_marginTop="@dimen/space_large"
+            app:layout_constraintTop_toBottomOf="@+id/m_list_link_large_over_line_text_view"
+            app:layout_constraintEnd_toStartOf="@+id/m_list_link_large_image_view"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:text="Header One"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/m_list_link_large_secondary_text"
+            style="@style/Text.Body.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:importantForAccessibility="no"
+            app:textWithVisibility="@{item.secondaryText}"
+            android:maxLines="1"
+            android:layout_marginTop="@dimen/space_small"
+            app:layout_constraintTop_toBottomOf="@+id/m_list_link_view_header_one_text_view"
+            app:layout_constraintRight_toLeftOf="@+id/m_list_link_large_image_view"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:text="Secondary Text"
+            tools:visibility="visible" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/skeleton_property_date_range_component"
+            android:layout_width="233dp"
+            android:layout_height="12dp"
+            app:cardCornerRadius="@dimen/border_radius_card_default"
+            android:layout_marginTop="@dimen/space_small"
+            android:visibility="@{item.secondaryText == null}"
+            app:layout_constraintTop_toBottomOf="@+id/m_list_link_view_header_one_text_view"
+            app:layout_constraintRight_toLeftOf="@+id/m_list_link_large_image_view"
+            app:layout_constraintStart_toStartOf="parent"/>
+
+        <ImageView
+            android:id="@+id/m_list_link_large_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:importantForAccessibility="no"
+            android:layout_marginLeft="@dimen/space_large"
+            android:layout_marginTop="@dimen/space_large"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/m_list_link_large_over_line_text_view"
+            app:layout_constraintStart_toEndOf="@+id/m_list_link_view_header_one_text_view"
+            app:touchPadding="@{@dimen/space_xlarge}"
+            android:src="@{item.srcImage}"
+            tools:src="@drawable/ic_arrow_right_10"
+            tools:visibility="visible" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

@@ -1,0 +1,70 @@
+mutation harnessAppCheckIn($input: HotelOpsCreateDigitalCheckInInput!) {
+  hotelOperations {
+    guestServices {
+      createDigitalCheckIn(input: $input) {
+        ...DigitalCheckInFragment
+        ...CheckInErrorsFragment
+      }
+    }
+  }
+}
+
+fragment DigitalCheckInFragment on HotelOpsCreateDigitalCheckIn {
+	key {
+	  guestDeviceId
+	  arrivalDate
+	  confirmationNumber
+	  propertyCode
+	  source
+	  stayRequestedBy
+	}
+	stay {
+	  ...StayFragment
+	}
+}
+
+fragment StayFragment on HotelOpsStay {
+  id
+  digitalKeyInfo {
+	keyStatus
+	vendor
+	version
+  }
+  digitalRooms {
+	roomNumber
+	isPrimary
+	friendlyRoom
+	directionsToElevatorsFromFrontEntrance
+  }
+  digitalGuestServiceDevice {
+	app {
+	  appName
+	  appVersion
+	  status
+	}
+	deviceDetail {
+	  deviceOperatingSystem
+	  deviceOsVersion
+	  deviceType
+	}
+	guestDeviceId
+  }
+  requestedBy
+}
+
+fragment CheckInErrorsFragment on HotelOpsCreateDigitalCheckInResponseErrors {
+	errors {
+	  ... on ResponseStatus {
+		code
+		httpStatus
+		errors {
+		  code
+		  message
+		}
+		warnings {
+		  code
+		  message
+		}
+	  }
+	}
+}

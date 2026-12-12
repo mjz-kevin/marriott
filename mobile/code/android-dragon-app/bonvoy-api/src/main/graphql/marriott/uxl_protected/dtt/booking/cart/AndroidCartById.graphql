@@ -1,0 +1,10 @@
+query androidCartById($cartId: ID!) {
+    commerce {
+        cart {
+            cartById(id: $cartId) {
+                ...AndroidCommerceCart
+                ...AndroidDttResponseStatus
+            }
+        }
+    }
+}

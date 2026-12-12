@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.trips.sub_features.mobile_key.shared_keys.view_model.SharedMobileKeysInvitationViewModel" />
+
+    </data>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <View
+                android:id="@+id/background"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:background="@color/base_10"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHeight_percent="0.3"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/close_image_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_xlarge"
+                android:contentDescription="@string/CLOSE_ADA"
+                android:onClick="@{() -> viewModel.onCloseButton()}"
+                android:src="@drawable/ic_cross_icon_10"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/mobile_key_invitation_badge_image_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/MOBILE_KEY_INVITATION_BADGE_ADA"
+                android:src="@drawable/ic_mobile_key_invitation_badge"
+                app:layout_constraintBottom_toBottomOf="@+id/background"
+                app:layout_constraintEnd_toEndOf="@+id/background"
+                app:layout_constraintStart_toStartOf="@+id/background"
+                app:layout_constraintTop_toBottomOf="@+id/background" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/mobile_key_invitation_name_text_view"
+                style="@style/Text.FormLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_xlarge"
+                android:layout_marginEnd="@dimen/space_xlarge"
+                android:gravity="start|center_vertical"
+                android:text='@{String.format("%s,", viewModel.viewState.customerGivenName)}'
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/mobile_key_invitation_badge_image_view"
+                tools:text="Angela," />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/mobile_key_invitation_title_text_view"
+                style="@style/Text.Title.Small"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_medium"
+                android:layout_marginEnd="@dimen/space_xlarge"
+                android:gravity="start|center_vertical"
+                android:text="@string/MOBILE_KEY_SHARED_KEY_INVITATION_TITLE"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/mobile_key_invitation_name_text_view"
+                tools:text="@string/MOBILE_KEY_SHARED_KEY_INVITATION_TITLE" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/mobile_key_invitation_description_text_view"
+                style="@style/Text.Body.Medium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_large"
+                android:layout_marginEnd="@dimen/space_xlarge"
+                android:gravity="start|center_vertical"
+                android:text="@string/MOBILE_KEY_SHARED_KEY_INVITATION_DESCRIPTION"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/mobile_key_invitation_title_text_view"
+                tools:text="@string/MOBILE_KEY_SHARED_KEY_INVITATION_DESCRIPTION" />
+
+            <View
+                android:id="@+id/member_card_divider_view"
+                style="@style/Divider.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/border_width_thin"
+                android:layout_marginBottom="@dimen/space_large"
+                android:tag="@string/tag_snackbar_anchor"
+                app:layout_constraintBottom_toTopOf="@+id/mobile_key_invitation_terms_of_use"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/mobile_key_invitation_terms_of_use"
+                style="@style/Text.Body.XSmall"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_xlarge"
+                android:layout_marginEnd="@dimen/space_xlarge"
+                android:layout_marginBottom="@dimen/space_large"
+                android:gravity="center"
+                android:text="@string/MOBILE_KEY_SHARED_KEY_INVITATION_TERMS_OF_USE_TITLE"
+                app:layout_constraintBottom_toTopOf="@+id/member_card_done_button"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:text="@string/MOBILE_KEY_SHARED_KEY_INVITATION_TERMS_OF_USE_TITLE" />
+
+            <com.marriott.mrt.v10.ui.common.views.MProgressButton
+                android:id="@+id/member_card_done_button"
+                style="@style/Button.Primary.Group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_large"
+                android:layout_marginEnd="@dimen/space_xlarge"
+                android:layout_marginBottom="@dimen/space_large"
+                android:onClick="@{() -> viewModel.onAcceptKeyButton()}"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:buttonText="@string/MOBILE_KEY_INVITATION_ACCEPT_BUTTON"
+                app:contentDescriptionLoading="@string/MOBILE_KEY_INVITATION_ACCEPT_BUTTON"
+                app:isLoading="@{viewModel.viewState.isAcceptButtonLoading}"
+                app:layout_constraintBottom_toTopOf="@+id/mobile_key_invitation_terms_of_use_button"
+                app:loadingText="@string/MOBILE_KEY_INVITATION_ACCEPT_LOADING_BUTTON" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mobile_key_invitation_terms_of_use_button"
+                style="@style/Button.Text.Arrow"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:paddingBottom="@dimen/space_demi_xlarge"
+                android:onClick="@{() -> viewModel.onDisplayTermsOfUse()}"
+                android:text="@string/MOBILE_KEY_SHARED_KEY_INVITATION_TERMS_OF_USE"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </RelativeLayout>
+</layout>

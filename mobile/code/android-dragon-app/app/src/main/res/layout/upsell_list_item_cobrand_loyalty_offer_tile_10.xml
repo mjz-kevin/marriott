@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.DEMTileAction" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.cobrand.CoBrandLoyaltyOfferItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cobrand_loyalty_offer_root_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:focusable="false"
+        android:paddingTop="@dimen/space_large">
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cobrand_loyalty_offer_card_view"
+            style="@style/Card.Type1"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:focusable="true"
+            app:layout_constraintHorizontal_bias="0.65"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:onClick="@{() -> adapterAction.onItemClicked()}"
+            tools:layout_width="288dp"
+            tools:layout_height="88dp">
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cobrand_loyalty_offer_text_views_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="68dp"
+                android:layout_marginEnd="@dimen/space_large"
+                android:orientation="vertical"
+                android:layout_gravity="center_vertical"
+                app:accessibilityRole="@{@string/LINK_ROLE_ADA}">
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/cobrand_loyalty_offer_headline_text_view"
+                    style="@style/Text.SubTitle.Medium"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:maxLines="2"
+                    android:textAlignment="textStart"
+                    android:text="@{item.headlineText}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toTopOf="@+id/cobrand_loyalty_offer_body_text_view"
+                    tools:text="Earn 75,000 Points." />
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/cobrand_loyalty_offer_body_text_view"
+                    style="@style/Text.Body.XSmall.Alternate"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:textWithVisibility="@{item.bodyText}"
+                    android:maxLines="2"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    tools:text="With the Bonvoy Brilliant Amex Card. Terms apply." />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <ImageView
+            android:id="@+id/cobrand_loyalty_offer_image_view"
+            android:layout_width="79dp"
+            android:layout_height="0dp"
+            android:elevation="@dimen/shadow_03"
+            android:focusable="true"
+            app:imageUrl="@{item.imageUrl}"
+            android:contentDescription="@{item.imageAltTag}"
+            app:layout_constraintHorizontal_bias="0.1"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            tools:src="@drawable/ic_card_art_marriott_visa_10" />
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cobrand_loyalty_offer_ribbon_mask_view"
+            style="@style/Card.Type1"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:outlineAmbientShadowColor="@android:color/transparent"
+            android:outlineSpotShadowColor="@android:color/transparent"
+            app:cardBackgroundColor="@android:color/transparent"
+            app:strokeWidth="@dimen/border_width_none"
+            android:focusable="false"
+            android:elevation="@dimen/shadow_03"
+            app:layout_constraintHorizontal_bias="0.65"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:layout_width="8dp"
+            tools:layout_height="96dp">
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cobrand_loyalty_offer_ribbon_constraints"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:focusable="false">
+                <ImageView
+                    android:id="@+id/cobrand_loyalty_offer_ribbon_image_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:focusable="false"
+                    android:elevation="@dimen/shadow_03"
+                    android:src="@{item.ribbonColorResourceId}"
+                    android:visibility="@{item.loyaltyVisibility}"
+                    android:importantForAccessibility="no"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintLeft_toLeftOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintRight_toRightOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    tools:layout_width="8dp"
+                    tools:layout_height="96dp" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

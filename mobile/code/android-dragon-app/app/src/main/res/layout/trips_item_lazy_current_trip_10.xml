@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <import type="android.view.View" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.home.view_model.adapter_model.LazyCurrentTripItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.home.view_model.adapter_model.CurrentTripItemActions" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/trips_card_view"
+        style="@style/Card.Type2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/app_margin"
+        android:layout_marginVertical="12dp"
+        android:onClick="@{()->adapterAction.onCurrentTripItemClicked(item.viewState.confirmationNumber)}">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/property_imageView"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:adjustViewBounds="true"
+                android:contentDescription="@{item.viewState.propertyName}"
+                android:foreground="@drawable/bg_property_image_overlay_gradient_10"
+                android:scaleType="centerCrop"
+                app:accessibilityRole="@{@string/IMAGE_ROLE_ADA}"
+                app:errorDrawableRes="@{R.drawable.default_image_blank_10}"
+                app:glideImageUrl="@{item.viewState.propertyImageURL}"
+                app:layout_constraintDimensionRatio="H,2:1"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:skeletonLoader="@{skeletonPropertyImageView}"
+                tools:src="@drawable/mbop_default_01" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/skeleton_property_image_view"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:cardCornerRadius="@dimen/border_radius_card_sharp"
+                app:layout_constraintBottom_toBottomOf="@id/property_imageView"
+                app:layout_constraintEnd_toEndOf="@id/property_imageView"
+                app:layout_constraintStart_toStartOf="@id/property_imageView"
+                app:layout_constraintTop_toTopOf="@id/property_imageView"
+                app:skeleton_background="@color/card_border_default" />
+
+            <ImageView
+                android:id="@+id/brand_logo_imageView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="26dp"
+                android:layout_marginBottom="@dimen/space_demi_xlarge"
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no"
+                android:maxWidth="@dimen/brand_logo_overlay_max_width"
+                android:maxHeight="@dimen/brand_logo_overlay_max_height"
+                android:scaleType="centerInside"
+                app:brandLogo="@{item.viewState.brandCode}"
+                app:hasUniqueLogo="@{item.viewState.propertyHasUniqueLogo}"
+                app:layout_constraintBottom_toBottomOf="@id/property_imageView"
+                app:layout_constraintStart_toStartOf="parent"
+                app:propertyCode="@{item.viewState.propertyCode}"
+                app:tint="@color/base_20"
+                tools:src="@drawable/ic_brand_edition_10" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/count_down_text_view"
+                style="@style/Text.Label.Overlay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_large"
+                android:layout_marginTop="@dimen/space_large"
+                android:gravity="center_horizontal"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:textWithVisibility="@{item.viewState.tripsCountDownLabel}"
+                tools:text="2 days left" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/trips_alert_button"
+                style="@style/Button.Primary.Square"
+                android:layout_width="@dimen/size_button_square_small"
+                android:layout_height="@dimen/size_button_square_small"
+                android:layout_marginTop="@dimen/space_large"
+                android:layout_marginEnd="@dimen/space_large"
+                android:contentDescription="@string/ALERTS"
+                android:onClick="@{() -> adapterAction.onTripAlertClicked(item.viewState.confirmationNumber)}"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:icon="@drawable/ic_bell_10"
+                app:iconSize="16dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:touchPadding="@{@dimen/space_large}" />
+
+            <ImageView
+                android:id="@+id/alert_indicator_image_view"
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:elevation="@dimen/size_button_square"
+                android:importantForAccessibility="no"
+                android:src="@drawable/bg_m_list_link_badge_icon_10"
+                android:visibility="@{item.viewState.hasTripUpdate}"
+                app:layout_constraintBottom_toTopOf="@+id/trips_alert_button"
+                app:layout_constraintEnd_toEndOf="@id/trips_alert_button"
+                app:layout_constraintStart_toEndOf="@id/trips_alert_button"
+                app:layout_constraintTop_toTopOf="@id/trips_alert_button" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/property_name_text_view"
+                style="@style/Text.SubTitle.Medium"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_demi_xlarge"
+                android:layout_marginTop="@dimen/space_large"
+                android:layout_marginEnd="@dimen/space_demi_xlarge"
+                android:scrollHorizontally="false"
+                android:text="@{item.viewState.propertyName}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/property_imageView"
+                tools:text="San Mateo Marriott San Francisco" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/trips_dates_text_view"
+                style="@style/Text.Body.Small"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_demi_xlarge"
+                android:contentDescription="@{item.viewState.tripDatesContentDescription}"
+                android:maxLines="2"
+                android:paddingTop="@dimen/space_small"
+                android:text="@{item.viewState.tripDates}"
+                app:layout_constraintEnd_toEndOf="@id/property_name_text_view"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/property_name_barrier"
+                tools:text="JUL 14 - 15" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/trips_landing_skeleton_hotel_name"
+                android:layout_width="233dp"
+                android:layout_height="@dimen/space_large"
+                android:layout_marginTop="@dimen/space_large"
+                android:visibility="@{item.viewState.propertyName==null}"
+                app:cardCornerRadius="@dimen/border_radius_sm"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0"
+                app:layout_constraintStart_toStartOf="@id/property_name_text_view"
+                app:layout_constraintTop_toTopOf="@id/property_name_text_view"
+                app:skeleton_background="@color/card_border_default" />
+
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/property_name_barrier"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="bottom"
+                app:constraint_referenced_ids="property_name_text_view, trips_landing_skeleton_hotel_name" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/confirmation_number_text_view"
+                style="@style/Text.Body.Small"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_demi_xlarge"
+                android:layout_marginBottom="@dimen/space_demi_xlarge"
+                android:contentDescription="@{item.viewState.confirmationNumberContentDescription}"
+                android:maxLines="2"
+                android:paddingTop="2dp"
+                android:paddingBottom="@dimen/space_large"
+                app:layout_constraintEnd_toEndOf="@id/property_name_text_view"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/trips_dates_text_view"
+                app:placeholderValueWithVisibility="@{item.viewState.confirmationNumber}"
+                app:stringResourceId="@{R.string.CONFIRMATION_NUMBER_SHORT_FORMAT}"
+                tools:text="Confirmation: 12345678" />
+
+            <View
+                android:id="@+id/current_trips_check_in_divider_view"
+                style="@style/Divider.Horizontal"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/border_width_thin"
+                android:layout_marginBottom="@dimen/space_large"
+                android:visibility="@{item.viewState.isCheckInRowVisible}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/confirmation_number_text_view" />
+
+            <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                android:id="@+id/current_trips_check_in_m_list_link_view"
+                style="@style/MListLink.Type8A"
+                brandCodeForMListLinkView="@{item.viewState.brandCode}"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:onClick="@{() -> adapterAction.onCheckInClicked(item.viewState.confirmationNumber)}"
+                android:paddingVertical="@dimen/space_large"
+                android:paddingStart="@dimen/space_demi_xlarge"
+                android:paddingEnd="22dp"
+                android:visibility="@{item.viewState.isCheckInRowVisible}"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:endImageIcon="@drawable/ic_arrow_right_10"
+                app:headerOneStyle="@style/Text.SubTitle.Small"
+                app:headerOneText="@{item.viewState.checkInRowResId}"
+                app:horizontalDividerVisible="false"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/current_trips_check_in_divider_view"
+                app:onEndImageClickListener="@{() -> adapterAction.onCheckInClicked(item.viewState.confirmationNumber)}"
+                app:onStartImageClickListener="@{() -> adapterAction.onCheckInClicked(item.viewState.confirmationNumber)}"
+                app:startImageIcon="@drawable/ic_check_in_10"
+                tools:visibility="visible" />
+
+            <View
+                android:id="@+id/current_trips_unlock_door_divider_view"
+                style="@style/Divider.Horizontal"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/border_width_thin"
+                android:layout_marginBottom="@dimen/space_large"
+                android:visibility="@{item.viewState.isUnlockDoorRowVisible}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/current_trips_check_in_m_list_link_view" />
+
+            <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                android:id="@+id/current_trips_unlock_door_m_list_link_view"
+                style="@style/MListLink.Type8A"
+                brandCodeForMListLinkView="@{item.viewState.brandCode}"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:onClick="@{() -> adapterAction.onUnlockDoorClicked(item.viewState.confirmationNumber)}"
+                android:paddingVertical="@dimen/space_large"
+                android:paddingStart="@dimen/space_demi_xlarge"
+                android:paddingEnd="22dp"
+                android:visibility="@{item.viewState.isUnlockDoorRowVisible}"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:endImageIcon="@drawable/ic_arrow_right_10"
+                app:headerOneStyle="@style/Text.SubTitle.Small"
+                app:headerOneText="@string/HOME_MOBILE_KEY_TITLE"
+                app:horizontalDividerVisible="false"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/current_trips_unlock_door_divider_view"
+                app:onEndImageClickListener="@{() -> adapterAction.onUnlockDoorClicked(item.viewState.confirmationNumber)}"
+                app:onStartImageClickListener="@{() -> adapterAction.onUnlockDoorClicked(item.viewState.confirmationNumber)}"
+                app:startImageIcon="@drawable/ic_mobile_key_10"
+                tools:visibility="visible" />
+
+            <View
+                android:id="@+id/current_trips_check_out_divider_view"
+                style="@style/Divider.Horizontal"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/border_width_thin"
+                android:layout_marginBottom="@dimen/space_large"
+                android:visibility="@{item.viewState.isCheckOutRowVisible}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/current_trips_unlock_door_m_list_link_view" />
+
+            <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                android:id="@+id/current_trips_check_out_m_list_link_view"
+                style="@style/MListLink.Type8A"
+                brandCodeForMListLinkView="@{item.viewState.brandCode}"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:onClick="@{() -> adapterAction.onCheckOutClicked(item.viewState.confirmationNumber)}"
+                android:paddingVertical="@dimen/space_large"
+                android:paddingStart="@dimen/space_demi_xlarge"
+                android:paddingEnd="22dp"
+                android:visibility="@{item.viewState.isCheckOutRowVisible}"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:endImageIcon="@drawable/ic_arrow_right_10"
+                app:headerOneStyle="@style/Text.SubTitle.Small"
+                app:headerOneText="@string/CHECK_OUT_ACTION"
+                app:horizontalDividerVisible="false"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/current_trips_check_out_divider_view"
+                app:onEndImageClickListener="@{() -> adapterAction.onCheckOutClicked(item.viewState.confirmationNumber)}"
+                app:onStartImageClickListener="@{() -> adapterAction.onCheckOutClicked(item.viewState.confirmationNumber)}"
+                app:startImageIcon="@drawable/ic_check_out_10"
+                tools:visibility="visible" />
+
+            <View
+                android:id="@+id/current_trips_sonder_current_action_divider_view"
+                style="@style/Divider.Horizontal"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/border_width_thin"
+                android:layout_marginBottom="@dimen/space_large"
+                android:visibility="@{item.viewState.isSonderCurrentStayVisible()}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/current_trips_check_out_m_list_link_view" />
+
+            <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                android:id="@+id/current_trips_sonder_current_action_m_list_link_view"
+                style="@style/MListLink.Type8A"
+                brandCodeForMListLinkView="@{item.viewState.brandCode}"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:onClick="@{() -> adapterAction.onSonderCurrentStayClicked(item.viewState.sonderUrl)}"
+                android:paddingVertical="@dimen/space_large"
+                android:paddingStart="@dimen/space_demi_xlarge"
+                android:paddingEnd="22dp"
+                android:visibility="@{item.viewState.isSonderCurrentStayVisible()}"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:alignStartImageToHeader="true"
+                app:endImageIcon="@drawable/ic_right_carrot_10"
+                app:headerOneStyle="@style/Text.SubTitle.Small"
+                app:headerOneText="@string/GUEST_EXPERIENCE_SONDER_CURRENT_STAY_TITLE"
+                app:horizontalDividerVisible="false"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/current_trips_sonder_current_action_divider_view"
+                app:onEndImageClickListener="@{() -> adapterAction.onSonderCurrentStayClicked(item.viewState.sonderUrl)}"
+                app:onStartImageClickListener="@{() -> adapterAction.onSonderCurrentStayClicked(item.viewState.sonderUrl)}"
+                app:startImageIcon="@drawable/ic_info_10"
+                tools:visibility="visible" />
+
+            <View
+                android:id="@+id/current_trips_sonder_upcoming_action_divider_view"
+                style="@style/Divider.Horizontal"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/border_width_thin"
+                android:layout_marginBottom="@dimen/space_large"
+                android:visibility="@{item.viewState.isSonderUpcomingStayVisible()}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/current_trips_sonder_current_action_m_list_link_view" />
+
+            <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                android:id="@+id/current_trips_sonder_upcoming_action_m_list_link_view"
+                style="@style/MListLink.Type8A"
+                brandCodeForMListLinkView="@{item.viewState.brandCode}"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:onClick="@{() -> adapterAction.onSonderUpcomingStayClicked(item.viewState.confirmationNumber)}"
+                android:paddingVertical="@dimen/space_large"
+                android:paddingStart="@dimen/space_demi_xlarge"
+                android:paddingEnd="22dp"
+                android:visibility="@{item.viewState.isSonderUpcomingStayVisible()}"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:alignStartImageToHeader="true"
+                app:endImageIcon="@drawable/ic_right_carrot_10"
+                app:headerOneStyle="@style/Text.SubTitle.Small"
+                app:headerOneText="@string/TRIPS_SONDER_ACTION_REQUIRED_LINK"
+                app:horizontalDividerVisible="false"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/current_trips_sonder_upcoming_action_divider_view"
+                app:onEndImageClickListener="@{() -> adapterAction.onSonderUpcomingStayClicked(item.viewState.confirmationNumber)}"
+                app:onStartImageClickListener="@{() -> adapterAction.onSonderUpcomingStayClicked(item.viewState.confirmationNumber)}"
+                app:startImageIcon="@drawable/ic_alert_10"
+                tools:visibility="visible" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+</layout>

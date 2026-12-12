@@ -1,0 +1,10 @@
+fragment iOSChinaRateAmountCashAndPointsFragment on RateAmountCashAndPoints {
+    amount {
+        ...iOSChinaDttMonetaryAmountFragment
+    }
+    freeNights
+    freeNightsPoints
+    isSeasonalRedemption
+    points
+    pointsSaved
+}

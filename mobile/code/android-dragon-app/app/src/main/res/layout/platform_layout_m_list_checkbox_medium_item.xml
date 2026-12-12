@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.MListCheckBoxMediumItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/checkable_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clickable="true"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:onClick="@{(v) -> item.onClick(v)}">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/start_text_view"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:gravity="start"
+            android:importantForAccessibility="no"
+            android:paddingVertical="20dp"
+            android:text="@{item.checkBoxText}"
+            android:visibility="@{item.isControlRight}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/list_check_box"
+            app:layout_constraintHorizontal_bias="1.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Start text"
+            tools:visibility="gone" />
+
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/list_check_box"
+            style="@style/Input.CheckBox"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="@{item.isChecked()}"
+            android:clickable="false"
+            android:importantForAccessibility="no"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingVertical="20dp"
+            app:checkableView="@{checkableLayout}"
+            app:contentDescriptionText="@{item.checkBoxText}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/end_text_view"
+            app:layout_constraintStart_toEndOf="@+id/start_text_view"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/end_text_view"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:gravity="start"
+            android:importantForAccessibility="no"
+            android:paddingVertical="20dp"
+            android:text="@{item.checkBoxText}"
+            android:visibility="@{!item.isControlRight}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toEndOf="@+id/list_check_box"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="End text"
+            tools:visibility="visible" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/medium_bottom_barrier"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="start_text_view, list_check_box, end_text_view" />
+
+        <View
+            style="@style/Divider.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/border_width_thin"
+            android:visibility="@{item.isDividerVisible}"
+            app:layout_constraintTop_toBottomOf="@+id/medium_bottom_barrier" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

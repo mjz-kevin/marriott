@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.wishlist.wishListDetails.view_model.WishListDetailsViewModel" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/space_xlarge">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/wishlist_modify_bottom_sheet_rename_button"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:drawableStart="@drawable/ic_edit_10"
+            android:drawablePadding="@dimen/space_xlarge"
+            android:drawableTint="@color/icon_default"
+            android:gravity="center_vertical"
+            android:onClick="@{() -> viewModel.onRenameWishListClicked()}"
+            android:paddingVertical="@dimen/space_large"
+            android:paddingStart="0dp"
+            android:text="@string/WISHLIST_OPTIONS_RENAME"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/wishlist_modify_bottom_sheet_delete_button"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:drawableStart="@drawable/ic_delete_10"
+            android:drawablePadding="@dimen/space_xlarge"
+            android:drawableTint="@color/icon_default"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:onClick="@{() -> viewModel.onDeleteWishListClicked()}"
+            android:paddingVertical="@dimen/space_large"
+            android:paddingStart="0dp"
+            android:text="@string/WISHLIST_OPTIONS_DELETE_LIST"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/wishlist_modify_bottom_sheet_rename_button" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

@@ -1,0 +1,563 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.kr_preference_consent.view_model.KrPreferenceConsentViewModel" />
+    </data>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <include
+                android:id="@+id/included_header_layout"
+                layout="@layout/collapsable_header_layout_10"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_medium"
+                app:hideRightButton="@{true}"
+                app:isDialog="@{true}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:leftIcon="@{@drawable/ic_close_10}"
+                app:leftIconContentDescription="@{@string/CLOSE_ADA}"
+                app:onLeftAction="@{() -> viewModel.onCloseClicked()}"
+                app:title="@{@string/KR_CONSENT_TITLE}" />
+
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/anchor_view"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:paddingTop="@dimen/space_large"
+                app:layout_constraintBottom_toTopOf="@id/kr_preference_save_button"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/header_bottom_barrier">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/kr_preference_sub_title_text_view"
+                        style="@style/Text.SubTitle.Small"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/space_xlarge"
+                        android:paddingBottom="20dp"
+                        android:text="@string/KOREAN_CONSENT_SUBTITLE"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/kr_preference_select_all_text_view"
+                        style="@style/Text.SubTitle.Small"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_xlarge"
+                        android:layout_marginTop="@dimen/space_large"
+                        android:layout_marginEnd="44dp"
+                        android:onClick="@{() -> viewModel.onAllKRConsentSelected()}"
+                        android:text="@string/KOREAN_CONSENT_SELECT_ALL_SWITCH_TEXT"
+                        app:layout_constraintEnd_toStartOf="@+id/kr_preference_consent_collection_checkbox"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/kr_preference_sub_title_text_view" />
+
+
+                    <com.google.android.material.checkbox.MaterialCheckBox
+                        android:id="@+id/kr_preference_select_all_checkbox"
+                        style="@style/Input.CheckBox"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_large"
+                        android:checked="@{viewModel.viewState.joinKrPrefsAllSelected}"
+                        android:gravity="top"
+                        android:onClick="@{() -> viewModel.onAllKRConsentSelected()}"
+                        android:paddingEnd="@dimen/space_xlarge"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/kr_preference_sub_title_text_view" />
+
+                    <View
+                        android:id="@+id/kr_preference_cross_border_divider"
+                        style="@style/Divider.Horizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/border_width_thin"
+                        android:layout_marginHorizontal="@dimen/space_xlarge"
+                        android:layout_marginTop="@dimen/space_large"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/kr_preference_select_all_text_view" />
+
+                    <com.marriott.components.messages.MessageInlineView
+                        android:id="@+id/kr_preference_error_message_inline_view"
+                        style="@style/MessageInline.Error"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_xlarge"
+                        android:layout_marginTop="@dimen/space_demi_xlarge"
+                        android:layout_marginEnd="@dimen/space_xlarge"
+                        android:layout_marginBottom="@dimen/space_demi_xlarge"
+                        android:visibility="gone"
+                        app:layout_constraintTop_toBottomOf="@+id/kr_preference_cross_border_divider"
+                        app:messageWithVisibility="@{viewModel.viewState.errorMsg}"
+                        app:message_body="Something's not right, your email, member number and/or password is incorrect"
+                        tools:visibility="visible" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/kr_preference_consent_all_text_view"
+                        style="@style/Text.Body.Small.Alternate"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/space_xlarge"
+                        android:layout_marginTop="@dimen/space_large"
+                        android:paddingBottom="@dimen/space_demi_xlarge"
+                        android:text="@string/KOREAN_CONSENT_ALL_SUBTITLE"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/kr_preference_error_message_inline_view" />
+
+                    <View
+                        android:id="@+id/kr_preference_consent_all_divider"
+                        style="@style/Divider.Horizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/border_width_thin"
+                        android:layout_marginHorizontal="@dimen/space_xlarge"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/kr_preference_consent_all_text_view" />
+
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/kr_preference_consent_collection_text_view"
+                        style="@style/Text.Body.Small"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_xlarge"
+                        android:layout_marginTop="@dimen/space_large"
+                        android:layout_marginEnd="@dimen/space_xlarge"
+                        android:onClick="@{() -> viewModel.onKrConsentCollectionSelected()}"
+                        android:text="@string/KOREAN_CONSENT_COLLECTION_SWITCH_TEXT"
+                        app:layout_constraintEnd_toStartOf="@+id/kr_preference_consent_collection_checkbox"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/kr_preference_consent_all_text_view" />
+
+
+                    <com.google.android.material.checkbox.MaterialCheckBox
+                        android:id="@+id/kr_preference_consent_collection_checkbox"
+                        style="@style/Input.CheckBox"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_large"
+                        android:checked="@{viewModel.viewState.joinKrConsentCollectionSelected}"
+                        android:gravity="top"
+                        android:onClick="@{() -> viewModel.onKrConsentCollectionSelected()}"
+                        android:paddingEnd="@dimen/space_xlarge"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/kr_preference_consent_collection_text_view"
+                        app:layout_constraintTop_toBottomOf="@+id/kr_preference_consent_all_divider" />
+
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/kr_preference_consent_collection_view_terms_text_view"
+                        style="@style/Button.Text.Arrow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_xlarge"
+                        android:onClick="@{() -> viewModel.onViewTermsClicked(viewModel.viewState.personalDataUseMarketingUrl,@string/KOREAN_CONSENT_COLLECTION_SWITCH_TEXT,viewModel.viewState.joinKrConsentCollectionSelected)}"
+                        android:paddingStart="0dp"
+                        android:paddingTop="@dimen/space_medium"
+                        android:paddingBottom="@dimen/space_large"
+                        android:text="@string/KOREAN_CONSENT_VIEW_TERMS_TEXT"
+                        app:accessibilityRole="@{@string/LINK_ROLE_ADA}"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/kr_preference_consent_collection_text_view" />
+
+                    <View
+                        android:id="@+id/kr_preference_consent_collection_divider"
+                        style="@style/Divider.Horizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/border_width_thin"
+                        android:layout_marginHorizontal="@dimen/space_xlarge"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/kr_preference_consent_collection_view_terms_text_view" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/kr_preference_consent_provision_text_view"
+                        style="@style/Text.Body.Small"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_xlarge"
+                        android:layout_marginTop="@dimen/space_large"
+                        android:layout_marginEnd="44dp"
+                        android:onClick="@{() -> viewModel.onKrConsentProvisionSelected()}"
+                        android:paddingBottom="@dimen/space_medium"
+                        android:text="@string/KOREAN_CONSENT_PROVISION_SWITCH_TEXT"
+                        app:layout_constraintEnd_toStartOf="@+id/kr_preference_consent_provision_checkbox"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/kr_preference_consent_collection_divider" />
+
+                    <com.google.android.material.checkbox.MaterialCheckBox
+                        android:id="@+id/kr_preference_consent_provision_checkbox"
+                        style="@style/Input.CheckBox"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_large"
+                        android:checked="@{viewModel.viewState.joinKrConsentProvisionSelected}"
+                        android:gravity="top"
+                        android:onClick="@{() -> viewModel.onKrConsentProvisionSelected()}"
+                        android:paddingEnd="@dimen/space_xlarge"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/kr_preference_consent_provision_text_view"
+                        app:layout_constraintTop_toBottomOf="@+id/kr_preference_consent_collection_divider" />
+
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/kr_preference_consent_provision_view_terms_text_view"
+                        style="@style/Button.Text.Arrow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_xlarge"
+                        android:onClick="@{() -> viewModel.onViewTermsClicked(viewModel.viewState.provisionDataUseMarketingUrl,@string/KOREAN_CONSENT_PROVISION_SWITCH_TEXT, viewModel.viewState.joinKrConsentProvisionSelected)}"
+                        android:paddingStart="0dp"
+                        android:paddingTop="@dimen/space_medium"
+                        android:paddingBottom="@dimen/space_large"
+                        android:text="@string/KOREAN_CONSENT_VIEW_TERMS_TEXT"
+                        app:accessibilityRole="@{@string/LINK_ROLE_ADA}"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/kr_preference_consent_provision_text_view"
+                        tools:visibility="visible" />
+
+                    <View
+                        android:id="@+id/kr_preference_consent_provision_divider"
+                        style="@style/Divider.Horizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/border_width_thin"
+                        android:layout_marginHorizontal="@dimen/space_xlarge"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/kr_preference_consent_provision_view_terms_text_view" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/kr_preference_consent_cross_border_provision_text_view"
+                        style="@style/Text.Body.Small"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_xlarge"
+                        android:layout_marginTop="@dimen/space_large"
+                        android:layout_marginEnd="44dp"
+                        android:onClick="@{() -> viewModel.onKrConsentCrossBorderProvisionSelected()}"
+                        android:paddingBottom="@dimen/space_medium"
+                        android:text="@string/KOREAN_CONSENT_CROSS_BORDER_MARKETING_SWITCH_TEXT"
+                        app:layout_constraintEnd_toStartOf="@+id/kr_preference_consent_cross_border_provision_checkbox"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/kr_preference_consent_provision_divider" />
+
+                    <com.google.android.material.checkbox.MaterialCheckBox
+                        android:id="@+id/kr_preference_consent_cross_border_provision_checkbox"
+                        style="@style/Input.CheckBox"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_large"
+                        android:checked="@{viewModel.viewState.joinKrConsentCrossBorderProvisionSelected}"
+                        android:gravity="top"
+                        android:onClick="@{() -> viewModel.onKrConsentCrossBorderProvisionSelected()}"
+                        android:paddingEnd="@dimen/space_xlarge"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/kr_preference_consent_cross_border_provision_text_view"
+                        app:layout_constraintTop_toBottomOf="@+id/kr_preference_consent_provision_divider" />
+
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/kr_preference_consent_cross_border_provision_view_terms_text_view"
+                        style="@style/Button.Text.Arrow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_xlarge"
+                        android:onClick="@{() -> viewModel.onViewTermsClicked(viewModel.viewState.provisionCrossBorderDataUseMarketingUrl,@string/KOREAN_CONSENT_CROSS_BORDER_MARKETING_SWITCH_TEXT, viewModel.viewState.joinKrConsentProvisionSelected)}"
+                        android:paddingTop="@dimen/space_medium"
+                        android:paddingBottom="@dimen/space_large"
+                        android:text="@string/KOREAN_CONSENT_VIEW_TERMS_TEXT"
+                        app:accessibilityRole="@{@string/LINK_ROLE_ADA}"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/kr_preference_consent_cross_border_provision_text_view" />
+
+                    <View
+                        android:id="@+id/kr_preference_consent_cross_border_provision_divider"
+                        style="@style/Divider.Horizontal"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/border_width_thin"
+                        android:layout_marginHorizontal="@dimen/space_xlarge"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/kr_preference_consent_cross_border_provision_view_terms_text_view" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/kr_preference_consent_electronic_text_view"
+                        style="@style/Text.Body.Small"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_xlarge"
+                        android:layout_marginTop="@dimen/space_large"
+                        android:layout_marginEnd="44dp"
+                        android:onClick="@{() -> viewModel.onKrConsentElectronicSelected()}"
+                        android:text="@string/KOREAN_CONSENT_ELECTRONIC_SWITCH_TEXT"
+                        app:layout_constraintEnd_toStartOf="@+id/kr_preference_consent_electronic_checkbox"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/kr_preference_consent_cross_border_provision_divider" />
+
+                    <com.google.android.material.checkbox.MaterialCheckBox
+                        android:id="@+id/kr_preference_consent_electronic_checkbox"
+                        style="@style/Input.CheckBox"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_large"
+                        android:checked="@{viewModel.viewState.joinKrConsentElectronicSelected}"
+                        android:gravity="top"
+                        android:onClick="@{() -> viewModel.onKrConsentElectronicSelected()}"
+                        android:paddingEnd="@dimen/space_xlarge"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/kr_preference_consent_electronic_text_view"
+                        app:layout_constraintTop_toBottomOf="@+id/kr_preference_consent_cross_border_provision_divider" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/kr_preference_consent_electronic_view_terms_text_view"
+                        style="@style/Button.Text.Arrow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_xlarge"
+                        android:onClick="@{() -> viewModel.onViewTermsClicked(viewModel.viewState.marketingChannelUrl,@string/KOREAN_CONSENT_ELECTRONIC_SWITCH_TEXT,viewModel.viewState.joinKrConsentElectronicSelected)}"
+                        android:paddingStart="0dp"
+                        android:paddingTop="@dimen/space_medium"
+                        android:paddingBottom="@dimen/space_large"
+                        android:text="@string/KOREAN_CONSENT_VIEW_TERMS_TEXT"
+                        app:accessibilityRole="@{@string/LINK_ROLE_ADA}"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/kr_preference_consent_electronic_checkbox"
+                        tools:visibility="visible" />
+
+                    <View
+                        android:id="@+id/join_electronic_border_divider"
+                        style="@style/Divider.Horizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/border_width_thin"
+                        android:layout_marginHorizontal="@dimen/space_xlarge"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/kr_preference_consent_electronic_view_terms_text_view" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/join_consent_all2_text_view"
+                        style="@style/Text.Body.Small.Alternate"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/space_xlarge"
+                        android:layout_marginTop="@dimen/space_demi_xlarge"
+                        android:paddingBottom="20dp"
+                        android:text="@string/KOREAN_CONSENT_PERSONALIZED_SUBTITLE"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/join_electronic_border_divider" />
+
+                    <View
+                        android:id="@+id/join_consent_all2_divider"
+                        style="@style/Divider.Horizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/border_width_thin"
+                        android:layout_marginHorizontal="@dimen/space_xlarge"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/join_consent_all2_text_view" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/join_consent_collection_personalized_text_view"
+                        style="@style/Text.Body.Small"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_xlarge"
+                        android:layout_marginTop="@dimen/space_large"
+                        android:layout_marginEnd="44dp"
+                        android:onClick="@{() -> viewModel.onKrCollectionPersonalizedSelected()}"
+                        android:text="@string/KOREAN_CONSENT_COLLECTION_PERSONALIZED_SWITCH_TEXT"
+                        app:layout_constraintEnd_toStartOf="@+id/join_consent_collection_personalized_checkbox"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/join_consent_all2_divider" />
+
+                    <com.google.android.material.checkbox.MaterialCheckBox
+                        android:id="@+id/join_consent_collection_personalized_checkbox"
+                        style="@style/Input.CheckBox"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_large"
+                        android:checked="@{viewModel.viewState.joinKrConsentCollectionPersonalizedSelected}"
+                        android:gravity="top"
+                        android:onClick="@{() -> viewModel.onKrCollectionPersonalizedSelected()}"
+                        android:paddingEnd="@dimen/space_xlarge"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/join_consent_collection_personalized_text_view"
+                        app:layout_constraintTop_toBottomOf="@+id/join_consent_all2_divider" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/join_consent_collection_personalized_view_terms_text_view"
+                        style="@style/Button.Text.Arrow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_xlarge"
+                        android:onClick="@{() -> viewModel.onViewTermsClicked(viewModel.joinKrConsentCollectionPersonalizedUrl,@string/KOREAN_CONSENT_COLLECTION_PERSONALIZED_SWITCH_TEXT,viewModel.viewState.joinKrConsentCollectionPersonalizedSelected)}"
+                        android:paddingStart="0dp"
+                        android:paddingTop="@dimen/space_medium"
+                        android:paddingBottom="@dimen/space_large"
+                        android:text="@string/KOREAN_CONSENT_VIEW_TERMS_TEXT"
+                        app:accessibilityRole="@{@string/LINK_ROLE_ADA}"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/join_consent_collection_personalized_text_view" />
+
+                    <View
+                        android:id="@+id/join_consent_collection_personalized_divider"
+                        style="@style/Divider.Horizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/border_width_thin"
+                        android:layout_marginHorizontal="@dimen/space_xlarge"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/join_consent_collection_personalized_view_terms_text_view" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/join_consent_crossborder_personalized_text_view"
+                        style="@style/Text.Body.Small"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_xlarge"
+                        android:layout_marginTop="@dimen/space_large"
+                        android:layout_marginEnd="44dp"
+                        android:onClick="@{() -> viewModel.onKrProvisionPersonalDataPersonalizedSelected()}"
+                        android:text="@string/KOREAN_CONSENT_PROVISION_PERSONALIZED_SWITCH_TEXT"
+                        app:layout_constraintEnd_toStartOf="@+id/join_consent_crossborder_personalized_checkbox"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/join_consent_collection_personalized_divider" />
+
+                    <com.google.android.material.checkbox.MaterialCheckBox
+                        android:id="@+id/join_consent_crossborder_personalized_checkbox"
+                        style="@style/Input.CheckBox"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_large"
+                        android:checked="@{viewModel.viewState.joinKrConsentProvisionPersonalizedSelected}"
+                        android:gravity="top"
+                        android:onClick="@{() -> viewModel.onKrProvisionPersonalDataPersonalizedSelected()}"
+                        android:paddingEnd="@dimen/space_xlarge"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/join_consent_crossborder_personalized_text_view"
+                        app:layout_constraintTop_toBottomOf="@+id/join_consent_collection_personalized_divider" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/join_consent_crossborder_personalized_view_terms_text_view"
+                        style="@style/Button.Text.Arrow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_xlarge"
+                        android:onClick="@{() -> viewModel.onViewTermsClicked(viewModel.joinKrConsentProvisionPersonalizedUrl,@string/KOREAN_CONSENT_PROVISION_PERSONALIZED_SWITCH_TEXT,viewModel.viewState.joinKrConsentProvisionPersonalizedSelected)}"
+                        android:paddingStart="0dp"
+                        android:paddingTop="@dimen/space_medium"
+                        android:paddingBottom="@dimen/space_large"
+                        android:text="@string/KOREAN_CONSENT_VIEW_TERMS_TEXT"
+                        app:accessibilityRole="@{@string/LINK_ROLE_ADA}"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/join_consent_crossborder_personalized_text_view" />
+
+                    <View
+                        android:id="@+id/join_consent_crossborder_personalized_divider"
+                        style="@style/Divider.Horizontal"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/border_width_thin"
+                        android:layout_marginHorizontal="@dimen/space_xlarge"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/join_consent_crossborder_personalized_view_terms_text_view" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/join_consent_transfer_crossborder_personalized_text_view"
+                        style="@style/Text.Body.Small"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_xlarge"
+                        android:layout_marginTop="@dimen/space_large"
+                        android:layout_marginEnd="44dp"
+                        android:onClick="@{() -> viewModel.onKrCollectionCrossBorderPersonalizedSelected()}"
+                        android:text="@string/KOREAN_CONSENT_CROSS_BORDER_PERSONAL_SWITCH_TEXT"
+                        app:layout_constraintEnd_toStartOf="@+id/join_consent_transfer_crossborder_checkbox"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/join_consent_crossborder_personalized_divider" />
+
+                    <com.google.android.material.checkbox.MaterialCheckBox
+                        android:id="@+id/join_consent_transfer_crossborder_checkbox"
+                        style="@style/Input.CheckBox"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_large"
+                        android:checked="@{viewModel.viewState.isJoinKrConsentProvisionCrossBorderPersonalizedSelected}"
+                        android:gravity="top"
+                        android:onClick="@{() -> viewModel.onKrCollectionCrossBorderPersonalizedSelected()}"
+                        android:paddingEnd="@dimen/space_xlarge"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/join_consent_transfer_crossborder_personalized_text_view"
+                        app:layout_constraintTop_toBottomOf="@+id/join_consent_crossborder_personalized_divider" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/join_consent_transfer_crossborder_view_terms_text_view"
+                        style="@style/Button.Text.Arrow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_xlarge"
+                        android:onClick="@{() -> viewModel.onViewTermsClicked(viewModel.joinKrConsentProvisionCrossBorderPersonalizedUrl,@string/KOREAN_CONSENT_CROSS_BORDER_PERSONAL_SWITCH_TEXT,viewModel.viewState.isJoinKrConsentProvisionCrossBorderPersonalizedSelected)}"
+                        android:paddingTop="@dimen/space_medium"
+                        android:paddingBottom="@dimen/space_large"
+                        android:text="@string/KOREAN_CONSENT_VIEW_TERMS_TEXT"
+                        app:accessibilityRole="@{@string/LINK_ROLE_ADA}"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/join_consent_transfer_crossborder_checkbox" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.core.widget.NestedScrollView>
+
+            <View
+                android:id="@+id/footer_top_divider_view"
+                style="@style/Divider.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/border_width_thin"
+                android:layout_marginBottom="@dimen/space_large"
+                android:tag="@string/tag_snackbar_anchor"
+                app:layout_constraintBottom_toTopOf="@+id/kr_preference_save_button"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <com.marriott.mrt.v10.ui.common.views.MProgressButton
+                android:id="@+id/kr_preference_save_button"
+                style="@style/Button.Primary.Group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_xlarge"
+                android:layout_marginVertical="@dimen/space_large"
+                android:onClick="@{()->viewModel.performSaveConsent()}"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:buttonText="@string/GENERAL_SAVE_BUTTON"
+                app:isLoading="@{viewModel.viewState.saveKrConsentLoading}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/anchor_view"
+                app:loadingText="@string/GENERAL_SAVING_BUTTON" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </RelativeLayout>
+</layout>

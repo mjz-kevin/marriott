@@ -1,0 +1,74 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="@dimen/my_account_header_background_width"
+    android:height="@dimen/my_account_header_background_height"
+    android:viewportWidth="@integer/my_account_header_background_view_port_width"
+    android:viewportHeight="@integer/my_account_header_background_view_port_height">
+    <path
+        android:fillColor="#F8F8F8"
+        android:fillType="evenOdd"
+        android:pathData="M0,0h375v544h-375z"
+        android:strokeWidth="1"
+        android:strokeColor="#00000000" />
+    <path
+        android:fillColor="#D8D8D8"
+        android:fillType="evenOdd"
+        android:pathData="M0,0h375v425h-375z"
+        android:strokeWidth="1"
+        android:strokeColor="#00000000" />
+    <group>
+        <clip-path android:pathData="M0,0h375v425h-375z" />
+        <path
+            android:fillType="evenOdd"
+            android:pathData="M0,-0.147h375v425h-375z"
+            android:strokeWidth="1"
+            android:strokeColor="#00000000">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:endX="363.05923"
+                    android:endY="468.1018"
+                    android:startX="41.52249"
+                    android:startY="-0.147"
+                    android:type="linear">
+                    <item
+                        android:color="#FF606267"
+                        android:offset="0" />
+                    <item
+                        android:color="#FF43454A"
+                        android:offset="0.25827706" />
+                    <item
+                        android:color="#FF606267"
+                        android:offset="0.7713522" />
+                    <item
+                        android:color="#FFA9A5A5"
+                        android:offset="1" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+    <group>
+        <clip-path android:pathData="M0,0h375v425h-375z" />
+        <path
+            android:fillAlpha="0.7"
+            android:fillType="evenOdd"
+            android:pathData="M0,0.324h375v425h-375z"
+            android:strokeWidth="1"
+            android:strokeColor="#00000000">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:endX="187.92725"
+                    android:endY="156.18503"
+                    android:startX="333.4775"
+                    android:startY="0.324"
+                    android:type="linear">
+                    <item
+                        android:color="#FFA9A5A5"
+                        android:offset="0" />
+                    <item
+                        android:color="#00A9A5A5"
+                        android:offset="0.99902344" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+</vector>

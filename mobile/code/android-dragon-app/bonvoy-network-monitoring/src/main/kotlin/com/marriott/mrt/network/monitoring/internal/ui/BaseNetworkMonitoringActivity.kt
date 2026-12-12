@@ -1,0 +1,35 @@
+package com.marriott.mrt.network.monitoring.internal.ui
+
+import android.os.Bundle
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import com.marriott.mrt.network.monitoring.internal.data.repository.RepositoryProvider
+
+internal abstract class BaseNetworkMonitoringActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        RepositoryProvider.initialize(applicationContext)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        isInForeground = true
+    }
+
+    override fun onPause() {
+        super.onPause()
+        isInForeground = false
+    }
+
+    companion object {
+        var isInForeground: Boolean = false
+            private set
+    }
+
+    fun showToast(
+        message: String,
+        toastDuration: Int = Toast.LENGTH_SHORT,
+    ) {
+        Toast.makeText(this.applicationContext, message, toastDuration).show()
+    }
+}

@@ -1,0 +1,9 @@
+query androidLowestAvailableRateByPropertyIds($limit: Int!, $offset: Int!, $search: LowestAvailableRatesPropertyIdsSearchInput!, $sort: LowestAvailableRatesSearchSort!){
+
+    searchLowestAvailableRatesByPropertyIds(limit: $limit, offset: $offset, search: $search, sort: $sort){
+        ...LARSearchConnection
+        status {
+            ...responseStatus
+        }
+    }
+}

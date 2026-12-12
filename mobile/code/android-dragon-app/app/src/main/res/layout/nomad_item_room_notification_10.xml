@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.room_notification.adapter.RoomNotificationItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.room_notification.adapter.RoomNotificationActionCallback" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/start_header_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_begin="@dimen/space_xlarge" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/end_header_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_end="@dimen/space_xlarge" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/room_notification_title"
+            style="@style/Text.Body.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            app:layout_constraintEnd_toStartOf="@+id/end_header_guideline"
+            app:layout_constraintStart_toEndOf="@+id/start_header_guideline"
+            app:layout_constraintTop_toTopOf="parent"
+            app:textWithVisibility="@{item.header}"
+            tools:text="@string/ROOM_NOTIFICATION_TITLE" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/room_notification_description"
+            style="@style/Text.Body.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:text="@{item.description}"
+            android:visibility="@{!item.mobileKeyVisibility}"
+            app:layout_constraintEnd_toStartOf="@+id/end_header_guideline"
+            app:layout_constraintStart_toEndOf="@+id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@id/room_notification_title"
+            tools:text="@string/ROOM_NOTIFICATION_SKIP_FRONT_DESK" />
+
+        <ImageView
+            android:id="@+id/room_notification_mobile_key_image_view"
+            android:layout_width="76dp"
+            android:layout_height="76dp"
+            android:layout_marginTop="56dp"
+            android:src="@drawable/ic_mobile_key_10"
+            app:layout_constraintEnd_toStartOf="@+id/end_header_guideline"
+            app:layout_constraintStart_toEndOf="@+id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/room_notification_title"
+            app:tint="@color/icon_default" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/room_notification_mobile_key_header_text_view"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:gravity="center"
+            android:text="@{item.mobileKeyTitle}"
+            app:layout_constraintEnd_toStartOf="@+id/end_header_guideline"
+            app:layout_constraintStart_toEndOf="@+id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/room_notification_mobile_key_image_view"
+            tools:text="@string/ROOM_NOTIFICATION_MOBILE_KEY_READY_MESSAGE" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/room_notification_mobile_key_body_text_view"
+            style="@style/Text.Body.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:gravity="center"
+            android:text="@{item.description}"
+            app:layout_constraintEnd_toStartOf="@+id/end_header_guideline"
+            app:layout_constraintStart_toEndOf="@+id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/room_notification_mobile_key_header_text_view"
+            tools:text="@string/ROOM_NOTIFICATION_SKIP_FRONT_DESK" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/room_notification_how_to_use_mobile_key_text_view"
+            style="@style/Text.Button.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:gravity="center"
+            android:onClick="@{()-> adapterAction.navigateToMobileKeyTutorial()}"
+            android:text="@string/ROOM_NOTIFICATION_HOW_TO_USE_MOBILE_KEY_MESSAGE"
+            app:layout_constraintEnd_toStartOf="@+id/end_header_guideline"
+            app:layout_constraintStart_toEndOf="@+id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/room_notification_mobile_key_body_text_view" />
+
+        <ImageView
+            android:id="@+id/room_notification_how_to_use_mobile_key_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/space_large"
+            android:importantForAccessibility="no"
+            android:onClick="@{()-> adapterAction.navigateToMobileKeyTutorial()}"
+            android:src="@drawable/ic_forward_arrow_10"
+            app:layout_constraintStart_toEndOf="@+id/room_notification_how_to_use_mobile_key_text_view"
+            app:layout_constraintTop_toTopOf="@+id/room_notification_how_to_use_mobile_key_text_view"
+            app:tint="@color/icon_default" />
+
+        <androidx.constraintlayout.widget.Group
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="@{item.mobileKeyVisibility}"
+            app:constraint_referenced_ids="room_notification_mobile_key_image_view, room_notification_mobile_key_header_text_view, room_notification_mobile_key_body_text_view, room_notification_how_to_use_mobile_key_text_view, room_notification_how_to_use_mobile_key_image_view" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

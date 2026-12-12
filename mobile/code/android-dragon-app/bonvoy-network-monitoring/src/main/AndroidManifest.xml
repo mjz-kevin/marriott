@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.CREATE_DOCUMENT" />
+            <data android:mimeType="*/*" />
+        </intent>
+    </queries>
+
+    <uses-permission
+        android:name="android.permission.WAKE_LOCK"
+        android:maxSdkVersion="25" />
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application>
+        <activity
+            android:name="com.marriott.mrt.network.monitoring.internal.ui.NetworkMonitoringActivity"
+            android:label="@string/networkmonitoring_name"
+            android:launchMode="singleTask"
+            android:taskAffinity="com.marriott.mrt.network.monitoring.task"
+            android:theme="@style/NetworkMonitoring.Theme" />
+
+        <activity
+            android:name="com.marriott.mrt.network.monitoring.internal.ui.transaction.TransactionActivity"
+            android:parentActivityName="com.marriott.mrt.network.monitoring.internal.ui.NetworkMonitoringActivity"
+            android:theme="@style/NetworkMonitoring.Theme" />
+
+        <receiver
+            android:name="com.marriott.mrt.network.monitoring.internal.support.ClearDatabaseJobIntentServiceReceiver"
+            android:exported="false" />
+
+        <provider
+            android:name="com.marriott.mrt.network.monitoring.internal.support.NetworkMonitoringFileProvider"
+            android:authorities="${applicationId}.com.marriott.mrt.network.monitoring.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/networkmonitoring_provider_paths" />
+        </provider>
+    </application>
+</manifest>

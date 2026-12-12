@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.check_in_legacy.adapter.CheckInAboutYourStayItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/start_header_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_begin="@dimen/space_xlarge" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/end_header_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_end="@dimen/space_xlarge" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/generic_about_your_stay_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/start_header_guideline"
+            app:layout_constraintEnd_toEndOf="@+id/end_header_guideline"
+            style="@style/Text.Overline"
+            android:text="@string/STAY_CHECK_IN_DETAILS_TITLE" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/stay_hotel_name"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@{item.hotelName}"
+            android:layout_marginTop="@dimen/space_large"
+            app:layout_constraintStart_toStartOf="@+id/start_header_guideline"
+            app:layout_constraintEnd_toEndOf="@+id/end_header_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/generic_about_your_stay_title"
+            tools:text="The London Edition" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/stay_nights_text"
+            style="@style/Text.SubTitle.Small.Alternate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:minHeight="20dp"
+            android:text="@{item.stayNights}"
+            app:layout_constraintTop_toBottomOf="@+id/stay_hotel_name"
+            app:layout_constraintStart_toStartOf="@+id/start_header_guideline"
+            app:layout_constraintEnd_toEndOf="@+id/end_header_guideline"
+            tools:text="October 25-27, 2 nights" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/stay_rooms_text"
+            style="@style/Text.SubTitle.Small.Alternate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:minHeight="20dp"
+            android:layout_marginTop="@dimen/space_medium"
+            android:text="@{item.stayRooms}"
+            app:layout_constraintTop_toBottomOf="@+id/stay_nights_text"
+            app:layout_constraintStart_toStartOf="@+id/start_header_guideline"
+            app:layout_constraintEnd_toEndOf="@+id/end_header_guideline"
+            tools:text="2 Rooms, 4 Guests" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/check_in_reservation_room_type"
+            style="@style/Text.SubTitle.Small.Alternate"
+            android:layout_width="0dp"
+            android:layout_marginTop="@dimen/space_medium"
+            android:layout_height="wrap_content"
+            android:minHeight="20dp"
+            android:text="@{item.guestRooms}"
+            app:layout_constraintTop_toBottomOf="@+id/stay_rooms_text"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_marginBottom="@dimen/space_demi_xlarge"
+            app:layout_constraintStart_toStartOf="@+id/start_header_guideline"
+            app:layout_constraintEnd_toEndOf="@+id/end_header_guideline"
+            tools:text="Guest Room, 1 King" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

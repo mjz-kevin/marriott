@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="isVisible"
+            type="Boolean" />
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.common.mfa.view_model.MFAViewModel" />
+
+    </data>
+
+
+    <merge>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/content_background"
+            android:visibility="@{isVisible}">
+
+            <com.marriott.components.messages.MessageInlineView
+                android:id="@+id/mfa_error_message_inline_view"
+                style="@style/MessageInline.Error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_large"
+                android:layout_marginEnd="@dimen/space_xlarge"
+                app:layout_constraintTop_toTopOf="parent"
+                app:messageWithVisibility="@{viewModel.viewState.errorMessage}"
+                tools:visibility="visible" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/code_sent_via_text_text_view"
+                style="@style/Text.Body.Small.Alternate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_demi_xlarge"
+                android:layout_marginEnd="@dimen/space_xlarge"
+                android:text="@{viewModel.viewState.codeSentViaText}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/mfa_error_message_inline_view" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/verification_code_text_input_layout"
+                style="@style/Input.TextInputLayout.Clear"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_demi_xlarge"
+                android:layout_marginEnd="@dimen/space_xlarge"
+                app:endIconMode="clear_text"
+                app:errorEnabled="false"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/code_sent_via_text_text_view">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/verification_code_edit_text"
+                    style="@style/Input.TextInputEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/OTP_SUBMIT_TEXTFIELD_LABEL_TEXT"
+                    android:inputType="number"
+                    android:text="@{viewModel.viewState.verificationCode}"
+                    app:textWatcher="@{viewModel.verificationCodeText}" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/request_a_new_one_text_view"
+                style="@style/Button.Text.Arrow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_xlarge"
+                android:paddingTop="@dimen/space_demi_xlarge"
+                android:gravity="start|center_vertical"
+                android:onClick="@{() -> viewModel.onClickRequestANewOne()}"
+                android:text="@string/OTP_SUBMIT_REQUEST_NEW_BUTTON_TEXT"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/verification_code_text_input_layout" />
+
+            <com.marriott.mrt.v10.ui.common.views.MProgressButton
+                android:id="@+id/verify_button"
+                style="@style/Button.Primary.Group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_xlarge"
+                android:layout_marginEnd="@dimen/space_xlarge"
+                android:onClick="@{() -> viewModel.onClickVerify()}"
+                android:text="@string/OTP_SUBMIT_DONE_BUTTON_TEXT"
+                app:buttonText="@string/OTP_SUBMIT_DONE_BUTTON_TEXT"
+                app:contentDescriptionLoading="@string/OTP_SUBMIT_DONE_BUTTON_TEXT"
+                app:isLoading="@{viewModel.viewState.isVerifyButtonLoading}"
+                app:layout_constraintTop_toBottomOf="@+id/request_a_new_one_text_view"
+                app:loadingText="@string/GENERAL_VERIFYING_BUTTON" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </merge>
+
+
+</layout>

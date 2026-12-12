@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.wishlist.wishListDetails.view_model.WishListDetailsViewModel" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/wishlist_details_map_view_toolbar"
+            style="@style/Toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:importantForAccessibility="yes"
+            app:applyStatusInsetPadding="@{true}"
+            app:buttonGravity="center_vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:navigationIcon="@drawable/ic_arrow_back_10"
+            app:navigationIconTint="@color/icon_action"
+            app:title="@{viewModel.viewState.title}" />
+
+        <com.marriott.mrt.v10.ui.common.map_view.MapView
+            android:id="@+id/wishlist_details_map_container"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/wishlist_details_map_view_toolbar" />
+
+        <ImageView
+            android:id="@+id/wishlist_filter_badge_imageview"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:layout_marginRight="@dimen/space_xlarge"
+            android:background="@drawable/bg_rounded_10"
+            android:contentDescription="@string/FILTERS_TITLE"
+            android:onClick="@{()-> viewModel.openFilterScreen()}"
+            android:padding="@dimen/space_medium"
+            android:src="@drawable/ic_filter_10"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/wishlist_details_map_view_toolbar"
+            app:tint="@color/icon_default" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/wish_list_filter_selected_badge_count"
+            style="@style/Text.Body.XSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginTop="@dimen/space_large"
+            android:layout_marginEnd="@dimen/space_demi_xlarge"
+            android:background="@drawable/bg_my_accounts_my_promotions_badge_10"
+            android:gravity="center"
+            android:text="@{viewModel.viewState.badgeCount}"
+            android:textColor="@color/action_button_group"
+            android:visibility="@{viewModel.viewState.badgeVisible}"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/wishlist_details_map_view_toolbar"
+            tools:text="4" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/list_view_button"
+            style="@style/Button.Primary.Medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="33dp"
+            android:minWidth="130dp"
+            android:onClick="@{()-> viewModel.navigateBack()}"
+            android:text="@string/WISHLIST_DETAIL_LIST_VIEW"
+            app:icon="@drawable/ic_list_view_10"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <include
+            android:id="@+id/wishlit_details_map_view_marker"
+            layout="@layout/loyalty_wishlit_details_map_view_marker_tile_10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginBottom="@dimen/space_xlarge"
+            android:visibility="@{viewModel.viewState.showMarkerTile}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:viewModel="@{viewModel}" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

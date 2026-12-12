@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <import type="com.marriott.mrt.R" />
+        <import type="org.apache.commons.lang3.StringUtils"/>
+        <import type="android.view.View"/>
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.reservation_details_legacy.adapter.ReservationDetailsPreferencesAndAccessibilityItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/reservation_details_preferences_and_accessibility_item_constraint_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/space_xlarge">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/reservation_details_item_header_text_view"
+            style="@style/Text.SubTitle.Large"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@{item.headerText}"
+            android:layout_marginEnd="@dimen/space_small"
+            android:layout_marginTop="@dimen/space_large"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Header One"/>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/reservation_details_item_sub_header_text_view"
+            style="@style/Text.Body.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/reservation_details_item_header_text_view"
+            app:textWithVisibility="@{item.subHeaderText}"
+            tools:text="American" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/res_details_room_pref_recyclerview"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:clickable="false"
+            android:importantForAccessibility="no"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/reservation_details_item_sub_header_text_view"
+            app:setTileItems="@{item.bodyContents}"
+            tools:listitem="@layout/commerce_list_item_room_preference_10" />
+
+        <View
+            android:id="@+id/res_details_divider_view"
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/border_width_thin"
+            android:layout_marginTop="@dimen/space_large"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/res_details_room_pref_recyclerview" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

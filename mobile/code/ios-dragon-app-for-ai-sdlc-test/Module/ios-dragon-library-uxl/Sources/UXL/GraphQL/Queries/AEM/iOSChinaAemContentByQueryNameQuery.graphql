@@ -1,0 +1,10 @@
+query iOSChinaAemContentByQueryNameQuery($input: AemContentByQueryNameInput!) {
+  content {
+    aemContentByQueryName(input: $input) {
+      ... on AemContentByQueryNameResponseSuccess {
+        content
+      }
+      ...iOSChinaUXLResponseStatusFragment
+    }
+  }
+}

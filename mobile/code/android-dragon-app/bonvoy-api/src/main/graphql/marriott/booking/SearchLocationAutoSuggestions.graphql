@@ -1,0 +1,13 @@
+query androidSearchLocationAutoSuggestions($location: String, $query: String, $radius: Int, $sessionId: String) {
+    suggestedPlaces(location: $location, query: $query, radius: $radius, sessionId: $sessionId) {
+        edges {
+            node {
+                placeId
+                description
+                primaryDescription
+                secondaryDescription
+            }
+        }
+        total
+    }
+}

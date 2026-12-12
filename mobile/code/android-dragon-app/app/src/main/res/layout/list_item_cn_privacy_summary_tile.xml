@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.settings.cn_privacy_statement_summary.view.CnPrivacySummaryItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="@dimen/space_medium">
+
+        <ImageView
+            android:id="@+id/cn_privacy_summary_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/space_medium"
+            android:paddingTop="@dimen/border_radius_sm"
+            android:src="@drawable/ic_password_criteria_match_default_10"
+            app:layout_constraintEnd_toStartOf="@+id/cn_privacy_summary_text_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/cn_privacy_summary_text_view"
+            app:tint="@color/icon_default"
+            tools:ignore="ContentDescription"
+            tools:visibility="visible" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/cn_privacy_summary_text_view"
+            style="@style/Text.Body.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/cn_privacy_summary_image_view"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Bullet Point" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

@@ -1,0 +1,44 @@
+# Purpose: multi-stage production image for minimal standalone serving
+FROM artifactory.marriott.com/icd/icd-baseimages-node:22.22.0-bookworm-slim AS builder
+WORKDIR /app
+
+# Toolchain: enable pnpm as root, then use non-root for the rest
+USER root
+RUN COREPACK_ENABLE_DOWNLOAD_PROMPT=0 corepack enable pnpm
+RUN chown -R node:node /app
+USER node
+
+ENV NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+
+# Build inputs: install dependencies and compile standalone bundle
+COPY package.json pnpm-lock.yaml ./
+COPY . .
+ARG npm_token
+RUN npm config set //registry.npmjs.org/:_authToken $npm_token
+# --ignore-scripts: skip prepare script (husky, docs generation) which needs .git and docs/ (excluded by .dockerignore)
+RUN pnpm i --frozen-lockfile --ignore-scripts && \
+# rebuild only native deps skipped by --ignore-scripts (plain `pnpm rebuild` also runs root prepare, which fails without .git/docs/)
+  pnpm rebuild sharp esbuild && \
+  sed -i "s/const nextConfig = {/const nextConfig = { output: 'standalone',/" next.config.mjs && \
+  pnpm run build:compile
+
+# Runtime artifact stage: keep only files needed for production serving
+FROM builder AS runner
+WORKDIR /app
+# Toolchain: runtime-only settings and environment
+ENV NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV HOSTNAME=0.0.0.0
+ENV PORT=3000
+
+COPY --from=builder /app/public ./public
+COPY --from=builder /app/.next/standalone ./
+COPY --from=builder /app/.next/static ./.next/static
+
+EXPOSE 3000
+
+# Runtime: run standalone Next.js server
+CMD ["node", "server.js"]

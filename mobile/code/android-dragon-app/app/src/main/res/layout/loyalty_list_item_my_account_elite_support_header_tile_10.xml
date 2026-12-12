@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.my_accounts.adapter_model.MyAccountEliteSupportHeaderItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="48dp"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/space_xlarge"
+        android:paddingEnd="@dimen/space_xlarge">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/sub_header_title_text_view"
+            style="@style/Text.Overline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{item.titleRes}"
+            app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="TITENIUM ELITE SUPPORT" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

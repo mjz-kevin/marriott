@@ -1,0 +1,67 @@
+.progressBanner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 0 30px;
+
+  .title {
+    font-size: 24px;
+    font-weight: 300;
+    line-height: 100%;
+    color: #1c1c1c;
+    height: 36px;
+  }
+
+  .description {
+    font-weight: 400;
+    font-style: normal;
+    font-size: 14px;
+    text-align: center;
+    margin-top: 8px;
+    color: #707070;
+  }
+
+  .progressWrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 14px;
+    background-color: #fff;
+    box-shadow: 0px 4px 20px 0px #00000012;
+    margin-top: 20px;
+    height: 70px;
+
+    .progressRemain {
+      width: 100%;
+      text-align: right;
+      margin-top: 4px;
+      font-size: 10px;
+      color: #707070;
+      line-height: 14px;
+    }
+  }
+
+  .endDate {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    width: 100%;
+    text-align: center;
+    margin-top: 12px;
+    font-size: 12px;
+    color: rgba(112, 112, 112, 1);
+    line-height: 18px;
+    font-weight: 400;
+    letter-spacing: 0px;
+
+    .endMsg {
+      gap: 2px;
+    }
+  }
+}

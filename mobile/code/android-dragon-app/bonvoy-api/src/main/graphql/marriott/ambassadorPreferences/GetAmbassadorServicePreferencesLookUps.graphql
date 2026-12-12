@@ -1,0 +1,19 @@
+fragment AmbassadorServiceLookupsFragment on Lookups {
+  lookups {
+    code
+    description
+    label
+  }
+}
+
+query AndroidGetAmbassadorServicePreferencesLookUps(
+  $contactMethod: LookupType!
+  $contactTimes: LookupType!
+) {
+  contactMethodOptions: lookupsByType(type:$contactMethod) {
+    ...AmbassadorServiceLookupsFragment
+  }
+  contactTimeOptions: lookupsByType(type: $contactTimes) {
+    ...AmbassadorServiceLookupsFragment
+  }
+}

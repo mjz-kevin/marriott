@@ -1,0 +1,45 @@
+# This is a basic workflow to help you get started with Actions
+
+name: Translation Download String Files
+
+# Controls when the workflow will run
+on:
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Generate Translation pull request
+    runs-on: [self-hosted, AWS-Mac-Android]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: '50'
+      - name: Set environment
+        run: |
+            SL_BRANCH_PREFIX=github_action/SmartlingPull-
+            BUILD_DATE_ISO="$(date +'%Y-%m-%d')"
+            BUILD_DATE_READABLE="$(date +'%d %B %Y')"
+            BRANCH_SHORT_NAME="${GITHUB_BASE_REF:-${GITHUB_REF#refs/heads/}}"
+            echo "SL_BRANCH_PREFIX=$SL_BRANCH_PREFIX" >> $GITHUB_ENV
+            echo "BRANCH_SHORT_NAME=$BRANCH_SHORT_NAME" >> $GITHUB_ENV
+            echo "SL_BRANCH_NAME=${SL_BRANCH_PREFIX}-${BRANCH_SHORT_NAME}-${BUILD_DATE_ISO}.${{github.run_number}}" >> $GITHUB_ENV
+            echo "SL_PR_TITLE=Translation | $BRANCH_SHORT_NAME | Updates $BUILD_DATE_READABLE" >> $GITHUB_ENV
+            echo "FETCH_TOOLS_PATH=${{github.workspace}}/tools/smartling-cli" >> $GITHUB_ENV
+            echo "REQUESTED_BRANCH_NAME=${GITHUB_REF#refs/heads/}" >> $GITHUB_ENV
+      - name: Pull from Translations
+        shell: bash
+        env:
+          TRANSLATIONS_TOKEN: ${{ secrets.TRANSLATIONS_TOKEN_PROD }}
+        run: ${{env.FETCH_TOOLS_PATH}}/pull_string_segments.sh
+      - name: Create Translation PR
+        if: ${{ ! startsWith(env.REQUESTED_BRANCH_NAME, env.SL_BRANCH_PREFIX) }}
+        shell: bash
+        env:
+           GITHUB_TOKEN: ${{ github.token }}
+        run: ${{github.workspace}}/.github/scripts/create_pr.sh -p app/src/main/res -b "${{env.SL_BRANCH_NAME}}" -t "${{env.SL_PR_TITLE}}" -m "${{env.SL_PR_TITLE}}"
+      - name: Update Translation PR
+        if: ${{ startsWith(env.REQUESTED_BRANCH_NAME, env.SL_BRANCH_PREFIX) }}
+        shell: bash
+        run: ${{github.workspace}}/.github/scripts/create_pr.sh -p app/src/main/res -b "${{env.REQUESTED_BRANCH_NAME}}" -m "${{env.SL_PR_TITLE}}"

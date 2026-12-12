@@ -1,0 +1,11 @@
+query androidGPCLookupsByTypes($types: [LookupType!]!) {
+  lookupsByTypes(types: $types) {
+    label
+    lookups {
+      code
+      label
+      description
+      enumCode
+    }
+  }
+}

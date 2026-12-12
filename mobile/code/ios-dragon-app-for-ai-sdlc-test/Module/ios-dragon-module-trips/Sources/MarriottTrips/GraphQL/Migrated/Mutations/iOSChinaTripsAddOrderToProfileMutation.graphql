@@ -1,0 +1,40 @@
+mutation iOSChinaTripsAddOrderToProfileMutation(
+  $commerceInput: CommerceAddOrderToProfileInput!
+  $guestDeviceId: String = null
+  $stayRequestedBy: String = null
+  $hotelRoomPhotoGalleryLimit: Int! = 0
+  $propertyRoomTypePhotoGalleryLimit: Int = 0
+  $includeAddOns: Boolean! = false
+  $includeAwards: Boolean! = false
+  $includeCheckIn: Boolean! = false
+  $includeCheckOut: Boolean! = false
+  $includeCurrency: Boolean! = false
+  $includeDigitalKey: Boolean! = false
+  $includeDigitalRoom: Boolean! = false
+  $includeEligibilityInfo: Boolean! = false
+  $includeGuestInfo: Boolean! = false
+  $includeHotel: Boolean! = false
+  $includeHotelOperations: Boolean! = false
+  $includeHousekeeping: Boolean! = false
+  $includeParking: Boolean! = false
+  $includePaymentMethod: Boolean! = false
+  $includePricing: Boolean! = false
+  $includeProductType: Boolean! = false
+  $includeServices: Boolean! = false
+  $includeSleepingRoomSegment: Boolean! = false
+  $includeStay: Boolean! = false
+  $includeStayStatus: Boolean! = false
+) {
+  commerce {
+    order {
+      addOrderToProfile(input: $commerceInput) {
+        ... on CommerceOrder {
+          ...iOSChinaTripsCommerceOrderFragment
+        }
+        ... on ResponseStatus {
+          ...iOSChinaTripsResponseStatusFragment
+        }
+      }
+    }
+  }
+}

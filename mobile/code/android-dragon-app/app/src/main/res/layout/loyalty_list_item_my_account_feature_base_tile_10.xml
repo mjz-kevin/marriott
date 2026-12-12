@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.view.adapter.model.base.MyAccountFeatureActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.view.adapter.model.base.MyAccountFeatureTileItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="@dimen/space_large"
+        android:paddingStart="@dimen/space_xlarge"
+        android:paddingEnd="@dimen/space_xlarge">
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{()-> adapterAction.onFeatureTileIconClicked(item.titleResourceId)}"
+            app:accessibilityRole="@{item.adaRole}"
+            app:endImageIcon="@{item.endImageIconId}"
+            app:headerOneText="@{item.titleResourceId}"
+            app:horizontalDividerVisible="@{item.isHorizontalDividerVisible}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:onEndImageClickListener="@{()-> adapterAction.onFeatureTileIconClicked(item.titleResourceId)}" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

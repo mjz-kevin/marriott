@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.reservation_details.adapter_model.RoomDetailsListLinkItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.reservation_details.adapter_model.RoomUpgradeLinksAction" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/space_xlarge"
+        android:layout_marginBottom="@{item.bottomMargin}">
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            android:id="@+id/room_upgrade_link_item"
+            style="@style/MListLink.Type8B"
+            brandCodeForMListLinkView="@{item.brandCode}"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:onClick="@{() -> adapterAction.onRoomUpgradeLinkClicked()}"
+            android:paddingVertical="@dimen/space_large"
+            android:visibility="@{item.roomUpgradeVisible}"
+            app:endImageIcon="@drawable/ic_arrow_right_10"
+            app:headerOneText="@string/GUEST_EXPERIENCE_ROOM_UPGRADE_TITLE"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toTopOf="@+id/room_upgrade_divider_view"
+            app:onEndImageClickListener="@{() -> adapterAction.onRoomUpgradeLinkClicked()}"
+            app:onStartImageClickListener="@{() -> adapterAction.onRoomUpgradeLinkClicked()}"
+            app:startImageIcon="@drawable/ic_room_upgrade_10"
+            app:layout_constraintVertical_chainStyle="packed"
+            tools:visibility="visible" />
+
+        <View
+            android:id="@+id/room_upgrade_divider_view"
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/border_width_thin"
+            android:visibility="@{item.isRoomUpgradeDividerVisible}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/room_upgrade_link_item"
+            app:layout_constraintBottom_toTopOf="@+id/customize_your_stay_link_item"
+            app:layout_constraintVertical_chainStyle="packed"
+            tools:visibility="visible" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            android:id="@+id/customize_your_stay_link_item"
+            style="@style/MListLink.Type8D"
+            brandCodeForMListLinkView="@{item.brandCode}"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingVertical="@dimen/space_large"
+            android:clickable="true"
+            android:onClick="@{() -> adapterAction.onCustomizeYourStayClicked()}"
+            android:visibility="@{item.isCustomizeYourStayVisible}"
+            app:endImageIcon="@drawable/ic_arrow_right_10"
+            app:headerOneText="@string/STAY_CHECK_IN_CUSTOMIZE_YOUR_STAY_TITLE"
+            app:bodyText="@{item.nonRoomProductsSelected}"
+            app:mrtAutoTextSizeType="0"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/room_upgrade_divider_view"
+            app:layout_constraintBottom_toTopOf="@+id/request_upgrade_divider_view"
+            app:onEndImageClickListener="@{() -> adapterAction.onCustomizeYourStayClicked()}"
+            app:onStartImageClickListener="@{() -> adapterAction.onCustomizeYourStayClicked()}"
+            app:startImageIcon="@drawable/ic_customize_your_stay_10"
+            app:layout_constraintVertical_chainStyle="packed"
+            tools:visibility="visible" />
+
+        <View
+            android:id="@+id/request_upgrade_divider_view"
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/border_width_thin"
+            android:visibility="@{item.isRequestNUADividerVisible}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/customize_your_stay_link_item"
+            app:layout_constraintBottom_toTopOf="@+id/request_upgrade_link_item"
+            app:layout_constraintVertical_chainStyle="packed"
+            tools:visibility="visible" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            android:id="@+id/request_upgrade_link_item"
+            style="@style/MListLink.Type8B"
+            brandCodeForMListLinkView="@{item.brandCode}"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:onClick="@{() -> adapterAction.onRequestNUALinkClicked()}"
+            android:paddingVertical="@dimen/space_large"
+            android:visibility="@{item.requestNUAVisible}"
+            app:endImageIcon="@drawable/ic_arrow_right_10"
+            app:headerOneText="@string/SNA_REQUEST_HEADER"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/request_upgrade_divider_view"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:onEndImageClickListener="@{() -> adapterAction.onRequestNUALinkClicked()}"
+            app:onStartImageClickListener="@{() -> adapterAction.onRequestNUALinkClicked()}"
+            app:startImageIcon="@drawable/ic_suite_night_awards_10"
+            app:layout_constraintVertical_chainStyle="packed"
+            tools:visibility="visible" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

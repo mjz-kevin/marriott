@@ -1,0 +1,304 @@
+query iOSChinaGuestProfileQuery($customerId: ID!, $startYear: Int, $endYear: Int) {
+  customer(id: $customerId) {
+	mfaOptIn
+    revisionToken
+	  loyaltyInformation {
+        nightlyUpgradeAwards {
+            available {
+                details {
+                    count
+                    expirationDate
+                }
+            }
+        }
+        certificates {
+            edges {
+                node {
+                    expirationDate
+                    awardType {
+                        description
+                    }
+                }
+            }
+        }
+		customerId
+		rewards {
+		  achieveLevelReasonCode
+		  number
+		  lifetimePoints
+		  currentPointBalance
+		  currentPointsBalanceDistribution {
+			marriottVacationsWorldwidePoints
+		  }
+		  currency {
+			code
+			description
+		  }
+		  programs {
+			code
+			description
+		  }
+		  encryptedNumber
+		  level {
+			code
+			description
+		  }
+		  levelType {
+			code
+			description
+		  }
+		  nextLevel {
+			code
+			description
+		  }
+		  nextLevelType {
+			code
+			description
+		  }
+		  totalRevenue
+		  otpOverride
+		  partners {
+			account
+			code
+			description
+			preferred
+		  }
+		  enrollmentDate
+		  eliteLifetimeLevel {
+			code
+			description
+		  }
+		  datePointsExpire
+		  lastQualifyingActivityDate
+		  eliteLifetimeNights
+		  eliteNightsToAchieveNext
+		  eliteNightsToRenewCurrent
+		  fiveStar
+		  vistanaPointsExpired
+		  isExempt
+		  eliteTenure {
+			details {
+			  years
+			  code
+			  description
+			}
+		  }
+          ambassadorInfo {
+            email
+            name
+            phone
+            workHours {
+                schedule
+            }
+          }
+		}
+		suiteNightAwards {
+		  total
+		  used
+		  forfeit
+		  used
+		  available {
+			count
+			details {
+			  count
+			  issueDate
+			  expirationDate
+			}
+		  }
+		  expired {
+			count
+			details {
+			  count
+			  issueDate
+			  expirationDate
+			}
+		  }
+		  guaranteed
+		  requested
+		}
+		certificates {
+		  total
+		  edges {
+			node {
+			  awardType {
+				code
+				description
+				label
+			  }
+			  benefitKey
+			  certificateKey
+			  certificateNumber
+			  expirationDate
+			  isCancellable
+			  issueDate
+			  numberOfNights
+			  points
+			  types {
+				code
+				description
+				label
+			  }
+			}
+		  }
+		}
+		promotions {
+		  edges {
+			node {
+			  ... on LoyaltyPromotion {
+				earningDescription
+				hurdleBalance
+				hurdleAchieved
+				id
+				isPropertyPromotion
+				name
+				sourceOfEnrollment
+				autoRegistered
+				earnings {
+				  description
+				}
+				offers {
+				  id
+				  name
+				  hurdle {
+					hurdleType {
+					  code
+					  label
+					  description
+					  enumCode
+					}
+					maximumHurdle
+					startDate
+					endDate
+				  }
+				  descriptions {
+					promotionId
+					offerId
+					name
+					descriptions {
+					  key
+					  value
+					}
+				  }
+				}
+				sourceOfEnrollment
+				progressTracked
+				ranking
+				state {
+				  code
+				  description
+				}
+			  }
+			}
+		  }
+		  total
+		}
+		rewardsSummary {
+		  yearly(startYear: $startYear, endYear: $endYear) {
+			nonStayNights
+			nonStayNightsDetails {
+			  code
+			  description
+			  subtotal
+			}
+			paidNights
+			stayNights
+			totalNights
+			totalRevenue
+			redemptionNights
+			year
+		  }
+		}
+		programPartners {
+		  associations {
+			association {
+			  code
+			  codeType
+			  description
+			}
+		  }
+		  coBrands {
+			partner {
+			  code
+			  label
+			  description
+			  enumCode
+			}
+		  }
+		  href
+		  id
+		  links {
+			rel
+			href
+		  }
+		  relationshipList {
+			... on ProgramPartnerRelationshipList {
+			  relationships {
+				relationshipId
+				relationshipType {
+				  code
+				  lookup
+				}
+				relatedEntityId
+				attributes {
+				  key
+				  value
+				}
+			  }
+			}
+		  }
+		}
+	  }
+	  profile {
+		name {
+		  fullName
+		  givenName
+		  surname
+		}
+		localizedName {
+		  givenName
+		  surname
+		}
+		  localizedLanguage {
+			  ...iOSChinaCodeLookupFragment
+		  }
+		birthday
+        gender {
+            code
+        }
+		preferredLanguage {
+		  code
+		  description
+		}
+	  }
+      featuresByGroup {
+        ancillaryFeatures {
+            feature {
+                code
+            }
+            value
+        }
+        privacyConsentFeatures {
+            feature {
+                code
+            }
+            value
+        }
+    }
+	contactInformation {
+		...iOSChinaUserContactInformationFragment
+	}
+    communicationOptions {
+        type {
+            code
+        }
+        subscribed
+        method {
+            code
+        }
+    }
+    subscriptions {
+        subscribed
+        guestServiceDeviceId
+    }
+  }
+}

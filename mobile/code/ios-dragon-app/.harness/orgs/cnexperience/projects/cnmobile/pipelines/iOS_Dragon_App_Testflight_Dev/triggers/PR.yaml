@@ -1,0 +1,30 @@
+trigger:
+  name: PR
+  identifier: PR
+  enabled: true
+  stagesToExecute: []
+  description: ""
+  tags: {}
+  encryptedWebhookSecretIdentifier: ""
+  orgIdentifier: cnexperience
+  projectIdentifier: cnmobile
+  pipelineIdentifier: iOS_Dragon_App_Testflight_Dev
+  source:
+    type: Webhook
+    spec:
+      type: Github
+      spec:
+        type: PullRequest
+        spec:
+          connectorRef: gittemp
+          autoAbortPreviousExecutions: true
+          payloadConditions: []
+          headerConditions: []
+          repoName: ios-dragon-app
+          actions:
+            - Open
+            - Reopen
+            - Synchronize
+  pipelineBranchName: <+trigger.branch>
+  inputSetRefs:
+    - pr

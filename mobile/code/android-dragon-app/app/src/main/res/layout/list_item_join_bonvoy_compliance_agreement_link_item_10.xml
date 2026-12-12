@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.sign_in.sub_features.join.adapter_items.AgreementConsentLinkItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.loyalty.sign_in.sub_features.join.adapter_items.AgreementConsentAction" />
+
+        <import type="android.view.View" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/space_xlarge"
+        android:paddingVertical="@dimen/border_width_medium"
+        app:colorBackground="@{item.bgColor}">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/join_privacy_consents_content_text_view"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:autoSizeTextType="none"
+            android:contentDescription="@{item.content}"
+            android:lineHeight="@dimen/text_size_body_large"
+            android:lineSpacingExtra="8sp"
+            android:paddingTop="@dimen/space_small"
+            android:textColor="@{item.textColor}"
+            android:textAppearance="@{item.textStyle}"
+            app:layout_constraintEnd_toStartOf="@+id/join_privacy_consents_check_box"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:linkContent="@{item.content}"
+            app:linkList="@{item.linkList}"
+            app:onHyperlinkClick="@{item::onHyperlinkClick}"
+            tools:text="@string/KOREAN_CONSENT_ALL_SUBTITLE"
+            tools:textAppearance="@style/Text.Body.XSmall"/>
+
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/join_privacy_consents_check_box"
+            style="@style/Input.CheckBox"
+            android:layout_width="@dimen/space_demi_xlarge"
+            android:layout_height="@dimen/space_demi_xlarge"
+            android:layout_marginStart="@dimen/space_large"
+            android:buttonTint="@{item.checkBoxColor}"
+            android:checked="@{item.checked}"
+            android:onClick="@{() -> adapterAction.onConsentCheckClicked(item.agreeConsentType)}"
+            android:padding="3dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/join_privacy_consents_content_text_view"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0" />
+
+        <View
+            android:id="@+id/join_privacy_consents_divider"
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/border_width_thin"
+            android:visibility="@{item.showDivider ? View.VISIBLE : View.GONE}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/join_privacy_consents_content_text_view" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

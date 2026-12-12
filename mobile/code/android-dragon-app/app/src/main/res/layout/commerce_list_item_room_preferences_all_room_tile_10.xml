@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.booking.sub_features.room_preferences.view_model.adapter_model.RoomPreferencesAllRoomsTileActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.booking.sub_features.room_preferences.view_model.adapter_model.RoomPreferencesAllRoomsTileItem" />
+    </data>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/room_preferences_all_rooms_button"
+        style="@style/Button.Primary.Small"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:paddingHorizontal="@dimen/space_large"
+        android:paddingVertical="@dimen/space_medium"
+        android:buttonIcon="@{item.iconRes}"
+        android:minWidth="105dp"
+        android:onClick="@{() -> item.onButtonClicked()}"
+        android:text="@string/PREFERENCES_ALL_ROOMS_TITLE"
+        app:colorBackgroundTint="@{item.buttonColorRes}"
+        app:iconGravity="textStart"
+        tools:text="All Rooms" />
+</layout>

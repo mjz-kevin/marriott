@@ -1,0 +1,54 @@
+# Uses the embrace_data_fetch.py python script to fetch Embrace data and persist it in Git
+
+name: Embrace Data Fetch
+
+# Controls when the workflow will run
+on:
+  # 10pm daily
+  # schedule:
+  #   - cron: "0 22 * * *"
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: [self-hosted, AWS-Mac-Android]
+    steps:
+      - name: Check out Branch
+        uses: actions/checkout@v3
+
+      - name: Install PIP Dependencies
+        run: |
+          pip3 install prometheus_api_client
+
+      - name: Download Previous Embrace Data Artifacts
+        uses: mobile/action-download-artifact@master
+        with:
+          path: ${{github.workspace}}/embraceData
+          name: EmbraceData
+          github_token: ${{github.token}}
+          check_artifacts: true
+          search_artifacts: true
+          if_no_artifact_found: warn
+
+      - name: Fetch Embrace Data
+        run: |
+          echo "Starting data fetch"
+          python3 ./tools/embrace-cli/embrace_data_fetch.py
+          echo "Data fetch complete"
+
+      # Uncomment the below if we decide to use Git branch instead of Artifacts for storage:
+      #      - name: Check For Updated Files
+      #        if: ${{ hashFiles('daily_users_android.csv') != '' }}
+      #        run: |
+      #          echo "Updated File exists!"
+      #          git add .
+      #          git -c user.name=GitHub -c user.email=noreply@git.marriott.com commit -m "Updating Embrace Data"
+      #          git push
+
+      - name: Upload Embrace Data Artifacts
+        uses: actions/upload-artifact@v3
+        with:
+          name: EmbraceData
+          path: embraceData/

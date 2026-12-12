@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/card_centered_constraint_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/space_xlarge"
+        android:paddingTop="@dimen/space_demi_xlarge"
+        android:paddingBottom="@dimen/space_large">
+
+        <TextView
+            android:id="@+id/card_centered_header_text_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Some header Text " />
+
+        <TextView
+            android:id="@+id/card_centered_body_text_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_medium"
+            android:gravity="center_horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/card_centered_header_text_view"
+            tools:text="card Type Info rmative body text and custom icon rmative body text and custom icon" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

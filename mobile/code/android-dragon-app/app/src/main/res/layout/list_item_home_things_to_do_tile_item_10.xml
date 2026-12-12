@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.ThingsToDoTileItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.DEMTileAction" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/booking_home_nearby_property_card_view"
+        style="@style/Card.Type1"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:onClick="@{()-> adapterAction.onItemClicked()}"
+        app:index="@{item.itemIndex}"
+        app:loadMoreResId="@{R.string.IMAGE_GALLERY_SWIPE_TO_LOAD_MORE_ADA}"
+        app:size="@{item.totalCards}"
+        app:stringResId="@{R.string.BOOKING_HOME_CARD_ADA_FORMAT}"
+        app:tileDescription="@{item.tileDescription}"
+        tools:layout_height="192dp"
+        tools:layout_width="312dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/booking_home_nearby_property_image_view"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                app:imageUrl="@{item.imageUrl}"
+                app:layout_constraintHeight_percent=".72"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:src="@drawable/mbop_default_01" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/booking_home_nearby_property_title_text_view"
+                style="@style/Text.SubTitle.Small"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:background="@color/card_background"
+                android:layout_marginTop="@dimen/space_large"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:importantForAccessibility="no"
+                android:paddingHorizontal="@dimen/space_large"
+                android:text="@{item.headlineText}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/booking_home_nearby_property_image_view"
+                app:layout_constraintBottom_toTopOf="@id/booking_home_nearby_property_distance_text_view"
+                app:layout_constraintVertical_chainStyle="packed"
+                tools:text="Bikini Beach Adventure Tour" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/booking_home_nearby_property_distance_text_view"
+                style="@style/Text.Label.Small"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_large"
+                android:layout_marginBottom="@dimen/space_large"
+                android:importantForAccessibility="no"
+                android:maxLines="1"
+                android:paddingTop="@dimen/space_small"
+                android:text="@{item.bodyText}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/booking_home_nearby_property_title_text_view"
+                app:layout_constraintBottom_toBottomOf="parent"
+                tools:text="$79 * 6h" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+</layout>

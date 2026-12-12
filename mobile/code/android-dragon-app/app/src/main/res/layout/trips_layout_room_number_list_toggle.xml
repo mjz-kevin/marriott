@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.common.adapter_model.RoomNumberToggleItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/list_toggle_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:importantForAccessibility="yes"
+        app:contentDescription="@{item.contentDescription}"
+        app:defaultContentDescription="@{@string/TRIPS_STAY_ROOM_NUMBER_HIDDEN_ACCESSIBILITY_TEXT}"
+        app:announceDescriptionOnChange="@{true}">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/list_toggle_header_one_text_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:importantForAccessibility="no"
+            android:paddingEnd="@dimen/space_small"
+            android:textAppearance="@{item.textStyle}"
+            app:autoSizeTextType="@integer/auto_text_size_disabled"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/list_toggle_header_text_end_barrier"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:textWithVisibility="@{item.header}"
+            tools:text="Room" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/list_toggle_number_text_view"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:importantForAccessibility="no"
+            android:text="@{item.numberTextToDisplay}"
+            android:textAppearance="@{item.textStyle}"
+            app:autoSizeTextType="@integer/auto_text_size_disabled"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/list_toggle_icon_image_view"
+            app:layout_constraintStart_toEndOf="@+id/list_toggle_header_one_text_view"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="105" />
+
+        <ImageView
+            android:id="@+id/list_toggle_icon_image_view"
+            style="@style/Image.Icon.Primary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite"
+            android:contentDescription="@{item.contentDescriptionToggle}"
+            android:onClick="@{()->item.onHideOrShowClicked()}"
+            android:paddingLeft="@dimen/space_small"
+            android:src="@drawable/ic_room_number_toggle_10"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:selected="@{item.isNumberTextObscured}"
+            app:tint="@color/icon_alt"
+            app:touchPadding="@{@dimen/space_xlarge}" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/list_toggle_header_text_end_barrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="left"
+            app:constraint_referenced_ids="list_toggle_number_text_view, list_toggle_icon_image_view" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

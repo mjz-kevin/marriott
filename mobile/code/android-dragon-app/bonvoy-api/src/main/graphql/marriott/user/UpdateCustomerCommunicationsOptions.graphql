@@ -1,0 +1,21 @@
+mutation androidUpdateCustomerCommunicationOptions($input: UpdateCustomerCommunicationOptionsInput!) {
+    updateCustomerCommunicationOptions(input: $input) {
+        options {
+            type {
+                code
+                label
+                description
+            }
+            method {
+                code
+                label
+                description
+            }
+            subscribed
+        }
+        revisionToken
+        status {
+            ...responseStatus
+        }
+    }
+}

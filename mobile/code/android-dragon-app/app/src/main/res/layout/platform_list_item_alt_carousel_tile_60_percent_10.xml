@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.base.AltCarouselBaseTileListItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:colorBackground="@{item.backgroundColor}">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/carousel_base_recyclerview"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:clipToPadding="false"
+            android:nestedScrollingEnabled="false"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/space_xlarge"
+            app:addCarouselSnapHelper="@{item.shouldSnap}"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintDimensionRatio="1:0.6"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:setTileItems="@{item.listItems}"
+            app:spaceDecoration="@{@dimen/space_large}"
+            app:tileItemWidthPercent="@{item.tileItemWidthPercent}"
+            tools:listitem="@layout/list_item_explore_more_tile_10" />
+
+        <View
+            android:id="@+id/recycler_view_bottom_divider"
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/border_width_thin"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:visibility="@{item.dividerVisible}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

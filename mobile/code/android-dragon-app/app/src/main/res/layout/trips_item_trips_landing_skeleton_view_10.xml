@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/trips_landing_skeleton_card_view"
+        style="@style/Card.Type2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/app_margin"
+        android:layout_marginVertical="12dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="@dimen/space_large">
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/skeleton_image_view"
+                android:layout_width="0dp"
+                android:layout_height="176dp"
+                app:cardCornerRadius="@dimen/border_radius_card_sharp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:skeleton_background="@color/card_border_default" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/trips_landing_skeleton_hotel_name"
+                android:layout_width="233dp"
+                android:layout_height="@dimen/space_medium"
+                android:layout_marginTop="@dimen/space_large"
+                android:layout_marginStart="@dimen/space_demi_xlarge"
+                app:cardCornerRadius="@dimen/border_radius_sm"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/skeleton_image_view"
+                app:skeleton_background="@color/card_border_default" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/trips_landing_skeleton_date"
+                android:layout_width="156dp"
+                android:layout_height="@dimen/space_medium"
+                android:layout_marginTop="@dimen/space_large"
+                android:layout_marginStart="@dimen/space_demi_xlarge"
+                app:cardCornerRadius="@dimen/border_radius_sm"
+                app:layout_constraintTop_toBottomOf="@+id/trips_landing_skeleton_hotel_name"
+                app:layout_constraintStart_toStartOf="parent"
+                app:skeleton_background="@color/card_border_default" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+</layout>

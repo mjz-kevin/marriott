@@ -1,0 +1,66 @@
+pipeline:
+  name: travelpartner-proxy-deploy
+  identifier: CDONLY
+  projectIdentifier: cncms
+  orgIdentifier: cnexperience
+  tags: {}
+  stages:
+    - stage:
+        name: deploy
+        identifier: deploy
+        description: ""
+        type: Deployment
+        spec:
+          deploymentType: Kubernetes
+          service:
+            serviceRef: <+input>.default(travelpartneringress)
+            serviceInputs: <+input>
+          execution:
+            steps:
+              - step:
+                  name: Harness approval
+                  identifier: Harness_approval
+                  type: HarnessApproval
+                  timeout: 1d
+                  when:
+                    stageStatus: Success
+                    condition: <+env.type> == "Production"
+                  spec:
+                    approvalMessage: |-
+                      Please review and approve deployment of travelpartner-proxy
+                      Environment: <+env.name>
+                    includePipelineExecutionHistory: true
+                    approvers:
+                      minimumCount: 1
+                      disallowPipelineExecutor: false
+                      userGroups:
+                        - account.<+org.name>_<+project.name>_release_manager
+                    isAutoRejectEnabled: true
+                    approverInputs: []
+              - step:
+                  name: Rollout Deployment
+                  identifier: rolloutDeployment
+                  type: K8sRollingDeploy
+                  timeout: 10m
+                  spec:
+                    skipDryRun: false
+                    pruningEnabled: false
+            rollbackSteps:
+              - step:
+                  name: Rollback Rollout Deployment
+                  identifier: rollbackRolloutDeployment
+                  type: K8sRollingRollback
+                  timeout: 10m
+                  spec:
+                    pruningEnabled: false
+          environments:
+            metadata:
+              parallel: false
+            values: <+input>
+        tags: {}
+        failureStrategies:
+          - onFailure:
+              errors:
+                - AllErrors
+              action:
+                type: StageRollback

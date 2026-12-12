@@ -1,0 +1,29 @@
+fragment SearchLowestAvailableRate on SearchLowestAvailableRate {
+    startDate
+    endDate
+    lengthOfStay
+    rateCategory {
+        code
+        description
+        value
+    }
+    rateModes {
+        ... on SearchLowestAvailableRatesRateModesCash {
+            lowestAverageRate {
+                ...SearchLowestAvailableRatesRateAmountCash
+            }
+        }
+        ... on SearchLowestAvailableRatesRateModesPoints {
+            pointsPerUnit {
+                points
+            }
+            lowestAverageRate {
+                ...SearchLowestAvailableRatesRateAmountCash
+            }
+        }
+    }
+    status {
+        code
+        description
+    }
+}

@@ -1,0 +1,53 @@
+query androidUserRelationshipInformation($customerId: ID!) {
+    customer(id: $customerId) {
+        partnerRelationshipConnection {
+            ...UserRelationshipFields
+        }
+        qualifiedRateValidation {
+            ... on QualifiedRateValidation {
+                explore {
+                    friendOrFamily @contentError {
+                        ... on QrvExploreFriendOrFamily {
+                            exploreDiscountGroup {
+                                eligibleRateCodes {
+                                    description
+                                }
+                            }
+                        }
+                        ... on ResponseError {
+                            code
+                            errors {
+                                code
+                                message
+                            }
+                            httpStatus
+                        }
+                    }
+
+                    participant @contentError {
+                        ... on QrvExploreParticipant {
+                            exploreDiscountGroup {
+                                canAddFriendsAndFamily
+                                eligibleRateCodes {
+                                    description
+                                }
+                                groupCode {
+                                    code
+                                    description
+                                }
+                            }
+                        }
+                        ... on ResponseError {
+                            code
+                            errors {
+                                code
+                                message
+                            }
+                            httpStatus
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

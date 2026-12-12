@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/space_xlarge"
+        android:layout_marginVertical="@dimen/space_large">
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/guest_experience_room_image_skeleton"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:layout_marginTop="@dimen/space_large"
+            app:cardCornerRadius="@dimen/border_radius_lg"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/guest_experience_skeleton_room_detail"
+            style="@style/Card.Type5"
+            android:layout_width="156dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="@dimen/space_large"
+            android:layout_marginTop="28dp"
+            app:layout_constraintStart_toEndOf="@+id/guest_experience_room_image_skeleton"
+            app:layout_constraintTop_toTopOf="parent"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            style="@style/Card.Type5"
+            android:layout_width="156dp"
+            android:layout_height="12dp"
+            android:layout_marginTop="@dimen/space_small"
+            app:layout_constraintStart_toStartOf="@+id/guest_experience_skeleton_room_detail"
+            app:layout_constraintTop_toBottomOf="@+id/guest_experience_skeleton_room_detail"
+            app:skeleton_background="@color/card_border_default" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

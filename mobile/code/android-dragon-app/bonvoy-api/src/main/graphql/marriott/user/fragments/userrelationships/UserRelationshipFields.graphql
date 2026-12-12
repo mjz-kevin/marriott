@@ -1,0 +1,9 @@
+fragment UserRelationshipFields on PartnerRelationshipConnection {
+    associations{
+        ...ClubMemberAssociations
+        ...UserFranchiseAssociations
+    }
+    residence{
+        ...UserResidentAssociations
+    }
+}

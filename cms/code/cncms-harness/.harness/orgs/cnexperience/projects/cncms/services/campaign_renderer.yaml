@@ -1,0 +1,52 @@
+service:
+  name: campaign-renderer
+  identifier: campaign_renderer
+  orgIdentifier: cnexperience
+  projectIdentifier: cncms
+  serviceDefinition:
+    spec:
+      artifacts:
+        primary:
+          primaryArtifactRef: <+input>
+          sources:
+            - spec:
+                connectorRef: org.artifactoryDocker
+                imagePath: cnexperience-docker-local/cnexperience-cncms-campaign-renderer
+                tag: <+input>
+                digest: ""
+              identifier: campaign_renderer
+              type: DockerRegistry
+      manifests:
+        - manifest:
+            identifier: manifest
+            type: HelmChart
+            spec:
+              store:
+                type: Github
+                spec:
+                  connectorRef: account.git
+                  gitFetchType: Commit
+                  folderPath: /mi-microservice
+                  repoName: workflow-automation/mgp-helm
+                  commitId: 1.1.36
+              subChartPath: ""
+              optionalValuesYaml: false
+              skipResourceVersioning: false
+              enableDeclarativeRollback: false
+              helmVersion: V3
+              fetchHelmChartMetadata: false
+        - manifest:
+            identifier: helmvalues
+            type: Values
+            spec:
+              store:
+                type: Github
+                spec:
+                  connectorRef: org.git
+                  gitFetchType: Branch
+                  paths:
+                    - env/<+env.name>/<+infra.connector.name>/<+infra.namespace>/<+service.name>.yaml
+                  repoName: cn-frontend-monorepo
+                  branch: <+input>
+              optionalValuesYaml: false
+    type: Kubernetes

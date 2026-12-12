@@ -1,0 +1,49 @@
+{
+  "name": "@marriott/didi-partnership-components",
+  "version": "0.0.1",
+  "exports": {
+    ".": {
+      "types": "./src/index.tsx",
+      "default": "./src/index.tsx"
+    },
+    "./services": {
+      "types": "./src/services/index.ts",
+      "default": "./src/services/index.ts"
+    },
+    "./services/token-manager": {
+      "types": "./src/services/token-manager.ts",
+      "default": "./src/services/token-manager.ts"
+    },
+    "./molecules": {
+      "types": "./src/molecules/index.tsx",
+      "default": "./src/molecules/index.tsx"
+    }
+  },
+  "peerDependencies": {
+    "next": "16.2.11",
+    "react": "^19.0.0"
+  },
+  "dependencies": {
+    "@marriott/campaigns-common": "workspace:*",
+    "@marriott/shared-cms-renderer": "workspace:*",
+    "@payloadcms/richtext-lexical": "^3.86.0",
+    "@types/react-scroll": "^1.8.10",
+    "clsx": "^2.1.1",
+    "dayjs": "^1.11.21",
+    "embla-carousel": "^8.6.0",
+    "embla-carousel-autoplay": "^8.6.0",
+    "embla-carousel-react": "^8.6.0",
+    "ioredis": "^5.10.1",
+    "jwt-decode": "^4.0.0",
+    "next-auth": "5.0.0-beta.32",
+    "pino": "^10.3.1",
+    "query-string": "^9.3.1",
+    "react-scroll": "^1.9.3",
+    "zustand": "^5.0.13"
+  },
+  "devDependencies": {
+    "@types/pino": "^7.0.5",
+    "@types/react-scroll": "^1.8.10",
+    "next": "16.2.11"
+  }
+}

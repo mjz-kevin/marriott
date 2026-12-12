@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/content_background"
+        android:importantForAccessibility="noHideDescendants">
+
+        <TextView
+            android:id="@+id/calendar_first_day_title_text_view"
+            style="@style/Text.Overline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/space_medium"
+            android:paddingBottom="@dimen/space_medium"
+            app:layout_constraintEnd_toStartOf="@id/calendar_second_day_title_text_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="S" />
+
+        <TextView
+            android:id="@+id/calendar_second_day_title_text_view"
+            style="@style/Text.Overline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/space_medium"
+            android:paddingBottom="@dimen/space_medium"
+            app:layout_constraintEnd_toStartOf="@id/calendar_third_day_title_text_view"
+            app:layout_constraintStart_toEndOf="@id/calendar_first_day_title_text_view"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="M" />
+
+        <TextView
+            android:id="@+id/calendar_third_day_title_text_view"
+            style="@style/Text.Overline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/space_medium"
+            android:paddingBottom="@dimen/space_medium"
+            app:layout_constraintEnd_toStartOf="@id/calendar_fourth_day_title_text_view"
+            app:layout_constraintStart_toEndOf="@id/calendar_second_day_title_text_view"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="T" />
+
+        <TextView
+            android:id="@+id/calendar_fourth_day_title_text_view"
+            style="@style/Text.Overline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/space_medium"
+            android:paddingBottom="@dimen/space_medium"
+            app:layout_constraintEnd_toStartOf="@id/calendar_fifth_day_title_text_view"
+            app:layout_constraintStart_toEndOf="@id/calendar_third_day_title_text_view"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="W" />
+
+        <TextView
+            android:id="@+id/calendar_fifth_day_title_text_view"
+            style="@style/Text.Overline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/space_medium"
+            android:paddingBottom="@dimen/space_medium"
+            app:layout_constraintEnd_toStartOf="@id/calendar_sixth_day_title_text_view"
+            app:layout_constraintStart_toEndOf="@id/calendar_fourth_day_title_text_view"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="T" />
+
+        <TextView
+            android:id="@+id/calendar_sixth_day_title_text_view"
+            style="@style/Text.Overline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/space_medium"
+            android:paddingBottom="@dimen/space_medium"
+            app:layout_constraintEnd_toStartOf="@id/calendar_seventh_day_title_text_view"
+            app:layout_constraintStart_toEndOf="@id/calendar_fifth_day_title_text_view"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="F" />
+
+        <TextView
+            android:id="@+id/calendar_seventh_day_title_text_view"
+            style="@style/Text.Overline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/space_medium"
+            android:paddingBottom="@dimen/space_medium"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/calendar_sixth_day_title_text_view"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="S" />
+
+        <View
+            style="@style/Divider.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/border_width_thin"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/calendar_first_day_title_text_view" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

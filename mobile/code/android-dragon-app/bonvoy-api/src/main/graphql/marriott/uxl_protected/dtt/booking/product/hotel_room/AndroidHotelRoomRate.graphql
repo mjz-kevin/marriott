@@ -1,0 +1,40 @@
+fragment AndroidHotelRoomRate on HotelRoomRate {
+    description
+    name
+    rateModes {
+        ...AndroidHotelRoomRateModesCash,
+        ...AndroidHotelRoomRateModesPoints
+        ... AndroidHotelRoomRateModesCashAndPoints
+        ...AndroidHotelRoomRateModesPointsPlusCashUpgrade
+    }
+}
+
+fragment AndroidHotelRoomRateModesCash on HotelRoomRateModesCash {
+    averageNightlyRatePerUnit {
+        ...AndroidRateAmountCash
+    }
+    firstNightPerUnit {
+        ...AndroidRateAmountCash
+    }
+    subtotalPerUnit {
+        ...AndroidRateAmountCash
+    }
+}
+
+fragment AndroidHotelRoomRateModesCashAndPoints on HotelRoomRateModesCashAndPoints {
+    cashAndPointsPerUnit {
+        ...AndroidRateAmountCashAndPoints
+    }
+}
+
+fragment AndroidHotelRoomRateModesPoints on HotelRoomRateModesPoints {
+    pointsPerUnit {
+        ...AndroidRateAmountPoints
+    }
+}
+
+fragment AndroidHotelRoomRateModesPointsPlusCashUpgrade on HotelRoomRateModesPointsPlusCashUpgrade {
+    pointsPlusCashUpgradePerUnit {
+        ...AndroidRateAmountCashAndPoints
+    }
+}

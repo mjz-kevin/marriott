@@ -1,0 +1,106 @@
+template:
+  name: cicd_build
+  identifier: cicd_build
+  orgIdentifier: cnexperience
+  type: StepGroup
+  tags: {}
+  spec:
+    stageType: CI
+    steps:
+      - parallel:
+          - step:
+              name: restore_cache
+              identifier: restore_cache
+              template:
+                templateRef: account.restore_cache_npm
+                versionLabel: 2.0.1
+                templateInputs:
+                  type: RestoreCacheS3
+                  spec:
+                    key: <+input>
+          - step:
+              name: "PR Pending "
+              identifier: PR_Pending_Statys
+              template:
+                templateRef: account.PR_Decorations
+                versionLabel: 1.0.1
+                templateInputs:
+                  type: Run
+                  spec:
+                    envVariables:
+                      statuses: PENDING
+                      names: UnitTest, aqua_scan
+            contextType: StepGroupTemplate
+          - step:
+              name: dockerfile_lint
+              identifier: dockerfile_lint
+              template:
+                templateRef: account.Dockerfile_Lint
+                versionLabel: 1.1.4
+                templateInputs:
+                  type: Run
+                  spec:
+                    envVariables:
+                      DOCKERFILE: <+input>
+                      DOCKERFILENAME: <+input>
+      - parallel:
+          - stepGroup:
+              name: unit_test
+              identifier: unit_test
+              template:
+                templateRef: org.unit_test_step_group_template
+                versionLabel: 1.8.2-cnmobile
+                templateInputs:
+                  variables:
+                    - name: LANGUAGE
+                      type: String
+                      value: <+input>
+                    - name: CONTEXT
+                      type: String
+                      value: <+input>
+                    - name: JSONPATH
+                      type: String
+                      value: <+input>
+                    - name: JAVA_VERSION
+                      type: String
+                      value: <+input>
+                    - name: PYTHON_VERSION
+                      type: String
+                      value: <+input>
+          - step:
+              name: Base Image Check
+              identifier: Base_Image_Check
+              template:
+                templateRef: account.Base_Image_Check
+                versionLabel: 1.0.2
+                templateInputs:
+                  type: Run
+                  spec:
+                    envVariables:
+                      DOCKERFILE: <+input>
+                      DOCKERFILENAME: <+input>
+      - parallel:
+          - step:
+              name: save_cache
+              identifier: save_cache
+              template:
+                templateRef: account.save_cache_npm
+                versionLabel: 2.0.0
+                templateInputs:
+                  type: SaveCacheS3
+                  spec:
+                    key: <+input>
+                    sourcePaths: <+input>
+          - step:
+              name: PR Decorations
+              identifier: PR_Decorations
+              template:
+                templateRef: account.PR_Decorations
+                versionLabel: 1.0.1
+                templateInputs:
+                  type: Run
+                  spec:
+                    envVariables:
+                      statuses: <+stepGroup.steps.unit_test.steps.status.output.outputVariables.status>
+                      names: UnitTest
+  versionLabel: 1.0.24-cnmobile

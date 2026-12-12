@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.account_hub.earn_redeem_pages.adapter.EarnRedeemTransferTileItem" />
+    </data>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/transfer_points_recyclerview"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/space_xlarge"
+        android:layout_marginVertical="@dimen/space_medium"
+        android:clipToPadding="false"
+        android:orientation="vertical"
+        android:paddingBottom="@dimen/space_large"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:setTileItems="@{item.earnRedeemTransferTileList}"
+        app:spaceDecoration="@{@dimen/space_large}"
+        tools:listitem="@layout/list_item_circular_horizontal_item_card_image_10" />
+
+</layout>

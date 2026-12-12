@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.reservation_details_legacy.adapter.ReservationDetailsPaymentInfoActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.reservation_details_legacy.adapter.ReservationDetailsPaymentInfoItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/reservation_details_payment_info_constraint_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/content_background"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:clickable="@{item.paymentModifiable}"
+        android:onClick="@{() -> adapterAction.onPaymentInfoClicked()}"
+        android:paddingStart="@dimen/space_xlarge"
+        android:paddingTop="@dimen/space_large"
+        android:paddingEnd="@dimen/space_xlarge">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/reservation_details_payment_info_header_text_view"
+            style="@style/Text.SubTitle.Large"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/PAYMENT_INFORMATION_LABEL"
+            android:drawableEnd="@{item.paymentModifiable ? @drawable/ic_arrow_right_10 : null}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/reservation_details_payment_info_card_art_image_view"
+            android:layout_width="22dp"
+            android:layout_height="16dp"
+            android:contentDescription="@{item.cardType}"
+            android:src="@{item.creditCardImage}"
+            app:layout_constraintBottom_toBottomOf="@+id/reservation_details_payment_info_card_last_four_digits_text_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/reservation_details_payment_info_card_last_four_digits_text_view"
+            tools:visibility="visible" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/reservation_details_payment_info_card_last_four_digits_text_view"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_medium"
+            android:layout_marginTop="@dimen/space_medium"
+            android:text="@{item.cardNumber}"
+            app:layout_constraintStart_toEndOf="@+id/reservation_details_payment_info_card_art_image_view"
+            app:layout_constraintTop_toBottomOf="@+id/reservation_details_payment_info_header_text_view"
+            app:numericContentDescription="@{item.cardNumber}"
+            tools:text="•••• 2234" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/reservation_details_payment_info_card_nick_name_text_view"
+            style="@style/Text.Label.XSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:text="@{item.cardNickname}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/reservation_details_payment_info_card_last_four_digits_text_view"
+            tools:text="Nickname" />
+
+
+        <View
+            android:id="@+id/reservation_details_payment_info_divider"
+            style="@style/Divider.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/border_width_thin"
+            android:layout_marginTop="@dimen/space_large"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/reservation_details_payment_info_card_nick_name_text_view" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

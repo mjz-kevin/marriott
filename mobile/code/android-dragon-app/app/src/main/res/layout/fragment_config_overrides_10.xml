@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="HardcodedText">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.common.debug.sub_features.config_overrides.sub_features.overrides.view_model.ConfigOverridesViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/collapsableLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/content_background"
+        android:orientation="vertical"
+        app:layoutDescription="@xml/collapsable_header_scene_10">
+
+        <ImageView
+            android:id="@+id/back_image_view"
+            style="@style/ImageView.Back.Arrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:onClick="@{() -> viewModel.onNavigateBackSelected()}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_demi_xlarge"
+            android:paddingEnd="20dp"
+            android:paddingBottom="@dimen/space_demi_xlarge"
+            android:src="@drawable/ic_arrow_back_10"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:contentDescription="@string/BACK_ADA" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/title_text_view"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:paddingTop="@dimen/space_demi_xlarge"
+            android:paddingEnd="@dimen/space_medium"
+            android:paddingBottom="@dimen/space_demi_xlarge"
+            android:text="Config Overrides"
+            app:layout_constraintEnd_toStartOf="@id/refresh_config_image_view"
+            app:layout_constraintStart_toEndOf="@id/back_image_view"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/refresh_config_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:onClick="@{() -> viewModel.onRefreshConfigModelSelected()}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_demi_xlarge"
+            android:paddingEnd="@dimen/space_xlarge"
+            android:paddingBottom="@dimen/space_demi_xlarge"
+            android:src="@drawable/ic_download_10"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/icon_default"
+            android:contentDescription="Refresh config data" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/header_barrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="back_image_view, title_text_view, refresh_config_image_view" />
+
+        <View
+            android:id="@+id/header_divider_view"
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/border_width_thin"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/header_barrier" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/search_text_input_layout"
+            style="@style/Input.TextInputLayout.Clear"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_demi_xlarge"
+            android:layout_marginTop="@dimen/space_medium"
+            android:hint="@{viewModel.viewState.searchHint}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/header_divider_view">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/search_text_edit_text"
+                style="@style/Input.TextInputEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:singleLine="true"
+                app:textWatcher="@{viewModel.onSearchTextChanged}" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/config_overrides_recycler_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintBottom_toTopOf="@+id/button_layout"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/search_text_input_layout"
+            app:setTileItems="@{viewModel.viewState.configOverridesItems}"
+            tools:listitem="@layout/platform_item_config_override_10" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/button_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/space_large"
+            android:tag="@string/tag_snackbar_anchor"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <View
+                android:id="@+id/button_divider_view"
+                style="@style/Divider.Horizontal"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/border_width_thin"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/clear_button"
+                style="@style/Button.Secondary.Large"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_large"
+                android:onClick="@{() -> viewModel.clearOverrides()}"
+                android:text="Remove All Overrides"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/button_divider_view" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

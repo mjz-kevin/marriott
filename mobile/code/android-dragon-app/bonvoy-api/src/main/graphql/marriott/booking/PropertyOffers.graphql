@@ -1,0 +1,12 @@
+query androidPropertyOffers($input: offersSearchInput!, $isMediaFromDac: Boolean!) {
+    offersSearch(input: $input)  {
+        edges{
+            node {
+                ...Offer
+            }
+        }
+        status {
+            ...responseStatus
+        }
+    }
+}

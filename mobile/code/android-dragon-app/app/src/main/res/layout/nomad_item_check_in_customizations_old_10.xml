@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tool="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.check_in_legacy.adapter.CheckInCustomizationsItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/space_demi_xlarge"
+        android:layout_marginTop="@dimen/space_demi_xlarge">
+
+        <androidx.constraintlayout.widget.Group
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="@{item.checkInTimeVisibility}"
+            app:constraint_referenced_ids="confirmation_arrival_time_value, confirmation_arrival_time_title" />
+
+        <androidx.constraintlayout.widget.Group
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="@{item.parkingVisibility}"
+            app:constraint_referenced_ids="confirmation_parking_title_value, confirmation_parking_title" />
+
+        <androidx.constraintlayout.widget.Group
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="@{item.mobileKeyVisibility}"
+            app:constraint_referenced_ids="confirmation_mobile_key_value, confirmation_mobile_key_title" />
+
+        <androidx.constraintlayout.widget.Group
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="@{item.checkOutTimeVisibility}"
+            app:constraint_referenced_ids="confirmation_check_out_value, confirmation_check_out_title" />
+
+        <androidx.constraintlayout.widget.Group
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="@{item.currencyVisibility}"
+            app:constraint_referenced_ids="confirmation_currency_title, confirmation_currency_value" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/start_header_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_begin="@dimen/space_xlarge" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/end_header_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_end="@dimen/space_xlarge" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/check_in_confirmation_reservation_text"
+            style="@style/Text.Overline"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/STAY_CHECK_IN_CONFIRMATION_CUSTOMIZATION_TITLE"
+            app:layout_constraintEnd_toEndOf="@+id/end_header_guideline"
+            app:layout_constraintStart_toStartOf="@+id/start_header_guideline"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/confirmation_arrival_time_title"
+            style="@style/Text.Label.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:paddingBottom="@dimen/space_small"
+            android:text="@string/STAY_CHECK_IN_ARRIVAL_TIME_ICON_LABEL"
+            app:layout_constraintEnd_toStartOf="@+id/confirmation_arrival_time_value"
+            app:layout_constraintStart_toStartOf="@+id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/check_in_confirmation_reservation_text" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/confirmation_arrival_time_value"
+            style="@style/Text.Label.Small.Alternate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@{item.checkInTime}"
+            android:visibility="@{item.checkInTimeVisibility}"
+            android:gravity="end"
+            app:layout_constraintEnd_toEndOf="@+id/end_header_guideline"
+            app:layout_constraintTop_toTopOf="@+id/confirmation_arrival_time_title"
+            tool:text="5:00pm" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/confirmation_parking_title"
+            style="@style/Text.Label.Small"
+            android:layout_width="0dp"
+            android:paddingBottom="@dimen/space_small"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:text="@string/STAY_CHECK_IN_PARKING_ICON_LABEL"
+            app:layout_constraintEnd_toStartOf="@+id/confirmation_parking_title_value"
+            app:layout_constraintStart_toStartOf="@+id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/confirmation_arrival_time_title" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/confirmation_parking_title_value"
+            style="@style/Text.Label.Small.Alternate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            app:layout_constraintEnd_toEndOf="@+id/end_header_guideline"
+            app:layout_constraintTop_toTopOf="@+id/confirmation_parking_title"
+            app:stringResourceId="@{item.parkingString}"
+            app:placeholderValues="@{item.parkingPlaceholderValues}"
+            tool:text="Valet Parking (7 USD/day)" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/confirmation_housekeeping_title"
+            style="@style/Text.Label.Small"
+            android:layout_width="0dp"
+            android:paddingBottom="@dimen/space_small"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:text="@string/HOUSEKEEPING_TITLE"
+            android:visibility="@{item.housekeepingAvailable}"
+            app:layout_constraintEnd_toStartOf="@+id/confirmation_housekeeping_title_value"
+            app:layout_constraintStart_toStartOf="@+id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/confirmation_parking_title" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/confirmation_housekeeping_title_value"
+            style="@style/Text.Label.Small.Alternate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:visibility="@{item.housekeepingAvailable}"
+            android:text="@{item.housekeeping}"
+            app:layout_constraintEnd_toEndOf="@+id/end_header_guideline"
+            app:layout_constraintTop_toTopOf="@+id/confirmation_housekeeping_title"
+            tool:text="Accepted" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/confirmation_check_out_title"
+            style="@style/Text.Label.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:paddingBottom="@dimen/space_small"
+            android:text="@string/CHECK_OUT_TIME_TITLE"
+            app:layout_constraintEnd_toStartOf="@+id/confirmation_check_out_value"
+            app:layout_constraintStart_toStartOf="@+id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/confirmation_housekeeping_title" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/confirmation_check_out_value"
+            style="@style/Text.Label.Small.Alternate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@{item.checkoutTime}"
+            android:gravity="end"
+            app:layout_constraintEnd_toEndOf="@+id/end_header_guideline"
+            app:layout_constraintTop_toTopOf="@+id/confirmation_check_out_title"
+            tool:text="11:00 AM" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/confirmation_currency_title"
+            style="@style/Text.Label.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:paddingBottom="@dimen/space_small"
+            android:text="@string/STAY_CHECK_IN_CURRENCY_OPTIONS_HEADING"
+            app:layout_constraintEnd_toStartOf="@+id/confirmation_arrival_time_value"
+            app:layout_constraintStart_toStartOf="@+id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/confirmation_check_out_title" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/confirmation_currency_value"
+            style="@style/Text.Label.Small.Alternate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@{item.currency}"
+            android:gravity="end"
+            app:layout_constraintEnd_toEndOf="@+id/end_header_guideline"
+            app:layout_constraintTop_toTopOf="@+id/confirmation_currency_title"
+            tool:text="Local" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/confirmation_mobile_key_title"
+            style="@style/Text.Label.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:paddingBottom="@dimen/space_small"
+            android:text="@string/MOBILE_KEY_TITLE"
+            app:layout_constraintEnd_toStartOf="@+id/confirmation_mobile_key_value"
+            app:layout_constraintStart_toStartOf="@+id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/confirmation_currency_title" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/confirmation_mobile_key_value"
+            style="@style/Text.Label.Small.Alternate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/space_demi_xlarge"
+            android:text="@string/STAY_CHECK_IN_CONFIRMATION_MOBILE_KEY_REQUESTED"
+            android:gravity="end"
+            app:layout_constraintEnd_toEndOf="@+id/end_header_guideline"
+            app:layout_constraintTop_toTopOf="@+id/confirmation_mobile_key_title"
+            tool:text="@string/STAY_CHECK_IN_CONFIRMATION_MOBILE_KEY_REQUESTED" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

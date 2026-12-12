@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.view.adapter.model.base.MyAccountPointsAndAccountActivityActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.view.adapter.model.base.MyAccountPointsAndAccountActivityTileItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/space_xlarge">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/points_and_account_activity_total_points_text_view"
+            style="@style/Text.Overline"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_marginTop="@dimen/space_small"
+            android:maxLines="2"
+            android:paddingTop="@dimen/space_small"
+            android:text="@string/REWARDS_AVAILABLE_POINTS_TITLE"
+            app:layout_constraintEnd_toStartOf="@id/points_and_account_activity_title_text_view"
+            app:layout_constraintHorizontal_chainStyle="spread"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/total_points_text_view"
+            style="@style/Text.Title.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:paddingTop="@dimen/space_medium"
+            android:text="@{item.pointsText}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/points_and_account_activity_total_points_text_view"
+            tools:text="90, 180" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/valid_date_text_view"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:paddingTop="@dimen/space_medium"
+            android:text="@{item.expiredDate}"
+            android:visibility="@{item.isShowExpireDate}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/total_points_text_view"
+            tools:text="Valid util 12/31/23" />
+
+        <ImageView
+            android:id="@+id/info_image_view"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:layout_marginStart="@dimen/space_small"
+            android:layout_marginBottom="1dp"
+            android:background="?android:attr/actionBarItemBackground"
+            android:contentDescription="@string/BUTTON_ADA"
+            android:onClick="@{() -> adapterAction.onPointsExpiredDateClicked()}"
+            android:src="@drawable/ic_info_10"
+            android:visibility="@{item.isShowExpireDate}"
+            app:layout_constraintBottom_toBottomOf="@id/valid_date_text_view"
+            app:layout_constraintStart_toEndOf="@+id/valid_date_text_view"
+            app:tint="@color/icon_action"
+            app:touchPadding="@{@dimen/space_demi_xlarge}" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/points_and_account_activity_title_text_view"
+            style="@style/Button.Text.Arrow"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_alignTop="@+id/points_and_account_activity_total_points_text_view"
+            android:layout_alignParentEnd="true"
+            android:gravity="end"
+            android:maxLines="1"
+            android:onClick="@{()-> adapterAction.onAccountActivityClicked()}"
+            android:paddingStart="@dimen/space_small"
+            android:paddingTop="8dp"
+            android:paddingBottom="@dimen/space_demi_xlarge"
+            android:text="@string/REWARDS_PAGE_ACCOUNT_ACTIVITY_TITLE"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/points_and_account_activity_total_points_text_view"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.airbnb.lottie.LottieAnimationView
+            android:id="@+id/confetti_animation_view"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginEnd="50dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/guideline_center"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:lottie_autoPlay="false"
+            app:lottie_loop="false" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideline_center"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent=".5" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

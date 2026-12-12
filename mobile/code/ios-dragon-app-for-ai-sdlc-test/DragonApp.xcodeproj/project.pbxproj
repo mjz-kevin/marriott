@@ -1,0 +1,990 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		34951E8C2ECC870600DD84E1 /* AEPCore in Frameworks */ = {isa = PBXBuildFile; productRef = 34951E8B2ECC870600DD84E1 /* AEPCore */; };
+		34951E8E2ECC870600DD84E1 /* AEPIdentity in Frameworks */ = {isa = PBXBuildFile; productRef = 34951E8D2ECC870600DD84E1 /* AEPIdentity */; };
+		34951E902ECC870600DD84E1 /* AEPLifecycle in Frameworks */ = {isa = PBXBuildFile; productRef = 34951E8F2ECC870600DD84E1 /* AEPLifecycle */; };
+		34951E922ECC870600DD84E1 /* AEPServices in Frameworks */ = {isa = PBXBuildFile; productRef = 34951E912ECC870600DD84E1 /* AEPServices */; };
+		34951E942ECC870600DD84E1 /* AEPSignal in Frameworks */ = {isa = PBXBuildFile; productRef = 34951E932ECC870600DD84E1 /* AEPSignal */; };
+		34951E972ECC874B00DD84E1 /* AEPAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 34951E962ECC874B00DD84E1 /* AEPAnalytics */; };
+		34951EA62ECC88E100DD84E1 /* AEPUserProfile in Frameworks */ = {isa = PBXBuildFile; productRef = 34951EA52ECC88E100DD84E1 /* AEPUserProfile */; };
+		4857CF002FCDB32C000AB096 /* ClientAttestationIntl in Frameworks */ = {isa = PBXBuildFile; productRef = 4857CEFF2FCDB32C000AB096 /* ClientAttestationIntl */; };
+		488BF58C2FCDA66E0036D27E /* ClientAttestationIntl in Frameworks */ = {isa = PBXBuildFile; productRef = 488BF58B2FCDA66E0036D27E /* ClientAttestationIntl */; };
+		488BF6372FCDAD6F0036D27E /* ClientAttestationIntl in Frameworks */ = {isa = PBXBuildFile; productRef = 488BF6362FCDAD6F0036D27E /* ClientAttestationIntl */; };
+		4895CE8A2FAEE20200169840 /* ClientAttestationIntl in Frameworks */ = {isa = PBXBuildFile; productRef = 4895CE892FAEE20200169840 /* ClientAttestationIntl */; };
+		48C0FF012FD0000000000001 /* WechatOpenSDK in Frameworks */ = {isa = PBXBuildFile; productRef = 48C0FF022FD0000000000002 /* WechatOpenSDK */; };
+		5042CAE42F0E60EB00106A4C /* MarriottMobileKey in Frameworks */ = {isa = PBXBuildFile; productRef = 5042CAE32F0E60EB00106A4C /* MarriottMobileKey */; };
+		7AA1BECC2F1755BF0063B507 /* MarriottSearch in Frameworks */ = {isa = PBXBuildFile; productRef = 7AA1BECB2F1755BF0063B507 /* MarriottSearch */; };
+		8FA547312EB2109E00669C3E /* EmbraceCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8FA547302EB2109E00669C3E /* EmbraceCore */; };
+		8FA547332EB2109E00669C3E /* EmbraceCrash in Frameworks */ = {isa = PBXBuildFile; productRef = 8FA547322EB2109E00669C3E /* EmbraceCrash */; };
+		8FA547352EB2109E00669C3E /* EmbraceCrashlyticsSupport in Frameworks */ = {isa = PBXBuildFile; productRef = 8FA547342EB2109E00669C3E /* EmbraceCrashlyticsSupport */; };
+		8FA547372EB2109E00669C3E /* EmbraceIO in Frameworks */ = {isa = PBXBuildFile; productRef = 8FA547362EB2109E00669C3E /* EmbraceIO */; };
+		8FA547392EB2109E00669C3E /* EmbraceKSCrashBacktraceSupport in Frameworks */ = {isa = PBXBuildFile; productRef = 8FA547382EB2109E00669C3E /* EmbraceKSCrashBacktraceSupport */; };
+		AA3875442EF7C5DA00AA2436 /* MarriottBooking in Frameworks */ = {isa = PBXBuildFile; productRef = AA3875432EF7C5DA00AA2436 /* MarriottBooking */; };
+		AA3875462EF7C5DA00AA2436 /* MarriottDiscover in Frameworks */ = {isa = PBXBuildFile; productRef = AA3875452EF7C5DA00AA2436 /* MarriottDiscover */; };
+		AA3875482EF7C5DA00AA2436 /* Loyalty in Frameworks */ = {isa = PBXBuildFile; productRef = AA3875472EF7C5DA00AA2436 /* Loyalty */; };
+		AA38754C2EF7C5DA00AA2436 /* MarriottTrips in Frameworks */ = {isa = PBXBuildFile; productRef = AA38754B2EF7C5DA00AA2436 /* MarriottTrips */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		DFFCF5522E413364001913AD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DFFCF53C2E413363001913AD /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DFFCF5432E413363001913AD;
+			remoteInfo = DragonApp;
+		};
+		DFFCF55C2E413364001913AD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DFFCF53C2E413363001913AD /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DFFCF5432E413363001913AD;
+			remoteInfo = DragonApp;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		DFE33AB02EB94C5C007DD315 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		DFFCF5442E413363001913AD /* DragonApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DragonApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DFFCF5512E413364001913AD /* DragonAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DragonAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		DFFCF55B2E413364001913AD /* DragonAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DragonAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		293DEF4B2E972369005AF3A4 /* Exceptions for "DragonApp" folder in "DragonApp" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				EnvironmentOverride.swift.envsubst,
+				Info.plist,
+			);
+			target = DFFCF5432E413363001913AD /* DragonApp */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+		DFE33AB32EB94CB4007DD315 /* Exceptions for "DragonApp" folder in "Embed Frameworks" phase from "DragonApp" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			attributesByRelativePath = {
+				"Frameworks/AkamaiBMP-companion.xcframework" = (CodeSignOnCopy, RemoveHeadersOnCopy, );
+				Frameworks/AkamaiBMP.xcframework = (CodeSignOnCopy, RemoveHeadersOnCopy, );
+			};
+			buildPhase = DFE33AB02EB94C5C007DD315 /* Embed Frameworks */;
+			membershipExceptions = (
+				"Frameworks/AkamaiBMP-companion.xcframework",
+				Frameworks/AkamaiBMP.xcframework,
+			);
+		};
+/* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		DFFCF5462E413363001913AD /* DragonApp */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				293DEF4B2E972369005AF3A4 /* Exceptions for "DragonApp" folder in "DragonApp" target */,
+				DFE33AB32EB94CB4007DD315 /* Exceptions for "DragonApp" folder in "Embed Frameworks" phase from "DragonApp" target */,
+			);
+			path = DragonApp;
+			sourceTree = "<group>";
+		};
+		DFFCF5542E413364001913AD /* DragonAppTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DragonAppTests;
+			sourceTree = "<group>";
+		};
+		DFFCF55E2E413364001913AD /* DragonAppUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DragonAppUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		DFFCF5412E413363001913AD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA3875482EF7C5DA00AA2436 /* Loyalty in Frameworks */,
+				488BF6372FCDAD6F0036D27E /* ClientAttestationIntl in Frameworks */,
+				34951E902ECC870600DD84E1 /* AEPLifecycle in Frameworks */,
+				34951E972ECC874B00DD84E1 /* AEPAnalytics in Frameworks */,
+				34951E8E2ECC870600DD84E1 /* AEPIdentity in Frameworks */,
+				48C0FF012FD0000000000001 /* WechatOpenSDK in Frameworks */,
+				AA3875462EF7C5DA00AA2436 /* MarriottDiscover in Frameworks */,
+				AA3875442EF7C5DA00AA2436 /* MarriottBooking in Frameworks */,
+				488BF58C2FCDA66E0036D27E /* ClientAttestationIntl in Frameworks */,
+				4895CE8A2FAEE20200169840 /* ClientAttestationIntl in Frameworks */,
+				4857CF002FCDB32C000AB096 /* ClientAttestationIntl in Frameworks */,
+				34951E922ECC870600DD84E1 /* AEPServices in Frameworks */,
+				8FA547352EB2109E00669C3E /* EmbraceCrashlyticsSupport in Frameworks */,
+				7AA1BECC2F1755BF0063B507 /* MarriottSearch in Frameworks */,
+				8FA547392EB2109E00669C3E /* EmbraceKSCrashBacktraceSupport in Frameworks */,
+				34951E942ECC870600DD84E1 /* AEPSignal in Frameworks */,
+				8FA547372EB2109E00669C3E /* EmbraceIO in Frameworks */,
+				8FA547312EB2109E00669C3E /* EmbraceCore in Frameworks */,
+				34951EA62ECC88E100DD84E1 /* AEPUserProfile in Frameworks */,
+				5042CAE42F0E60EB00106A4C /* MarriottMobileKey in Frameworks */,
+				8FA547332EB2109E00669C3E /* EmbraceCrash in Frameworks */,
+				AA38754C2EF7C5DA00AA2436 /* MarriottTrips in Frameworks */,
+				34951E8C2ECC870600DD84E1 /* AEPCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DFFCF54E2E413364001913AD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DFFCF5582E413364001913AD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AA3875422EF7C5DA00AA2436 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		DFFCF53B2E413363001913AD = {
+			isa = PBXGroup;
+			children = (
+				DFFCF5462E413363001913AD /* DragonApp */,
+				DFFCF5542E413364001913AD /* DragonAppTests */,
+				DFFCF55E2E413364001913AD /* DragonAppUITests */,
+				AA3875422EF7C5DA00AA2436 /* Frameworks */,
+				DFFCF5452E413363001913AD /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DFFCF5452E413363001913AD /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				DFFCF5442E413363001913AD /* DragonApp.app */,
+				DFFCF5512E413364001913AD /* DragonAppTests.xctest */,
+				DFFCF55B2E413364001913AD /* DragonAppUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		DFFCF5432E413363001913AD /* DragonApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DFFCF5652E413364001913AD /* Build configuration list for PBXNativeTarget "DragonApp" */;
+			buildPhases = (
+				DFFCF5402E413363001913AD /* Sources */,
+				DFFCF5412E413363001913AD /* Frameworks */,
+				DFFCF5422E413363001913AD /* Resources */,
+				DFE33AB02EB94C5C007DD315 /* Embed Frameworks */,
+				5086E27F2F32D3B80048AA3D /* Remove English Localizations */,
+				AA49EE312F695E3D00FFFD20 /* Copy ADBMobileConfig */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				DFFCF5462E413363001913AD /* DragonApp */,
+			);
+			name = DragonApp;
+			packageProductDependencies = (
+				8FA547302EB2109E00669C3E /* EmbraceCore */,
+				8FA547322EB2109E00669C3E /* EmbraceCrash */,
+				8FA547342EB2109E00669C3E /* EmbraceCrashlyticsSupport */,
+				8FA547362EB2109E00669C3E /* EmbraceIO */,
+				8FA547382EB2109E00669C3E /* EmbraceKSCrashBacktraceSupport */,
+				34951E8B2ECC870600DD84E1 /* AEPCore */,
+				34951E8D2ECC870600DD84E1 /* AEPIdentity */,
+				34951E8F2ECC870600DD84E1 /* AEPLifecycle */,
+				34951E912ECC870600DD84E1 /* AEPServices */,
+				34951E932ECC870600DD84E1 /* AEPSignal */,
+				34951E962ECC874B00DD84E1 /* AEPAnalytics */,
+				34951EA52ECC88E100DD84E1 /* AEPUserProfile */,
+				AA3875432EF7C5DA00AA2436 /* MarriottBooking */,
+				AA3875452EF7C5DA00AA2436 /* MarriottDiscover */,
+				AA3875472EF7C5DA00AA2436 /* Loyalty */,
+				AA38754B2EF7C5DA00AA2436 /* MarriottTrips */,
+				5042CAE32F0E60EB00106A4C /* MarriottMobileKey */,
+				7AA1BECB2F1755BF0063B507 /* MarriottSearch */,
+				4895CE892FAEE20200169840 /* ClientAttestationIntl */,
+				488BF58B2FCDA66E0036D27E /* ClientAttestationIntl */,
+				488BF6362FCDAD6F0036D27E /* ClientAttestationIntl */,
+				4857CEFF2FCDB32C000AB096 /* ClientAttestationIntl */,
+				48C0FF022FD0000000000002 /* WechatOpenSDK */,
+			);
+			productName = DragonApp;
+			productReference = DFFCF5442E413363001913AD /* DragonApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		DFFCF5502E413364001913AD /* DragonAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DFFCF5682E413364001913AD /* Build configuration list for PBXNativeTarget "DragonAppTests" */;
+			buildPhases = (
+				DFFCF54D2E413364001913AD /* Sources */,
+				DFFCF54E2E413364001913AD /* Frameworks */,
+				DFFCF54F2E413364001913AD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DFFCF5532E413364001913AD /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				DFFCF5542E413364001913AD /* DragonAppTests */,
+			);
+			name = DragonAppTests;
+			packageProductDependencies = (
+			);
+			productName = DragonAppTests;
+			productReference = DFFCF5512E413364001913AD /* DragonAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		DFFCF55A2E413364001913AD /* DragonAppUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DFFCF56B2E413364001913AD /* Build configuration list for PBXNativeTarget "DragonAppUITests" */;
+			buildPhases = (
+				DFFCF5572E413364001913AD /* Sources */,
+				DFFCF5582E413364001913AD /* Frameworks */,
+				DFFCF5592E413364001913AD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DFFCF55D2E413364001913AD /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				DFFCF55E2E413364001913AD /* DragonAppUITests */,
+			);
+			name = DragonAppUITests;
+			packageProductDependencies = (
+			);
+			productName = DragonAppUITests;
+			productReference = DFFCF55B2E413364001913AD /* DragonAppUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		DFFCF53C2E413363001913AD /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1640;
+				LastUpgradeCheck = 2650;
+				TargetAttributes = {
+					DFFCF5432E413363001913AD = {
+						CreatedOnToolsVersion = 16.4;
+					};
+					DFFCF5502E413364001913AD = {
+						CreatedOnToolsVersion = 16.4;
+						TestTargetID = DFFCF5432E413363001913AD;
+					};
+					DFFCF55A2E413364001913AD = {
+						CreatedOnToolsVersion = 16.4;
+						TestTargetID = DFFCF5432E413363001913AD;
+					};
+				};
+			};
+			buildConfigurationList = DFFCF53F2E413363001913AD /* Build configuration list for PBXProject "DragonApp" */;
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				Base,
+			);
+			mainGroup = DFFCF53B2E413363001913AD;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				8FA5472F2EB2109E00669C3E /* XCRemoteSwiftPackageReference "embrace-apple-sdk" */,
+				34951E8A2ECC870600DD84E1 /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */,
+				34951E952ECC874B00DD84E1 /* XCRemoteSwiftPackageReference "aepsdk-analytics-ios" */,
+				34951EA42ECC88E100DD84E1 /* XCRemoteSwiftPackageReference "aepsdk-userprofile-ios" */,
+				AA38753D2EF7C55600AA2436 /* XCLocalSwiftPackageReference "Module/ios-dragon-module-booking" */,
+				AA38753E2EF7C57000AA2436 /* XCLocalSwiftPackageReference "Module/ios-dragon-module-discover" */,
+				AA38753F2EF7C58300AA2436 /* XCLocalSwiftPackageReference "Module/ios-dragon-module-loyalty" */,
+				AA3875412EF7C5A500AA2436 /* XCLocalSwiftPackageReference "Module/ios-dragon-module-trips" */,
+				5042CAE22F0E60EB00106A4C /* XCLocalSwiftPackageReference "Module/ios-dragon-module-mobilekey" */,
+				7AA1BECA2F1755BF0063B507 /* XCLocalSwiftPackageReference "Module/ios-dragon-module-search" */,
+				B45D6DA62F334BF100EE79B9 /* XCRemoteSwiftPackageReference "apollo-ios" */,
+				B45D6DA72F33503A00EE79B9 /* XCRemoteSwiftPackageReference "lottie-spm" */,
+				4857CEFE2FCDB32C000AB096 /* XCLocalSwiftPackageReference "Dependencies/repo-ios-intl" */,
+				48C0FF002FD0000000000000 /* XCLocalSwiftPackageReference "Dependencies/repo-ios-wechat-open-sdk" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = DFFCF5452E413363001913AD /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				DFFCF5432E413363001913AD /* DragonApp */,
+				DFFCF5502E413364001913AD /* DragonAppTests */,
+				DFFCF55A2E413364001913AD /* DragonAppUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		DFFCF5422E413363001913AD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DFFCF54F2E413364001913AD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DFFCF5592E413364001913AD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		5086E27F2F32D3B80048AA3D /* Remove English Localizations */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Remove English Localizations";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "#!/bin/sh\n\necho \"========================================\"\necho \"Target：Delete all en.lproj\"\necho \"App Path: ${TARGET_BUILD_DIR}/${FULL_PRODUCT_NAME}\"\necho \"Configuration: ${CONFIGURATION}\"\necho \"========================================\"\nAPP_PATH=\"${TARGET_BUILD_DIR}/${FULL_PRODUCT_NAME}\"\nif [ ! -d \"${APP_PATH}\" ]; then\n    echo \"❌ error：not found App bundle: ${APP_PATH}\"\n    exit 1\nfi\necho \"Recursively deleting en.lproj ...\"\n\nfind \"${APP_PATH}\" -name \"*en.lproj\" -type d 2>/dev/null | sort | while read -r lproj_path; do\n    relative_path=\"${lproj_path#${APP_PATH}/}\"\n    echo \"🗑️ Deleting ${relative_path}\"   \n    rm -rf \"${lproj_path}\"\ndone\n\nremaining=$(find \"${APP_PATH}\" -name \"*.lproj\" -type d 2>/dev/null | wc -l | awk '{print $1}')\necho \"----------------------------------------\"\necho \"✅ Done！ ${remaining} .lproj remaining \"\nif [ \"${remaining}\" -gt 0 ]; then\n    find \"${APP_PATH}\" -name \"*.lproj\" -type d 2>/dev/null | sort | sed \"s|^${APP_PATH}/||\"\nfi\n\necho \"========================================\"\n";
+		};
+		AA49EE312F695E3D00FFFD20 /* Copy ADBMobileConfig */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy ADBMobileConfig";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "CONFIG_NAME=\"\"\nif [ \"${CONFIGURATION}\" = \"Debug\" ]; then\n    CONFIG_NAME=\"ADBMobileConfig_debug.json\"\nelif [ \"${CONFIGURATION}\" = \"Release\" ]; then\n    CONFIG_NAME=\"ADBMobileConfig_release.json\"\nelse\n    echo \"Configuration '${CONFIGURATION}' not recognized. No config file copied.\"\n    exit 0\nfi\n\nSOURCE_FILE=\"${SRCROOT}/DragonApp/Resources/${CONFIG_NAME}\"\nDESTINATION_FILE=\"${CONFIGURATION_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/ADBMobileConfig.json\"\n\nif [ -f \"$SOURCE_FILE\" ]; then\n    echo \"Copying ${CONFIG_NAME} to bundle as ADBMobileConfig.json (for ${CONFIGURATION} build)\"\n    cp -f \"$SOURCE_FILE\" \"$DESTINATION_FILE\"\nelse\n    echo \"Error: Source file ${SOURCE_FILE} not found!\"\n    exit 1\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		DFFCF5402E413363001913AD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DFFCF54D2E413364001913AD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DFFCF5572E413364001913AD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DFFCF5532E413364001913AD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DFFCF5432E413363001913AD /* DragonApp */;
+			targetProxy = DFFCF5522E413364001913AD /* PBXContainerItemProxy */;
+		};
+		DFFCF55D2E413364001913AD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DFFCF5432E413363001913AD /* DragonApp */;
+			targetProxy = DFFCF55C2E413364001913AD /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		DFFCF5632E413364001913AD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_SWIFT_FLAGS = "-DDEBUG";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		DFFCF5642E413364001913AD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		DFFCF5662E413364001913AD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon_Debug;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = DragonApp/DragonApp.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Q2QZWKB95H;
+				ENABLE_PREVIEWS = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/DragonApp/Frameworks",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DragonApp/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "万豪旅享家";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Bluetooth gives you access to available in-stay features including Mobile Key.";
+				INFOPLIST_KEY_NSCalendarsUsageDescription = "我们将直接向您的日历中添加预订。";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "我们将允许使用人脸识别代替重复输入密码进行身份验证。";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Marriott Bonvoy uses your app to determine closest hotels to you.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "您目前主动请求的搜索附近酒店功能是基于您当前的位置信息提供的，请您同意我们获取您的位置信息以便为您提供该搜索功能。";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 26.8.0;
+				OTHER_LDFLAGS = "-ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = com.marriott.china.ios.dev;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				QT_SCHEME = atm.0jedz6kk8vninqa6jbwbgqsu;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_ENABLE_EXPLICIT_MODULES = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				UMENG_TESTING_SCHEME = um.6a32483a6f259537c7bac72b;
+				VERSIONING_SYSTEM = "apple-generic";
+				WECHAT_APP_ID = wx09fb344bb63a4f77;
+			};
+			name = Debug;
+		};
+		DFFCF5672E413364001913AD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = DragonApp/DragonApp.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = Q2QZWKB95H;
+				ENABLE_PREVIEWS = YES;
+				EXCLUDED_SOURCE_FILE_NAMES = "DragonApp/DevSettings/**";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/DragonApp/Frameworks",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DragonApp/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "万豪旅享家";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Bluetooth gives you access to available in-stay features including Mobile Key.";
+				INFOPLIST_KEY_NSCalendarsUsageDescription = "我们将直接向您的日历中添加预订。";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "我们将允许使用人脸识别代替重复输入密码进行身份验证。";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Marriott Bonvoy uses your app to determine closest hotels to you.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "您目前主动请求的搜索附近酒店功能是基于您当前的位置信息提供的，请您同意我们获取您的位置信息以便为您提供该搜索功能。";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 26.8.0;
+				OTHER_LDFLAGS = "-ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = com.marriott.china.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "Bonvoy China App Prod";
+				QT_SCHEME = atm.9wws2evnwft8dg1s5edpzgnm;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_ENABLE_EXPLICIT_MODULES = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VERSIONING_SYSTEM = "apple-generic";
+				WECHAT_APP_ID = wx1ce5376517e3887a;
+			};
+			name = Release;
+		};
+		DFFCF5692E413364001913AD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				MARKETING_VERSION = 26.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.marriott.ios.china.DragonAppTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DragonApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DragonApp";
+			};
+			name = Debug;
+		};
+		DFFCF56A2E413364001913AD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				MARKETING_VERSION = 26.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.marriott.ios.china.DragonAppTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DragonApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DragonApp";
+			};
+			name = Release;
+		};
+		DFFCF56C2E413364001913AD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 26.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.marriott.china.ios.DragonAppUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = DragonApp;
+			};
+			name = Debug;
+		};
+		DFFCF56D2E413364001913AD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 26.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.marriott.china.ios.DragonAppUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = DragonApp;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		DFFCF53F2E413363001913AD /* Build configuration list for PBXProject "DragonApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DFFCF5632E413364001913AD /* Debug */,
+				DFFCF5642E413364001913AD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DFFCF5652E413364001913AD /* Build configuration list for PBXNativeTarget "DragonApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DFFCF5662E413364001913AD /* Debug */,
+				DFFCF5672E413364001913AD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DFFCF5682E413364001913AD /* Build configuration list for PBXNativeTarget "DragonAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DFFCF5692E413364001913AD /* Debug */,
+				DFFCF56A2E413364001913AD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DFFCF56B2E413364001913AD /* Build configuration list for PBXNativeTarget "DragonAppUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DFFCF56C2E413364001913AD /* Debug */,
+				DFFCF56D2E413364001913AD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		4857CEFE2FCDB32C000AB096 /* XCLocalSwiftPackageReference "Dependencies/repo-ios-intl" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "Dependencies/repo-ios-intl";
+		};
+		48C0FF002FD0000000000000 /* XCLocalSwiftPackageReference "Dependencies/repo-ios-wechat-open-sdk" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "Dependencies/repo-ios-wechat-open-sdk";
+		};
+		5042CAE22F0E60EB00106A4C /* XCLocalSwiftPackageReference "Module/ios-dragon-module-mobilekey" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "Module/ios-dragon-module-mobilekey";
+		};
+		7AA1BECA2F1755BF0063B507 /* XCLocalSwiftPackageReference "Module/ios-dragon-module-search" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "Module/ios-dragon-module-search";
+		};
+		AA38753D2EF7C55600AA2436 /* XCLocalSwiftPackageReference "Module/ios-dragon-module-booking" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "Module/ios-dragon-module-booking";
+		};
+		AA38753E2EF7C57000AA2436 /* XCLocalSwiftPackageReference "Module/ios-dragon-module-discover" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "Module/ios-dragon-module-discover";
+		};
+		AA38753F2EF7C58300AA2436 /* XCLocalSwiftPackageReference "Module/ios-dragon-module-loyalty" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "Module/ios-dragon-module-loyalty";
+		};
+		AA3875412EF7C5A500AA2436 /* XCLocalSwiftPackageReference "Module/ios-dragon-module-trips" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "Module/ios-dragon-module-trips";
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		34951E8A2ECC870600DD84E1 /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/adobe/aepsdk-core-ios";
+			requirement = {
+				kind = exactVersion;
+				version = 5.5.0;
+			};
+		};
+		34951E952ECC874B00DD84E1 /* XCRemoteSwiftPackageReference "aepsdk-analytics-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/adobe/aepsdk-analytics-ios.git";
+			requirement = {
+				kind = exactVersion;
+				version = 5.0.2;
+			};
+		};
+		34951EA42ECC88E100DD84E1 /* XCRemoteSwiftPackageReference "aepsdk-userprofile-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/adobe/aepsdk-userprofile-ios";
+			requirement = {
+				kind = exactVersion;
+				version = 5.0.0;
+			};
+		};
+		8FA5472F2EB2109E00669C3E /* XCRemoteSwiftPackageReference "embrace-apple-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/embrace-io/embrace-apple-sdk.git";
+			requirement = {
+				kind = exactVersion;
+				version = 6.21.0;
+			};
+		};
+		B45D6DA62F334BF100EE79B9 /* XCRemoteSwiftPackageReference "apollo-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apollographql/apollo-ios.git";
+			requirement = {
+				kind = exactVersion;
+				version = 2.2.0;
+			};
+		};
+		B45D6DA72F33503A00EE79B9 /* XCRemoteSwiftPackageReference "lottie-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/airbnb/lottie-spm.git";
+			requirement = {
+				kind = exactVersion;
+				version = 4.4.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		34951E8B2ECC870600DD84E1 /* AEPCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 34951E8A2ECC870600DD84E1 /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */;
+			productName = AEPCore;
+		};
+		34951E8D2ECC870600DD84E1 /* AEPIdentity */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 34951E8A2ECC870600DD84E1 /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */;
+			productName = AEPIdentity;
+		};
+		34951E8F2ECC870600DD84E1 /* AEPLifecycle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 34951E8A2ECC870600DD84E1 /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */;
+			productName = AEPLifecycle;
+		};
+		34951E912ECC870600DD84E1 /* AEPServices */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 34951E8A2ECC870600DD84E1 /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */;
+			productName = AEPServices;
+		};
+		34951E932ECC870600DD84E1 /* AEPSignal */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 34951E8A2ECC870600DD84E1 /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */;
+			productName = AEPSignal;
+		};
+		34951E962ECC874B00DD84E1 /* AEPAnalytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 34951E952ECC874B00DD84E1 /* XCRemoteSwiftPackageReference "aepsdk-analytics-ios" */;
+			productName = AEPAnalytics;
+		};
+		34951EA52ECC88E100DD84E1 /* AEPUserProfile */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 34951EA42ECC88E100DD84E1 /* XCRemoteSwiftPackageReference "aepsdk-userprofile-ios" */;
+			productName = AEPUserProfile;
+		};
+		4857CEFF2FCDB32C000AB096 /* ClientAttestationIntl */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ClientAttestationIntl;
+		};
+		488BF58B2FCDA66E0036D27E /* ClientAttestationIntl */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ClientAttestationIntl;
+		};
+		488BF6362FCDAD6F0036D27E /* ClientAttestationIntl */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ClientAttestationIntl;
+		};
+		4895CE892FAEE20200169840 /* ClientAttestationIntl */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ClientAttestationIntl;
+		};
+		48C0FF022FD0000000000002 /* WechatOpenSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WechatOpenSDK;
+		};
+		5042CAE32F0E60EB00106A4C /* MarriottMobileKey */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MarriottMobileKey;
+		};
+		7AA1BECB2F1755BF0063B507 /* MarriottSearch */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MarriottSearch;
+		};
+		8FA547302EB2109E00669C3E /* EmbraceCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8FA5472F2EB2109E00669C3E /* XCRemoteSwiftPackageReference "embrace-apple-sdk" */;
+			productName = EmbraceCore;
+		};
+		8FA547322EB2109E00669C3E /* EmbraceCrash */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8FA5472F2EB2109E00669C3E /* XCRemoteSwiftPackageReference "embrace-apple-sdk" */;
+			productName = EmbraceCrash;
+		};
+		8FA547342EB2109E00669C3E /* EmbraceCrashlyticsSupport */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8FA5472F2EB2109E00669C3E /* XCRemoteSwiftPackageReference "embrace-apple-sdk" */;
+			productName = EmbraceCrashlyticsSupport;
+		};
+		8FA547362EB2109E00669C3E /* EmbraceIO */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8FA5472F2EB2109E00669C3E /* XCRemoteSwiftPackageReference "embrace-apple-sdk" */;
+			productName = EmbraceIO;
+		};
+		8FA547382EB2109E00669C3E /* EmbraceKSCrashBacktraceSupport */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8FA5472F2EB2109E00669C3E /* XCRemoteSwiftPackageReference "embrace-apple-sdk" */;
+			productName = EmbraceKSCrashBacktraceSupport;
+		};
+		AA3875432EF7C5DA00AA2436 /* MarriottBooking */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA38753D2EF7C55600AA2436 /* XCLocalSwiftPackageReference "Module/ios-dragon-module-booking" */;
+			productName = MarriottBooking;
+		};
+		AA3875452EF7C5DA00AA2436 /* MarriottDiscover */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA38753E2EF7C57000AA2436 /* XCLocalSwiftPackageReference "Module/ios-dragon-module-discover" */;
+			productName = MarriottDiscover;
+		};
+		AA3875472EF7C5DA00AA2436 /* Loyalty */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA38753F2EF7C58300AA2436 /* XCLocalSwiftPackageReference "Module/ios-dragon-module-loyalty" */;
+			productName = Loyalty;
+		};
+		AA38754B2EF7C5DA00AA2436 /* MarriottTrips */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA3875412EF7C5A500AA2436 /* XCLocalSwiftPackageReference "Module/ios-dragon-module-trips" */;
+			productName = MarriottTrips;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = DFFCF53C2E413363001913AD /* Project object */;
+}

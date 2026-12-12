@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.common.debug.sub_features.demo_video.DemoEducationalVideoItem" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/video_demo_view_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.marriott.components.media.MRTMediaPlayer
+            android:id="@+id/home_hero_video_view"
+            style="@style/EducationalPlayer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:cacheKey="@{item.videoId}"
+            app:onMediaPlayingChange="@{item.onMediaCallback}"
+            app:layout_constraintDimensionRatio="2:1.5"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:mediaType="@{item.videoType}"
+            app:mediaUri="@{item.videoUrl}" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/video_skeleton_loader"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="@{item.skeletonVisibility}"
+            app:cardCornerRadius="@dimen/border_radius_sm"
+            app:layout_constraintBottom_toBottomOf="@id/home_hero_video_view"
+            app:layout_constraintEnd_toEndOf="@id/home_hero_video_view"
+            app:layout_constraintStart_toStartOf="@id/home_hero_video_view"
+            app:layout_constraintTop_toTopOf="@id/home_hero_video_view"
+            app:skeleton_background="@color/card_border_default" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

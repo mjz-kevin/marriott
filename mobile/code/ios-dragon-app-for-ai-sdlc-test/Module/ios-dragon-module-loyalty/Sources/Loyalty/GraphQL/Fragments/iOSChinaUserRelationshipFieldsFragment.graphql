@@ -1,0 +1,20 @@
+fragment iOSChinaUserRelationshipFieldsFragment on PartnerRelationshipConnection {
+    associations{
+        ritzCarltonClubMember {
+            relationshipId
+            associationCode
+            associationType
+        }
+        franchiseOwner {
+            relationshipId
+            associationCode
+            associationType
+        }
+    }
+    residence {
+        relationshipId
+        relationshipType
+        type
+        status
+    }
+}

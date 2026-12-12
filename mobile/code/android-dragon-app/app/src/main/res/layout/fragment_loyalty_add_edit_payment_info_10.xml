@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.settings.payment_information.add_edit.view_model.LoyaltyAddEditPaymentInfoViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/guest_info_page_root_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/content_background"
+        app:applyStatusInsetPadding="@{true}">
+
+        <com.marriott.components.motion.MRTMotionLayout
+            android:id="@+id/add_edit_payment_info_root_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layoutDescription="@xml/collapsable_header_scene_10"
+            app:layout_constraintBottom_toTopOf="@id/add_edit_payment_info_bottom_layout"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <include
+                android:id="@+id/included_header_layout"
+                layout="@layout/collapsable_header_layout_10"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:hideRightButton="@{true}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:leftIcon="@{@drawable/ic_close_10}"
+                app:onLeftAction="@{viewModel::onBackClicked}"
+                app:titleRes="@{viewModel.viewState.toolbarTitle}" />
+
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/anchor_view"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/header_bottom_barrier">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clipToPadding="false"
+                    android:paddingHorizontal="@dimen/space_xlarge"
+                    android:paddingBottom="@dimen/space_xlarge"
+                    android:visibility="@{!viewModel.viewState.showSkeletonView}">
+
+                    <androidx.constraintlayout.widget.Group
+                        android:id="@+id/add_edit_payment_info_edit_only_views_group"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:visibility="@{viewModel.viewState.editMode}"
+                        app:constraint_referenced_ids="add_edit_payment_info_all_fields_required_text_view,add_edit_payment_info_top_divider,add_edit_payment_info_primary_card_bottom_divider,add_edit_payment_info_delete_card_button" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/add_edit_payment_info_all_fields_required_text_view"
+                        style="@style/Text.Body.XSmall"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_medium"
+                        android:text="@string/EDIT_PROFILE_NOTICE_PART_ONE_LABEL_TEXT"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <View
+                        android:id="@+id/add_edit_payment_info_top_divider"
+                        style="@style/Divider.Horizontal"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/border_width_thin"
+                        android:layout_marginTop="@dimen/space_large"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/add_edit_payment_info_all_fields_required_text_view" />
+
+                    <include
+                        android:id="@+id/add_edit_payment_info_scan_card_button"
+                        layout="@layout/platform_list_item_card_action_tile_10"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="0dp"
+                        android:layout_marginTop="20dp"
+                        android:visibility="@{viewModel.viewState.showScanCardButton}"
+                        app:adapterAction="@{viewModel}"
+                        app:item="@{viewModel.scanCardItem}"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/add_edit_payment_info_top_divider" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/add_edit_payment_info_credit_card_number_text_input_layout"
+                        style="@style/Input.TextInputLayout.Clear"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_large"
+                        android:hint="@string/CREDIT_CARD_GUEST_INFO_CREDIT_CARD_NUMBER_TITLE"
+                        app:errorMessageResId="@{viewModel.viewState.creditCardNumberError}"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/add_edit_payment_info_scan_card_button"
+                        app:layout_goneMarginTop="20dp">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/add_edit_payment_info_credit_card_number_edit_text"
+                            style="@style/Input.TextInputEditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:autofillHints=".AUTOFILL_HINT_CREDIT_CARD_NUMBER"
+                            android:imeOptions="actionNext"
+                            android:inputType="numberPassword"
+                            android:maxLength="19"
+                            android:nextFocusForward="@id/add_edit_payment_info_expiration_date_edit_text"
+                            android:text="@{viewModel.viewState.creditCardNumber}"
+                            android:textColor="@color/action_background"
+                            app:textWatcher="@{viewModel.onCreditCardNumberChanged}" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/add_edit_payment_info_card_type_text_input_layout"
+                        style="@style/Input.TextInputLayout.DropdownMenu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_large"
+                        android:hint="@string/CREDIT_CARD_PROFILE_TYPE"
+                        app:errorMessageResId="@{viewModel.viewState.cardTypeError}"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/add_edit_payment_info_credit_card_number_text_input_layout">
+
+                        <AutoCompleteTextView
+                            android:id="@+id/add_edit_payment_info_card_type_selection_text_view"
+                            style="@style/Input.AutoCompleteTextView.DropdownMenu"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="none"
+                            android:textColor="@color/action_background"
+                            app:dropDownItemList="@{viewModel.viewState.cardTypeOptions}"
+                            app:selectedPosition="@={viewModel.cardTypeIndex}"
+                            tools:enabled="false"
+                            tools:text="Visa" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/add_edit_payment_info_expiration_date_text_input_layout"
+                        style="@style/Input.TextInputLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_large"
+                        android:hint="@string/CREDIT_CARD_GUEST_INFO_CREDIT_CARD_EXPIRATION_TITLE"
+                        app:errorMessageResId="@{viewModel.viewState.expirationDateError}"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/add_edit_payment_info_card_type_text_input_layout">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/add_edit_payment_info_expiration_date_edit_text"
+                            style="@style/Input.TextInputEditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:autofillHints=".AUTOFILL_HINT_CREDIT_CARD_EXPIRATION_DATE"
+                            android:imeOptions="actionDone"
+                            android:inputType="numberPassword"
+                            android:maxLength="5"
+                            android:text="@{viewModel.viewState.expirationDate}"
+                            app:textWatcher="@{viewModel.onExpirationDateChanged}" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/add_edit_payment_info_zip_code_text_input_layout"
+                        style="@style/Input.TextInputLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_large"
+                        android:hint="@string/CREDIT_CARD_POSTAL_CODE"
+                        app:errorMessageResId="@{viewModel.viewState.zipCodeError}"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/add_edit_payment_info_expiration_date_text_input_layout">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/add_edit_payment_info_zip_code_edit_text"
+                            style="@style/Input.TextInputEditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:autofillHints=".AUTOFILL_HINT_POSTAL_CODE"
+                            android:imeOptions="actionNext"
+                            android:inputType="text"
+                            android:nextFocusForward="@id/add_edit_payment_info_card_nickname_edit_text"
+                            android:text="@{viewModel.viewState.zipCode}"
+                            app:textWatcher="@{viewModel.onZipCodeChanged}" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/add_edit_payment_info_card_purpose_text_input_layout"
+                        style="@style/Input.TextInputLayout.DropdownMenu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_large"
+                        android:hint="@string/CREDIT_CARD_PURPOSE"
+                        app:errorMessageResId="@{viewModel.viewState.cardPurposeError}"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/add_edit_payment_info_zip_code_text_input_layout">
+
+                        <AutoCompleteTextView
+                            android:id="@+id/add_edit_payment_info_card_purpose_text_view"
+                            style="@style/Input.AutoCompleteTextView.DropdownMenu"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="none"
+                            app:dropDownItemList="@{viewModel.viewState.cardPurposeOptions}"
+                            app:selectedPosition="@={viewModel.cardPurposeIndex}" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/add_edit_payment_info_card_nickname_text_input_layout"
+                        style="@style/Input.TextInputLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_large"
+                        android:hint="@string/CREDIT_CARD_NICK_NAME"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/add_edit_payment_info_card_purpose_text_input_layout">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/add_edit_payment_info_card_nickname_edit_text"
+                            style="@style/Input.TextInputEditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:imeOptions="actionDone"
+                            android:text="@{viewModel.viewState.cardNickname}"
+                            app:textWatcher="@{viewModel.onCardNicknameChanged}" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/add_edit_payment_info_primary_card_toggle_label_text_view"
+                        style="@style/Text.SubTitle.Large"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:onClick="@{() -> viewModel.onPrimaryCardChanged()}"
+                        android:paddingTop="@dimen/space_demi_xlarge"
+                        android:paddingBottom="@dimen/space_demi_xlarge"
+                        android:text="@string/MANAGE_PAYMENT_PREFERRED_CARD_TITLE"
+                        android:visibility="@{viewModel.viewState.shouldDisplayPrimaryCardToggle}"
+                        app:contentDescriptionSwitch="@string/MANAGE_PAYMENT_PREFERRED_CARD_TITLE"
+                        app:layout_constraintBottom_toBottomOf="@id/add_edit_payment_info_primary_card_toggle_switch"
+                        app:layout_constraintEnd_toStartOf="@id/add_edit_payment_info_primary_card_toggle_switch"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="@id/add_edit_payment_info_primary_card_toggle_switch" />
+
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/add_edit_payment_info_primary_card_toggle_switch"
+                        style="@style/Input.Switch"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_large"
+                        android:checked="@{viewModel.viewState.preferred}"
+                        android:onClick="@{() -> viewModel.onPrimaryCardChanged()}"
+                        android:visibility="@{viewModel.viewState.shouldDisplayPrimaryCardToggle}"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/add_edit_payment_info_card_nickname_text_input_layout" />
+
+                    <View
+                        android:id="@+id/add_edit_payment_info_primary_card_bottom_divider"
+                        style="@style/Divider.Horizontal"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/border_width_thin"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/add_edit_payment_info_primary_card_toggle_label_text_view" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/add_edit_payment_info_delete_card_button"
+                        style="@style/Button.Secondary.Small"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_demi_xlarge"
+                        android:onClick="@{() -> viewModel.onDeleteCardClicked()}"
+                        android:text="@string/CREDIT_CARD_REMOVE_ALERT_TITLE"
+                        app:accessibilityRole="@{@string/BUTTON_ADA}"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/add_edit_payment_info_primary_card_bottom_divider"
+                        tools:visibility="gone" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/add_edit_payment_info_please_note_text_view"
+                        style="@style/Text.SubTitle.Large"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_xlarge"
+                        android:text="@string/CREDIT_CARD_INFORMATION_TITLE"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/add_edit_payment_info_delete_card_button" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/add_edit_payment_info_hold_reservation_text_view"
+                        style="@style/Text.Body.Small"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_medium"
+                        android:paddingBottom="@dimen/space_xlarge"
+                        android:text="@string/CREDIT_CARD_INFORMATION_SUMMARY"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/add_edit_payment_info_please_note_text_view" />
+
+                    <androidx.constraintlayout.widget.Barrier
+                        android:id="@+id/add_edit_bottom_barrier"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:barrierDirection="bottom"
+                        app:constraint_referenced_ids="add_edit_payment_info_hold_reservation_text_view, add_edit_payment_info_primary_card_bottom_divider, add_edit_payment_info_card_purpose_text_input_layout" />
+
+                    <com.marriott.mrt.v10.ui.common.views.MProgressButton
+                        android:id="@+id/add_edit_payment_info_done_button_scroll"
+                        style="@style/Button.Primary.Group"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_demi_xlarge"
+                        android:layout_marginBottom="@dimen/space_demi_xlarge"
+                        android:clickable="@{viewModel.viewState.areInputsValid}"
+                        android:enabled="@{viewModel.viewState.areInputsValid}"
+                        android:onClick="@{() -> viewModel.onDoneClicked()}"
+                        app:accessibilityRole="@{@string/BUTTON_ADA}"
+                        app:buttonText="@string/DONE_BUTTON_TITLE"
+                        app:contentDescriptionLoading="@string/GENERAL_SAVING_BUTTON"
+                        app:isLoading="@{viewModel.viewState.isSaveButtonLoading}"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/add_edit_bottom_barrier"
+                        app:loadingText="@string/GENERAL_SAVING_BUTTON"
+                        app:visibilityWithIME="@{View.VISIBLE}"
+                        tools:layout_editor_absoluteX="32dp" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.core.widget.NestedScrollView>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/add_edit_payment_info_skeleton_views"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingHorizontal="@dimen/space_xlarge"
+                android:paddingTop="@dimen/space_xlarge"
+                android:visibility="@{viewModel.viewState.showSkeletonView}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/header_bottom_barrier">
+
+                <com.marriott.components.skeleton.SkeletonComponent
+                    android:id="@+id/add_edit_payment_info_skeleton_subtitle"
+                    android:layout_width="76dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:visibility="@{viewModel.viewState.showSkeletonView}"
+                    app:cardCornerRadius="@dimen/border_radius_sm"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:skeleton_background="@color/card_border_default" />
+
+                <com.marriott.components.skeleton.SkeletonComponent
+                    android:id="@+id/add_edit_payment_info_skeleton_description"
+                    android:layout_width="211dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="@dimen/space_large"
+                    android:visibility="@{viewModel.viewState.showSkeletonView}"
+                    app:cardCornerRadius="@dimen/border_radius_sm"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/add_edit_payment_info_skeleton_subtitle"
+                    app:skeleton_background="@color/card_border_default" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/add_edit_payment_info_skeleton_recycler_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:visibility="@{viewModel.viewState.showSkeletonView}"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/add_edit_payment_info_skeleton_description"
+                    app:setTileItems="@{viewModel.viewState.skeletonListItems}"
+                    tools:itemCount="7"
+                    tools:listitem="@layout/commerce_list_item_payment_input_skeleton_10" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </com.marriott.components.motion.MRTMotionLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/add_edit_payment_info_bottom_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:visibilityWithIME="@{View.GONE}">
+
+            <View
+                android:id="@+id/add_edit_payment_info_bottom_divider"
+                style="@style/Divider.Horizontal"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/border_width_thin"
+                android:layout_marginBottom="@dimen/space_large"
+                android:tag="@string/tag_snackbar_anchor"
+                app:layout_constraintBottom_toTopOf="@id/add_edit_payment_info_done_button"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <com.marriott.mrt.v10.ui.common.views.MProgressButton
+                android:id="@+id/add_edit_payment_info_done_button"
+                style="@style/Button.Primary.Group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_xlarge"
+                android:layout_marginBottom="@dimen/space_demi_xlarge"
+                android:clickable="@{viewModel.viewState.areInputsValid}"
+                android:enabled="@{viewModel.viewState.areInputsValid}"
+                android:onClick="@{() -> viewModel.onDoneClicked()}"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:buttonText="@string/DONE_BUTTON_TITLE"
+                app:contentDescriptionLoading="@string/GENERAL_SAVING_BUTTON"
+                app:isLoading="@{viewModel.viewState.isSaveButtonLoading}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:loadingText="@string/GENERAL_SAVING_BUTTON"
+                tools:layout_editor_absoluteX="32dp" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

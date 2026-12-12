@@ -1,0 +1,31 @@
+{
+	"data": {
+		"enrollCustomer": {
+			"rewardsNumber": null,
+			"status": [{
+				"__typename": "InvalidOneTimePasswordError",
+				"code": "INVALID_ONE_TIME_PASSWORD",
+				"httpStatus": 422,
+				"messages": [{
+					"dev": {
+						"__typename": "ResponseMessage",
+						"details": null,
+						"field": "rsa.otp.invalid",
+						"id": null,
+						"message": "The One-time code you entered is invalid",
+						"type": null
+					},
+					"user": {
+						"__typename": "ResponseMessage",
+						"details": null,
+						"field": "rsa.otp.invalid",
+						"id": null,
+						"message": "验证码不正确。",
+						"type": null
+					},
+					"ops": null
+				}]
+			}]
+		}
+	}
+}

@@ -1,0 +1,326 @@
+template:
+  name: CI
+  identifier: CI
+  orgIdentifier: cnexperience
+  type: Stage
+  tags: {}
+  spec:
+    type: CI
+    spec:
+      cloneCodebase: true
+      infrastructure:
+        type: KubernetesDirect
+        spec:
+          connectorRef: account.aaddevopsharness
+          namespace: aad-devops-harness
+          serviceAccountName: harness-sa
+          automountServiceAccountToken: true
+          nodeSelector: {}
+          containerSecurityContext:
+            runAsUser: "10000"
+          imagePullPolicy: IfNotPresent
+          os: Linux
+      execution:
+        steps:
+          - stepGroup:
+              name: prepare
+              identifier: prepare
+              template:
+                templateRef: account.cicd_prepare
+                versionLabel: 2.1.9
+                templateInputs:
+                  steps:
+                    - step:
+                        identifier: export
+                        template:
+                          templateInputs:
+                            type: Run
+                            spec:
+                              envVariables:
+                                CUSTOMTAG: <+stage.variables.customtag>
+          - insert:
+              name: Pre Build Step
+              identifier: Pre_Build_Step
+              steps: <+input>
+          - parallel:
+              - stepGroup:
+                  name: test
+                  identifier: build
+                  template:
+                    templateRef: org.cicd_build
+                    versionLabel: 1.0.18-cnpartner
+                    templateInputs:
+                      steps:
+                        - parallel:
+                            - step:
+                                identifier: restore_cache
+                                template:
+                                  templateInputs:
+                                    type: RestoreCacheS3
+                                    spec:
+                                      key: <+org.name>-<+project.name>-<+execution.steps.prepare.steps.export.output.outputVariables.CACHE_KEY>
+                            - step:
+                                identifier: dockerfile_lint
+                                template:
+                                  templateInputs:
+                                    type: Run
+                                    spec:
+                                      envVariables:
+                                        DOCKERFILE: <+execution.steps.prepare.steps.export.output.outputVariables.DOCKERFILE>
+                                        DOCKERFILENAME: <+stage.variables.dockerfilename>
+                            - step:
+                                identifier: Base_Image_Check
+                                template:
+                                  templateInputs:
+                                    type: Run
+                                    spec:
+                                      envVariables:
+                                        DOCKERFILE: <+execution.steps.prepare.steps.export.output.outputVariables.DOCKERFILE>
+                                        DOCKERFILENAME: <+stage.variables.dockerfilename>
+                        - stepGroup:
+                            identifier: unit_test
+                            template:
+                              templateInputs:
+                                variables:
+                                  - name: LANGUAGE
+                                    type: String
+                                    value: <+execution.steps.prepare.steps.export.output.outputVariables.LANGUAGE>
+                                  - name: CONTEXT
+                                    type: String
+                                    value: <+execution.steps.prepare.steps.export.output.outputVariables.CONTEXT>
+                                  - name: JSONPATH
+                                    type: String
+                                    value: <+execution.steps.prepare.steps.export.output.outputVariables.JSONPATH>
+                                  - name: JAVA_VERSION
+                                    type: String
+                                    value: <+execution.steps.prepare.steps.export.output.outputVariables.JAVA_VERSION>
+                                  - name: PYTHON_VERSION
+                                    type: String
+                                    value: <+execution.steps.prepare.steps.export.output.outputVariables.PYTHON_VERSION>
+                        - parallel:
+                            - step:
+                                identifier: save_cache
+                                template:
+                                  templateInputs:
+                                    type: SaveCacheS3
+                                    spec:
+                                      key: <+org.name>-<+project.name>-<+execution.steps.prepare.steps.export.output.outputVariables.CACHE_KEY>
+                                      sourcePaths:
+                                        - <+execution.steps.prepare.steps.export.output.outputVariables.SOURCE_PATH>
+              - stepGroup:
+                  name: build and push
+                  identifier: push
+                  template:
+                    templateRef: org.cicd_push
+                    versionLabel: 2.1.2-didi-fe
+                    templateInputs:
+                      steps:
+                        - stepGroup:
+                            identifier: Docker_Build_and_Push
+                            template:
+                              templateInputs:
+                                steps:
+                                  - step:
+                                      identifier: Build_and_Push
+                                      type: BuildAndPushDockerRegistry
+                                      spec:
+                                        repo: <+execution.steps.prepare.steps.export.output.outputVariables.IMAGENAME_WITHPATH>
+                                        tags:
+                                          - <+execution.steps.prepare.steps.export.output.outputVariables.IMAGETAG>
+                                        dockerfile: <+execution.steps.prepare.steps.export.output.outputVariables.DOCKERFILE>
+                                        context: <+execution.steps.prepare.steps.export.output.outputVariables.CONTEXT>
+                                        envVariables:
+                                          PLUGIN_NO_PUSH: "true"
+                                          PLUGIN_PUSH_ONLY: "false"
+                                          PLUGIN_SOURCE_TAR_PATH: na
+                                          PLUGIN_TAR_PATH: <+execution.steps.prepare.steps.export.output.outputVariables.IMAGENAME>.tar
+                                          remoteCacheRepo: <+stepGroup.steps.step_prepare.output.outputVariables.IMAGENAME_WITHPATH>:cache
+                                      timeout: <+input>.default(30m).allowedValues(30m,60m,90m,120m)
+          - insert:
+              name: Post Build Step
+              identifier: Post_Build_Step
+              steps: <+input>
+          - stepGroup:
+              name: security_scans
+              identifier: security_scans
+              template:
+                templateRef: org.cicd_scan
+                versionLabel: 1.1.5-cnpartner
+                templateInputs:
+                  steps:
+                    - parallel:
+                        - stepGroup:
+                            identifier: aqua_scan
+                            template:
+                              templateInputs:
+                                steps:
+                                  - parallel:
+                                      - step:
+                                          identifier: push_quarantine_image
+                                          type: BuildAndPushDockerRegistry
+                                          spec:
+                                            repo: <+execution.steps.prepare.steps.export.output.outputVariables.IMAGENAME_WITHPATH>
+                                            envVariables:
+                                              PLUGIN_SOURCE_IMAGE: <+execution.steps.prepare.steps.export.output.outputVariables.IMAGENAME_WITHPATH>:<+execution.steps.prepare.steps.export.output.outputVariables.IMAGETAG>
+                                              PLUGIN_SOURCE_TAR_PATH: <+execution.steps.prepare.steps.export.output.outputVariables.IMAGENAME>.tar
+                                  - parallel:
+                                      - step:
+                                          identifier: Email_Aqua_Report
+                                          type: Run
+                                          spec:
+                                            envVariables:
+                                              imagepath: <+execution.steps.prepare.steps.export.output.outputVariables.IMAGENAME_WITHPATH>
+                                              imagetag: quarantine
+                                variables:
+                                  - name: imagepath
+                                    type: String
+                                    value: <+execution.steps.prepare.steps.export.output.outputVariables.IMAGENAME_WITHPATH>
+                                  - name: imagetag
+                                    type: String
+                                    value: <+execution.steps.prepare.steps.export.output.outputVariables.IMAGETAG>
+                                  - name: imagetar
+                                    type: String
+                                    value: <+execution.steps.prepare.steps.export.output.outputVariables.IMAGENAME>.tar
+                        - step:
+                            identifier: Sonarqube_Scan
+                            template:
+                              templateInputs:
+                                type: Sonarqube
+                                spec:
+                                  target:
+                                    type: repository
+                                    workspace: <+execution.steps.prepare.steps.export.output.outputVariables.SONAR_WORKSPACE>
+                        - step:
+                            identifier: Sonarqube_Scan_PR
+                            template:
+                              templateInputs:
+                                type: Sonarqube
+                                spec:
+                                  target:
+                                    type: repository
+                                    workspace: <+execution.steps.prepare.steps.export.output.outputVariables.SONAR_WORKSPACE>
+                    - parallel:
+                        - step:
+                            identifier: CAP_Verification
+                            template:
+                              templateInputs:
+                                type: Run
+                                spec:
+                                  envVariables:
+                                    imagepath: <+execution.steps.prepare.steps.export.output.outputVariables.IMAGENAME_WITHPATH>
+                                    imagetag: <+execution.steps.prepare.steps.export.output.outputVariables.IMAGETAG>
+          - stepGroup:
+              name: push and promote
+              identifier: promote
+              template:
+                templateRef: account.cicd_promote
+                versionLabel: 1.2.5
+                templateInputs:
+                  steps:
+                    - step:
+                        identifier: check_image_exists
+                        template:
+                          templateInputs:
+                            type: Run
+                            spec:
+                              envVariables:
+                                imagepath: <+execution.steps.prepare.steps.export.output.outputVariables.IMAGENAME_WITHPATH>
+                                imagetag: <+execution.steps.prepare.steps.export.output.outputVariables.IMAGETAG>
+                    - step:
+                        identifier: Image_Push
+                        type: BuildAndPushDockerRegistry
+                        spec:
+                          repo: <+execution.steps.prepare.steps.export.output.outputVariables.IMAGENAME_WITHPATH>
+                          tags:
+                            - <+execution.steps.prepare.steps.export.output.outputVariables.IMAGETAG>
+                          envVariables:
+                            PLUGIN_SOURCE_TAR_PATH: <+execution.steps.prepare.steps.export.output.outputVariables.IMAGENAME>.tar
+                    - step:
+                        identifier: publish_build_info
+                        template:
+                          templateInputs:
+                            type: Plugin
+                            spec:
+                              settings:
+                                build_name: <+execution.steps.prepare.steps.export.output.outputVariables.BUILD_NAME>
+                                build_number: <+execution.steps.prepare.steps.export.output.outputVariables.BUILD_NUMBER>
+                                docker_image: <+execution.steps.prepare.steps.export.output.outputVariables.IMAGENAME_WITHPATH>:<+execution.steps.prepare.steps.export.output.outputVariables.IMAGETAG>
+                    - stepGroup:
+                        identifier: Production_Candidate
+                        steps:
+                          - parallel:
+                              - step:
+                                  identifier: create_release_bundle
+                                  template:
+                                    templateInputs:
+                                      type: Run
+                                      spec:
+                                        envVariables:
+                                          imagepath: <+execution.steps.prepare.steps.export.output.outputVariables.IMAGENAME_WITHPATH>
+                                          imagetag: <+execution.steps.prepare.steps.export.output.outputVariables.IMAGETAG>
+                                          releaseBundleName: <+execution.steps.prepare.steps.export.output.outputVariables.RELEASE_BUNDLE_NAME>
+                                          releaseBundleVersion: <+execution.steps.prepare.steps.export.output.outputVariables.RELEASE_BUNDLE_VERSION>
+                              - step:
+                                  identifier: create_git_release
+                                  template:
+                                    templateInputs:
+                                      type: Run
+                                      spec:
+                                        envVariables:
+                                          releaseBundleName: <+execution.steps.prepare.steps.export.output.outputVariables.RELEASE_BUNDLE_NAME>
+                                          releaseBundleVersion: <+execution.steps.prepare.steps.export.output.outputVariables.RELEASE_BUNDLE_VERSION>
+                          - parallel:
+                              - step:
+                                  identifier: promote_from_staging
+                                  template:
+                                    templateInputs:
+                                      type: Run
+                                      spec:
+                                        envVariables:
+                                          imagepath: <+execution.steps.prepare.steps.export.output.outputVariables.IMAGENAME_WITHPATH>
+                                          imagetag: <+execution.steps.prepare.steps.export.output.outputVariables.IMAGETAG>
+                              - step:
+                                  identifier: jfrog_evidence
+                                  type: Run
+                                  spec:
+                                    envVariables:
+                                      releaseBundleName: <+execution.steps.prepare.steps.export.output.outputVariables.RELEASE_BUNDLE_NAME>
+                                      releaseBundleVersion: <+execution.steps.prepare.steps.export.output.outputVariables.RELEASE_BUNDLE_VERSION>
+                    - step:
+                        identifier: sign_image
+                        template:
+                          templateInputs:
+                            type: Run
+                            spec:
+                              envVariables:
+                                imagename: <+execution.steps.prepare.steps.export.output.outputVariables.IMAGENAME_WITHPATH>
+                                imagetag: <+execution.steps.prepare.steps.export.output.outputVariables.IMAGETAG>
+      caching:
+        enabled: false
+        paths: []
+      buildIntelligence:
+        enabled: false
+    variables:
+      - name: customtag
+        type: String
+        description: ""
+        required: false
+        value: <+input>
+      - name: app
+        type: String
+        description: ""
+        required: true
+        value: <+input>
+      - name: dockerfilename
+        type: String
+        description: ""
+        required: false
+        value: <+input>
+      - name: build_arg_media_assets_base_url
+        type: String
+        description: ""
+        required: false
+        value: <+input>.default("")
+    when:
+      pipelineStatus: Success
+  versionLabel: 2.1.9-didi-fe

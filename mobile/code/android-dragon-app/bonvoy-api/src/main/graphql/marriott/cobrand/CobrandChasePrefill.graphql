@@ -1,0 +1,9 @@
+query androidChasePrefill($customerId: ID!, $spid: String, $returnUrl: String) {
+    customer(id: $customerId) {
+        coBrand {
+            prefill(spid: $spid, returnUrl: $returnUrl) {
+                daoCardUrl
+            }
+        }
+    }
+}

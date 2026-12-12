@@ -1,0 +1,8 @@
+fragment iOSChinaTripsBasicInformationFragment on LineItemBasicInformation {
+    cancellationNumber
+    startDate
+    endDate
+    status {
+        ...iOSChinaCodeDescriptionFragment
+    }
+}

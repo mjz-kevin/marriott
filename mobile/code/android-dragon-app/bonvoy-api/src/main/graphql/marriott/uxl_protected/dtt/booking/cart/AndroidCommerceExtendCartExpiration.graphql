@@ -1,0 +1,9 @@
+mutation androidCommerceExtendCartExpiration($input: CommerceExtendCartExpirationInput!) {
+    commerce {
+        cart {
+            extendCartExpiration(input: $input) {
+                ...AndroidDttResponseStatus
+            }
+        }
+    }
+}

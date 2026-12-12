@@ -1,0 +1,42 @@
+{
+  "schemaNamespace" : "HarnessAppGraph",
+  "input" : {
+    "operationSearchPaths" : [
+      "HarnessApp/MobileKeyHarnessApp/GraphQL/**/*.graphql"
+    ],
+    "schemaSearchPaths" : [
+      "schema.graphqls"
+    ],
+    "excludes": [
+      "**/_Legacy/**",
+      "Sources/**"
+    ]
+  },
+  "output" : {
+    "testMocks" : {
+      "none" : {}
+    },
+    "schemaTypes" : {
+      "path" : "./HarnessApp/MobileKeyHarnessApp/GraphQL/Generated",
+      "moduleType" : {
+        "embeddedInTarget": {
+            "name": "MobileKeyHarnessApp",
+            "accessModifier": "public"
+        }
+      }
+    },
+    "operations" : {
+      "inSchemaModule" : {
+      }
+    }
+  },
+  "options": {
+      "pruneGeneratedFiles": true,
+      "appendSchemaTypeFilenameSuffix": true,
+      "selectionSetInitializers": {
+            "namedFragments": true,
+            "operations": true
+      },
+      "reduceGeneratedSchemaTypes": true
+  }
+}

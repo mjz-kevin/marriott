@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <shape android:shape="oval">
+            <size android:width="7dp" android:height="7dp" />
+            <solid android:color="@color/base_20" />
+        </shape>
+    </item>
+    <item>
+        <layer-list>
+            <item android:bottom="1dp" android:left="1dp" android:right="1dp" android:top="1dp">
+                <shape android:shape="oval">
+                    <size android:width="5dp" android:height="5dp" />
+                    <solid android:color="#B3FFFFFF" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

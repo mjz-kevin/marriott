@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.promotions.view.adapter_model.PastPromotionActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.promotions.view.adapter_model.PastPromotionItem" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/materialCardView"
+        style="@style/Card.Type1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_xlarge"
+        android:layout_marginTop="@dimen/space_large"
+        android:layout_marginEnd="@dimen/space_xlarge"
+        android:onClick="@{()-> adapterAction.onPastPromotionClicked(item.promotionId)}"
+        app:layoutMarginBottom="@{item.isLastItem ? @dimen/space_large : @dimen/space_none}"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/space_demi_xlarge">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/my_accounts_registered_promotion_heading"
+                style="@style/Text.SubTitle.Large"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:gravity="center_vertical"
+                android:text="@{item.promotionHeader}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="Unlock More: Get 2,000 bonus points, then get…" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/my_accounts_registered_promotion_body"
+                style="@style/Text.Body.Small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginTop="@dimen/space_medium"
+                android:gravity="center"
+                android:text="@{item.promotionBody}"
+                app:layout_constraintStart_toStartOf="@+id/my_accounts_registered_promotion_heading"
+                app:layout_constraintTop_toBottomOf="@+id/my_accounts_registered_promotion_heading"
+                tools:text="2,000 Points Earned" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</layout>

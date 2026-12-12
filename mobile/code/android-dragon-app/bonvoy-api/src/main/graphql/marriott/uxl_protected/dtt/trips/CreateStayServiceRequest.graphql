@@ -1,0 +1,22 @@
+mutation androidCreateStayServiceRequest($input: HotelOpsCreateStayServiceRequestInput!) {
+    hotelOperations {
+        guestServices {
+            createStayServiceRequest(input: $input) {
+                ... on HotelOpsCreateStayServiceRequest {
+                    items {
+                        id
+                        status {
+                            ...AndroidDttResponseStatus
+                        }
+                    }
+                    status
+                }
+                ... on HotelOpsCreateStayServiceRequestErrors {
+                    responseErrors: errors {
+                        ...AndroidDttResponseStatus
+                    }
+                }
+            }
+        }
+    }
+}

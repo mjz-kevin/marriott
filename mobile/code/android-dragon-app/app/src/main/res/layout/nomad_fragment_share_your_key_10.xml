@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <import type="android.view.View" />
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.trips.sub_features.mobile_key.shared_keys.view_model.ShareYourKeyViewModel" />
+    </data>
+
+    <com.marriott.components.motion.MRTMotionLayout
+        android:id="@+id/shared_keys_root_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/content_background"
+        android:orientation="vertical"
+        app:applyStatusInsetPadding="@{true}"
+        app:layoutDescription="@xml/collapsable_header_scene_10"
+        tools:context=".v10.features.trips.sub_features.mobile_key.share.view.MobileKeySharedKeysFragment">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/anchor_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toTopOf="@+id/share_your_key_layout"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/header_bottom_barrier">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginHorizontal="@dimen/space_xlarge">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/share_your_key_textview"
+                    style="@style/Text.Body.Medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="@dimen/space_large"
+                    android:text="@string/MOBILE_KEY_SHARE_YOUR_KEY_DESCRIPTION"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:visibility="visible" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/check_out_email_text_input_layout"
+                    style="@style/Input.TextInputLayout.Clear"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:paddingBottom="@dimen/space_large"
+                    app:endIconMode="clear_text"
+                    app:errorEnabled="true"
+                    app:errorMessageResId="@{viewModel.viewState.errorMessage}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/share_your_key_textview">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/check_out_email_edit_text"
+                        style="@style/Input.TextInputEditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/MOBILE_KEY_SHARE_YOUR_KEY_HINT"
+                        android:inputType="textEmailAddress|text"
+                        android:text="@{viewModel.viewState.guestName}"
+                        app:textWatcher="@{viewModel.nameTextViewWatcher}" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Body.XSmall.Alternate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_medium"
+                    android:text="@string/MOBILE_KEY_SHARE_YOUR_KEY_GUEST_NAME_DESCRIPTION"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/check_out_email_text_input_layout" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/share_your_key_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <View
+                android:id="@+id/divider"
+                style="@style/Divider.Horizontal"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/border_width_thin"
+                android:tag="@string/tag_snackbar_anchor"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.marriott.mrt.v10.ui.common.views.MProgressButton
+                android:id="@+id/share_key_button"
+                style="@style/Button.Primary.Group"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_xlarge"
+                android:layout_marginBottom="@dimen/space_xlarge"
+                android:onClick="@{() -> viewModel.shareButtonContinue()}"
+                app:buttonText="@string/MOBILE_KEY_SHARE_CREATE_INVITE_BUTTON"
+                app:isLoading="@{viewModel.viewState.inProgress}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:loadingText="@string/MOBILE_KEY_SHARE_CREATE_INVITE_LOADING_BUTTON" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_xlarge"
+                android:layout_marginBottom="@dimen/space_large"
+                android:foreground="?android:attr/selectableItemBackground"
+                app:layout_constraintBottom_toTopOf="@id/share_key_button"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/shared_keys_about_sharing_text_view"
+                    style="@style/Text.Body.XSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_large"
+                    android:gravity="center_horizontal"
+                    android:onClick="@{() -> viewModel.displayTermsOfUse()}"
+                    app:htmlText="@{R.string.MOBILE_KEY_SHARE_YOUR_KEY_TERMS_OF_USE_TITLE}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:text="@string/MOBILE_KEY_SHARE_YOUR_KEY_TERMS_OF_USE_TITLE" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <include
+            android:id="@+id/included_header_layout"
+            layout="@layout/collapsable_header_layout_10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_medium"
+            app:hideRightButton="@{true}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:onLeftAction="@{()-> viewModel.navigateBack()}"
+            app:title="@{@string/MOBILE_KEY_SHARE_YOUR_KEY_TITLE}" />
+
+    </com.marriott.components.motion.MRTMotionLayout>
+
+</layout>

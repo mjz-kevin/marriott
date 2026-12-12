@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="kotlin.jvm.functions.Function0" />
+
+        <import type="android.view.View" />
+
+        <import type="kotlin.Unit" />
+
+        <variable
+            name="headerOverlineText"
+            type="String" />
+
+        <variable
+            name="onLeftAction"
+            type="Function0&lt;Unit>" />
+
+        <variable
+            name="onRightAction"
+            type="Function0&lt;Unit>" />
+
+        <variable
+            name="title"
+            type="String" />
+
+        <variable
+            name="rightActionText"
+            type="String" />
+
+        <variable
+            name="hideLeftButton"
+            type="Boolean" />
+
+        <variable
+            name="hideRightButton"
+            type="Boolean" />
+
+        <variable
+            name="leftIcon"
+            type="android.graphics.drawable.Drawable" />
+
+        <variable
+            name="rightIcon"
+            type="android.graphics.drawable.Drawable" />
+
+        <variable
+            name="altBackground"
+            type="Boolean" />
+
+        <variable
+            name="rightIconContentDescription"
+            type="String" />
+    </data>
+
+    <merge>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/collapsable_header_large_text_view"
+            style="@style/Text.Title.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_small"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            android:text="@{title}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/collapsable_header_overline_text_view"
+            tools:text="Expanded Text" />
+
+        <View
+            android:id="@+id/collapsable_header_back_ground_view"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@{altBackground ? @color/base_background : @color/content_background}"
+            app:layout_constraintBottom_toBottomOf="@id/collapsable_header_divider_view"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/collapsable_header_overline_text_view"
+            style="@style/Text.Overline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:paddingEnd="@dimen/space_xxlarge"
+            android:text="@{headerOverlineText}"
+            app:layout_constraintTop_toBottomOf="@id/collapsable_header_divider_view"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <ImageView
+            android:id="@+id/collapsable_header_back_image_view"
+            style="@style/ImageView.Back.Arrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/BACK_ADA"
+            android:onClick="@{() -> onLeftAction.invoke()}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_demi_xlarge"
+            android:paddingEnd="20dp"
+            android:paddingBottom="@dimen/space_demi_xlarge"
+            android:src="@{leftIcon == null? @drawable/ic_arrow_back_10 : leftIcon}"
+            android:visibility="@{hideLeftButton ? View.INVISIBLE : View.VISIBLE}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/icon_default" />
+
+        <ImageView
+            android:id="@+id/collapsable_header_right_button_image_view"
+            style="@style/ImageView.Close"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@{rightIconContentDescription == null ? @string/BACK_ADA : rightIconContentDescription}"
+            android:onClick="@{() -> onRightAction.invoke()}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_demi_xlarge"
+            android:paddingEnd="@dimen/space_xlarge"
+            android:paddingBottom="@dimen/space_demi_xlarge"
+            android:src="@{rightIcon == null? @drawable/ic_close_10 : rightIcon}"
+            android:visibility="@{hideRightButton ? View.INVISIBLE : View.VISIBLE}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/icon_default" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/right_action_barrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="start"
+            app:constraint_referenced_ids="collapsable_header_right_button_image_view" />
+
+        <View
+            android:id="@+id/collapsable_header_divider_view"
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/border_width_thin"
+            android:alpha="0"
+            app:layout_constraintBottom_toBottomOf="@id/collapsable_header_back_image_view"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/collapsable_header_small_text_view"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:alpha="0"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:paddingTop="@dimen/space_demi_xlarge"
+            android:paddingEnd="@dimen/space_medium"
+            android:paddingBottom="@dimen/space_demi_xlarge"
+            android:text="@{title}"
+            app:layout_constraintBottom_toTopOf="@id/collapsable_header_divider_view"
+            app:layout_constraintEnd_toStartOf="@id/right_action_barrier"
+            app:layout_constraintStart_toEndOf="@id/collapsable_header_back_image_view"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Collapsed Text" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/header_bottom_barrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="collapsable_header_divider_view, collapsable_header_large_text_view" />
+    </merge>
+</layout>

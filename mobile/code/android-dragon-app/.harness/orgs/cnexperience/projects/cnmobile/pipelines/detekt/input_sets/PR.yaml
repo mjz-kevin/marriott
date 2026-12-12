@@ -1,0 +1,14 @@
+inputSet:
+  name: PR
+  identifier: PR
+  orgIdentifier: cnexperience
+  projectIdentifier: cnmobile
+  pipeline:
+    identifier: detekt
+    properties:
+      ci:
+        codebase:
+          build:
+            type: PR
+            spec:
+              number: <+trigger.prNumber>

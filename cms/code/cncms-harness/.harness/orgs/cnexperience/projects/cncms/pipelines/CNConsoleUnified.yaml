@@ -1,0 +1,162 @@
+pipeline:
+  name: CN Console Unified
+  identifier: CNConsoleUnified
+  orgIdentifier: cnexperience
+  projectIdentifier: cncms
+  description: "Payment Console: optional native CI, then single-environment child deployments for selected environments."
+  tags: {}
+  properties:
+    ci:
+      codebase:
+        connectorRef: org.git
+        repoName: cnconsoles
+        build: <+input>
+  variables:
+    - name: build
+      type: String
+      required: true
+      value: <+input>.default(true).selectOneFrom(true,false)
+    - name: deploy_to_env
+      type: String
+      description: Choose the environments to deploy.
+      required: true
+      value: <+input>.selectManyFrom(dev,test,stg,perf,prod)
+    - name: deploy_to_region
+      type: String
+      required: true
+      value: <+input>.default(sh).selectOneFrom(sh,sz)
+    - name: deploy_services
+      type: String
+      description: Select migration, public, internal; migration runs before selected apps for each environment.
+      required: true
+      value: <+input>.selectManyFrom(migration,public,internal)
+    - name: image_tag
+      type: String
+      required: true
+      value: <+input>.default(change_me)
+    - name: values_branch
+      type: String
+      required: true
+      value: <+input>.default(main)
+    - name: chg_number
+      type: String
+      description: Required only if prod is selected.
+      required: false
+      value: <+input>.default(>PROD_ONLY<)
+  stages:
+    - stage:
+        name: Validate targets
+        identifier: Validate_Target
+        type: Custom
+        spec:
+          execution:
+            steps:
+              - step:
+                  name: Check selected targets
+                  identifier: Check_Target
+                  type: ShellScript
+                  spec:
+                    shell: Bash
+                    onDelegate: true
+                    source:
+                      type: Inline
+                      spec:
+                        script: |-
+                          selected='<+pipeline.variables.deploy_to_env>'
+                          services='<+pipeline.variables.deploy_services>'
+                          region='<+pipeline.variables.deploy_to_region>'
+                          if [[ -z "$selected" || -z "$services" ]]; then echo 'Select an environment and a service'; exit 1; fi
+                          IFS=',' read -ra environments <<< "$selected"
+                          for env in "${environments[@]}"; do
+                            case "$env:$region" in
+                              dev:sh|test:sh|stg:sh|stg:sz|perf:sh|perf:sz|prod:sh|prod:sz) ;;
+                              *) echo 'Unsupported Payment Console environment/region'; exit 1 ;;
+                            esac
+                          done
+                          ordered_envs=''
+                          for env in dev test stg perf prod; do
+                            case ",$selected," in
+                              *",$env,"*) ordered_envs="${ordered_envs:+$ordered_envs,}$env" ;;
+                            esac
+                          done
+                    environmentVariables: []
+                    outputVariables:
+                      - name: ordered_envs
+                        type: String
+                        value: ordered_envs
+                  timeout: 10m
+    - stage:
+        name: Build image
+        identifier: CI
+        template:
+          templateRef: org.CI
+          versionLabel: 2.1.12-cnconsole-optional-build
+          templateInputs:
+            type: CI
+            spec:
+              execution:
+                steps:
+                  - insert:
+                      identifier: Pre_Build_Step
+                      steps: ""
+                  - parallel:
+                      - stepGroup:
+                          identifier: push
+                          template:
+                            templateInputs:
+                              steps:
+                                - stepGroup:
+                                    identifier: Docker_Build_and_Push
+                                    template:
+                                      templateInputs:
+                                        steps:
+                                          - step:
+                                              identifier: Build_and_Push
+                                              type: BuildAndPushDockerRegistry
+                                              timeout: 30m
+                  - insert:
+                      identifier: Post_Build_Step
+                      steps: ""
+            variables:
+              - name: customtag
+                type: String
+                value: <+pipeline.variables.image_tag>
+              - name: app
+                type: String
+                value: payment-console
+              - name: dockerfilename
+                type: String
+                value: Dockerfile
+    - stage:
+        name: Deploy selected environments
+        identifier: Deploy_Selected_Environments
+        type: Pipeline
+        spec:
+          org: cnexperience
+          project: cncms
+          pipeline: CNConsoleSingleEnvDeploy
+          inputs:
+            identifier: CNConsoleSingleEnvDeploy
+            variables:
+              - name: target_env
+                type: String
+                value: <+matrix.env>
+              - name: target_region
+                type: String
+                value: <+pipeline.variables.deploy_to_region>
+              - name: deploy_services
+                type: String
+                value: <+pipeline.variables.deploy_services>
+              - name: image_tag
+                type: String
+                value: <+pipeline.variables.image_tag>
+              - name: values_branch
+                type: String
+                value: <+pipeline.variables.values_branch>
+              - name: chg_number
+                type: String
+                value: <+pipeline.variables.chg_number>
+        strategy:
+          matrix:
+            env: <+<+pipeline.stages.Validate_Target.spec.execution.steps.Check_Target.output.outputVariables.ordered_envs>.split(",")>
+            nodeName: <+matrix.env>

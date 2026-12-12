@@ -1,0 +1,10 @@
+mutation iOSChinaCommerceCreateGuestListMutation($input: CommerceCreateGuestListInput!) {
+    commerce {
+        guestList {
+            createGuestList(input: $input) {
+                ...iOSChinaCommerceCreateGuestListSuccessResponseFragment
+                ...iOSChinaDttResponseStatusFragment
+            }
+        }
+    }
+}

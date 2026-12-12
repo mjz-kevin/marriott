@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.account_hub.earn_summary.adapter_model.EarningSummaryWhatYouEarnedHeaderTileItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/header_text_view"
+            style="@style/Text.Overline"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            android:layout_marginBottom="@dimen/space_xlarge"
+            android:text="@{item.headerText}"
+            android:textAlignment="center"
+            app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="@string/EARN_SUMMARY_WHAT_YOU_EARNED" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

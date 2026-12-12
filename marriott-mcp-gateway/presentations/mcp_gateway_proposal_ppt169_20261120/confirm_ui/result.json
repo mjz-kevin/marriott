@@ -1,0 +1,68 @@
+{
+  "primary_language": "zh-CN",
+  "canvas": "ppt169",
+  "audience": "研发管理层与技术负责人，以及参与评审的安全、平台团队",
+  "communication_intent": "说明为什么要做统一的 MCP 网关、方案怎么设计、安全上如何保障，并用已跑通的原型证明可行，最后给出 P1 试点的工期与资源诉求",
+  "audience_outcome": "评审者理解方案与安全设计，认可原型已验证可行，同意以 2 名开发、14 周推进 P1 试点，并承诺配合 SSO、渗透测试等依赖",
+  "core_message": "一个 MCP 入口、一次登录，让 AI 以本人身份安全访问内部系统；原型已跑通，2 名开发 14 周即可完成试点",
+  "delivery_context": "主要为有主讲的 10分钟方案评审会；次要为会后独立阅读的立项材料",
+  "artifact_afterlife": "作为立项审批依据、安全评审输入和后续开发的方案基线",
+  "content_divergence": "",
+  "delivery_purpose": "balanced",
+  "page_count": "3-5",
+  "mode": "custom",
+  "mode_behavior": "以 pyramid 为基底，但用一个贯穿全篇的『请求链路』视觉主线串联：每页标题仍是结论，链路标记随章节推进（入口 → 鉴权 → 安全 → 原型 → 排期），结尾给出决策请求。",
+  "visual_style": "editorial",
+  "color": {
+    "name": "深海蓝 + 信号橙",
+    "palette": {
+      "background": "#FFFFFF",
+      "secondary_bg": "#F3F6FA",
+      "primary": "#0B3D6E",
+      "accent": "#E8752A",
+      "secondary_accent": "#3D7CC9",
+      "body_text": "#1B2533"
+    }
+  },
+  "icons": "tabler-outline",
+  "typography": {
+    "name": "微软雅黑 + Consolas 标注",
+    "heading": {
+      "css": "sans-serif",
+      "english": "Arial",
+      "primary": "Microsoft YaHei",
+      "sample_primary": "",
+      "sample_english": ""
+    },
+    "body": {
+      "css": "sans-serif",
+      "english": "Arial",
+      "primary": "Microsoft YaHei",
+      "sample_primary": "",
+      "sample_english": ""
+    },
+    "body_size": 22,
+    "sizes": {
+      "title": 38,
+      "subtitle": 30,
+      "annotation": 18
+    },
+    "note": "",
+    "body_size_unit": "px"
+  },
+  "image_usage": [
+    "none"
+  ],
+  "image_notes": "不使用图片。架构图、鉴权流程、排期甘特均用原生形状与连线绘制，保证可编辑；系统品牌（GitHub、Jira、Confluence、Figma、Harness）用 simple-icons 标识。",
+  "proactive_speaker_notes": true,
+  "proactive_custom_animations": false,
+  "proactive_narration_audio": false,
+  "generation_mode": "continuous",
+  "refine_spec": false,
+  "design_spec_depth": "brief",
+  "stage": "final",
+  "status": "confirmed",
+  "stage1_sha256": "c34c2cc8e02a85453053aba0f8ec5ac6ae340ccea60270f42a291310c2cd08c6",
+  "selection_sha256": "9bf818ed008b96d58c1b73242d0c9daad246497813a7264a91bca262a3e230ff",
+  "confirmed_at": "2026-11-20T17:02:42"
+}

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.wishlist.create_wishlist.view_model.CreateWishListViewModel" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.wishlist.adapter.WishListItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.wishlist.adapter.WishListTileAction" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/space_xlarge"
+        android:layout_marginVertical="@dimen/space_medium"
+        android:alpha="@{item.wishlistItemAlpha()}"
+        android:clickable="@{item.isClickable()}"
+        android:onClick="@{()->adapterAction.onWishListClicked(item)}"
+        app:clickAnimation="@{item.actions != null}">
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/image_card_view"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            app:cardCornerRadius="@dimen/border_radius_m"
+            app:cardElevation="@dimen/shadow_none"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:alpha="@{item.wishlistItemAlpha()}"
+                android:scaleType="centerCrop"
+                app:imageUrl="@{item.imageList[0]}"
+                app:placeHolderDrawable="@{@drawable/bg_wishlist_empty_10}"
+                tools:ignore="ContentDescription" />
+        </androidx.cardview.widget.CardView>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/wishlist_title_text_view"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_large"
+            android:layout_marginEnd="@dimen/space_small"
+            android:alpha="@{item.wishlistItemAlpha()}"
+            android:gravity="start|center_vertical"
+            android:paddingTop="@dimen/space_medium"
+            android:text="@{item.title}"
+            app:layout_constraintEnd_toStartOf="@+id/wishlist_heart_image_view"
+            app:layout_constraintStart_toEndOf="@id/image_card_view"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Europe" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/wishlist_sub_title_text_view"
+            style="@style/Text.Body.XSmall.Alternate.Default"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_large"
+            android:layout_marginEnd="@dimen/space_small"
+            android:gravity="start|center_vertical"
+            android:paddingTop="@dimen/space_small"
+            android:text="@{item.propertiesSaved}"
+            android:visibility="@{!item.isMaxAllowedPropertiesSavedPerWishlistReached}"
+            app:layout_constraintEnd_toStartOf="@+id/wishlist_heart_image_view"
+            app:layout_constraintStart_toEndOf="@id/image_card_view"
+            app:layout_constraintTop_toBottomOf="@id/wishlist_title_text_view"
+            tools:text="Aug 13-28" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/wishlist_sub_title_limit_alert_text_view"
+            style="@style/Text.Body.XSmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_large"
+            android:layout_marginEnd="@dimen/space_small"
+            android:alpha="@{item.wishlistItemAlpha()}"
+            android:drawableStart="@drawable/ic_alert_10"
+            android:drawablePadding="@dimen/space_small"
+            android:drawableTint="@color/neutral_40"
+            android:gravity="start|center_vertical"
+            android:paddingTop="@dimen/space_small"
+            android:text="@string/WISHLIST_ERROR_PROPERTY_LIMIT"
+            android:visibility="@{item.isMaxAllowedPropertiesSavedPerWishlistReached}"
+            app:layout_constraintEnd_toStartOf="@+id/wishlist_heart_image_view"
+            app:layout_constraintStart_toEndOf="@id/image_card_view"
+            app:layout_constraintTop_toBottomOf="@id/wishlist_title_text_view"
+            tools:text="This wishlist is full" />
+
+        <com.airbnb.lottie.LottieAnimationView
+            android:id="@+id/wishlist_heart_image_view"
+            android:layout_width="@dimen/padding_button_primary_end"
+            android:layout_height="@dimen/padding_button_primary_end"
+            android:layout_marginTop="@dimen/space_large"
+            android:alpha="@{item.wishlistItemAlpha()}"
+            android:scaleType="centerCrop"
+            android:tint="@color/icon_default"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:lottie_autoPlay="false"
+            app:lottie_loop="false" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

@@ -1,0 +1,112 @@
+# params/20261012-103105_t1_harness-invoke-params.yaml
+# Status: PREPARED, NOT DISPATCHED. Written before any trigger per the pre-trigger logging rule.
+# The trigger was NOT performed: required inputs are missing and the pipeline's stage scope
+# would reach high-risk environments (staging/prod) that the user did not authorize.
+run_id: cms-cncms-test-main
+trigger: 1
+invoked_skill: harness-invoke
+prepared_at: 2026-10-12T10:31:05+0800
+dispatched: false
+dispatched_at: null
+invoked_by: cicd-agent
+
+profile: cms-test
+
+target_selection:
+  app: cncms
+  env_label: test
+
+source:
+  kind: branch
+  ref: main
+  head_sha: "f5377692ccd2960c8dbb7335caffb14830a06b6c"
+
+harness_scope:
+  base_url: https://marriott.harness.io
+  org_id: cnexperience
+  project_id: cncms
+
+pipeline_match:
+  id: cncms_cicd_custom
+  name: cncms-CICD
+  selector_echo: { app: cncms }
+  match_basis: "profile mcp.harness.pipelines — unique entry with app: cncms"
+
+runtime_variables:
+  # The user supplied NO runtime variables. Nothing was invented.
+  # Values below are ONLY those derivable from the confirmed target, recorded for audit.
+  derivable:
+    "properties.ci.codebase.build.type": branch
+    "properties.ci.codebase.build.spec.branch": main
+    "CI.variables.app": cncms                             # pipeline default, matches target app
+    "CI.variables.dockerfilename": Dockerfile-marriott-fat # pipeline default
+    "Deploy_Test.environments.values": test                # pipeline default, matches target env
+  not_derivable_blocking:
+    # <+input> with no default and not inferable from app=cncms / env=test / branch=main.
+    - "CI.variables.customtag"
+    - "CI.Pre_Build_Step.steps"
+    - "CI.Post_Build_Step.steps"
+    - "Setup_CD.spec.environment.environmentRef"            # pipeline default is `dev`, target is `test`
+    - "Setup_CD.spec.environment.environmentInputs"
+    - "Setup_CD.spec.environment.serviceOverrideInputs"
+    - "Setup_CD.spec.environment.infrastructureDefinitions"
+    - "Setup_CD.spec.service.serviceRef"
+    - "Setup_CD.spec.service.serviceInputs"
+    - "Setup_CD.Predeployment_step.steps"
+    - "Deploy_Test.VerifyCR.chg_number"
+    - "Deploy_Test.Create_Monitored_Service.dynatrace_key_requests"
+    - "Deploy_Test.Tosca.run_events"
+    - "Deploy_Test.Send_Deployment_Results.cc"
+  secrets_masked: []   # no secret-shaped variable was supplied or required
+
+stage_scope:
+  requested_by_user: ["test"]
+  pipeline_stages_in_order:
+    - CI
+    - Setup_CD
+    - Deploy_Dev
+    - Deploy_Test
+    - [Deploy_Staging, Deploy_Perf]   # parallel group
+    - Deploy_Production
+  unrestricted_run_would_reach: [dev, test, stg, perf, prod]
+  high_risk_envs_from_profile: [staging, prod]
+  stage_restriction_available: unknown   # no documented stage-selection field on the run action
+  conclusion: >-
+    An unrestricted run would execute Deploy_Staging and Deploy_Production, which are
+    high-risk environments the user did not authorize. Restricting the run to the test
+    stages requires a stage-selection mechanism that is not documented on the available
+    trigger surface. Therefore no trigger was dispatched.
+
+high_env:
+  required: false        # target env `test` is not in high_risk_envs
+  confirmation_record: null
+  note: >-
+    The TARGET is low-risk, but the PIPELINE SCOPE is not. The gate is engaged because the
+    pipeline would carry execution into staging/prod, not because `test` itself is high-risk.
+
+poll:
+  as_resolved_by_skill: true
+  profile_interval_seconds: 30
+  profile_timeout_seconds: 3600
+  applied: false   # nothing to poll — never triggered
+
+idempotency_check:
+  ai_sdlc_cicd_dir_existed: false
+  prior_state_md: none
+  recorded_execution_id: null
+  harness_executions_for_pipeline: 0
+  verdict: "no in-flight or completed execution; no double-trigger risk"
+
+input_set_considered:
+  id: test
+  usable_as_is: false
+  reasons:
+    - "codebase branch pinned to ci/test-sonar-coverage-exclusion, not main"
+    - "customtag pinned to the stale literal test2026apr22"
+    - "Setup_CD environmentRef pinned to dev, not test"
+    - "step inserts, chg_number, dynatrace_key_requests, run_events, cc still unresolved <+input>"
+    - "Deploy_Staging / Deploy_Perf / Deploy_Production environments.values still unresolved <+input>"
+
+notes: >-
+  Pre-trigger param log retained as the audit record of what WOULD have been passed.
+  A later authorized attempt writes a new t2 log; this file is never overwritten.

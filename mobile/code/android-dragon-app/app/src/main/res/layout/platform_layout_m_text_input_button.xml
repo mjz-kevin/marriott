@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <merge tools:parentTag="com.google.android.material.card.MaterialCardView">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/loading_layout"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:importantForAccessibility="no"
+            tools:visibility="gone">
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/icon_skeleton"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginStart="@dimen/space_large"
+                android:importantForAccessibility="no"
+                app:cardCornerRadius="@dimen/space_demi_xlarge"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:skeleton_background="@color/card_border_default" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/text_skeleton"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/space_medium"
+                android:layout_marginStart="@dimen/space_medium"
+                android:layout_marginEnd="@dimen/space_large"
+                android:importantForAccessibility="no"
+                app:cardCornerRadius="@dimen/space_demi_xlarge"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/icon_skeleton"
+                app:layout_constraintTop_toTopOf="parent"
+                app:skeleton_background="@color/card_border_default" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/content_layout"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:importantForAccessibility="no">
+
+            <ImageView
+                android:id="@+id/icon_image_view"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginStart="@dimen/space_large"
+                android:importantForAccessibility="no"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/icon_default"
+                tools:src="@drawable/ic_ambassador_10" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/hint_text_view"
+                style="@style/Text.Body.Small.Alternate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_medium"
+                android:layout_marginEnd="@dimen/space_large"
+                android:ellipsize="end"
+                android:importantForAccessibility="no"
+                android:maxLines="1"
+                app:autoSizeTextType="@integer/auto_text_size_disabled"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/label_view"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintStart_toEndOf="@+id/icon_image_view"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="Label text"
+                tools:visibility="gone" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/selection_text_view"
+                style="@style/Text.Body.Small"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_medium"
+                android:layout_marginEnd="@dimen/space_large"
+                android:ellipsize="end"
+                android:importantForAccessibility="no"
+                android:maxLines="1"
+                app:autoSizeTextType="@integer/auto_text_size_disabled"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/label_view"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintStart_toEndOf="@+id/icon_image_view"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="Selection text" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/label_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="12dp"
+                android:importantForAccessibility="no"
+                app:cardBackgroundColor="@color/action_tertiary"
+                app:cardCornerRadius="@dimen/border_radius_m"
+                app:cardElevation="@dimen/shadow_none"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:strokeWidth="@dimen/border_width_none">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/label_text_view"
+                    style="@style/Text.Body.XSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:importantForAccessibility="no"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="@dimen/space_medium"
+                    tools:text="Label" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </merge>
+</layout>

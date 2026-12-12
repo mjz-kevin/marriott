@@ -1,0 +1,183 @@
+name: Gold Build For China
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_version:
+        description: Release Version - ex. 10.11.0
+        required: true
+        type: string
+env:
+  changeLog: changes.txt
+  secretKeyFile: secret_android_api_keys.json
+  vaultNameSpace : 'bonvoy-app-prod'
+  vaultSecretGroup: 'bonvoy-android'
+  build_output_prod: app/build/outputs/apk/oneProdZh/release
+  appCenterChannel: 'Marriott-International-1/android-trinity-bonvoy-china'
+  distGroup: 'CN_Team, Collaborators, Devs_Android, ProgramTeamExtended, QANew'
+  appCenterToken: ${{secrets.APPCENTER_TOKEN}}
+  appCircleToken: ${{secrets.APP_CIRCLE_TOKEN}}
+  appCircleAppId: 'c545d64d-3fc1-476d-81af-84f084afd410'
+  appCircleGroups: ''
+  AppdomeFusionSetName: 'Android China - Prod v3.1'
+  AppdomeFusionSetId: 5a5f80b0-0be5-11f0-a402-6557fe05112b
+  AppdomeTeamName: 'Marriott Bonvoy Android China - Master'
+  AppdomeTeamId: 3ee6a130-7578-11ec-9cae-ede3e4b164db
+  buildNumberBase: 325
+  NODE_EXTRA_CA_CERTS: '${{github.workspace}}/.github/scripts/marriott_cacerts.pem'
+  AppdomeBuildIdPlaceHolder: '<AppDomeBuildId>'
+
+jobs:
+  build:
+    runs-on: [ self-hosted, AWS-Mac-Android ]
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          ref: release_v${{inputs.release_version}}
+          fetch-depth: 0
+      - name: Check GraphQL Safe listing
+        run: |
+          if [ -f .github/scripts/check_graphql_safelisting.sh ]; then
+            .github/scripts/check_graphql_safelisting.sh -b release_v${{inputs.release_version}} -f gql_operation_signatures.json -e true
+          fi
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 16           
+      - name: set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - name: Local Setup JDK
+        run: |
+          .github/scripts/add-jdk-certs.sh
+      - name: Setup Android SDK
+        uses: mobile/setup-android@main
+
+      - name: Decode Keystore
+        env:
+          ENCODED_STRING: ${{ secrets.PROD_KEYSTORE }}
+        run: |
+          echo $ENCODED_STRING | base64 -d > app/signing.keystore
+
+      - name: Decode Confg Keys
+        env:
+          ENCODED_STRING: ${{ secrets.CONFIG_KEYS }}
+        run: |
+          echo $ENCODED_STRING | base64 -d > app/config.properties
+
+      - name: Calculate New Build Number
+        run: |
+          newBuildNumber=$(echo $((${{env.buildNumberBase}}+${{github.run_number}})))
+          echo "New Build Number: $newBuildNumber"
+          echo "newBuildNumber=$newBuildNumber" >> $GITHUB_ENV
+      - name: Call Vault to fetch API Secrets
+        run: |
+            .github/scripts/VaultSecret.sh -r ${{ secrets.VAULT_ROLE_ID }} -s ${{ secrets.VAULT_SECRET_ID }} -n ${{env.vaultNameSpace}} -o ${{env.secretKeyFile}} -S ${{env.vaultSecretGroup}}
+        continue-on-error: true
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+      - name: Build App version ${{env.newBuildNumber}} with Gradle
+        run: ./gradlew clean assembleOneProdZhRelease  --stacktrace --no-build-cache
+        env:
+            SIGNING_KEY_ALIAS: ${{ secrets.PROD_KEYSTORE_ALIAS }}
+            SIGNING_KEY_PASSWORD: ${{ secrets.PROD_ALIAS_PASSWORD }}
+            SIGNING_STORE_PASSWORD: ${{ secrets.PROD_KEYSTORE_PASSWORD }}
+            BUILD_NUMBER: ${{env.newBuildNumber}}
+            IS_ACTION_RUNNER: true
+            IS_GOLD_BUILD: true
+      - name: Rename Prod APK File And Set in Env Variable
+        run: |
+          mv ${{env.build_output_prod}}/app-oneProdZh-release.apk ${{env.build_output_prod}}/Marriott_prodZh_${{env.newBuildNumber}}_gold.apk
+          echo "BUILD_PATH=${{env.build_output_prod}}/Marriott_prodZh_${{env.newBuildNumber}}_gold.apk" >> $GITHUB_ENV
+      - name: Download Previous GIT SHA
+        uses: mobile/action-download-artifact@master
+        with:
+          workflow: ${{ github.event.workflow_run.workflow_id }}
+          path: ${{github.workspace}}
+          name: commitlog
+          github_token: ${{github.token}}
+          check_artifacts: true
+          search_artifacts: true
+          if_no_artifact_found: warn
+      - shell: bash
+        name: Set up Previous Git SHA in the Env variable
+        run: |
+          latestCommit=`if [ -f "commitlog.txt" ]; then
+                          cat commitlog.txt
+                        fi`
+          echo "lastSuccessfulBuildCommit=$(echo $latestCommit)" >> $GITHUB_ENV
+          echo "GH_SCRIPTS_PATH=${{github.workspace}}/.github/scripts" >> $GITHUB_ENV
+      - name: Create Change Log & Setup Build Path
+        run: |
+          echo ${{env.lastSuccessfulBuildCommit}}
+          echo ${{env.GH_SCRIPTS_PATH}}
+          fusionSetName=`echo -e "Appdome Fusion Set Name:${AppdomeFusionSetName}($AppdomeFusionSetId)"` 
+          teamName=`echo -e "Appdome Team Name:${AppdomeTeamName}(${AppdomeTeamId})"` 
+          echo "${fusionSetName}"
+          echo "${teamName}"
+          "${GH_SCRIPTS_PATH}/generate_recent_changes.sh" -c "${lastSuccessfulBuildCommit}" -C "${teamName}" -C "${fusionSetName}" -C "${{env.AppdomeBuildIdPlaceHolder}}" -o "${changeLog}"
+      - name: AppDome Gold Build ${{env.newBuildNumber}}
+        run: |
+            python3 tools/appdome-cli/appdome_api.py --app ${{env.BUILD_PATH}} --sign_on_appdome --keystore app/signing.keystore  --keystore_pass ${{secrets.PROD_KEYSTORE_PASSWORD}} --keystore_alias ${{ secrets.PROD_KEYSTORE_ALIAS }} --key_pass ${{secrets.PROD_ALIAS_PASSWORD}} --output ${{env.build_output_prod}}/AppDome_Marriott_prodZh_${{env.newBuildNumber}}_gold.apk --certificate_json ${{env.build_output_prod}}/AppDome_CertificateZh_${{env.newBuildNumber}}_gold.json -f ${{env.AppdomeFusionSetId}} -t ${{env.AppdomeTeamId}} -key ${{secrets.APPDOME_TOKEN}}
+            echo "APPDOME_BUILD_PATH=${{env.build_output_prod}}/AppDome_Marriott_prodZh_${{env.newBuildNumber}}_gold.apk" >> $GITHUB_ENV
+            echo "APPDOME_CERTIFICATE_PATH=${{env.build_output_prod}}/AppDome_CertificateZh_${{env.newBuildNumber}}_gold.json" >> $GITHUB_ENV
+
+      - name: Extract AppDome build Id From Appdome Production Build
+        id: appdome-info-prod
+        run: |
+            content=`cat ${{env.APPDOME_CERTIFICATE_PATH}}`
+            echo "::set-output name=appDomeCertificateJson::$content"
+      - name: Update AppDome Build Id to Production Build Release Note
+        run: |
+          build_id=${{fromJson(steps.appdome-info-prod.outputs.appDomeCertificateJson).certificate.build_id}}
+          echo "AppDome Build Id Prod: ${build_id}"
+          appdomeTextWithBuildId="Appdome Build Id:${build_id}"
+          sed -i'.bak' -e "s/${{env.AppdomeBuildIdPlaceHolder}}/${appdomeTextWithBuildId}/g" "${changeLog}"     
+
+      - name: Upload Build ${{env.newBuildNumber}} To Artifacts
+        uses: actions/upload-artifact@v2
+        with:
+          name: Gold Build Version ${{env.newBuildNumber}}
+          path: ${{env.BUILD_PATH}}
+
+      - name: Upload AppDome Certificate To Artifacts
+        uses: actions/upload-artifact@v2
+        with:
+            name: AppDome Certificate ${{env.newBuildNumber}}
+            path: ${{env.APPDOME_CERTIFICATE_PATH}}
+
+      - name: Checkout Trusted AppDome Certificate
+        uses: actions/checkout@v3
+        with:
+          repository: enterprisesecurity/mobile_appdome_validation
+          fetch-depth: 0
+          path: appdome-fusionset
+      - name: Validate AppDome Applied Features
+        id: appdome-validation
+        run: |
+          if [ -f ${{github.workspace}}/.github/scripts/validate_fusion_set_features.py ]; then
+            python3 ${{github.workspace}}/.github/scripts/validate_fusion_set_features.py --app ${{env.APPDOME_BUILD_PATH}} -f ${{env.AppdomeFusionSetId}} -t ${{env.AppdomeTeamId}} --task_id ${{fromJson(steps.appdome-info-prod.outputs.appDomeCertificateJson).certificate.build_id}} -key ${{secrets.APPDOME_TOKEN}} --trusted_certificate 'appdome-fusionset/android_cn_trusted_certificate_3-1.json'
+          fi
+      - name: Upload AppDome Build ${{env.newBuildNumber}} To AppCenter
+        if: ${{ (vars.ENABLE_APP_CENTER_UPLOAD == 'true') }}
+        run: |
+          "${GH_SCRIPTS_PATH}/AppCenterUpload.sh" -g "${distGroup}" -t "${appCenterToken}" -a "${appCenterChannel}" -r "${changeLog}" --f ${{env.APPDOME_BUILD_PATH}}
+      - name: Upload to App Circle
+        uses: mobile/appcircle-upload@main
+        with:
+          app: "${appCircleAppId}"
+          token: "${appCircleToken}"
+          file: "${{env.APPDOME_BUILD_PATH}}"
+          release-notes: "${changeLog}"
+      - name: Set Successful Commit
+        run: |
+          expr $GITHUB_SHA > commitlog.txt
+
+      - name: Upload commit
+        uses: actions/upload-artifact@v3
+        with:
+          name: commitlog
+          path: commitlog.txt
+

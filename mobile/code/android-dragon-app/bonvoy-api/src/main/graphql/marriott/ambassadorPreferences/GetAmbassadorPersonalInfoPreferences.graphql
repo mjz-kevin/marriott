@@ -1,0 +1,75 @@
+query androidGetPersonalInfoPrefernces($customerId: ID!) {
+
+  customer(id: $customerId) {
+
+    featuresByGroup {
+
+      personalInfo {
+
+        children {
+
+          value {
+
+            age
+
+            lastModifiedDate
+
+            name
+
+          }
+
+        }
+
+        preferredName {
+
+          value
+
+        }
+
+        partner {
+
+          value
+
+        }
+
+        industryOccupation {
+
+          code
+
+          value
+
+        }
+
+        pets {
+
+          value {
+
+            petName
+
+            petType {
+
+              code
+
+              value
+
+            }
+
+            travelsWithPet {
+
+              code
+
+              value
+
+            }
+
+          }
+
+        }
+
+      }
+
+    }
+
+  }
+
+}

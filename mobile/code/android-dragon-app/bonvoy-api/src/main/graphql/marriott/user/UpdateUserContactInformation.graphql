@@ -1,0 +1,39 @@
+mutation androidUpdateUserContactInformation($payload : UpdateCustomerContactInformationInput!){
+    updateCustomerContactInformation(input :$payload){
+        contactInformation {
+            phones {
+                country {
+                    code
+                }
+                number
+                type {
+                    code
+                }
+            }
+            emails {
+                address
+                primary
+            }
+            addresses {
+                type
+                primary
+                isMailable
+                address {
+                    line1
+                    line2
+                    city
+                    stateProvince
+                    country {
+                        code
+                        description
+                        label
+                    }
+                    postalCode
+                }
+            }
+        }
+        status {
+            ...responseStatus
+        }
+    }
+}

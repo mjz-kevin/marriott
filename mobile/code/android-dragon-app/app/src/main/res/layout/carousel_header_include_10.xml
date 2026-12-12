@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.base.CarouselBaseTileActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.base.CarouselBaseTileListItem" />
+    </data>
+
+    <merge>
+
+        <RelativeLayout
+            android:id="@+id/carousel_base_root_relative_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <include
+                android:id="@+id/carousel_header_with_view_all_tile_layout"
+                layout="@layout/carousel_header_with_view_all_tile_10"
+                app:adapterAction="@{adapterAction}"
+                app:item="@{item}" />
+
+            <include
+                android:id="@+id/carousel_header_with_content_tile_layout"
+                layout="@layout/carousel_header_with_content_tile_10"
+                app:item="@{item}" />
+
+            <include
+                android:id="@+id/carousal_message_inline_layout"
+                layout="@layout/carousel_message_inline_10"
+                app:item="@{item}" />
+
+        </RelativeLayout>
+    </merge>
+</layout>

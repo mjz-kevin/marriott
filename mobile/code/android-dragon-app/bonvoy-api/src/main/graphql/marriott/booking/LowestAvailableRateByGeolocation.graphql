@@ -1,0 +1,9 @@
+query androidLowestAvailableRateByGeolocation($limit: Int!, $offset: Int!, $search: LowestAvailableRatesGeolocationSearchInput!, $sort: LowestAvailableRatesSearchSort!){
+
+    searchLowestAvailableRatesByGeolocation(limit: $limit, offset: $offset, search: $search, sort: $sort){
+        ...LARSearchConnection
+        status {
+            ...responseStatus
+        }
+    }
+}

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.home.view_model.adapter_model.LazyCanceledTripItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.home.view_model.adapter_model.CanceledTripItemActions" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:onClick="@{() -> adapterAction.onBookAgainClicked(item.viewState.propertyCode)}"
+        android:paddingHorizontal="@dimen/space_xlarge"
+        android:paddingVertical="@dimen/space_large">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/property_name_text_view"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@{item.viewState.propertyName}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="The Times Square EDITION Hotel" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/skeleton_property_name_view"
+            android:layout_width="0dp"
+            android:layout_height="16dp"
+            android:visibility="@{item.viewState.propertyName==null}"
+            app:cardCornerRadius="@dimen/border_radius_card_sharp"
+            app:layout_constraintBottom_toBottomOf="@id/property_name_text_view"
+            app:layout_constraintEnd_toEndOf="@id/property_name_text_view"
+            app:layout_constraintStart_toStartOf="@id/property_name_text_view"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/reservation_dates_text_view"
+            style="@style/Text.Body.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/space_small"
+            android:text="@{item.viewState.reservationDates}"
+            app:layout_constraintEnd_toStartOf="@id/cancellation_right_arrow_image_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/property_name_text_view"
+            tools:text="December 29, 2023 - Jan 4 2021" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/confirmation_number_text_view"
+            style="@style/Text.Body.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:contentDescription="@{@string/CONFIRMATION_NUMBER_SHORT_FORMAT (item.viewState.confirmationNumberContentDescription)}"
+            android:paddingTop="2dp"
+            android:text="@{@string/CONFIRMATION_NUMBER_SHORT_FORMAT (item.viewState.confirmationNumber)}"
+            app:layout_constraintEnd_toStartOf="@id/cancellation_right_arrow_image_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/reservation_dates_text_view"
+            tools:text="Confirmation No. 12345678" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/cancellation_number_text_view"
+            style="@style/Text.Body.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@{@string/RESERVATIONS_LIST_CANCELLATION_NUMBER_FORMAT (item.viewState.cancellationNumberContentDescription)}"
+            android:paddingTop="2dp"
+            android:visibility="@{item.viewState.showCancellationNumber}"
+            android:text="@{@string/RESERVATIONS_LIST_CANCELLATION_NUMBER_FORMAT (item.viewState.cancellationNumber)}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/confirmation_number_text_view"
+            tools:text="Cancellation No. 87654321" />
+
+        <ImageView
+            android:id="@+id/cancellation_right_arrow_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_arrow_right_10"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

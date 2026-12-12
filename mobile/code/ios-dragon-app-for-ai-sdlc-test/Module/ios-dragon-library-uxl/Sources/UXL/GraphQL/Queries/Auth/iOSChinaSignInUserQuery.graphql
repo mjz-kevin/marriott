@@ -1,0 +1,37 @@
+query iOSChinaSignInUserQuery($input: SignInUserInput!) {
+  signInUser(input: $input) {
+    ... on ForcePasswordChangeResponse {
+      alternateCustomerId
+      forcePasswordChange
+      otpRequired
+      sessionId
+    }
+    ... on AuthenticatedUser {
+      customerId
+      alternateCustomerId
+      idToken
+      accessToken
+      refreshToken
+      scope
+      tokenType
+      expiresIn
+      status {
+        ...iOSChinaUXLResponseStatusFragment
+      }
+    }
+    ... on OneTimePasswordRequiredResponse {
+      alternateCustomerId
+      emailAddress
+      mfaOptions
+      phones {
+        number {
+          areaCityCode
+          countryCode
+          number
+          original
+        }
+      }
+      sessionId
+    }
+  }
+}

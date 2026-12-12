@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.common.cn_browse_mode.view_model.adapter.CnBrowseModeHeaderItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.common.cn_browse_mode.view_model.BrowseModeAction" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/home_hero_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="540dp"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:src="@{item.drawable}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <View
+            android:id="@+id/home_hero_top_gradient_view"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/bg_home_hero_image_gradient_top_10"
+            app:layout_constraintBottom_toBottomOf="@id/home_hero_logo_image_view"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/home_hero_image_view" />
+
+        <ImageView
+            android:id="@+id/home_hero_logo_image_view"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/MARRIOTT_BONVOY"
+            android:paddingVertical="@dimen/space_xlarge"
+            android:src="@drawable/ic_bonvoy_logo_10"
+            app:applyStatusInsetPadding="@{true}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:onClick="@{()->adapterAction.onClicked()}"
+            app:cardBackgroundColor="@color/action_background_inverse"
+            app:cardCornerRadius="@dimen/space_xlarge"
+            app:cardElevation="@dimen/shadow_03"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/home_hero_logo_image_view">
+
+            <com.google.android.material.textview.MaterialTextView
+                style="@style/Text.SubTitle.Small.Default"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginHorizontal="@dimen/space_demi_xlarge"
+                android:drawableStart="@drawable/ic_search_10"
+                android:drawablePadding="@dimen/space_small"
+                android:drawableTint="@color/icon_action_alt_light"
+                android:gravity="center"
+                android:maxLines="1"
+                android:minHeight="48dp"
+                android:text="@string/SEARCH_BAR_TEXT"
+                app:autoSizeMaxTextSize="@dimen/text_size_body_small"
+                app:autoSizeMinTextSize="10sp" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <View
+            android:id="@+id/home_hero_six_bottom_gradient_view"
+            android:layout_width="0dp"
+            android:layout_height="270dp"
+            android:background="@drawable/bg_home_hero_image_gradient_bottom_10"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/browse_mode_sign_in_secondary_button"
+            style="@style/Button.Secondary.Small.Inverse"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginBottom="@dimen/space_xlarge"
+            android:gravity="center"
+            android:text="@string/BROWSE_MODE_SIGIN_IN"
+            android:onClick="@{()->adapterAction.onClicked()}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/browse_mode_join_primary_button"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/browse_mode_join_primary_button"
+            style="@style/Button.Primary.Small.Inverse"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_large"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            android:layout_marginBottom="@dimen/space_xlarge"
+            android:gravity="center"
+            android:text="@string/BROWSE_MODE_JOIN_FOR_FREE"
+            android:onClick="@{()->adapterAction.onClicked()}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/browse_mode_sign_in_secondary_button" />
+
+        <TextView
+            android:id="@+id/earn_benefits_description_text_view"
+            style="@style/Text.Body.Small.Inverse"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginBottom="@dimen/space_large"
+            android:text="@string/BROWSE_MODE_EARN_BENEFIT"
+            app:layout_constraintBottom_toTopOf="@id/browse_mode_sign_in_secondary_button"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:id="@+id/become_member_title_text_view"
+            style="@style/Text.Title.Small.Inverse"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:text="@string/BROWSE_MODE_BECOME_MARRIOTT_MEMBER"
+            app:layout_constraintBottom_toTopOf="@id/earn_benefits_description_text_view"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

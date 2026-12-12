@@ -1,0 +1,78 @@
+query iOSChinaAmbassadorPreferencesQuery($customerId: ID!) {
+	customer(id: $customerId) {
+        id
+        featuresByGroup {
+            ambassadorPreferences {
+                bestContactTimes {
+                  contactTimes {
+                    code
+                    value
+                  }
+                }
+                contactMethod {
+                  code
+                  value
+                }
+                favoriteBusinessBrands {
+                  businessBrands {
+                    code
+                    value
+                  }
+                }
+                favoriteLeisureBrands {
+                  leisureBrands {
+                    code
+                    value
+                  }
+                }
+            }
+            experience {
+                liveEvents {
+                    sports {
+                        value
+                        code
+                    }
+                    music {
+                        value
+                        code
+                    }
+                    otherEvents {
+                        value
+                        code
+                    }
+                }
+            }
+            personalInfo {
+                children {
+                    value {
+                        age
+                        name
+                    }
+                }
+                preferredName {
+                    value
+                }
+                partner {
+                    value
+                }
+                pets {
+                    value {
+                        petName
+                        petType {
+                            code
+                            value
+                        }
+                        travelsWithPet {
+                            code
+                            value
+                        }
+                    }
+                }
+                industryOccupation {
+                    code
+                    value
+                }
+            }
+        }
+	}
+}

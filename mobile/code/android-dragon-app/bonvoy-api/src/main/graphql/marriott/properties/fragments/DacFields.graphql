@@ -1,0 +1,80 @@
+fragment MediaGallery on PhotoGalleryImageConnection {
+    activities {
+        ...ProductImage
+    }
+    dining {
+        ...ProductImage
+    }
+    guestRoomFloorPlan {
+        ...ProductImage
+    }
+    guestRooms {
+        ...ProductImage
+    }
+    hotelView {
+        ...ProductImage
+    }
+    eventsAndMeetings {
+        ...ProductImage
+    }
+    features {
+        ...ProductImage
+    }
+    golf {
+        ...ProductImage
+    }
+    nearbyAttractions {
+        ...ProductImage
+    }
+    recreationAndFitness {
+        ...ProductImage
+    }
+    services {
+        ...ProductImage
+    }
+    spa {
+        ...ProductImage
+    }
+    suites {
+        ...ProductImage
+    }
+    villas {
+        ...ProductImage
+    }
+    weddings {
+        ...ProductImage
+    }
+}
+
+fragment ProductImage on ProductImageConnection {
+    edges {
+        node {
+            ...DacImage
+        }
+    }
+    description
+}
+
+fragment DacImage on ProductImage {
+    imageUrls {
+        classicHorizontal
+    }
+    imageSrc
+    alternateDescription
+    caption
+    marketingCaption
+    isPrimary
+    isPrimaryArchitectural
+    isPrimaryServices
+    isSecondaryArchitectural
+    isSecondaryServices
+    roomPoolCodes
+    roomTypeCodes
+    inventoryTypeCode
+}
+
+fragment DacMedia on ProductMedia {
+    imageConnection {
+        ...ProductImage
+    }
+}

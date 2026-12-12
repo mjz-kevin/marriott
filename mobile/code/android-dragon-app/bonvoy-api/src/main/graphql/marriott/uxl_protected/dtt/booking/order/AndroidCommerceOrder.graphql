@@ -1,0 +1,35 @@
+fragment AndroidCommerceOrder on CommerceOrder {
+    id
+    orderRevisionNumber
+    totalPricing {
+        grandTotal {
+            ...AndroidDttMonetaryAmount
+        }
+    }
+    redemptionDetail {
+        totalPoints
+        totalNumberOfFreeNights
+    }
+    items {
+        id
+        basicInformation {
+            confirmationNumber
+        }
+        itemCategory {
+            ...AndroidLookup
+        }
+        totalPricing {
+            grandTotal {
+                ...AndroidDttMonetaryAmount
+            }
+        }
+        redemptionDetail {
+            totalPoints
+            totalNumberOfFreeNights
+        }
+        reservationRevisionNumber
+        requestedBy
+        quantity
+        cartLineItemId
+    }
+}

@@ -1,0 +1,8 @@
+fragment iOSChinaMessageContainerFragment on ResponseMessageContainer {
+  dev {
+	...iOSChinaMessageFragment
+  }
+  user {
+	...iOSChinaMessageFragment
+  }
+}

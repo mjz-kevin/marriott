@@ -1,0 +1,30 @@
+query androidPropertiesByGeolocation($limit: Int!, $offset: Int!, $search: PropertyGeolocationSearchInput!, $sort: PropertySearchSort!){
+    searchPropertiesByGeolocation(limit: $limit, offset: $offset, search: $search, sort: $sort){
+        total
+        status {
+            ...on ResponseStatus {
+                code
+                httpStatus
+            }
+        }
+        edges {
+            node {
+                id
+                basicInformation{
+                    latitude
+                    longitude
+                    legalName
+                    name
+                    brand {
+                        id
+                    }
+                }
+            }
+            distance
+        }
+
+        status {
+            ...responseStatus
+        }
+    }
+}

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.mobile_key.card.key_card.adapter.MobileKeyListLinkItemActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.mobile_key.card.key_card.adapter.MobileKeyListLinkItem" />
+    </data>
+
+    <com.marriott.mrt.v10.ui.common.views.MListLinkView
+        style="@style/MListLink.Type3"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:topMargin="@{item.marginTop}"
+        android:background="@color/base_background"
+        android:onClick="@{() -> adapterAction.onMobileKeyListLinkClicked(item.type)}"
+        android:paddingHorizontal="@dimen/space_xlarge"
+        android:paddingVertical="12dp"
+        app:headerOneText="@{item.labelResId}"
+        app:endImageIcon="@drawable/ic_arrow_right_10"
+        tools:headerOneText="How it works" />
+</layout>

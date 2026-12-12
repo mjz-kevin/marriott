@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/benefit_wifi_description_text_view"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:drawablePadding="@dimen/space_large"
+            android:text="@string/ONE_CLICK_JOIN_PAGE_BENEFIT_WIFI_TEXT"
+            app:drawableTint="@color/accent_10"
+            app:drawableStartCompat="@drawable/ic_wifi_10"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/benefit_member_rates_description_text_view"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:drawableStart="@drawable/ic_member_rates_10"
+            android:drawablePadding="@dimen/space_large"
+            android:text="@string/ONE_CLICK_JOIN_PAGE_BENEFIT_MEMBER_RATES_TEXT"
+            app:drawableTint="@color/accent_10"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/benefit_wifi_description_text_view" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/benefit_mobile_check_in_service_description_text_view"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:drawablePadding="@dimen/space_large"
+            android:text="@string/ONE_CLICK_JOIN_PAGE_BENEFIT_MOBILE_SERVICES_TEXT"
+            app:drawableStartCompat="@drawable/ic_benefit_mobile_check_in_services_10"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/benefit_member_rates_description_text_view" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

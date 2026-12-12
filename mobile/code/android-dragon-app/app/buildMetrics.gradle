@@ -1,0 +1,334 @@
+import java.math.RoundingMode
+
+def buildMetricStartTime
+def buildMetricBuildType
+def isIncremental
+
+task beginBuildMetrics {
+    doLast {
+        println("*******Beginning Build Metrics********")
+        buildMetricStartTime = System.currentTimeMillis()
+        buildMetricBuildType = gradle.getStartParameter().taskNames.find {
+            it.containsIgnoreCase("app:assemble")
+        }
+
+        if (buildMetricBuildType != null) {
+            //drop everything but the build variant
+            buildMetricBuildType = buildMetricBuildType.split("assemble")[1]
+        }
+        isIncremental = isIncrementalBuild(buildMetricBuildType)
+    }
+}
+/**
+ * Called at the end of a build flow to save metrics to CSV file
+ */
+task endBuildMetrics {
+
+    doLast {
+        println("*******Finalizing Build Metrics********")
+        long buildMetricEndTime = System.currentTimeMillis()
+
+        //ensure on correct branch for build metric submodule
+        if (switchMetricBranch()) {
+            //open or create CSV file
+            File metricsCSV = getMetricsCSVFile()
+
+            //set up the titles of our CSV items
+            List<String> titlesRow = [
+                    "username",
+                    "serialNumber",
+                    "osName",
+                    "osVersion",
+                    "memorySize",
+                    "processorType",
+                    "availableDisk",
+                    "ideVersion",
+                    "isIncremental",
+                    "buildType",
+                    "buildStartTime",
+                    "buildEndTime",
+                    "buildDuration", //seconds
+                    "bonvoyVersion"
+            ]
+
+            //build the list of metrics in same order as titles above
+            List<String> currentBuild = [
+                    System.getProperty('user.name'),
+                    getSerialNumber(),
+                    System.getProperty('os.name'),
+                    System.getProperty('os.version'),
+                    getMemoryInfo(),
+                    getProcessor(),
+                    getAvailableDiskSize(),
+                    System.getProperty('idea.version'),
+                    isIncremental.toString(),
+                    buildMetricBuildType,
+                    buildMetricStartTime,
+                    buildMetricEndTime,
+                    (buildMetricEndTime - buildMetricStartTime) / 1000,
+                    project.ext.AppVersionName
+            ]
+
+            //write titles and build items to csv
+            metricsCSV.withWriter('UTF-8') { writer ->
+                writer.println(titlesRow.join(','))
+                writer.println(currentBuild.join(','))
+            }
+
+            //commit and push changes to user branch
+            pushMetricBranch()
+        }
+    }
+}
+
+/**
+ * Set up the tasks to run at their appropriate spots.
+ */
+preBuild.dependsOn beginBuildMetrics
+tasks.configureEach { task ->
+    if (task.name.containsIgnoreCase("assemble")) {
+        task.finalizedBy 'endBuildMetrics'
+    }
+}
+
+/**
+ * Utility function that switches the branch of the submodule to the username.
+ */
+def switchMetricBranch() {
+    def userBranchName = System.getProperty('user.name')
+    try {
+        //let's start by making sure the submodule is set up.
+        if (isMacMachine()) {
+            macCommand("git submodule update --init --recursive")
+            macCommand("git -C ../buildMetrics fetch")
+        } else {
+            pcCommand("git submodule update --init --recursive")
+            pcCommand("git -C ..\\buildMetrics\\ fetch")
+        }
+
+        //now lets verify that the submodule worked and we are on the correct repo.
+        def repoUrl = ""
+        if (isMacMachine()) {
+            repoUrl = macCommand("git -C ../buildMetrics config --get remote.origin.url")
+        } else {
+            repoUrl = pcCommand("git -C ..\\buildMetrics\\ config --get remote.origin.url")
+        }
+
+        //we are on the correct repo. Proceed.
+        if (repoUrl.containsIgnoreCase("dev-metrics")) {
+            if (isMacMachine()) {
+                macCommand("git -C ../buildMetrics checkout ${userBranchName} || git -C ../buildMetrics checkout -b ${userBranchName}")
+            } else {
+                pcCommand("git -C ..\\buildMetrics\\ checkout ${userBranchName} || git -C ..\\buildMetrics\\ checkout -b ${userBranchName}")
+            }
+            //successful switch, return true
+            return true
+        }
+    } catch (Exception e) {
+        println e
+    }
+
+    return false
+}
+
+/**
+ * Utility to add the new build file to tracking and push it to remote
+ */
+def pushMetricBranch() {
+    def userBranchName = System.getProperty('user.name')
+    try {
+        if (isMacMachine()) {
+            macCommand("git -C ../buildMetrics add . \ngit status")
+            macCommand("git -C ../buildMetrics commit -m \"New Build\"")
+            macCommand("git -C ../buildMetrics push -f origin ${userBranchName}")
+            macCommand("git -C ../buildMetrics checkout main")
+            macCommand("git -C ../buildMetrics pull")
+        } else {
+            pcCommand("git -C ..\\buildMetrics\\ add .")
+            pcCommand("git -C ..\\buildMetrics\\ commit -m \"New Build\"")
+            pcCommand("git -C ..\\buildMetrics\\ push -f origin ${userBranchName}")
+            pcCommand("git -C ..\\buildMetrics\\ checkout main")
+            pcCommand("git -C ..\\buildMetrics\\ pull")
+        }
+
+    } catch (Exception e) {
+        println e
+    }
+
+}
+
+/**
+ * Creates a new build metric file with this directory and naming structure:
+ *  Jul-2023_{username} / 2023-07-03 / {username}_2023-07-03_07-48-53.csv
+ */
+def getMetricsCSVFile() {
+    def timeStamp = System.currentTimeMillis()
+    def date = new Date(timeStamp)
+    def username = System.getProperty("user.name")
+
+    //format dates
+    def monthYear = date.format('MMM-yyyy')
+    def dayMonthYear = date.format("yyyy-MM-dd")
+    def dayMonthYearTime = date.format("yyyy-MM-dd_hh-mm-ss")
+
+    //set up directory names
+    def buildMetricsDirectory = "buildMetrics"
+    def monthYearDirectoryPath = "${buildMetricsDirectory}/${monthYear}_${username}"
+    def dayDirectoryPath = "${monthYearDirectoryPath}/${dayMonthYear}"
+    def metricsFilePath = "${dayDirectoryPath}/${username}_${dayMonthYearTime}.csv"
+
+    //create month-year directory
+    File monthYearDirectory = new File(monthYearDirectoryPath)
+    monthYearDirectory.mkdirs()
+
+    //create day directory
+    File dayDirectory = new File(dayDirectoryPath)
+    dayDirectory.mkdirs()
+
+    //create new CSV and return
+    File csv = new File(metricsFilePath)
+    csv.createNewFile()
+
+    return csv
+}
+
+/**
+ * returns boolean to indicate if this is being ran on a mac or not.
+ */
+def isMacMachine() {
+    return System.getProperty('os.name').containsIgnoreCase("mac")
+}
+
+/**
+ * Helper function that checks the build intermediates for files related to the
+ * current build type. If they are present, this would be an incremental build of some sort.
+ * @param buildType
+ */
+def isIncrementalBuild(buildType) {
+
+    //sync databinding is the longest part of the build. Use it to drive incremental or not.
+    File cachedBuildFiles = new File("app/build/intermediates/data_binding_artifact")
+
+    for (indexedFile in cachedBuildFiles.list()) {
+        if (indexedFile.containsIgnoreCase(buildType)) {
+            return true
+        }
+    }
+    return false
+}
+
+/**
+ * Return the Memory size in GB
+ */
+def getMemoryInfo() {
+    if (isMacMachine()) {
+        return cleanString(macCommand("system_profiler SPHardwareDataType | awk '/Memory/'"))
+    } else {
+        def memorySize = cleanString(pcCommand("systeminfo | findstr /B /C:\"Total Physical Memory\""))
+        def longMemorySize = memorySize.split(" ")[0].replace(",", "").toLong()
+        return roundToWholeNumber(longMemorySize / 1024).toString() + " GB"
+    }
+}
+
+/**
+ * Return processor information such as name and speed
+ */
+def getProcessor() {
+    if (isMacMachine()) {
+        def processorName = macCommand("system_profiler SPHardwareDataType | awk '/Processor Name/'")
+        def processorSpeed = macCommand("system_profiler SPHardwareDataType | awk '/Processor Speed/'")
+        //note, the processor name and speed are empty for M1 machines. Chip is provided instead.
+        def chipType = macCommand("system_profiler SPHardwareDataType | awk '/Chip/'")
+        if (processorName.isEmpty()) {
+            return cleanString(chipType)
+        } else {
+            return cleanString(processorName) + " @ " + cleanString(processorSpeed)
+        }
+
+    } else {
+        return cleanString(pcCommand("wmic cpu get name"))
+    }
+}
+
+/**
+ * Return the Serial Number of the machine
+ */
+def getSerialNumber() {
+    if (isMacMachine()) {
+        return cleanString(macCommand("system_profiler SPHardwareDataType | awk '/Serial Number/'"))
+    } else {
+        return cleanString(pcCommand("wmic os get SerialNumber"))
+    }
+}
+
+
+/**
+ * Runs CommandLine checks to get the available disk space in GB
+ */
+def getAvailableDiskSize() {
+    if (isMacMachine()) {
+        return macCommand("df -H | awk '/\\/dev\\/disk1/' | tail -1 | awk '{ print \$4 }'").replace("G", " GB")
+    } else {
+        def diskSize = cleanString(pcCommand("wmic logicaldisk get freespace"))
+        //convert from bytes to GB and round to whole number
+        return roundToWholeNumber(diskSize.toLong() / (1024 * 1024 * 1024)).toString() + " GB"
+    }
+}
+
+/**
+ * Takes in a string of format "test: value" and returns "value"
+ * @param value
+ * @return string value
+ */
+def cleanString(value) {
+    try {
+        if (value.contains(":")) {
+            return value.split(":")[1].trim()
+        } else {
+            return value.split("\n")[1].trim()
+        }
+    } catch (Exception e) {
+        return ""
+    }
+}
+
+/**
+ * Takes in a decimal and rounds to a whole number
+ * @param number
+ * @return rounded to whole number value.
+ */
+def roundToWholeNumber(number) {
+    BigDecimal bigDecimal = new BigDecimal(number)
+    bigDecimal = bigDecimal.setScale(0, RoundingMode.HALF_UP)
+
+    return bigDecimal.toBigInteger().toLong()
+}
+/**
+ * Helper function to run bash commands for mac.
+ * @param command
+ * @return
+ */
+def macCommand(command) {
+    def output = new ByteArrayOutputStream()
+    exec {
+        commandLine "bash", "-c", command
+        standardOutput = output
+    }
+
+    return output.toString().trim()
+}
+
+/**
+ * Helper function to run shell commands for mac.
+ * @param command
+ * @return
+ */
+def pcCommand(command) {
+    def output = new ByteArrayOutputStream()
+    exec {
+        commandLine "cmd", "/c", command
+        standardOutput = output
+    }
+
+    return output.toString().trim()
+}

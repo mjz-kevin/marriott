@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.common.BrandContentTileItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.DEMTileAction" />
+    </data>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/space_large"
+        app:topMargin="@{item.marginTop}"
+        app:bottomMargin="@{item.marginBottom}">
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Card.Type1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:layout_marginHorizontal="@dimen/space_large"
+            android:layout_marginBottom="@dimen/space_large"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingBottom="@dimen/space_demi_xlarge">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/mbox_header_text_view"
+                    style="@style/Text.SubTitle.Medium"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginTop="48dp"
+                    android:text="@{item.headlineText}"
+                    android:textAlignment="center"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:text="Make the Most of Your Stay" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/mbox_body_text_view"
+                    style="@style/Text.Label.XSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginTop="@dimen/space_medium"
+                    android:text="@{item.bodyText}"
+                    android:textAlignment="center"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/mbox_header_text_view"
+                    tools:text="Manage your stay while on property using the MGM Rewards app. Access your mobile room key, dining reservations, show tickets and more!" />
+
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Button.Primary.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_large"
+                    android:onClick="@{() -> adapterAction.onItemClicked()}"
+                    android:text="@{item.callToActionText}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/mbox_body_text_view"
+                    tools:text="Get Started" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/max_brand_image_view"
+            style="@style/Card.Type1"
+            android:layout_width="58dp"
+            android:layout_height="58dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="@dimen/space_large"
+            android:gravity="center_horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:strokeWidth="@dimen/border_width_none">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:scaleType="centerCrop"
+                app:errorDrawable="@{@drawable/ic_max_app_icon_10}"
+                app:imageUrl="@{item.imageUrl}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Image.Rounded.Default" />
+        </com.google.android.material.card.MaterialCardView>
+    </FrameLayout>
+</layout>

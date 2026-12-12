@@ -1,0 +1,41 @@
+fragment iOSChinaHotelRoomBasicInformationFragment on HotelRoomBasicInformation {
+    actualRoomsAvailable
+    category {
+        ...iOSChinaLookupFragment
+    }
+    clubLevel
+    depositRequired
+    description
+    directChildren
+    directParents
+    endDate
+    freeCancellationUntil
+    isHousingProtected
+    isMembersOnly
+    isRedemption
+    isRepresentativeRoom
+    lengthOfStay
+    longDescription
+    name
+    productStatus
+    ratePlan {
+        date
+        ratePlanCode
+        ratePlanType
+        qualifiedRateRestriction {
+            guestAltCustIdPresentedInd
+            guestAuthorizedInd
+            rateRestrictedInd
+            restrictedRateType
+            rrvServiceAvailableInd
+        }
+    }
+    roomsAvailable
+    roomsRequested
+    sourceOfRate
+    startDate
+    status {
+        ...iOSChinaLookupFragment
+    }
+    type
+}

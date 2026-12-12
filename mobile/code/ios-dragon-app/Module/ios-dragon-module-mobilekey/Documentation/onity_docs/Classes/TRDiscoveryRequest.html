@@ -1,0 +1,2403 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>TRDiscoveryRequest Class Reference</title>
+    <link rel="stylesheet" type="text/css" href="../css/jazzy.css" />
+    <link rel="stylesheet" type="text/css" href="../css/highlight.css" />
+    <meta charset='utf-8'>
+    <script src="../js/jquery.min.js" defer></script>
+    <script src="../js/jazzy.js" defer></script>
+    
+  </head>
+  <body>
+    <a name="//apple_ref/objc/Class/TRDiscoveryRequest" class="dashAnchor"></a>
+    <a title="TRDiscoveryRequest Class Reference"></a>
+    <header>
+      <div class="content-wrapper">
+        <p><a href="../index.html">TRFramework 4.5.1</a> (100% documented)</p>
+      </div>
+    </header>
+    <div class="content-wrapper">
+      <p id="breadcrumbs">
+        <a href="../index.html">TRFramework Reference</a>
+        <img id="carat" src="../img/carat.png" alt=""/>
+        TRDiscoveryRequest Class Reference
+      </p>
+    </div>
+    <div class="content-wrapper">
+      <nav class="sidebar">
+        <ul class="nav-groups">
+          <li class="nav-group-name">
+            <a href="../Categories.html">Categories</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Categories/NSData%28DKFrameworkNSDataExtensions%29.html">NSData(DKFrameworkNSDataExtensions)</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Categories/NSError%28TRFramework%29.html">NSError(TRFramework)</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Classes.html">Classes</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Classes/DKAuditLogRecord.html">DKAuditLogRecord</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKClaimModuleRequest.html">DKClaimModuleRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKClaimModuleResponse">DKClaimModuleResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKCoreData.html">DKCoreData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKFrameworkConfig.html">DKFrameworkConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKKeychain.html">DKKeychain</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKModuleAccessHours.html">DKModuleAccessHours</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKModuleAdvertisement.html">DKModuleAdvertisement</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKModuleClaimProfile.html">DKModuleClaimProfile</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKModuleSession.html">DKModuleSession</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKModuleTimeWindow.html">DKModuleTimeWindow</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKOperationAuthentication.html">DKOperationAuthentication</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKOperationRequest.html">DKOperationRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKOperationResponse.html">DKOperationResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKOwnerPermission.html">DKOwnerPermission</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKPrimaryOpenRequest.html">DKPrimaryOpenRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKPrimaryOpenResponse">DKPrimaryOpenResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKReadAuditLogRequest.html">DKReadAuditLogRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKReadAuditLogResponse.html">DKReadAuditLogResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKReadConfigRequest">DKReadConfigRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKReadConfigResponse.html">DKReadConfigResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKRemoteRebootRequest.html">DKRemoteRebootRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKRemoteRebootResponse">DKRemoteRebootResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKReturnModuleRequest.html">DKReturnModuleRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKReturnModuleResponse">DKReturnModuleResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKSecondaryOpenRequest.html">DKSecondaryOpenRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKSecondaryOpenResponse.html">DKSecondaryOpenResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKStringPair.html">DKStringPair</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKTimedAccess.html">DKTimedAccess</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKTracking.html">DKTracking</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKWriteConfigRequest.html">DKWriteConfigRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKWriteConfigResponse">DKWriteConfigResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRBeacon.html">TRBeacon</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRBrokerConfig.html">TRBrokerConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRComponentVersion.html">TRComponentVersion</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRDevice.html">TRDevice</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRDeviceFlashRequest.html">TRDeviceFlashRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRDeviceInstallRequest.html">TRDeviceInstallRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRDeviceName.html">TRDeviceName</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRDiscoveryRequest.html">TRDiscoveryRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRFirmwareImage.html">TRFirmwareImage</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRFirmwareSet.html">TRFirmwareSet</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRFlashImageProgress.html">TRFlashImageProgress</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRFramework.html">TRFramework</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRHostSession.html">TRHostSession</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRLogEntry.html">TRLogEntry</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRMetering.html">TRMetering</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TROwner.html">TROwner</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRPayloadRequest.html">TRPayloadRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRSyncRequest.html">TRSyncRequest</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Constants.html">Constants</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@DKFrameworkConfigKeyBleCommSetupTimeout">DKFrameworkConfigKeyBleCommSetupTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@DKFrameworkConfigKeyBleConnectAttempts">DKFrameworkConfigKeyBleConnectAttempts</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@DKFrameworkConfigKeyBleConnectTimeout">DKFrameworkConfigKeyBleConnectTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@DKFrameworkConfigKeyBleMessageTimeout">DKFrameworkConfigKeyBleMessageTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@DKFrameworkConfigKeyServerCommTimeout">DKFrameworkConfigKeyServerCommTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkAutoSyncEndedNotification">TRFrameworkAutoSyncEndedNotification</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkBluetoothStateChangedNotification">TRFrameworkBluetoothStateChangedNotification</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigAutosyncEnabled">TRFrameworkConfigAutosyncEnabled</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigBrokerCommSetupTimeout">TRFrameworkConfigBrokerCommSetupTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigBrokerConnectAttempts">TRFrameworkConfigBrokerConnectAttempts</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigBrokerConnectTimeout">TRFrameworkConfigBrokerConnectTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigBrokerMessageTimeout">TRFrameworkConfigBrokerMessageTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigKeychainAccessLevel">TRFrameworkConfigKeychainAccessLevel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigPassiveScanningEnabled">TRFrameworkConfigPassiveScanningEnabled</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigServerCommTimeout">TRFrameworkConfigServerCommTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkVersionNumber">TRFrameworkVersionNumber</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkVersionString">TRFrameworkVersionString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRSyncNotificationKeySyncRequest">TRSyncNotificationKeySyncRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRSyncNotificationKeyTriggeredFrom">TRSyncNotificationKeyTriggeredFrom</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kDKKeychainErrorDomain">kDKKeychainErrorDomain</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kDefaultPostFlashDiscoveryDelay">kDefaultPostFlashDiscoveryDelay</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kDefaultPostFlashTimeout">kDefaultPostFlashTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kFlashNow">kFlashNow</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kFlashStartDelayMax">kFlashStartDelayMax</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kFlashStartDelayMin">kFlashStartDelayMin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kIntentTypeMaxLength">kIntentTypeMaxLength</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultAllowDupBeacons">kTRDiscoveryRequestDefaultAllowDupBeacons</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultBeaconLoggingMode">kTRDiscoveryRequestDefaultBeaconLoggingMode</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultIncludeUnclaimedModules">kTRDiscoveryRequestDefaultIncludeUnclaimedModules</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultIntentToOpenRssi">kTRDiscoveryRequestDefaultIntentToOpenRssi</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultIntentToOpenTime">kTRDiscoveryRequestDefaultIntentToOpenTime</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultOutOfRangeTimeout">kTRDiscoveryRequestDefaultOutOfRangeTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultRssiAverageParam">kTRDiscoveryRequestDefaultRssiAverageParam</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultRssiFilterLevel">kTRDiscoveryRequestDefaultRssiFilterLevel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultRssiOutOfRangeFilterLevel">kTRDiscoveryRequestDefaultRssiOutOfRangeFilterLevel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultUpdateFrequency">kTRDiscoveryRequestDefaultUpdateFrequency</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkBrokerAdvertisementConstant">kTRFrameworkBrokerAdvertisementConstant</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkBrokerAdvertisementMicrosecondsConstant">kTRFrameworkBrokerAdvertisementMicrosecondsConstant</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultAutosyncEnabled">kTRFrameworkDefaultAutosyncEnabled</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultBrokerCommSetupTimeout">kTRFrameworkDefaultBrokerCommSetupTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultBrokerConnectAttempts">kTRFrameworkDefaultBrokerConnectAttempts</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultBrokerConnectTimeout">kTRFrameworkDefaultBrokerConnectTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultBrokerMessageTimeout">kTRFrameworkDefaultBrokerMessageTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultCredentialSyncFrequency">kTRFrameworkDefaultCredentialSyncFrequency</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultInvalidFrameAckLimit">kTRFrameworkDefaultInvalidFrameAckLimit</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultInventoryApiUrl">kTRFrameworkDefaultInventoryApiUrl</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultNoDeviceOnScanSyncDelay">kTRFrameworkDefaultNoDeviceOnScanSyncDelay</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultServerCommTimeout">kTRFrameworkDefaultServerCommTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkErrorDomain">kTRFrameworkErrorDomain</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkInvalidApiCallMethodKey">kTRFrameworkInvalidApiCallMethodKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkInvalidApiCallReasonKey">kTRFrameworkInvalidApiCallReasonKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkInvalidParamKey">kTRFrameworkInvalidParamKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkInvalidParamReasonKey">kTRFrameworkInvalidParamReasonKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkKeyboxSessionTimeKey">kTRFrameworkKeyboxSessionTimeKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkUnderlyingErrorCodeKey">kTRFrameworkUnderlyingErrorCodeKey</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Enums.html">Enumerations</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Enums/DKAuthorizationAction.html">DKAuthorizationAction</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/DKClaimModuleRequestState.html">DKClaimModuleRequestState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/DKDownloadType.html">DKDownloadType</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/DKInstallOpenType.html">DKInstallOpenType</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/DKReturnModuleRequestState.html">DKReturnModuleRequestState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRBeaconLoggingMode.html">TRBeaconLoggingMode</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRDeviceConnectionState.html">TRDeviceConnectionState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRFeature.html">TRFeature</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRFlashImageState.html">TRFlashImageState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRFlashState.html">TRFlashState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRFrameworkError.html">TRFrameworkError</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRInstallState.html">TRInstallState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRSyncType.html">TRSyncType</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Protocols.html">Protocols</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Protocols/TRLocationProvider.html">TRLocationProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Protocols/TRSyncGeoLocationProvider.html">TRSyncGeoLocationProvider</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Type%20Definitions.html">Type Definitions</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKClaimModuleCompletionBlock">DKClaimModuleCompletionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKClaimModuleProgressBlock">DKClaimModuleProgressBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKPrimaryOpenBlock">DKPrimaryOpenBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKReadAuditLogCompletionBlock">DKReadAuditLogCompletionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:DKReadAuditLogRequest.h@T@DKReadAuditLogProgressBlock">DKReadAuditLogProgressBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKReadConfigBlock">DKReadConfigBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKRemoteRebootCompletionBlock">DKRemoteRebootCompletionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKReturnModuleCompletionBlock">DKReturnModuleCompletionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKReturnModuleProgressBlock">DKReturnModuleProgressBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKSecondaryOpenBlock">DKSecondaryOpenBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKWriteConfigBlock">DKWriteConfigBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@TRDeviceBlock">TRDeviceBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@TRDeviceOperationBlock">TRDeviceOperationBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestDeviceEnteredIntentRegionBlock">TRDiscoveryRequestDeviceEnteredIntentRegionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestDeviceExitedIntentRegionBlock">TRDiscoveryRequestDeviceExitedIntentRegionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestErrorEncounteredBlock">TRDiscoveryRequestErrorEncounteredBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestNearbyDevicesChangedBlock">TRDiscoveryRequestNearbyDevicesChangedBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestScanEndedBlock">TRDiscoveryRequestScanEndedBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestScanStartedBlock">TRDiscoveryRequestScanStartedBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestShouldAuthenticateBlock">TRDiscoveryRequestShouldAuthenticateBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestShouldConnectBlock">TRDiscoveryRequestShouldConnectBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRSyncRequest.h@T@TRSyncCompletedCallback">TRSyncCompletedCallback</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Functions.html">Functions</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@DKAuthorizationActionToString">DKAuthorizationActionToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@DKClaimModuleRequestStateToString">DKClaimModuleRequestStateToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@DKDownloadTypeToString">DKDownloadTypeToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@DKReturnModuleRequestStateToString">DKReturnModuleRequestStateToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@TRBeaconLoggingModeToString">TRBeaconLoggingModeToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@TRDeviceConnectionStateToString">TRDeviceConnectionStateToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@TRFeatureToString">TRFeatureToString</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <article class="main-content">
+        <section>
+          <section class="section">
+            <h1>TRDiscoveryRequest</h1>
+              <div class="declaration">
+                <div class="language">
+                  
+                  <pre class="highlight objective_c"><code><span class="k">@interface</span> <span class="nc">TRDiscoveryRequest</span> <span class="p">:</span> <span class="nc">NSObject</span></code></pre>
+
+                </div>
+              </div>
+            <p>A discovery request is used to scan for nearby DirectKey™ modules using BTLE.</p>
+
+<p><em>Author Ryan DeVore</em><br>
+<em>Since 1.0</em></p>
+
+          </section>
+          <section class="section task-group-section">
+            <div class="task-group">
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(cm)discoveryRequest"></a>
+                    <a name="//apple_ref/objc/Method/+discoveryRequest" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(cm)discoveryRequest">+discoveryRequest</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Creates a Discovery Request.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">+</span> <span class="p">(</span><span class="n">nonnull</span> <span class="n">instancetype</span><span class="p">)</span><span class="n">discoveryRequest</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>a <code>TRDiscoveryRequest</code> object</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(py)discoveryStartedCallback"></a>
+                    <a name="//apple_ref/objc/Property/discoveryStartedCallback" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(py)discoveryStartedCallback">discoveryStartedCallback</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Block to be notified when discovery begins.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">copy</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n"><a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestScanStartedBlock">TRDiscoveryRequestScanStartedBlock</a></span> <span class="n">discoveryStartedCallback</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(py)nearbyDevicesChangedCallback"></a>
+                    <a name="//apple_ref/objc/Property/nearbyDevicesChangedCallback" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(py)nearbyDevicesChangedCallback">nearbyDevicesChangedCallback</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Block to be notified when the nearby device list changes.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">copy</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n"><a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestNearbyDevicesChangedBlock">TRDiscoveryRequestNearbyDevicesChangedBlock</a></span> <span class="n">nearbyDevicesChangedCallback</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(py)discoveryEndedCallback"></a>
+                    <a name="//apple_ref/objc/Property/discoveryEndedCallback" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(py)discoveryEndedCallback">discoveryEndedCallback</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Block to be notified when the discovery ends.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">copy</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n"><a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestScanEndedBlock">TRDiscoveryRequestScanEndedBlock</a></span> <span class="n">discoveryEndedCallback</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(py)errorEncounteredCallback"></a>
+                    <a name="//apple_ref/objc/Property/errorEncounteredCallback" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(py)errorEncounteredCallback">errorEncounteredCallback</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Block to be notified when there is an error during discovery.</p>
+<div class="aside aside-note">
+    <p class="aside-title">Note</p>
+    Not all errors are fatal so make sure to check the <code>discoveryHalted</code> flag.
+
+</div>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">copy</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n"><a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestErrorEncounteredBlock">TRDiscoveryRequestErrorEncounteredBlock</a></span> <span class="n">errorEncounteredCallback</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(py)deviceEnteredIntentRegion"></a>
+                    <a name="//apple_ref/objc/Property/deviceEnteredIntentRegion" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(py)deviceEnteredIntentRegion">deviceEnteredIntentRegion</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Block to be notified when a device has crossed the &lsquo;Intent to Open&rsquo; region.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">copy</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n"><a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestDeviceEnteredIntentRegionBlock">TRDiscoveryRequestDeviceEnteredIntentRegionBlock</a></span> <span class="n">deviceEnteredIntentRegion</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(py)deviceExitedIntentRegion"></a>
+                    <a name="//apple_ref/objc/Property/deviceExitedIntentRegion" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(py)deviceExitedIntentRegion">deviceExitedIntentRegion</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Block to be notified when a device has crossed out of the &lsquo;Intent to Open&rsquo; region.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">copy</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n"><a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestDeviceExitedIntentRegionBlock">TRDiscoveryRequestDeviceExitedIntentRegionBlock</a></span> <span class="n">deviceExitedIntentRegion</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(py)deviceShouldConnect"></a>
+                    <a name="//apple_ref/objc/Property/deviceShouldConnect" class="dashAnchor"></a>
+                    <a class="token discouraged" href="#/c:objc(cs)TRDiscoveryRequest(py)deviceShouldConnect">deviceShouldConnect</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="aside aside-deprecated">
+                        <p class="aside-title">Deprecated</p>
+                        <p>Deprecated in 4.0. Use <code><a href="../Classes/TRFramework.html#/c:objc(cs)TRFramework(im)requestConnection:">-[TRFramework requestConnection:]</a></code></p>
+
+                      </div>
+                      <div class="abstract">
+                        <p>Block to let the framework know if it should connect to a device</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">copy</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n"><a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestShouldConnectBlock">TRDiscoveryRequestShouldConnectBlock</a></span> <span class="n">deviceShouldConnect</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(py)deviceShouldAuthenticate"></a>
+                    <a name="//apple_ref/objc/Property/deviceShouldAuthenticate" class="dashAnchor"></a>
+                    <a class="token discouraged" href="#/c:objc(cs)TRDiscoveryRequest(py)deviceShouldAuthenticate">deviceShouldAuthenticate</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="aside aside-deprecated">
+                        <p class="aside-title">Deprecated</p>
+                        <p>Deprecated in 4.0. <code><a href="../Classes/TRFramework.html#/c:objc(cs)TRFramework(im)requestAuthenticate:authentication:">-[TRFramework requestAuthenticate:authentication:]</a></code></p>
+
+                      </div>
+                      <div class="abstract">
+                        <p>Block to let the framework know if it should authenticate a device.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">copy</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n"><a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestShouldAuthenticateBlock">TRDiscoveryRequestShouldAuthenticateBlock</a></span> <span class="n">deviceShouldAuthenticate</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(py)discoveryActive"></a>
+                    <a name="//apple_ref/objc/Property/discoveryActive" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(py)discoveryActive">discoveryActive</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicating if the discovery is currently active.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">readonly</span><span class="p">)</span> <span class="n">BOOL</span> <span class="n">discoveryActive</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(py)discoveryBeginTime"></a>
+                    <a name="//apple_ref/objc/Property/discoveryBeginTime" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(py)discoveryBeginTime">discoveryBeginTime</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Timestamp of when discovery began.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSDate</span> <span class="o">*</span><span class="n">discoveryBeginTime</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(py)discoveryDuration"></a>
+                    <a name="//apple_ref/objc/Property/discoveryDuration" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(py)discoveryDuration">discoveryDuration</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Value indicating how long discovery has been going.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">readonly</span><span class="p">)</span> <span class="n">NSTimeInterval</span> <span class="n">discoveryDuration</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(py)rssiFilterLevel"></a>
+                    <a name="//apple_ref/objc/Property/rssiFilterLevel" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(py)rssiFilterLevel">rssiFilterLevel</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Filter threshold on which devices are added to the nearby devices list.</p>
+<div class="aside aside-note">
+    <p class="aside-title">Note</p>
+    default is <code><a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultRssiFilterLevel">kTRDiscoveryRequestDefaultRssiFilterLevel</a></code>
+
+</div>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="n">rssiFilterLevel</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(py)rssiOutOfRangeFilterLevel"></a>
+                    <a name="//apple_ref/objc/Property/rssiOutOfRangeFilterLevel" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(py)rssiOutOfRangeFilterLevel">rssiOutOfRangeFilterLevel</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Filter threshold on which devices are dropped off the nearby devices list.</p>
+<div class="aside aside-note">
+    <p class="aside-title">Note</p>
+    default is <code><a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultRssiOutOfRangeFilterLevel">kTRDiscoveryRequestDefaultRssiOutOfRangeFilterLevel</a></code>
+
+</div>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="n">rssiOutOfRangeFilterLevel</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(py)rssiAverageParam"></a>
+                    <a name="//apple_ref/objc/Property/rssiAverageParam" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(py)rssiAverageParam">rssiAverageParam</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>RSSI averaging parameter used to calcualte the average RSSI during scanning.</p>
+
+<p>The formula is as follows: <br></p>
+
+<blockquote>
+<p>(Current Average * (rssiAverageParam)) + (New RSSI Reading * (1.0 - rssiAverageParam)) == New Average RSSI</p>
+</blockquote>
+<div class="aside aside-note">
+    <p class="aside-title">Note</p>
+    default is <code><a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultRssiAverageParam">kTRDiscoveryRequestDefaultRssiAverageParam</a></code>. If set to nil,
+0.5 is used.
+
+</div>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="n">rssiAverageParam</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(py)outOfRangeTimeout"></a>
+                    <a name="//apple_ref/objc/Property/outOfRangeTimeout" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(py)outOfRangeTimeout">outOfRangeTimeout</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Out of coverage timeout specifies the number of seconds of time without a beacon before a device
+is considered out of range.</p>
+<div class="aside aside-note">
+    <p class="aside-title">Note</p>
+    default is <code><a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultOutOfRangeTimeout">kTRDiscoveryRequestDefaultOutOfRangeTimeout</a></code>. If set to nil,
+the default is used.
+
+</div>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="n">outOfRangeTimeout</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(py)discoveryUpdateFrequency"></a>
+                    <a name="//apple_ref/objc/Property/discoveryUpdateFrequency" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(py)discoveryUpdateFrequency">discoveryUpdateFrequency</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Update frequency determines how often the discovery process will check the internal list of
+devices to determine if they are out of coverage.  The <code><a href="../Classes/TRDiscoveryRequest.html#/c:objc(cs)TRDiscoveryRequest(py)nearbyDevicesChangedCallback">nearbyDevicesChangedCallback</a></code> is called
+by this timer if the internal device list has changed since the last callback.</p>
+<div class="aside aside-note">
+    <p class="aside-title">Note</p>
+    default is <code><a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultUpdateFrequency">kTRDiscoveryRequestDefaultUpdateFrequency</a></code>. If set to nil,
+the default is used.
+
+</div>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="n">discoveryUpdateFrequency</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(py)allowDuplicateBeacons"></a>
+                    <a name="//apple_ref/objc/Property/allowDuplicateBeacons" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(py)allowDuplicateBeacons">allowDuplicateBeacons</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Pass through value that if set to YES will set the <code>CBCentralManagerScanOptionAllowDuplicatesKey</code>
+option for BTLE scanning calls to <code>scanForPeripheralsWithServices</code></p>
+<div class="aside aside-note">
+    <p class="aside-title">Note</p>
+    default is <code><a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultAllowDupBeacons">kTRDiscoveryRequestDefaultAllowDupBeacons</a></code>
+
+</div>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="n">allowDuplicateBeacons</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(py)intentToOpenRssi"></a>
+                    <a name="//apple_ref/objc/Property/intentToOpenRssi" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(py)intentToOpenRssi">intentToOpenRssi</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Intent To Open RSSI.</p>
+
+<p>Intent to open is triggered when a device maintains a minimum RSSI value over
+a specified time window.</p>
+<div class="aside aside-note">
+    <p class="aside-title">Note</p>
+    Minimum rssi value used in the intent to open calculation.
+Default is <code><a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultIntentToOpenRssi">kTRDiscoveryRequestDefaultIntentToOpenRssi</a></code>
+
+</div>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="n">intentToOpenRssi</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(py)intentToOpenTime"></a>
+                    <a name="//apple_ref/objc/Property/intentToOpenTime" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(py)intentToOpenTime">intentToOpenTime</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Number of seconds the device must maintain the minimum RSSI in order to trigger the
+intent to open</p>
+<div class="aside aside-note">
+    <p class="aside-title">Note</p>
+    default is <code><a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultIntentToOpenTime">kTRDiscoveryRequestDefaultIntentToOpenTime</a></code>
+
+</div>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="n">intentToOpenTime</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(py)filterByPermission"></a>
+                    <a name="//apple_ref/objc/Property/filterByPermission" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(py)filterByPermission">filterByPermission</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicating whether or not beacons are filtered by presence of a matching
+permission in the local database.  If set to NO, all nearby devices will be
+returned while scanning.  <code><a href="../Classes/TRDevice.html">TRDevice</a></code> object&rsquo;s that do not have a matching permission
+will not have meta data like device name or access category.</p>
+<div class="aside aside-note">
+    <p class="aside-title">Note</p>
+    default is YES
+
+</div>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="n">filterByPermission</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(py)pinCodeForAuthentication"></a>
+                    <a name="//apple_ref/objc/Property/pinCodeForAuthentication" class="dashAnchor"></a>
+                    <a class="token discouraged" href="#/c:objc(cs)TRDiscoveryRequest(py)pinCodeForAuthentication">pinCodeForAuthentication</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="aside aside-deprecated">
+                        <p class="aside-title">Deprecated</p>
+                        <p>Deprecated in 4.0. Use <code><a href="../Classes/TRFramework.html#/c:objc(cs)TRFramework(im)requestAuthenticate:authentication:">-[TRFramework requestAuthenticate:authentication:]</a></code></p>
+
+                      </div>
+                      <div class="abstract">
+                        <p>Used in conjuction with the deviceShouldAuthenticate block.  Authentication
+attempts will use this cached pin code.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">copy</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSString</span> <span class="o">*</span><span class="n">pinCodeForAuthentication</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(py)beaconLoggingMode"></a>
+                    <a name="//apple_ref/objc/Property/beaconLoggingMode" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(py)beaconLoggingMode">beaconLoggingMode</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Gets or sets the beacon logging mode.</p>
+
+<p><em>Author Ryan DeVore</em><br>
+<em>Since 3.1.0</em></p>
+<div class="aside aside-note">
+    <p class="aside-title">Note</p>
+    Setting this to true is only a request to log beacons.  <code><a href="../Classes/TRFramework.html">TRFramework</a></code>
+will only log beacons if the current server supports it. Default value is
+<code><a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultBeaconLoggingMode">kTRDiscoveryRequestDefaultBeaconLoggingMode</a></code>
+
+</div>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="n"><a href="../Enums/TRBeaconLoggingMode.html">TRBeaconLoggingMode</a></span> <span class="n">beaconLoggingMode</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(py)includeOwnerPermissions"></a>
+                    <a name="//apple_ref/objc/Property/includeOwnerPermissions" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(py)includeOwnerPermissions">includeOwnerPermissions</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Gets or sets a BOOL indicating whether owner permissions should be returned
+while scanning.</p>
+
+<p><em>Author Ryan DeVore</em><br>
+<em>Since 3.2.0</em></p>
+<div class="aside aside-note">
+    <p class="aside-title">Note</p>
+    When set to nil, the framework default behavior is used.  For DKT serial
+numbers, this is set to YES, for normal serial numbers, it is set to NO.
+
+</div>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="n">includeOwnerPermissions</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(py)includeUnclaimedModules"></a>
+                    <a name="//apple_ref/objc/Property/includeUnclaimedModules" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(py)includeUnclaimedModules">includeUnclaimedModules</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Gets or sets a BOOL indicating whether unclaimed DirectKey modules will be returned in a discovery</p>
+
+<p>@author Rhonda DeVore
+@since 4.4.0</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="n">includeUnclaimedModules</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/TRDiscoveryRequestDefaults"></a>
+                <a name="//apple_ref/objc/Section/TRDiscoveryRequestDefaults" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/TRDiscoveryRequestDefaults"></a>
+                  <h3 class="section-name"><span>TRDiscoveryRequestDefaults</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(cm)defaultRssiFilterLevel"></a>
+                    <a name="//apple_ref/objc/Method/+defaultRssiFilterLevel" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(cm)defaultRssiFilterLevel">+defaultRssiFilterLevel</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">+</span> <span class="p">(</span><span class="n">nonnull</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="p">)</span><span class="n">defaultRssiFilterLevel</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the Framework default RSSI Filtering level</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(cm)setDefaultRssiFilterLevel:"></a>
+                    <a name="//apple_ref/objc/Method/+setDefaultRssiFilterLevel:" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(cm)setDefaultRssiFilterLevel:">+setDefaultRssiFilterLevel:<wbr></a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Sets the Framework default RSSI Filtering level. This value is stored in the framework
+local database and filled when a <code>TRDiscoveryRequest</code> is created.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">+</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">setDefaultRssiFilterLevel</span><span class="p">:(</span><span class="n">nullable</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="p">)</span><span class="nv">value</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>value</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>an integer.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(cm)defaultRssiOutOfRangeFilterLevel"></a>
+                    <a name="//apple_ref/objc/Method/+defaultRssiOutOfRangeFilterLevel" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(cm)defaultRssiOutOfRangeFilterLevel">+defaultRssiOutOfRangeFilterLevel</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">+</span> <span class="p">(</span><span class="n">nonnull</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="p">)</span><span class="n">defaultRssiOutOfRangeFilterLevel</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the Framework default Out Of Range RSSI Filter level</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(cm)setDefaultRssiOutOfRangeFilterLevel:"></a>
+                    <a name="//apple_ref/objc/Method/+setDefaultRssiOutOfRangeFilterLevel:" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(cm)setDefaultRssiOutOfRangeFilterLevel:">+setDefaultRssiOutOfRangeFilterLevel:<wbr></a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Sets the Framework default Out of Range RSSI Filtering level. This value is stored in the framework
+local database and filled when a <code>TRDiscoveryRequest</code> is created.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">+</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">setDefaultRssiOutOfRangeFilterLevel</span><span class="p">:(</span><span class="n">nullable</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="p">)</span><span class="nv">value</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>value</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>an integer.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(cm)defaultRssiAverageParam"></a>
+                    <a name="//apple_ref/objc/Method/+defaultRssiAverageParam" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(cm)defaultRssiAverageParam">+defaultRssiAverageParam</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">+</span> <span class="p">(</span><span class="n">nonnull</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="p">)</span><span class="n">defaultRssiAverageParam</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the Framework default RSSI Average Parameter</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(cm)setDefaultRssiAverageParam:"></a>
+                    <a name="//apple_ref/objc/Method/+setDefaultRssiAverageParam:" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(cm)setDefaultRssiAverageParam:">+setDefaultRssiAverageParam:<wbr></a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Sets the Framework default RSSI Average Parameter. This value is stored in the framework
+local database and filled when a <code>TRDiscoveryRequest</code> is created.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">+</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">setDefaultRssiAverageParam</span><span class="p">:(</span><span class="n">nullable</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="p">)</span><span class="nv">value</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>value</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>a float.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(cm)defaultOutOfRangeTimeout"></a>
+                    <a name="//apple_ref/objc/Method/+defaultOutOfRangeTimeout" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(cm)defaultOutOfRangeTimeout">+defaultOutOfRangeTimeout</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">+</span> <span class="p">(</span><span class="n">nonnull</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="p">)</span><span class="n">defaultOutOfRangeTimeout</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the Framework default Out of Range timeout</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(cm)setDefaultOutOfRangeTimeout:"></a>
+                    <a name="//apple_ref/objc/Method/+setDefaultOutOfRangeTimeout:" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(cm)setDefaultOutOfRangeTimeout:">+setDefaultOutOfRangeTimeout:<wbr></a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Sets the Framework default Out of Range timeout. This value is stored in the framework
+local database and filled when a <code>TRDiscoveryRequest</code> is created.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">+</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">setDefaultOutOfRangeTimeout</span><span class="p">:(</span><span class="n">nullable</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="p">)</span><span class="nv">value</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>value</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>a float.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(cm)defaultUpdateFrequency"></a>
+                    <a name="//apple_ref/objc/Method/+defaultUpdateFrequency" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(cm)defaultUpdateFrequency">+defaultUpdateFrequency</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">+</span> <span class="p">(</span><span class="n">nonnull</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="p">)</span><span class="n">defaultUpdateFrequency</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the Framework default discovery update frequency</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(cm)setDefaultUpdateFrequency:"></a>
+                    <a name="//apple_ref/objc/Method/+setDefaultUpdateFrequency:" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(cm)setDefaultUpdateFrequency:">+setDefaultUpdateFrequency:<wbr></a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Sets the Framework default Discovery Update Frequency. This value is stored in the framework
+local database and filled when a <code>TRDiscoveryRequest</code> is created.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">+</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">setDefaultUpdateFrequency</span><span class="p">:(</span><span class="n">nullable</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="p">)</span><span class="nv">value</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>value</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>a float.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(cm)defaultAllowDupBeacons"></a>
+                    <a name="//apple_ref/objc/Method/+defaultAllowDupBeacons" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(cm)defaultAllowDupBeacons">+defaultAllowDupBeacons</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">+</span> <span class="p">(</span><span class="n">nonnull</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="p">)</span><span class="n">defaultAllowDupBeacons</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the Framework default for allowing duplicate beacons.</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(cm)setDefaultAllowDupBeacons:"></a>
+                    <a name="//apple_ref/objc/Method/+setDefaultAllowDupBeacons:" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(cm)setDefaultAllowDupBeacons:">+setDefaultAllowDupBeacons:<wbr></a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Sets the Framework default for allowing duplicate beacons. This value is
+stored in the framework local database and filled when a <code>TRDiscoveryRequest</code>
+is created.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">+</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">setDefaultAllowDupBeacons</span><span class="p">:(</span><span class="n">nullable</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="p">)</span><span class="nv">value</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>value</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>a BOOL</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(cm)defaultIntentToOpenRssi"></a>
+                    <a name="//apple_ref/objc/Method/+defaultIntentToOpenRssi" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(cm)defaultIntentToOpenRssi">+defaultIntentToOpenRssi</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">+</span> <span class="p">(</span><span class="n">nonnull</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="p">)</span><span class="n">defaultIntentToOpenRssi</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the Framework default Intent To Open RSSI threshold</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(cm)setDefaultIntentToOpenRssi:"></a>
+                    <a name="//apple_ref/objc/Method/+setDefaultIntentToOpenRssi:" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(cm)setDefaultIntentToOpenRssi:">+setDefaultIntentToOpenRssi:<wbr></a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Sets the Framework default Intent To Open RSSI threshold. This value is stored in the framework
+local database and filled when a <code>TRDiscoveryRequest</code> is created.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">+</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">setDefaultIntentToOpenRssi</span><span class="p">:(</span><span class="n">nullable</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="p">)</span><span class="nv">value</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>value</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>a float.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(cm)defaultIntentToOpenTime"></a>
+                    <a name="//apple_ref/objc/Method/+defaultIntentToOpenTime" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(cm)defaultIntentToOpenTime">+defaultIntentToOpenTime</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">+</span> <span class="p">(</span><span class="n">nonnull</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="p">)</span><span class="n">defaultIntentToOpenTime</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the Framework default Intent To Open time threshold</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(cm)setDefaultIntentToOpenTime:"></a>
+                    <a name="//apple_ref/objc/Method/+setDefaultIntentToOpenTime:" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(cm)setDefaultIntentToOpenTime:">+setDefaultIntentToOpenTime:<wbr></a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Sets the Framework default Intent To Open Time threshold. This value is stored in the framework
+local database and filled when a <code>TRDiscoveryRequest</code> is created.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">+</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">setDefaultIntentToOpenTime</span><span class="p">:(</span><span class="n">nullable</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="p">)</span><span class="nv">value</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>value</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>a float.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(cm)defaultFilterByPermission"></a>
+                    <a name="//apple_ref/objc/Method/+defaultFilterByPermission" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(cm)defaultFilterByPermission">+defaultFilterByPermission</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">+</span> <span class="p">(</span><span class="n">nonnull</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="p">)</span><span class="n">defaultFilterByPermission</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the Framework default Filter By Permission flag</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(cm)setDefaultFilterByPermission:"></a>
+                    <a name="//apple_ref/objc/Method/+setDefaultFilterByPermission:" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(cm)setDefaultFilterByPermission:">+setDefaultFilterByPermission:<wbr></a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Sets the Framework default Filter By Permission flag. This value is stored in the framework
+local database and filled when a <code>TRDiscoveryRequest</code> is created.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">+</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">setDefaultFilterByPermission</span><span class="p">:(</span><span class="n">nullable</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="p">)</span><span class="nv">value</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>value</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>an boolean.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(cm)defaultBeaconLoggingMode"></a>
+                    <a name="//apple_ref/objc/Method/+defaultBeaconLoggingMode" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(cm)defaultBeaconLoggingMode">+defaultBeaconLoggingMode</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">+</span> <span class="p">(</span><span class="n"><a href="../Enums/TRBeaconLoggingMode.html">TRBeaconLoggingMode</a></span><span class="p">)</span><span class="n">defaultBeaconLoggingMode</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the Framework default Beacon Logging Mode</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(cm)setDefaultBeaconLoggingMode:"></a>
+                    <a name="//apple_ref/objc/Method/+setDefaultBeaconLoggingMode:" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(cm)setDefaultBeaconLoggingMode:">+setDefaultBeaconLoggingMode:<wbr></a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Sets the Framework default Beacon Logging Mode. This value is stored in the framework
+local database and filled when a <code>TRDiscoveryRequest</code> is created.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">+</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">setDefaultBeaconLoggingMode</span><span class="p">:(</span><span class="n"><a href="../Enums/TRBeaconLoggingMode.html">TRBeaconLoggingMode</a></span><span class="p">)</span><span class="nv">value</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>value</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>a <code><a href="../Enums/TRBeaconLoggingMode.html">TRBeaconLoggingMode</a></code> value.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(cm)defaultIncludeOwnerPermissions"></a>
+                    <a name="//apple_ref/objc/Method/+defaultIncludeOwnerPermissions" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(cm)defaultIncludeOwnerPermissions">+defaultIncludeOwnerPermissions</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Gets the framework default value for for <code><a href="../Classes/TRDiscoveryRequest.html#/c:objc(cs)TRDiscoveryRequest(py)includeOwnerPermissions">includeOwnerPermissions</a></code> value.</p>
+
+<p><code>TRDiscoveryRequest</code> is initalized with these framework stored defaults.</p>
+
+<p><em>Author Ryan DeVore</em><br>
+ <em>Since 3.2.0</em></p>
+<div class="aside aside-note">
+    <p class="aside-title">Note</p>
+    Default value is nil
+
+</div>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">+</span> <span class="p">(</span><span class="n">nullable</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="p">)</span><span class="n">defaultIncludeOwnerPermissions</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(cm)setDefaultIncludeOwnerPermissions:"></a>
+                    <a name="//apple_ref/objc/Method/+setDefaultIncludeOwnerPermissions:" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(cm)setDefaultIncludeOwnerPermissions:">+setDefaultIncludeOwnerPermissions:<wbr></a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Sets the framework default value for for <code><a href="../Classes/TRDiscoveryRequest.html#/c:objc(cs)TRDiscoveryRequest(py)includeOwnerPermissions">includeOwnerPermissions</a></code> value.</p>
+
+<p><em>Author Ryan DeVore</em><br>
+ <em>Since 3.2.0</em></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">+</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">setDefaultIncludeOwnerPermissions</span><span class="p">:(</span><span class="n">nullable</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="p">)</span><span class="nv">value</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(cm)defaultIncludeUnclaimedModules"></a>
+                    <a name="//apple_ref/objc/Method/+defaultIncludeUnclaimedModules" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(cm)defaultIncludeUnclaimedModules">+defaultIncludeUnclaimedModules</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Gets the framework default value for for <code><a href="../Classes/TRDiscoveryRequest.html#/c:objc(cs)TRDiscoveryRequest(py)includeUnclaimedModules">includeUnclaimedModules</a></code> value.</p>
+
+<p>TRDiscoveryRequest is initalized with these framework stored defaults.</p>
+
+<p>@author Rhonda DeVore
+@since 4.4.0</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">+</span> <span class="p">(</span><span class="n">nullable</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="p">)</span><span class="n">defaultIncludeUnclaimedModules</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDiscoveryRequest(cm)setDefaultIncludeUnclaimedModules:"></a>
+                    <a name="//apple_ref/objc/Method/+setDefaultIncludeUnclaimedModules:" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDiscoveryRequest(cm)setDefaultIncludeUnclaimedModules:">+setDefaultIncludeUnclaimedModules:<wbr></a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Sets the framework default value for for includeUnclaimedModeules value.</p>
+
+<p>@author Rhonda DeVore
+@since 4.4.0</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">+</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">setDefaultIncludeUnclaimedModules</span><span class="p">:(</span><span class="n">nullable</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="p">)</span><span class="nv">value</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </section>
+        <section id="footer">
+          <br>
+          <img src="../carrier.png"\>
+          <br>
+          <br>
+          Carrier Proprietary and Confidential<br><br>&copy; 2023 Carrier. All rights reserved.<br><br>
+        </section>
+      </article>
+    </div>
+  </body>
+</html>

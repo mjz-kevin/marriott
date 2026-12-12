@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.common.kill_switch.KillSwitchViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/content_background"
+        app:applyStatusInsetPadding="@{true}">
+
+        <androidx.constraintlayout.widget.Group
+            android:id="@+id/maintenance_group"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="@{!viewModel.viewState.isLoading}"
+            app:constraint_referenced_ids="top_message_text_view, message_divider_view, bottom_message_text_view, book_button" />
+
+        <androidx.constraintlayout.widget.Group
+            android:id="@+id/loading_group"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="@{viewModel.viewState.isLoading}"
+            app:constraint_referenced_ids="progress_indicator, progress_text_view"
+            tools:visibility="gone" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/start_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_begin="@dimen/app_margin" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/end_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_end="@dimen/app_margin" />
+
+        <ImageView
+            android:id="@+id/logo_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:layout_marginTop="80dp"
+            android:paddingBottom="@dimen/space_medium"
+            android:src="@drawable/bg_maintenance_logo_10"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/top_message_text_view"
+            style="@style/Text.Body.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_xlarge"
+            android:gravity="center"
+            android:text="@{viewModel.viewState.message}"
+            app:layout_constraintEnd_toEndOf="@+id/end_guideline"
+            app:layout_constraintStart_toStartOf="@+id/start_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/logo_image_view" />
+
+        <View
+            android:id="@+id/message_divider_view"
+            style="@style/Divider.Horizontal"
+            android:layout_width="215dp"
+            android:layout_height="@dimen/border_width_thin"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            app:layout_constraintEnd_toEndOf="@+id/top_message_text_view"
+            app:layout_constraintStart_toStartOf="@+id/top_message_text_view"
+            app:layout_constraintTop_toBottomOf="@+id/top_message_text_view" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/bottom_message_text_view"
+            style="@style/Text.Body.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:gravity="center"
+            android:paddingBottom="@dimen/space_medium"
+            android:text="@string/MAINTENANCE_MESSAGE_BOOK_ONLINE"
+            app:layout_constraintEnd_toEndOf="@+id/end_guideline"
+            app:layout_constraintStart_toStartOf="@+id/start_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/message_divider_view" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/book_button"
+            style="@style/Button.Primary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xlarge"
+            android:onClick="@{() -> viewModel.bookOnWeb()}"
+            android:text="@string/MAINTENANCE_CONTINUE_WEBSITE"
+            app:layout_constraintEnd_toEndOf="@+id/end_guideline"
+            app:layout_constraintStart_toStartOf="@+id/start_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/bottom_message_text_view" />
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/progress_indicator"
+            style="@style/ProgressIndicator.CircularProgressIndicator.Large"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xxlarge"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/logo_image_view" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/progress_text_view"
+            style="@style/Text.Body.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:gravity="center"
+            android:text="@string/MAINTENANCE_LOADING"
+            app:layout_constraintEnd_toEndOf="@id/end_guideline"
+            app:layout_constraintStart_toStartOf="@id/start_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/progress_indicator" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

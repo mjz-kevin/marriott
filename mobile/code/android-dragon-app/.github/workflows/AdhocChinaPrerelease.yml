@@ -1,0 +1,434 @@
+name: China Regression Build
+
+on:
+  # 8pm EST daily
+  # schedule:
+  #   - cron: "0 1 * * *"
+
+  # workflow_call:
+  workflow_dispatch:
+    inputs:
+      release_version:
+        description: Release Version - ex. 10.11.0
+        required: true
+        type: string
+
+env:
+  changeLog: changes.txt
+  changeLogProd: changesProd.txt
+  secretKeyFile: secret_android_api_keys.json
+  vaultNameSpace : 'bonvoy-app-prod'
+  vaultSecretGroup: 'bonvoy-android'
+  build_output_uat2: app/build/outputs/apk/oneUat2Zh/release
+  build_output_tst1: app/build/outputs/apk/oneTstZh/release
+  build_output_prod: app/build/outputs/apk/oneProdZh/release
+  appCenterChannel: 'Marriott-International-1/Android-Bonvoy-Release-China'
+  distGroup: 'Collaborators, Devs_Android, ProgramTeamExtended, QANew'
+#  appCenterChannel: 'Marriott-International-1/Android-Dummy'
+#  distGroup: 'QANew'
+  appCenterToken: ${{secrets.APPCENTER_TOKEN}}
+  appCircleToken: ${{secrets.APP_CIRCLE_TOKEN}}
+  appCircleAppId: 'e2acd97e-aab2-4033-a73a-5c4ec41d7744'
+  appCircleGroups: ''
+  AppdomeFusionSetId: '63941240-0a82-11f0-9041-c5954585dcbc'
+  AppdomeTeamId: 'a9ea09d0-6e71-11ec-bfc1-394092a5574f'
+  AppdomeFusionSetName: 'Android China - LLE v3.1'
+  AppdomeTeamName: 'Marriott Bonvoy Android CN - Release & Regression'
+  AppdomeProdFusionSetName: 'Android China - Prod v3.1'
+  AppdomeProdFusionSetId: '5a5f80b0-0be5-11f0-a402-6557fe05112b'
+  AppdomeProdTeamName: 'Marriott Bonvoy Android China - Master'
+  AppdomeProdTeamId: '3ee6a130-7578-11ec-9cae-ede3e4b164db'
+  AppdomeBuildIdPlaceHolder: '<APPDOME-BUILD-ID>'
+  buildNumberBase: 900
+  ranManually: ${{ github.event_name != 'schedule' }}
+  NODE_EXTRA_CA_CERTS: '${{github.workspace}}/.github/scripts/marriott_cacerts.pem'
+jobs:
+  build:
+    runs-on: [ self-hosted, AWS-Mac-Android ]
+    steps:
+      - name: Set Branch Name to Input Version If Manually Ran
+        if: inputs.release_version!=''
+        run: echo "branchName=release_v${{inputs.release_version}}" >> $GITHUB_ENV
+
+      - name: Load Version From File If Not Manually Ran
+        if: inputs.release_version==''
+        uses: mobile/action-download-artifact@master
+        with:
+          workflow: CodeLock.yml
+          path: ${{github.workspace}}
+          name: ReleaseVersion
+          github_token: ${{github.token}}
+          check_artifacts: true
+          search_artifacts: true
+          if_no_artifact_found: warn
+
+      - name: Extract Branch Name From File If Not Manually Ran
+        if: inputs.release_version==''
+        run: |
+          echo "Event : ${{ github.event.id }}"
+            releaseVersion=`if [ -f "release_version.txt" ]; then
+                                cat release_version.txt
+                          fi`
+          echo "branchName=release_v$releaseVersion" >> $GITHUB_ENV
+      - uses: actions/checkout@v3
+        with:
+          ref: ${{env.branchName}}
+          fetch-depth: 0
+
+      - name: Check GraphQL Safe listing
+        run: |
+          if [ -f .github/scripts/check_graphql_safelisting.sh ]; then
+            .github/scripts/check_graphql_safelisting.sh -b ${{env.branchName}} -f gql_operation_signatures.json -e false
+          fi    
+
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 16           
+
+      - name: set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Local Setup JDK
+        run: |
+          .github/scripts/add-jdk-certs.sh
+
+      - name: Setup Android SDK
+        uses: mobile/setup-android@main
+
+      - name: Decode Prod Keystore
+        env:
+          ENCODED_STRING: ${{ secrets.PROD_KEYSTORE }}
+        run: |
+          echo $ENCODED_STRING | base64 -d > app/signing.keystore
+
+      - name: Decode Confg Keys
+        env:
+          ENCODED_STRING: ${{ secrets.CONFIG_KEYS }}
+        run: |
+          echo $ENCODED_STRING | base64 -d > app/config.properties
+
+      - name: Calculate New Build Number
+        run: |
+          newBuildNumber=$(echo $((${{env.buildNumberBase}}+${{github.run_number}})))
+          echo "New Build Number: $newBuildNumber"
+          echo "newBuildNumber=$newBuildNumber" >> $GITHUB_ENV
+
+      - name: Define Build Names
+        run: |
+          prodName="${{env.branchName}}zh_prod_${{env.newBuildNumber}}.apk"
+          echo "Prod Build Name: $prodName"
+          echo "prodName=$prodName" >> $GITHUB_ENV
+          uat2Name="${{env.branchName}}zh_uat2_${{env.newBuildNumber}}.apk"
+          echo "UAT2Name Build Name: $uat2Name"
+          echo "uat2Name=$uat2Name" >> $GITHUB_ENV
+          tst1Name="${{env.branchName}}zh_tst_${{env.newBuildNumber}}.apk"
+          echo "TST1Name Build Name: $tst1Name"
+          echo "tst1Name=$tst1Name" >> $GITHUB_ENV
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Install PIP Upgrades
+        run: |
+          pip3 install requests
+
+      - name: Donwload Previous GIT SHA
+        uses: mobile/action-download-artifact@master
+        with:
+          path: ${{github.workspace}}
+          name: commitlog_${{env.branchName}}
+          github_token: ${{github.token}}
+          check_artifacts: true
+          search_artifacts: true
+          if_no_artifact_found: warn
+      - shell: bash
+        name: Set up Previous Git SHA in the Env variable
+        run: |
+          latestCommit=`if [ -f "commitlog_${{env.branchName}}.txt" ]; then
+                          cat commitlog_${{env.branchName}}.txt
+                        fi`
+          echo "lastSuccessfulBuildCommit=$(echo $latestCommit)" >> $GITHUB_ENV
+          echo "GH_SCRIPTS_PATH=${{github.workspace}}/.github/scripts" >> $GITHUB_ENV
+
+      - name: Create Change Log
+        id: create_change_log
+        continue-on-error: true
+        run: |
+          echo ${{env.lastSuccessfulBuildCommit}}
+          echo ${{env.GH_SCRIPTS_PATH}}
+          fusionSetName=`echo -e "Appdome Fusion Set Name:${AppdomeFusionSetName}($AppdomeFusionSetId)"` 
+          teamName=`echo -e "Appdome Team Name:${AppdomeTeamName}(${AppdomeTeamId})"` 
+          echo "fusionSetNameFormatted=$fusionSetName" >> $GITHUB_ENV
+          echo "teamNameFormatted=$teamName" >> $GITHUB_ENV
+          echo "${fusionSetName}"
+          echo "${teamName}"
+          "${GH_SCRIPTS_PATH}/generate_recent_changes.sh" -c "${lastSuccessfulBuildCommit}" -C "${fusionSetName}" -C "${teamName}" -C "${{env.AppdomeBuildIdPlaceHolder}}" -f "${{env.ranManually}}" -o "${changeLog}"
+
+      - name: Create Prod Change Log
+        id: create_prod_change_log
+        continue-on-error: true
+        run: |
+          echo ${{env.lastSuccessfulBuildCommit}}
+          echo ${{env.GH_SCRIPTS_PATH}}
+          fusionSetName=`echo -e "Appdome Fusion Set Name:${AppdomeProdFusionSetName}($AppdomeProdFusionSetId)"` 
+          teamName=`echo -e "Appdome Team Name:${AppdomeProdTeamName}(${AppdomeProdTeamId})"` 
+          echo "fusionSetNameFormatted=$fusionSetName" >> $GITHUB_ENV
+          echo "teamNameFormatted=$teamName" >> $GITHUB_ENV
+          echo "${fusionSetName}"
+          echo "${teamName}"
+          "${GH_SCRIPTS_PATH}/generate_recent_changes.sh" -c "${lastSuccessfulBuildCommit}" -C "${fusionSetName}" -C "${teamName}" -C "${{env.AppdomeBuildIdPlaceHolder}}" -f "${{env.ranManually}}" -o "${changeLogProd}"
+
+      - name: Call Vault to fetch API Secrets
+        run: |
+          "${GH_SCRIPTS_PATH}/VaultSecret.sh" -r ${{ secrets.VAULT_ROLE_ID }} -s ${{ secrets.VAULT_SECRET_ID }} -n ${{env.vaultNameSpace}} -o ${{env.secretKeyFile}} -S ${{env.vaultSecretGroup}}
+        continue-on-error: true
+
+      - name: Checkout Trusted AppDome Certificate
+        # run only if we are requesting for app dome builds
+        if: ${{ (steps.create_change_log.outcome == 'success') }}
+        uses: actions/checkout@v3
+        with:
+          repository: enterprisesecurity/mobile_appdome_validation
+          fetch-depth: 0
+          path: appdome-fusionset
+
+      - name: Build Prod with Gradle
+        if: ${{ steps.create_prod_change_log.outcome == 'success' }}
+        run: ./gradlew clean assembleOneProdZhRelease --no-daemon --stacktrace --no-build-cache
+        env:
+          SIGNING_KEY_ALIAS: ${{ secrets.PROD_KEYSTORE_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.PROD_ALIAS_PASSWORD }}
+          SIGNING_STORE_PASSWORD: ${{ secrets.PROD_KEYSTORE_PASSWORD }}
+          KEYSTORE_NAME: ${{secrets.PROD_KEYSTORE_NAME}}
+          BUILD_NUMBER: ${{env.newBuildNumber}}
+          IS_ACTION_RUNNER: true
+
+      - name: Rename Prod APK File
+        if: ${{ steps.create_prod_change_log.outcome == 'success' }}
+        run: |
+          mv ${{env.build_output_prod}}/app-oneProdZh-release.apk ${{env.build_output_prod}}/${{env.prodName}}
+
+      - name: AppDome Production Test Build
+        if: ${{ steps.create_prod_change_log.outcome == 'success' }}
+        run: |
+          echo ${{env.build_output_prod}}
+          python3 tools/appdome-cli/appdome_api.py --app ${{env.build_output_prod}}/${{env.prodName}} -bl --sign_on_appdome --keystore app/signing.keystore --keystore_pass ${{secrets.PROD_KEYSTORE_PASSWORD}} --keystore_alias ${{ secrets.PROD_KEYSTORE_ALIAS }} --key_pass ${{secrets.PROD_ALIAS_PASSWORD}} --output ${{env.build_output_prod}}/appdome_${{env.prodName}} --certificate_json ${{env.build_output_prod}}/app-oneProd-certificate.json -f ${{env.AppdomeProdFusionSetId}} -t ${{env.AppdomeProdTeamId}} -key ${{secrets.APPDOME_TOKEN}}
+
+      - name: Extract AppDome build Id From Appdome Production Build
+        if: ${{ (steps.create_prod_change_log.outcome == 'success')}}
+        id: appdome-info-prod
+        run: |
+          content=`cat ${{env.build_output_prod}}/app-oneProd-certificate.json`
+          echo "::set-output name=appDomeCertificateJson::$content"
+
+      - name: Update AppDome Build Id to Production Build Release Note
+        if: ${{ (steps.create_prod_change_log.outcome == 'success')}}
+        run: |
+          build_id=${{fromJson(steps.appdome-info-prod.outputs.appDomeCertificateJson).certificate.build_id}}
+          echo "AppDome Build Id Prod: ${build_id}"
+          appdomeTextWithBuildId="Appdome Build Id:${build_id}"
+          cp ${changeLogProd} changeLogProd.txt 
+          sed -i'.bak' -e "s/${{env.AppdomeBuildIdPlaceHolder}}/${appdomeTextWithBuildId}/g" changeLogProd.txt
+
+      - name: Upload Non-Appdome Production Build To Artifacts
+        if: ${{ steps.create_prod_change_log.outcome == 'success' }}
+        uses: actions/upload-artifact@v2
+        with:
+          name: Production Non Appdome Build
+          path: ${{env.build_output_prod}}/${{env.prodName}}
+
+      - name: Upload Production AppDome Certificate
+        if: ${{ steps.create_prod_change_log.outcome == 'success' }}
+        uses: actions/upload-artifact@v2
+        with:
+          name: AppDome Production Certificate
+          path: ${{env.build_output_prod}}/app-oneProd-certificate.json
+
+      - name: Validate AppDome Applied Features Production
+        id: appdome-validation-prod
+        if: ${{ (steps.create_prod_change_log.outcome == 'success') }}
+        run: |
+          python3 ${{github.workspace}}/.github/scripts/validate_fusion_set_features.py --app ${{env.build_output_prod}}/appdome_${{env.prodName}} -f ${{env.AppdomeProdFusionSetId}} -t ${{env.AppdomeProdTeamId}} --task_id ${{fromJson(steps.appdome-info-prod.outputs.appDomeCertificateJson).certificate.build_id}} -key ${{secrets.APPDOME_TOKEN}} --trusted_certificate 'appdome-fusionset/android_cn_trusted_certificate_3-1.json'
+
+      - name: Upload Production AppDome Build To AppCenter
+        if: ${{ (steps.create_prod_change_log.outcome == 'success') && (vars.ENABLE_APP_CENTER_UPLOAD == 'true') }}
+        run: |
+          "${GH_SCRIPTS_PATH}/AppCenterUpload.sh" -g "${distGroup}" -t "${appCenterToken}" -a "${appCenterChannel}" -r changeLogProd.txt --f ${{env.build_output_prod}}/appdome_${{env.prodName}}
+
+      - name: Upload to App Circle
+        if: ${{ steps.create_prod_change_log.outcome == 'success' }}
+        uses: mobile/appcircle-upload@main
+        with:
+          app: "${appCircleAppId}"
+          token: "${appCircleToken}"
+          file: "${{env.build_output_prod}}/appdome_${{env.prodName}}"
+          release-notes: changeLogProd.txt
+
+      - name: Decode LLE Keystore
+        env:
+          ENCODED_STRING: ${{ secrets.LOWER_ENV_KEYSTORE }}
+        run: |
+          echo $ENCODED_STRING | base64 -d > app/signing.keystore
+
+#      DISABLING UAT2 BUILDS TO SPEED UP PERFORMANCE, BUT LEAVING CODE IN PLACE IN CASE NEEDED IN FUTURE
+#      - name: Build UAT2 with Gradle
+#        if: ${{ steps.create_change_log.outcome == 'success' }}
+#        run: ./gradlew clean assembleOneUat2ZhRelease --no-daemon --stacktrace --no-build-cache
+#        env:
+#          SIGNING_KEY_ALIAS: ${{ secrets.LE_KEYSTORE_ALIAS }}
+#          SIGNING_KEY_PASSWORD: ${{ secrets.LE_KEYSTORE_PASSWORD }}
+#          SIGNING_STORE_PASSWORD: ${{ secrets.LE_ALIAS_PASSWORD }}
+#          KEYSTORE_NAME: ${{secrets.LOWER_ENV_KEYSTORE_NAME}}
+#          BUILD_NUMBER: ${{env.newBuildNumber}}
+#          IS_ACTION_RUNNER: true
+#
+#      - name: Rename UAT APK File
+#        if: ${{ steps.create_change_log.outcome == 'success' }}
+#        run: |
+#          mv ${{env.build_output_uat2}}/app-oneUat2Zh-release.apk ${{env.build_output_uat2}}/${{env.uat2Name}}
+#
+#      - name: AppDome UAT2 Build
+#        if: ${{ steps.create_change_log.outcome == 'success' }}
+#        run: |
+#          echo ${{env.build_output_uat2}}
+#          python3 tools/appdome-cli/appdome_api.py --app ${{env.build_output_uat2}}/${{env.uat2Name}} -bl --sign_on_appdome --keystore app/signing.keystore --keystore_pass ${{secrets.LE_KEYSTORE_PASSWORD}} --keystore_alias ${{ secrets.LE_KEYSTORE_ALIAS }} --key_pass ${{secrets.LE_ALIAS_PASSWORD}} --output ${{env.build_output_uat2}}/appdome_${{env.uat2Name}} --certificate_json ${{env.build_output_uat2}}/app-oneUat2-certificate.json -f ${{env.AppdomeFusionSetId}} -t ${{env.AppdomeTeamId}} -key ${{secrets.APPDOME_TOKEN}}
+#
+#      - name: Extract AppDome build Id from Appdome UAT2 build
+#        if: ${{ (steps.create_change_log.outcome == 'success')}}
+#        id: appdome-info-uat2
+#        run: |
+#          content=`cat ${{env.build_output_uat2}}/app-oneUat2-certificate.json`
+#          echo "::set-output name=appDomeCertificateJson::$content"
+#
+#      - name: Update AppDome Build Id to UAT2 build Release Note
+#        if: ${{ (steps.create_change_log.outcome == 'success')}}
+#        run: |
+#          build_id=${{fromJson(steps.appdome-info-uat2.outputs.appDomeCertificateJson).certificate.build_id}}
+#          echo "AppDome Build Id : ${build_id}"
+#          appdomeTextWithBuildId="Appdome Build Id:${build_id}"
+#          cp ${changeLog} changeLogUat2.txt
+#          sed -i'.bak' -e "s/${{env.AppdomeBuildIdPlaceHolder}}/${appdomeTextWithBuildId}/g" changeLogUat2.txt
+#
+#      - name: Upload Non-Appdome UAT2 Build To Artifacts
+#        if: ${{ steps.create_change_log.outcome == 'success' }}
+#        uses: actions/upload-artifact@v2
+#        with:
+#          name: UAT2 Non Appdome Build
+#          path: ${{env.build_output_uat2}}/${{env.uat2Name}}
+#
+#      - name: Upload UAT2 AppDome Certificate
+#        if: ${{ steps.create_change_log.outcome == 'success' }}
+#        uses: actions/upload-artifact@v2
+#        with:
+#          name: AppDome UAT2 Certificate
+#          path: ${{env.build_output_uat2}}/app-oneUat2-certificate.json
+#
+#      - name: Validate AppDome Applied Features UAT2
+#        id: appdome-validation-UAT2
+#        if: ${{ (steps.create_change_log.outcome == 'success') }}
+#        run: |
+#          python3 ${{github.workspace}}/.github/scripts/validate_fusion_set_features.py --app ${{env.build_output_uat2}}/appdome_${{env.uat2Name}} -f ${{env.AppdomeFusionSetId}} -t ${{env.AppdomeTeamId}} --task_id ${{fromJson(steps.appdome-info-uat2.outputs.appDomeCertificateJson).certificate.build_id}} -key ${{secrets.APPDOME_TOKEN}} --trusted_certificate 'appdome-fusionset/android_cn_dev_trusted_certificate_3-1.json'
+#
+#      - name: Upload UAT2 AppDome Build To AppCenter
+#        if: ${{ (steps.create_change_log.outcome == 'success') && (vars.ENABLE_APP_CENTER_UPLOAD == 'true') }}
+#        run: |
+#          "${GH_SCRIPTS_PATH}/AppCenterUpload.sh" -g "${distGroup}" -t "${appCenterToken}" -a "${appCenterChannel}" -r changeLogUat2.txt --f ${{env.build_output_uat2}}/appdome_${{env.uat2Name}}
+#
+#      - name: Upload to App Circle
+#        if: ${{ steps.create_change_log.outcome == 'success' }}
+#        uses: mobile/appcircle-upload@main
+#        with:
+#          app: "${appCircleAppId}"
+#          token: "${appCircleToken}"
+#          file: "${{env.build_output_uat2}}/appdome_${{env.uat2Name}}"
+#          release-notes: changeLogUat2.txt
+
+      - name: Build TST1 with Gradle
+        if: ${{ steps.create_change_log.outcome == 'success' }}
+        run: ./gradlew clean assembleOneTstZhRelease --no-daemon --stacktrace --no-build-cache
+        env:
+          SIGNING_KEY_ALIAS: ${{ secrets.LE_KEYSTORE_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.LE_KEYSTORE_PASSWORD }}
+          SIGNING_STORE_PASSWORD: ${{ secrets.LE_ALIAS_PASSWORD }}
+          KEYSTORE_NAME: ${{secrets.LOWER_ENV_KEYSTORE_NAME}}
+          BUILD_NUMBER: ${{env.newBuildNumber}}
+          IS_ACTION_RUNNER: true
+
+      - name: Rename TST1 APK Files
+        if: ${{ steps.create_change_log.outcome == 'success' }}
+        run: |
+          mv ${{env.build_output_tst1}}/app-oneTstZh-release.apk ${{env.build_output_tst1}}/${{env.tst1Name}}
+
+      - name: Upload TST1 Build To Artifacts
+        if: ${{ steps.create_change_log.outcome == 'success' }}
+        uses: actions/upload-artifact@v2
+        with:
+          name: TST1 Build
+          path: ${{env.build_output_tst1}}/${{env.tst1Name}}
+
+      - name: AppDome TST1 Build
+        if: ${{ (steps.create_change_log.outcome == 'success') }}
+        run: |
+          echo ${{env.build_output_tst1}}
+          python3 tools/appdome-cli/appdome_api.py --app ${{env.build_output_tst1}}/${{env.tst1Name}} -bl --sign_on_appdome --keystore app/signing.keystore --keystore_pass ${{secrets.LE_KEYSTORE_PASSWORD}} --keystore_alias ${{ secrets.LE_KEYSTORE_ALIAS }} --key_pass ${{secrets.LE_ALIAS_PASSWORD}} --output ${{env.build_output_tst1}}/appdome_${{env.tst1Name}} --certificate_json ${{env.build_output_tst1}}/app-oneTst1-certificate.json -f ${{env.AppdomeFusionSetId}} -t ${{env.AppdomeTeamId}} -key ${{secrets.APPDOME_TOKEN}}
+
+      - name: Extract AppDome build Id From Appdome TST Build
+        if: ${{ (steps.create_change_log.outcome == 'success')}}
+        id: appdome-info-tst1
+        run: |
+          content=`cat ${{env.build_output_tst1}}/app-oneTst1-certificate.json`
+          echo "::set-output name=appDomeCertificateJson::$content"
+
+      - name: Update AppDome Build Id to TST Build Release Note
+        if: ${{ (steps.create_change_log.outcome == 'success')}}
+        run: |
+          build_id=${{fromJson(steps.appdome-info-tst1.outputs.appDomeCertificateJson).certificate.build_id}}
+          echo "AppDome Build Id Prod: ${build_id}"
+          appdomeTextWithBuildId="Appdome Build Id:${build_id}"
+          cp ${changeLog} changeLogTst1.txt
+          sed -i'.bak' -e "s/${{env.AppdomeBuildIdPlaceHolder}}/${appdomeTextWithBuildId}/g" changeLogTst1.txt     
+
+      - name: Upload TST1 AppDome Certificate
+        if: ${{ (steps.create_change_log.outcome == 'success') }}
+        uses: actions/upload-artifact@v2
+        with:
+          name: AppDome TST1 Certificate
+          path: ${{env.build_output_tst1}}/app-oneTst1-certificate.pdf
+
+      - name: Validate AppDome Applied Features Tst1
+        id: appdome-validation-tst
+        if: ${{ (steps.create_change_log.outcome == 'success') }}
+        run: |
+          python3 ${{github.workspace}}/.github/scripts/validate_fusion_set_features.py --app ${{env.build_output_tst1}}/appdome_${{env.tst1Name}} -f ${{env.AppdomeFusionSetId}} -t ${{env.AppdomeTeamId}} --task_id ${{fromJson(steps.appdome-info-tst1.outputs.appDomeCertificateJson).certificate.build_id}} -key ${{secrets.APPDOME_TOKEN}} --trusted_certificate 'appdome-fusionset/android_cn_dev_trusted_certificate_3-1.json'
+
+      - name: Upload Tst1 AppDome Build To AppCenter
+        if: ${{ (steps.create_change_log.outcome == 'success') && (vars.ENABLE_APP_CENTER_UPLOAD == 'true')  }}
+        run: |
+          "${GH_SCRIPTS_PATH}/AppCenterUpload.sh" -g "${distGroup}" -t "${appCenterToken}" -a "${appCenterChannel}" -r changeLogTst1.txt --f ${{env.build_output_tst1}}/appdome_${{env.tst1Name}}
+
+      - name: Upload to App Circle
+        if: ${{ steps.create_change_log.outcome == 'success' }}
+        uses: mobile/appcircle-upload@main
+        with:
+          app: "${appCircleAppId}"
+          token: "${appCircleToken}"
+          file: "${{env.build_output_tst1}}/appdome_${{env.tst1Name}}"
+          release-notes: changeLogTst1.txt
+
+      - name: Set Successful Commit
+        if: ${{ steps.create_change_log.outcome == 'success' }}
+        run: |
+          committHash=`git rev-parse HEAD`
+          echo "Current Branch Commit: $committHash"
+          expr $committHash > commitlog_${{env.branchName}}.txt
+
+      - name: Upload commit
+        if: ${{ steps.create_change_log.outcome == 'success' }}
+        uses: actions/upload-artifact@v3
+        with:
+          name: commitlog_${{env.branchName}}
+          path: commitlog_${{env.branchName}}.txt

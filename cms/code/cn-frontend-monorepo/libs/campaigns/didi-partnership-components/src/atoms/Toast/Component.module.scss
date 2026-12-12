@@ -1,0 +1,37 @@
+@use '../../z-index' as z;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: z.$toast;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+
+  &.visible {
+    pointer-events: auto;
+  }
+}
+
+.toast {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 154px;
+  min-height: 154px;
+  padding: 20px;
+  background: rgba(28, 28, 28, 0.8);
+  border-radius: 12px;
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 200ms ease-out, transform 200ms ease-out;
+
+  .visible & {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

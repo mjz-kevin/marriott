@@ -1,0 +1,80 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+plugins {
+    id 'com.android.library'
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.kapt)
+    alias(libs.plugins.kotlin.ksp)
+}
+
+android {
+    compileSdk config.compileSdkVersion
+    namespace "com.marriott.mrt.network.monitoring"
+
+    defaultConfig {
+        minSdk config.minSdkVersion
+        consumerProguardFiles 'proguard-rules.pro'
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_17)
+        }
+    }
+
+    buildFeatures {
+        dataBinding true
+        buildConfig = false
+    }
+
+    lintOptions {
+        warningsAsErrors true
+        abortOnError true
+        // We don't want to impose RTL on consuming applications.
+        disable 'RtlEnabled'
+        // Don't fail build if some dependencies outdated
+        disable 'GradleDependency'
+    }
+
+    resourcePrefix 'networkmonitoring'
+
+    publishing {
+        singleVariant('release') {
+            withSourcesJar()
+            withJavadocJar()
+        }
+    }
+}
+
+dependencies {
+    implementation project(':core')
+    implementation libs.work.runtime.ktx
+    implementation libs.exoplayer.media3.common
+    implementation libs.network.monitoring.core
+    implementation libs.branch.sdk
+    implementation libs.kotlin
+    implementation libs.material
+    implementation libs.androidx.constraint.layout
+    implementation libs.palette.ktx
+    implementation libs.androidx.activity.ktx
+    implementation libs.androidx.fragment.ktx
+    implementation libs.androidx.lifecycle.viewModel
+    implementation libs.androidx.lifecycle.liveData
+    implementation libs.androidx.room.ktx
+    implementation libs.androidx.room.runtime
+    implementation libs.core.ktx
+    ksp libs.androidx.room.compiler
+    implementation libs.kotlinx.coroutines.android
+    implementation libs.coroutine.test
+    implementation libs.gson
+    api platform(libs.okhttp.bom)
+    api libs.okhttp3.okhttp
+    implementation libs.okhttp3.brotli
+}
+

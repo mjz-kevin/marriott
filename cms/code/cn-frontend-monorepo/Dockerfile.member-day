@@ -1,0 +1,67 @@
+FROM artifactory.marriott.com/icd/icd-baseimages-node:22.22.0-bookworm-slim AS base
+
+WORKDIR /app
+
+FROM base AS builder
+ARG BUILD_TARGET=member-day
+ARG CN_CMS_SUBGRAPH_URL
+ARG MEMBER_DAY_STATIC_SLUGS
+ARG MEMBER_DAY_PUBLIC_BASE_PATH=/member-day
+ARG NEXT_PUBLIC_ASSET_PREFIX=/member-day
+ARG NEXT_PUBLIC_SERVER_URL
+ARG NEXT_PUBLIC_CMS_SERVER_URL
+ARG MEDIA_ASSETS_BASE_URL
+
+# Toolchain: enable pnpm as root, then use non-root for the rest
+USER root
+RUN COREPACK_ENABLE_DOWNLOAD_PROMPT=0 corepack enable pnpm
+
+# Production/build defaults
+ENV NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV CN_CMS_SUBGRAPH_URL=$CN_CMS_SUBGRAPH_URL
+ENV MEMBER_DAY_STATIC_SLUGS=$MEMBER_DAY_STATIC_SLUGS
+ENV MEMBER_DAY_PUBLIC_BASE_PATH=$MEMBER_DAY_PUBLIC_BASE_PATH
+ENV NEXT_PUBLIC_ASSET_PREFIX=$NEXT_PUBLIC_ASSET_PREFIX
+ENV NEXT_PUBLIC_SERVER_URL=$NEXT_PUBLIC_SERVER_URL
+ENV NEXT_PUBLIC_CMS_SERVER_URL=$NEXT_PUBLIC_CMS_SERVER_URL
+ENV MEDIA_ASSETS_BASE_URL=$MEDIA_ASSETS_BASE_URL
+
+RUN chown -R node:node /app
+
+USER node
+
+COPY --chown=node:node . .
+RUN --mount=type=secret,id=ARTIFACTORY_TOKEN,env=ARTIFACTORY_TOKEN \
+  pnpm i --frozen-lockfile --ignore-scripts && \
+  pnpm run build:$BUILD_TARGET
+
+FROM base AS runner
+ARG TARGET_APP_FOLDER=member-day-app
+ARG CN_CMS_SUBGRAPH_URL
+ARG MEMBER_DAY_STATIC_SLUGS
+ARG MEMBER_DAY_PUBLIC_BASE_PATH=/member-day
+
+COPY --from=builder /app/apps/campaigns/$TARGET_APP_FOLDER/public ./apps/campaigns/$TARGET_APP_FOLDER/public
+COPY --from=builder /app/apps/campaigns/$TARGET_APP_FOLDER/.next/standalone ./
+COPY --from=builder /app/apps/campaigns/$TARGET_APP_FOLDER/.next/static ./apps/campaigns/$TARGET_APP_FOLDER/.next/static
+
+USER root
+RUN mkdir -p /app/apps/campaigns/$TARGET_APP_FOLDER/.next/cache && \
+    chown node:node /app/apps/campaigns/$TARGET_APP_FOLDER/.next/cache
+
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV HOSTNAME=0.0.0.0
+ENV PORT=3000
+ENV CN_CMS_SUBGRAPH_URL=$CN_CMS_SUBGRAPH_URL
+ENV MEMBER_DAY_STATIC_SLUGS=$MEMBER_DAY_STATIC_SLUGS
+ENV MEMBER_DAY_PUBLIC_BASE_PATH=$MEMBER_DAY_PUBLIC_BASE_PATH
+EXPOSE 3000
+RUN echo "exec node apps/campaigns/$TARGET_APP_FOLDER/server.js" > /app/start.sh && \
+    cat /app/start.sh
+
+USER node
+
+CMD ["/bin/sh", "/app/start.sh"]

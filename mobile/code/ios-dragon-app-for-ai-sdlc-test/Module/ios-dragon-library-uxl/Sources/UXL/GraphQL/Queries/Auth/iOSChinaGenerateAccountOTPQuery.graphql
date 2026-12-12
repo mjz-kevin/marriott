@@ -1,0 +1,10 @@
+query iOSChinaGenerateAccountOTPQuery($input: GenerateAccountOneTimePasswordInput!){
+    generateAccountOneTimePassword(input: $input){
+        ... on GenerateAccountOneTimePasswordSuccessResponse {
+            emailAddress
+            phoneNumber
+            transactionId
+        }
+        ...iOSChinaUXLResponseStatusFragment
+    }
+}

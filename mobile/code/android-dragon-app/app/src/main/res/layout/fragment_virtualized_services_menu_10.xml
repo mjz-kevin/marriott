@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="HardcodedText">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.common.debug.sub_features.virtualized.view_model.VirtualizedServicesViewModel" />
+    </data>
+
+    <com.marriott.components.motion.MRTMotionLayout
+        android:id="@+id/collapsableLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/content_background"
+        android:orientation="vertical"
+        app:layoutDescription="@xml/collapsable_header_scene_10">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/anchor_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/header_bottom_barrier">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingVertical="@dimen/space_xlarge">
+
+
+                <com.marriott.mrt.v10.ui.common.views.MListSwitchView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:paddingStart="@dimen/space_xlarge"
+                    android:paddingTop="@dimen/space_large"
+                    android:paddingEnd="@dimen/space_xlarge"
+                    app:bodyText="When enabled, the base URL of GQL and eAPI calls will be replaced with the url below"
+                    app:controlSwitchChecked="@{viewModel.viewState.enabled}"
+                    app:headingText="Enable Virtualized Services"
+                    app:mListSwitchViewOnCheckedChangeListener="@{(switch, isChecked) -> viewModel.onToggleEnabledChanged(isChecked)}" />
+
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/param_url_input"
+                    style="@style/Input.TextInputLayout.Clear"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:enabled="@{viewModel.viewState.enabled}"
+                    android:hint="Host Url (IP Address)"
+                    android:paddingStart="@dimen/space_xlarge"
+                    android:paddingEnd="@dimen/space_xlarge">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/param_url_text_edit"
+                        style="@style/Input.TextInputEditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:imeOptions="actionNext"
+                        android:inputType="none"
+                        android:text="@{viewModel.viewState.url}"
+                        app:textWatcher="@{viewModel.onUrlChanged}"
+                        tools:text="192.168.86.37" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/param_port_text_input"
+                    style="@style/Input.TextInputLayout.Clear"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:enabled="@{viewModel.viewState.enabled}"
+                    android:hint="Host Port"
+                    android:paddingStart="@dimen/space_xlarge"
+                    android:paddingEnd="@dimen/space_xlarge">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/param_port_text_edit"
+                        style="@style/Input.TextInputEditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:imeOptions="actionNext"
+                        android:inputType="number"
+                        android:text="@{viewModel.viewState.port}"
+                        app:textWatcher="@{viewModel.onPortChanged}"
+                        tools:text="9010" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+
+
+                <com.marriott.mrt.v10.ui.common.views.MListSwitchView
+                    android:id="@+id/virtual_service_partial_services_switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:paddingStart="@dimen/space_xlarge"
+                    android:paddingTop="@dimen/space_large"
+                    android:paddingEnd="@dimen/space_xlarge"
+                    app:bodyText="When enabled, services checked below will hit virtual services"
+                    app:controlSwitchChecked="@{viewModel.viewState.specificServiceEnabled}"
+                    app:headingText="Enable Partial Virtualized Services"
+                    app:mListSwitchViewOnCheckedChangeListener="@{(switch, isChecked) -> viewModel.onToggleSpecificServiceEnabledChanged(isChecked)}" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/virtual_service_partial_services_recyclerview"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:paddingStart="@dimen/space_xlarge"
+                    android:paddingEnd="@dimen/space_xlarge"
+                    android:clipToPadding="false"
+                    android:orientation="vertical"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    app:layout_behavior="@string/appbar_scrolling_view_behavior"
+                    app:layout_constraintTop_toBottomOf="@id/virtual_service_partial_services_switch"
+                    app:setTileItems="@{viewModel.viewState.services}"
+                    tools:listitem="@layout/list_item_virtual_services_checkbox_tile_10" />
+
+            </LinearLayout>
+
+        </androidx.core.widget.NestedScrollView>
+
+        <include
+            android:id="@+id/included_header_layout"
+            layout="@layout/collapsable_header_layout_10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_medium"
+            android:layout_marginEnd="@dimen/space_medium"
+            app:hideRightButton="@{true}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:onLeftAction="@{() -> viewModel.navigateBack()}"
+            app:title="@{viewModel.viewState.title}" />
+
+    </com.marriott.components.motion.MRTMotionLayout>
+</layout>

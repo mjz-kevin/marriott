@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MotionScene xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <Transition
+        app:constraintSetEnd="@+id/collapsed"
+        app:constraintSetStart="@+id/expanded"
+        app:duration="1000">
+
+        <OnSwipe
+            app:dragDirection="dragUp"
+            app:touchAnchorId="@+id/earn_redeem_recycler_view"
+            app:touchAnchorSide="top" />
+
+        <KeyFrameSet>
+            <KeyAttribute
+                android:alpha="0"
+                app:framePosition="50"
+                app:motionTarget="@id/earn_redeem_collapsable_header_small_text_view" />
+
+            <KeyAttribute
+                android:alpha="0"
+                app:framePosition="50"
+                app:motionTarget="@id/earn_redeem_collapsable_header_divider_view" />
+
+        </KeyFrameSet>
+
+    </Transition>
+
+    <ConstraintSet android:id="@+id/expanded">
+
+        <!--These property sets allow us to control the visibility of these views elsewhere -->
+        <Constraint android:id="@id/earn_redeem_collapsable_header_back_image_view">
+            <PropertySet
+                app:applyMotionScene="false"
+                app:visibilityMode="ignore" />
+        </Constraint>
+
+        <Constraint android:id="@id/earn_redeem_collapsable_header_back_ground_view">
+            <PropertySet
+                app:applyMotionScene="false"
+                app:visibilityMode="ignore" />
+        </Constraint>
+
+        <Constraint android:id="@id/earn_redeem_collapsable_header_card_back_ground_view">
+            <PropertySet
+                app:applyMotionScene="false"
+                app:visibilityMode="ignore" />
+        </Constraint>
+
+        <Constraint
+            android:id="@+id/earn_redeem_collapsable_header_large_text_view"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            app:layout_constraintEnd_toStartOf="@id/earn_redeem_collapsable_header_bottom_action_text_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/earn_redeem_collapsable_header_divider_view" />
+
+        <Constraint
+            android:id="@+id/earn_redeem_collapsable_header_bottom_action_text_view"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/earn_redeem_collapsable_header_divider_view" />
+
+        <Constraint
+            android:id="@+id/earn_redeem_collapsable_header_divider_view"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/border_width_thin"
+            android:alpha="0"
+            app:layout_constraintBottom_toBottomOf="@id/earn_redeem_collapsable_header_back_image_view"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/earn_redeem_collapsable_header_back_image_view" />
+
+        <Constraint
+            android:id="@+id/earn_redeem_collapsable_header_small_text_view"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:alpha="0"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:paddingEnd="@dimen/space_medium"
+            app:layout_constraintBaseline_toBaselineOf="@id/earn_redeem_collapsable_header_large_text_view"
+            app:layout_constraintBottom_toTopOf="@id/earn_redeem_collapsable_header_divider_view"
+            app:layout_constraintStart_toEndOf="@id/earn_redeem_collapsable_header_back_image_view"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </ConstraintSet>
+
+    <ConstraintSet android:id="@+id/collapsed">
+
+        <!--These property sets allow us to control the visibility of these views elsewhere -->
+
+        <Constraint android:id="@id/earn_redeem_collapsable_header_back_ground_view">
+            <PropertySet
+                app:applyMotionScene="false"
+                app:visibilityMode="ignore" />
+        </Constraint>
+
+        <Constraint android:id="@id/earn_redeem_collapsable_header_card_back_ground_view">
+            <PropertySet
+                app:applyMotionScene="false"
+                app:visibilityMode="ignore" />
+        </Constraint>
+
+        <Constraint
+            android:id="@id/earn_redeem_collapsable_header_back_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="0dp"
+            app:layout_constraintBottom_toTopOf="@id/earn_redeem_collapsable_header_divider_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <Constraint
+            android:id="@+id/earn_redeem_collapsable_header_large_text_view"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            app:layout_constraintBottom_toTopOf="@+id/earn_redeem_collapsable_header_divider_view"
+            app:layout_constraintEnd_toStartOf="@id/earn_redeem_collapsable_header_bottom_action_text_view"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <Constraint
+            android:id="@+id/earn_redeem_collapsable_header_bottom_action_text_view"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            app:layout_constraintBottom_toTopOf="@+id/earn_redeem_collapsable_header_divider_view"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+
+        <Constraint
+            android:id="@+id/earn_redeem_collapsable_header_small_text_view"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/space_small"
+            android:alpha="1.0"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:paddingEnd="@dimen/space_medium"
+            app:layout_constraintBottom_toBottomOf="@id/earn_redeem_collapsable_header_divider_view"
+            app:layout_constraintBottom_toTopOf="@id/earn_redeem_collapsable_header_divider_view"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </ConstraintSet>
+
+</MotionScene>

@@ -1,0 +1,112 @@
+# Development environment with Postgres, pgAdmin, and app hot-reload
+services:
+  # Database container for local development
+  postgres:
+    image: yobasystems/alpine-postgres:18.1
+    restart: always
+    env_file:
+      - .env
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - '${POSTGRES_HOST_PORT}:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - cms_net
+
+  # PgAdmin UI for browsing local database
+  pgadmin:
+    image: dpage/pgadmin4:9
+    restart: always
+    env_file:
+      - .env
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
+      PGADMIN_CONFIG_ENABLE_PSQL: 'True'
+      PGADMIN_CONFIG_SHARED_STORAGE: '[{"name": "passfiles", "path": "/pgadmin4", "restricted_access": True}]'
+    ports:
+      - '${PGADMIN_HOST_PORT}:80'
+    depends_on:
+      - postgres
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    configs:
+      - source: pgadmin_servers
+        target: /pgadmin4/servers.json
+      - source: pgadmin_pgpass
+        target: /pgadmin4/pgpass
+      - source: pgadmin_preferences
+        target: /pgadmin4/preferences.json
+    networks:
+      - cms_net
+
+  # Redis for local development (no auth, no save, dev setup)
+  redis:
+    image: redis:8.6
+    restart: always
+    command: ['redis-server', '--save', '', '--appendonly', 'no']
+    ports:
+      - '${REDIS_HOST_PORT}:6379'
+    networks:
+      - cms_net
+
+  # App container. After `up`, run: docker compose exec app pnpm payload migrate
+  app:
+    profiles: ['app']
+    build:
+      context: .
+      dockerfile: Dockerfile-slim
+      args:
+        npm_token: ${NPM_TOKEN}
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - '${APP_PORT}:3000'
+    depends_on:
+      - postgres
+    networks:
+      - cms_net
+
+volumes:
+  postgres_data:
+    driver: local
+  pgadmin_data:
+    driver: local
+
+configs:
+  pgadmin_servers:
+    content: |
+      {
+        "Servers": {
+          "1": {
+            "Name": "Local Postgres",
+            "Group": "Servers",
+            "Host": "postgres",
+            "Port": ${POSTGRES_PORT:-5432},
+            "MaintenanceDB": "${POSTGRES_DB:-cncms_db}",
+            "Username": "${POSTGRES_USER:-shared_pg_user}",
+            "PassFile": "passfiles:/pgpass",
+            "SSLMode": "prefer"
+          }
+        }
+      }
+  pgadmin_pgpass:
+    content: |
+      postgres:5432:*:${POSTGRES_USER:-shared_pg_user}:${POSTGRES_PASSWORD:-shared_pg_password}
+  pgadmin_preferences:
+    content: |
+      {
+        "preferences": {
+          "browser:display:show_system_objects": true,
+          "browser:display:show_user_defined_templates": true
+        }
+      }
+
+networks:
+  cms_net:
+    driver: bridge

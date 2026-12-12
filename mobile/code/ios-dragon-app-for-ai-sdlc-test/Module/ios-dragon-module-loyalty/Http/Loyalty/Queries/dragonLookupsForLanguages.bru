@@ -1,0 +1,43 @@
+meta {
+  name: dragonLookupsForLanguages
+  type: graphql
+  seq: 9
+}
+
+post {
+  url: https://{{host}}/v1/graph/query/{{requestName}}
+  body: graphql
+  auth: basic
+}
+
+headers {
+  ~Accept-Language: zh-CN
+}
+
+auth:basic {
+  username: {{client_id}}
+  password: {{client_secret}}
+}
+
+body:graphql {
+  query dragonLookupsForLanguages {
+    lookupsByTypes(types: [LANGUAGES]) {
+      label
+      lookups {
+        ...fragmentLookup
+      }
+    }
+  }
+  
+  fragment fragmentLookup on Lookup {
+    code
+    description
+    enumCode
+    label
+  }
+  
+}
+
+vars:post-response {
+  langCode: res.body.data.lookupsByTypes[0].lookups[0].code
+}

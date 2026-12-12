@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.common.cn_browse_mode.view_model.adapter.CnBrowseModeBenefitsItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/member_benefit_title_text_view"
+            style="@style/Text.SubTitle.XLarge"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_xlarge"
+            android:text="@string/BROWSE_MODE_MEMBER_BENEFITS"
+            android:visibility="gone"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"/>
+
+        <TextView
+            android:id="@+id/member_benefit_description_text_view"
+            style="@style/Text.Body.Small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_medium"
+            android:text="@string/BROWSE_MODE_MEMBER_BENEFITS_DESCRIPTION"
+            app:layout_constraintTop_toBottomOf="@id/member_benefit_title_text_view"
+            app:layout_constraintStart_toStartOf="parent"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/guest_experience_recycler_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:nestedScrollingEnabled="false"
+            android:orientation="horizontal"
+            android:overScrollMode="never"
+            android:paddingHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_large"
+            android:scaleType="center"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:setTileItems="@{item.quickActionItems}"
+            app:spaceDecoration="@{@dimen/action_space}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/member_benefit_description_text_view"
+            tools:listitem="@layout/platform_item_browse_mode_quick_action_item_10" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

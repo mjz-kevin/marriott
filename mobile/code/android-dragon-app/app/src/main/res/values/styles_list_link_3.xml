@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--List-Link
+    https://marriott.invisionapp.com/d/main#/console/18791497/395095614/preview-->
+    <style name="MListLink" />
+    <!--m-list-link-1-->
+    <!--m-list-link-2-->
+    <!--No need to have a separate style for type 1 and 2 because for the headerOne text we are already using Text.SubTitle.Medium style-->
+    <!--m-list-link-3-->
+    <style name="MListLink.Type3" parent="MListLink.Type3.Default" />
+
+    <style name="MListLink.Type3.Default">
+        <item name="android:foreground">?android:selectableItemBackground</item>
+        <item name="headerOneStyle">@style/Text.SubTitle.Small</item>
+    </style>
+    <!--m-list-link-4-->
+    <style name="MListLink.Type4" parent="MListLink.Type4.Default" />
+
+    <style name="MListLink.Type4.Default">
+        <item name="android:foreground">?android:selectableItemBackground</item>
+        <item name="headerOneStyle">@style/Text.SubTitle.Large</item>
+        <item name="endImageIcon">@drawable/ic_arrow_right_10</item>
+        <item name="horizontalDividerVisible">true</item>
+    </style>
+    <!--m-list-link-4A same as type4 but without right side arrow-->
+    <style name="MListLink.Type4A" parent="MListLink.Type4A.Default" />
+
+    <style name="MListLink.Type4A.Default">
+        <item name="android:foreground">?android:selectableItemBackground</item>
+        <item name="headerOneStyle">@style/Text.SubTitle.Large</item>
+        <item name="horizontalDividerVisible">true</item>
+    </style>
+    <!--m-list-link-5-->
+    <style name="MListLink.Type5" parent="MListLink.Type5.Default" />
+
+    <style name="MListLink.Type5.Default">
+        <item name="android:foreground">?android:selectableItemBackground</item>
+        <item name="headerOneStyle">@style/Text.SubTitle.Large</item>
+        <item name="endImageIcon">@drawable/ic_arrow_right_10</item>
+        <item name="horizontalDividerVisible">true</item>
+    </style>
+    <!--m-list-link-6-->
+    <style name="MListLink.Type6" parent="MListLink.Type6.Default" />
+
+    <style name="MListLink.Type6.Default">
+        <item name="android:foreground">?android:selectableItemBackground</item>
+        <item name="headerOneStyle">@style/Text.SubTitle.Large</item>
+        <item name="centerAlignImageToHeaderBodyLabel">true</item>
+        <item name="horizontalDividerVisible">true</item>
+    </style>
+    <!--m-list-link-7-->
+    <style name="MListLink.Type7" parent="MListLink.Type7.Default" />
+
+    <style name="MListLink.Type7.Default">
+        <item name="android:foreground">?android:selectableItemBackground</item>
+        <item name="headerOneStyle">@style/Text.SubTitle.Large</item>
+        <item name="horizontalDividerVisible">true</item>
+        <item name="endImageIcon">@drawable/ic_arrow_right_10</item>
+    </style>
+    <!--m-list-link-8-->
+    <style name="MListLink.Type8" parent="MListLink.Type8.Default" />
+
+    <style name="MListLink.Type8.Default">
+        <item name="android:foreground">?android:selectableItemBackground</item>
+        <item name="endImageIcon">@drawable/ic_arrow_right_10</item>
+        <item name="centerAlignImageToHeaderBodyLabel">true</item>
+        <item name="horizontalDividerVisible">true</item>
+    </style>
+    <!--m-list-link-8A-->
+    <style name="MListLink.Type8A" parent="MListLink.Type8A.Default" />
+
+    <style name="MListLink.Type8A.Default">
+        <item name="android:foreground">?android:selectableItemBackground</item>
+        <item name="headerOneStyle">@style/Text.SubTitle.Large</item>
+        <item name="horizontalDividerVisible">true</item>
+        <item name="endImageIcon">@drawable/ic_arrow_right_10</item>
+    </style>
+    <!--m-list-link-8B-->
+    <style name="MListLink.Type8B" parent="MListLink.Type8B.Default" />
+
+    <style name="MListLink.Type8B.Default">
+        <item name="android:foreground">?android:selectableItemBackground</item>
+        <item name="headerOneStyle">@style/Text.SubTitle.Small</item>
+    </style>
+    <!--m-list-link-8C-->
+    <style name="MListLink.Type8C" parent="MListLink.Type8C.Default" />
+
+    <style name="MListLink.Type8C.Default">
+        <item name="android:foreground">?android:selectableItemBackground</item>
+        <item name="centerAlignImageToHeaderBodyLabel">true</item>
+        <item name="headerOneStyle">@style/Text.SubTitle.Medium</item>
+        <item name="labelStyle">@style/Text.Body.Small</item>
+        <item name="endImageIcon">@drawable/ic_arrow_right_10</item>
+        <item name="horizontalDividerVisible">true</item>
+    </style>
+    <!--m-list-link-8D-->
+    <style name="MListLink.Type8D" parent="MListLink.Type8D.Default" />
+
+    <style name="MListLink.Type8D.Default">
+        <item name="android:foreground">?android:selectableItemBackground</item>
+        <item name="alignStartImageToHeader">true</item>
+        <item name="headerOneStyle">@style/Text.SubTitle.Small</item>
+        <item name="textBodyTextStyle">@style/Text.Body.XSmall.Alternate</item>
+        <item name="bodyTextMaxLines">1</item>
+        <item name="bodyPaddingTop">@dimen/space_none</item>
+        <item name="endImageIcon">@drawable/ic_arrow_right_10</item>
+        <item name="horizontalDividerVisible">false</item>
+    </style>
+
+    <!--m-list-link-9-->
+    <style name="MListLink.Type9" parent="MListLink.Type9.Default" />
+
+    <style name="MListLink.Type9.Default">
+        <item name="headerOneStyle">@style/Text.SubTitle.Large</item>
+        <item name="horizontalDividerVisible">true</item>
+        <item name="endImageIcon">@drawable/ic_arrow_right_10</item>
+    </style>
+
+</resources>

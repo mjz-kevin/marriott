@@ -1,0 +1,98 @@
+fragment AndroidCommerceOrderItemProductTypeHotelRoom on CommerceOrderItemProductTypeHotelRoom {
+    reservationType
+    segments {
+        isSleepingRoom
+        availableAddOns @include(if: $includeAvailableNRPs) {
+            ... on HotelRoomAvailableAddOns {
+                nonRoomProductAddOns {
+                    ... AndroidHotelRoomNrpAddOns
+                }
+            }
+        }
+        product {
+            ... on CommerceOrderProductHotelRoom {
+                id
+                basicInformation {
+                    type
+                }
+                hotelRoomDescriptions: descriptions {
+                    name
+                    description
+                }
+                rate {
+                    isGuestViewable
+                    ratePlanType {
+                        ...AndroidLookup
+                    }
+                }
+                rateDetails {
+                    name
+                    description
+                    startDate
+                    fnaTopOffPoints
+                    rate {
+                        ... on RateAmountCash {
+                            amount {
+                                ...AndroidDttMonetaryAmount
+                            }
+                        }
+                        ... on RateAmountCashAndPoints {
+                            amount {
+                                ...AndroidDttMonetaryAmount
+                            }
+                            points
+                            freeNightsPoints
+                        }
+                        ... on RateAmountPoints {
+                            points
+                            freeNightsPoints
+                        }
+                    }
+                    isFna
+                    isFreeNight
+                    marketCode
+                    ratePlanType
+                    ratePlanTypeDescription
+                    id
+                }
+                termsAndConditions {
+                    mustAcceptTermsAndConditions
+                    verificationRequired
+                    rules {
+                        type {
+                            ...AndroidLookup
+                        }
+                        descriptions
+                        nonRefundable
+                    }
+                }
+                quantity
+                totalPricing {
+                    feeDetails {
+                        amount {
+                            ...AndroidDttMonetaryAmount
+                        }
+                        code
+                        description
+                    }
+                }
+                guestCount {
+                    childAges
+                    numberInParty
+                }
+            }
+            ...AndroidHotelRoomNrpAddOns
+        }
+        addOns {
+            id
+            description
+            category {
+                ...AndroidLookup
+            }
+            requestCode
+            status
+            startDate
+            endDate
+        }
+    }
+}

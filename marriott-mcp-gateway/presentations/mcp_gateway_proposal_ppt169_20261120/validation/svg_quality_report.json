@@ -1,0 +1,495 @@
+{
+  "schema": "ppt-master.svg-quality-report.v1",
+  "stage": "final",
+  "target": "/Users/kmeng673/marriott/marriott-mcp-gateway/presentations/mcp_gateway_proposal_ppt169_20261120",
+  "source_fingerprint": {
+    "algorithm": "sha256",
+    "digest": "ed83e7c2b12bab4a756f5c258e49dfed7142a64c45a5d8de30710148a83d9283",
+    "file_count": 5,
+    "files": [
+      {
+        "file": "01_cover.svg",
+        "sha256": "40b56d9518cc570dbd4d768eb80b9aa005f0d5a7d1f4cd8ada63e852b6c35e6c"
+      },
+      {
+        "file": "02_architecture.svg",
+        "sha256": "16e1b12aea065df52e2e4c8fb7a14cbb5902aba3ddc3a1dfb805a225160f756a"
+      },
+      {
+        "file": "03_ai_token.svg",
+        "sha256": "54b4979e2f20ba37f97dc582d23884261e887aaa6cd2c4f9dfdc6663bc1fba11"
+      },
+      {
+        "file": "04_feasibility.svg",
+        "sha256": "5a6b1d7936e1b2c99bb8042964fdd57f5f634c33444aa919a407b942a63f9094"
+      },
+      {
+        "file": "05_schedule.svg",
+        "sha256": "bab33556bb38e202605647f4abd1ff9333003a56b1557e906669f98feaeb8953"
+      }
+    ]
+  },
+  "summary": {
+    "total": 5,
+    "passed": 4,
+    "warnings": 1,
+    "errors": 0
+  },
+  "issue_types": {},
+  "categories": {
+    "blocking": {
+      "count": 0,
+      "issues": []
+    },
+    "introduced": {
+      "count": 1,
+      "issues": [
+        {
+          "file": "01_cover.svg",
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): footer:fill None -> '#5B6675'; footer:font-size None -> '14'; text[63]:fill '#5B6675' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+        }
+      ]
+    },
+    "inherited": {
+      "count": 0,
+      "issues": []
+    },
+    "source-import": {
+      "count": 0,
+      "summary": {
+        "warning_count": 0,
+        "by_code": {}
+      }
+    }
+  },
+  "drift": {
+    "colors": {
+      "#0052CC": [
+        "02_architecture.svg"
+      ],
+      "#4A5563": [
+        "04_feasibility.svg"
+      ],
+      "#5C7AB8": [
+        "02_architecture.svg",
+        "03_ai_token.svg",
+        "04_feasibility.svg",
+        "05_schedule.svg"
+      ],
+      "#7FD6FF": [
+        "01_cover.svg"
+      ],
+      "#9AA6B5": [
+        "05_schedule.svg"
+      ],
+      "#C9D9F0": [
+        "01_cover.svg",
+        "02_architecture.svg",
+        "03_ai_token.svg",
+        "04_feasibility.svg",
+        "05_schedule.svg"
+      ],
+      "#F24E1E": [
+        "02_architecture.svg"
+      ]
+    },
+    "fonts": {},
+    "sizes": {
+      "64": [
+        "01_cover.svg"
+      ]
+    }
+  },
+  "carrier_receipt": {
+    "scope": "informational-not-a-quota",
+    "pages": 5,
+    "totals": {
+      "text_elements": 197,
+      "image_placements": 0,
+      "icons": 16,
+      "svg_geometry_elements": 125,
+      "preset_shapes": 1,
+      "page_frame_elements": 5,
+      "marker_uses": 11,
+      "inline_emphasis_runs": 9,
+      "gradient_uses": 0,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "pages_with": {
+      "images": 0,
+      "icons": 4,
+      "presets": 1,
+      "charts": 0,
+      "tables": 0,
+      "formulas": 0,
+      "inline_emphasis_runs": 4,
+      "gradient_uses": 0,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "relationship_pages": 5,
+    "geometry_elements": {
+      "circle": 23,
+      "ellipse": 0,
+      "line": 44,
+      "path": 0,
+      "polygon": 0,
+      "polyline": 0,
+      "rect": 58
+    },
+    "preset_names": {
+      "diamond": 1
+    },
+    "native_objects": {
+      "chart": 0,
+      "formula_block": 0,
+      "formula_inline": 0,
+      "other": 0,
+      "table": 0
+    },
+    "image_page_max_frame_share_range": []
+  },
+  "project_issues": {
+    "template": [],
+    "animation": [],
+    "illustration": [],
+    "communication_trace": [],
+    "pptx_structure": []
+  },
+  "files": [
+    {
+      "file": "01_cover.svg",
+      "path": "/Users/kmeng673/marriott/marriott-mcp-gateway/presentations/mcp_gateway_proposal_ppt169_20261120/svg_output/01_cover.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): footer:fill None -> '#5B6675'; footer:font-size None -> '14'; text[63]:fill '#5B6675' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 28,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 4,
+          "effects": {
+            "inline_emphasis_runs": 1,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 12,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 6,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 5
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "\"Microsoft YaHei\", Arial, sans-serif"
+        ],
+        "text_elements": 28,
+        "tspan_elements": 1,
+        "contextual_values": {
+          "colors": [
+            "#7FD6FF",
+            "#C9D9F0"
+          ]
+        },
+        "sparse_typography_sizes": {
+          "64": 2
+        }
+      },
+      "passed": true,
+      "source_sha256": "40b56d9518cc570dbd4d768eb80b9aa005f0d5a7d1f4cd8ada63e852b6c35e6c"
+    },
+    {
+      "file": "02_architecture.svg",
+      "path": "/Users/kmeng673/marriott/marriott-mcp-gateway/presentations/mcp_gateway_proposal_ppt169_20261120/svg_output/02_architecture.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 38,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 5,
+          "effects": {
+            "inline_emphasis_runs": 4,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 16,
+              "circle": 5,
+              "ellipse": 0,
+              "line": 8,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 6
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "\"Microsoft YaHei\", Arial, sans-serif"
+        ],
+        "text_elements": 38,
+        "tspan_elements": 4,
+        "contextual_values": {
+          "colors": [
+            "#0052CC",
+            "#5C7AB8",
+            "#C9D9F0",
+            "#F24E1E"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "16e1b12aea065df52e2e4c8fb7a14cbb5902aba3ddc3a1dfb805a225160f756a"
+    },
+    {
+      "file": "03_ai_token.svg",
+      "path": "/Users/kmeng673/marriott/marriott-mcp-gateway/presentations/mcp_gateway_proposal_ppt169_20261120/svg_output/03_ai_token.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 43,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 4,
+          "effects": {
+            "inline_emphasis_runs": 3,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 8,
+              "circle": 8,
+              "ellipse": 0,
+              "line": 6,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "\"Microsoft YaHei\", Arial, sans-serif",
+          "Consolas, \"Microsoft YaHei\", monospace"
+        ],
+        "text_elements": 43,
+        "tspan_elements": 3,
+        "contextual_values": {
+          "colors": [
+            "#5C7AB8",
+            "#C9D9F0"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "54b4979e2f20ba37f97dc582d23884261e887aaa6cd2c4f9dfdc6663bc1fba11"
+    },
+    {
+      "file": "04_feasibility.svg",
+      "path": "/Users/kmeng673/marriott/marriott-mcp-gateway/presentations/mcp_gateway_proposal_ppt169_20261120/svg_output/04_feasibility.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 39,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 3,
+          "effects": {
+            "inline_emphasis_runs": 1,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 11,
+              "circle": 5,
+              "ellipse": 0,
+              "line": 6,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "\"Microsoft YaHei\", Arial, sans-serif",
+          "Consolas, \"Microsoft YaHei\", monospace"
+        ],
+        "text_elements": 39,
+        "tspan_elements": 1,
+        "contextual_values": {
+          "colors": [
+            "#4A5563",
+            "#5C7AB8",
+            "#C9D9F0"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "5a6b1d7936e1b2c99bb8042964fdd57f5f634c33444aa919a407b942a63f9094"
+    },
+    {
+      "file": "05_schedule.svg",
+      "path": "/Users/kmeng673/marriott/marriott-mcp-gateway/presentations/mcp_gateway_proposal_ppt169_20261120/svg_output/05_schedule.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 49,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 11,
+              "circle": 5,
+              "ellipse": 0,
+              "line": 18,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 1,
+            "preset_names": {
+              "diamond": 1
+            },
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "\"Microsoft YaHei\", Arial, sans-serif"
+        ],
+        "text_elements": 49,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#5C7AB8",
+            "#9AA6B5",
+            "#C9D9F0"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "bab33556bb38e202605647f4abd1ff9333003a56b1557e906669f98feaeb8953"
+    }
+  ]
+}

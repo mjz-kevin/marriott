@@ -1,0 +1,5 @@
+mutation androidCancelAwardOrder($input: CancelOrderLineItemAwardRequestsInput!) {
+    cancelOrderLineItemAwardRequests(input: $input) {
+        ...responseStatus
+    }
+}

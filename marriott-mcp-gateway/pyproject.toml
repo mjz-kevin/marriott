@@ -1,0 +1,11 @@
+[project]
+name = "marriott-mcp-gateway"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28.1",
+    "mcp[cli]>=1.12",
+    "pyjwt>=2.15.1",
+    "truststore>=0.10.5",
+    "uvicorn>=0.54.0",
+]

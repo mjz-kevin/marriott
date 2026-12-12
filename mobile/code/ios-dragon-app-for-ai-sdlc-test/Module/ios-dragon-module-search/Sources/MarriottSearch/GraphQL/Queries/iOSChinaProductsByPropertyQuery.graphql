@@ -1,0 +1,32 @@
+query iOSChinaProductsByPropertyQuery($search: CalendarSearchByPropertyInput!) {
+  search {
+	calendarSearchByProperty(search: $search) {
+	  edges {
+		node {
+		  startDate
+		  endDate
+		  rateModes {
+			lowestAverageRate {
+			  amount {
+				...iOSChinaSearchRateMonetaryAmountFragment
+			  }
+			}
+			totalRate {
+			  amount {
+				...iOSChinaSearchRateMonetaryAmountFragment
+			  }
+			}
+			pointsPerQuantity {
+			  points
+			}
+			sourceOfRate
+		  }
+		}
+	  }
+	  total
+	  status {
+		...iOSChinaShopResponseStatusFragment
+	  }
+	}
+  }
+}

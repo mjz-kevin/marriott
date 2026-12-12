@@ -1,0 +1,1734 @@
+{
+  "PRECEDENCES" : [
+    {
+      "sortOrder" : 1,
+      "ruleCountry" : "US",
+      "locale" : "zh"
+    },
+    {
+      "sortOrder" : 2,
+      "ruleCountry" : "KR",
+      "locale" : "zh"
+    },
+    {
+      "sortOrder" : 3,
+      "ruleCountry" : "JP",
+      "locale" : "zh"
+    },
+    {
+      "sortOrder" : 4,
+      "ruleCountry" : "US",
+      "locale" : "*"
+    },
+    {
+      "sortOrder" : 5,
+      "ruleCountry" : "KR",
+      "locale" : "*"
+    },
+    {
+      "sortOrder" : 6,
+      "ruleCountry" : "CN",
+      "locale" : "*"
+    },
+    {
+      "sortOrder" : 7,
+      "ruleCountry" : "VN",
+      "locale" : "*"
+    },
+    {
+      "sortOrder" : 8,
+      "ruleCountry" : "APAC",
+      "locale" : "zh"
+    },
+    {
+      "sortOrder" : 9,
+      "ruleCountry" : "*",
+      "locale" : "zh"
+    },
+    {
+      "sortOrder" : 10,
+      "ruleCountry" : "JP",
+      "locale" : "*"
+    },
+    {
+      "sortOrder" : 11,
+      "ruleCountry" : "*",
+      "locale" : "*"
+    }
+  ],
+  "APACCOUNTRIES" : ["AU", "BD", "BT", "KH", "FJ", "PF", "GU", "HK", "IN", "ID", "MO", "MY", "MV", "NP", "NC", "NZ", "PH", "SG", "LK", "TW", "TH", "WS"],
+  "CONSENTGROUPS" : [
+    {
+      "country" : "*",
+      "locale" : "*",
+      "context" : "join",
+      "sections" : [
+        {
+          "title" : "",
+          "sectionType" : "marketing",
+          "isRequired" : false,
+          "needsAllOrNone" : false,
+          "sortOrder" : 1,
+          "items" : [
+            { "$<<PropertiesFrom" : "$$MRTCommon.marketing-mail-consent-join.offers",
+              "isRequired" : true, "sortOrder" : 1},
+            {
+              "$<<PropertiesFrom" : "$$MRTCommon.receive-3p-offers",
+              "sortOrder" : 2 }
+          ]
+        }
+      ]
+    },
+    {
+      "country" : "APAC",
+      "locale" : "*",
+      "context" : "join",
+      "sections" : [
+        {
+          "title" : "",
+          "sectionType" : "marketing",
+          "isRequired" : false,
+          "needsAllOrNone" : false,
+          "sortOrder" : 1,
+          "items" : [
+            { "$<<PropertiesFrom" : "$$MRTCommon.marketing-mail-consent-join.apac-specific-offers",
+              "isRequired" : true, "sortOrder" : 1},
+            {
+              "$<<PropertiesFrom" : "$$MRTCommon.apac-specific-receive-3p-offers",
+              "sortOrder" : 2 }
+          ]
+        },
+        "$$MRTCommon.use-data-center-join"
+      ]
+    },
+    {
+      "country" : "APAC",
+      "locale" : "zh",
+      "context" : "join",
+      "sections" : [
+        {
+          "title" : "",
+          "sectionType" : "marketing",
+          "isRequired" : false,
+          "needsAllOrNone" : false,
+          "sortOrder" : 1,
+          "items" : [
+            { "$<<PropertiesFrom" : "$$MRTCommon.marketing-mail-consent-join.apac-specific-offers",
+              "isRequired" : true, "sortOrder" : 1},
+            {
+              "$<<PropertiesFrom" : "$$MRTCommon.apac-specific-receive-3p-offers",
+              "sortOrder" : 2 }
+          ]
+        },
+        {
+          "$<<PropertiesFrom": "$$MRTCommon.terms-and-use-join",
+          "isRequired": true }
+      ]
+    },
+    {
+      "country" : "KR",
+      "locale" : "zh",
+      "context" : "join",
+      "title" : "Privacy Consents",
+      "title_de" : "Einwilligung zum Datenschutz",
+      "title_es" : "Consentimientos de privacidad",
+      "title_fr" : "Consentements à la confidentialité",
+      "title_it" : "Consenso al trattamento dei dati personali",
+      "title_ja" : "プライバシーポリシーへの同意",
+      "title_ko" : "개인 정보 동의",
+      "title_ru" : "Согласие на конфиденциальность",
+      "title_zh" : "隐私同意书",
+      "title_pt" : "Consentimentos de privacidade",
+      "title_ar" : "موافقات الخصوصية",
+      "showSelectAll" : true,
+      "sections" : [
+        {
+          "title" : "Privacy Consents",
+          "sectionType" : "privacy",
+          "isRequired" : true,
+          "needsAllOrNone" : false,
+          "sortOrder" : 1,
+          "subscriptionCodes" : "coreRequired",
+          "items" : [
+            { "$<<PropertiesFrom" : "$$MRTCommon.consent-personal-data-join.in-general",
+              "isRequired" : true, "sortOrder" : 2 },
+            "$$MRTCommon.cross-border.provision-of-data"
+          ]
+        },
+        {
+          "id" : 18,
+          "title" : "Marketing Consents",
+          "sectionType" : "marketing",
+          "isRequired" : true,
+          "needsAllOrNone" : true,
+          "sortOrder" : 1,
+          "subscriptionCodes" : [
+            "subscriptionsOffers",
+            "subscriptions3rdParty"
+          ],
+          "items" : [
+            "$$MRTCommon.understand-below-consents.products",
+            "$$MRTCommon.consent-personal-data-join.for-marketing.optional",
+            { "$<<PropertiesFrom" : "$$MRTCommon.cross-border.pod-for-marketing-purposes",
+               "sortOrder" : 4 },
+            "$$MRTCommon.cross-border.personal-data-for-marketing-purposes",
+            "$$MRTCommon.marketing-mail-consent-join.receipts"
+          ]
+        },
+        {
+            "title" : "Marketing Consents",
+            "sectionType" : "personalization",
+            "isRequired" : true,
+            "needsAllOrNone" : true,
+            "sortOrder" : 2,
+            "subscriptionCodes" : "personalizedMarketing",
+            "items" : [
+              "$$MRTCommon.understand-below-consents.gpc-services",
+              "$$MRTCommon.consent-personal-data-join.for-personalization.optional",
+              "$$MRTCommon.cross-border.third-party-personalized-services",
+              "$$MRTCommon.cross-border.cross-border-personalized-services"
+            ]
+        },
+        {
+          "$<<PropertiesFrom": "$$MRTCommon.terms-and-use-join",
+          "isRequired": true }
+      ]
+    },
+    {
+      "country" : "KR",
+      "locale" : "*",
+      "context" : "join",
+      "title" : "Privacy Consents",
+      "title_de" : "Einwilligung zum Datenschutz",
+      "title_es" : "Consentimientos de privacidad",
+      "title_fr" : "Consentements à la confidentialité",
+      "title_it" : "Consenso al trattamento dei dati personali",
+      "title_ja" : "プライバシーポリシーへの同意",
+      "title_ko" : "개인 정보 동의",
+      "title_ru" : "Согласие на конфиденциальность",
+      "title_zh" : "隐私同意书",
+      "title_pt" : "Consentimentos de privacidade",
+      "title_ar" : "موافقات الخصوصية",
+      "showSelectAll" : true,
+      "sections" : [
+        {
+          "title" : "Privacy Consents",
+          "sectionType" : "privacy",
+          "isRequired" : true,
+          "needsAllOrNone" : false,
+          "sortOrder" : 1,
+          "subscriptionCodes" : "coreRequired",
+          "items" : [
+            { "$<<PropertiesFrom" : "$$MRTCommon.consent-personal-data-join.in-general",
+              "isRequired" : true, "sortOrder" : 1 },
+            "$$MRTCommon.cross-border.provision-of-data"
+          ]
+        },
+        {
+          "title" : "Marketing Consents",
+          "sectionType" : "marketing",
+          "isRequired" : true,
+          "needsAllOrNone" : true,
+          "sortOrder" : 2,
+          "subscriptionCodes" : [
+            "subscriptionsOffers",
+            "subscriptions3rdParty"
+          ],
+          "items" : [
+            "$$MRTCommon.understand-below-consents.products",
+            "$$MRTCommon.consent-personal-data-join.for-marketing.optional",
+            "$$MRTCommon.cross-border.pod-for-marketing-purposes",
+            "$$MRTCommon.cross-border.personal-data-for-marketing-purposes",
+            "$$MRTCommon.marketing-mail-consent-join.receipts"
+          ]
+        },
+        {
+            "title" : "Marketing Consents",
+            "sectionType" : "personalization",
+            "isRequired" : true,
+            "needsAllOrNone" : true,
+            "sortOrder" : 2,
+            "subscriptionCodes" : "personalizedMarketing",
+            "items" : [
+              "$$MRTCommon.understand-below-consents.gpc-services",
+              "$$MRTCommon.consent-personal-data-join.for-personalization.optional",
+              "$$MRTCommon.cross-border.third-party-personalized-services",
+              "$$MRTCommon.cross-border.cross-border-personalized-services"
+            ]
+      },
+        "$$MRTCommon.terms-and-use-join"
+      ]
+    },
+    {
+      "country" : "*",
+      "locale" : "zh",
+      "context" : "join",
+      "sections" : [
+        {
+          "title" : "Marketing",
+          "sectionType" : "marketing",
+          "isRequired" : false,
+          "needsAllOrNone" : false,
+          "sortOrder" : 1,
+          "items" : [
+              {
+                "$<<PropertiesFrom" : "$$MRTCommon.marketing-mail-consent-join.offers",
+                "defaultedValue" : false, "sortOrder" : 1 },
+              { "$<<PropertiesFrom" : "$$MRTCommon.receive-3p-offers",
+                "isRequired" : true, "defaultedValue": false }
+          ]
+        },
+        {"$<<PropertiesFrom" : "$$MRTCommon.terms-center-and-use-join",
+          "isRequired": true }
+      ]
+    },
+    {
+          "country" : "US",
+          "locale" : "zh",
+          "context" : "join",
+          "sections" : [
+            {
+              "title" : "Marketing",
+              "sectionType" : "marketing",
+              "isRequired" : false,
+              "needsAllOrNone" : false,
+              "sortOrder" : 1,
+              "items" : [
+                  { "$<<PropertiesFrom" : "$$MRTCommon.marketing-mail-consent-join.offers",
+                    "isRequired" : false, "defaultedValue": false}
+              ]
+            },
+            
+                {
+                    "sectionType" : "terms",
+                    "isRequired" : true,
+                    "needsAllOrNone" : false,
+                    "sortOrder" : 1,
+                    "items" : [
+                      {
+                        "links" : [
+                          "$$MRTCommon.terms-of-use-join",
+                          "$$MRTCommon.terms-and-conds-join",
+                          "$$MRTCommon.data-center-join",
+                          "$$MRTCommon.california-incentives"
+                          
+                        ]
+                      }
+                    ]
+                 }
+
+          ]
+        },
+    {
+      "country" : "KR",
+      "locale" : "*",
+      "context" : "settingsMktg",
+      "showSelectAll" : true,
+      "sections" : [
+        {
+          "title" : "Communication Consent",
+          "sectionType" : "settingsMktg",
+          "isRequired" : true,
+          "needsAllOrNone" : false,
+          "sortOrder" : 1,
+          "items" : [
+            "$$MRTCommon.understand-below-consents.goods",
+            "$$MRTCommon.consent-personal-data-join.for-marketing.plain",
+            "$$MRTCommon.cross-border.pod-for-marketing-plain",
+            "$$MRTCommon.cross-border.personal-data-for-marketing-purposes",
+            "$$MRTCommon.marketing-mail-consent-join.receipts-plain"
+          ]
+        },
+        "$$MRTCommon.terms-and-use-join"
+      ]
+    },
+    {
+      "country" : "KR",
+      "locale" : "*",
+      "context" : "settingsMktgPers",
+      "showSelectAll" : true,
+      "sections" : [
+        {
+          "title" : "Communication Consent",
+          "sectionType" : "settingsMktg",
+          "isRequired" : true,
+          "needsAllOrNone" : false,
+          "sortOrder" : 1,
+          "items" : [
+            "$$MRTCommon.understand-below-consents.goods",
+            "$$MRTCommon.consent-personal-data-join.for-marketing.plain",
+            "$$MRTCommon.cross-border.pod-for-marketing-plain",
+            "$$MRTCommon.cross-border.personal-data-for-marketing-purposes",
+            "$$MRTCommon.marketing-mail-consent-join.receipts-plain"
+          ]
+        },
+        {
+            "title" : "Marketing Consents",
+            "sectionType" : "personalization",
+            "isRequired" : true,
+            "needsAllOrNone" : true,
+            "sortOrder" : 2,
+            "subscriptionCodes" : "personalizedMarketing",
+            "items" : [
+              "$$MRTCommon.understand-below-consents.gpc-services",
+              "$$MRTCommon.consent-personal-data-join.for-personalization.optional",
+              "$$MRTCommon.cross-border.third-party-personalized-services",
+              "$$MRTCommon.cross-border.cross-border-personalized-services"
+            ]
+      },
+        "$$MRTCommon.terms-and-use-join"
+      ]
+    },
+    {
+      "country" : "KR",
+      "locale" : "zh",
+      "context" : "settingsMktg",
+      "showSelectAll" : true,
+      "sections" : [
+        {
+          "title" : "Communication Consent",
+          "sectionType" : "settingsMktg",
+          "isRequired" : true,
+          "needsAllOrNone" : false,
+          "sortOrder" : 1,
+          "items" : [
+            "$$MRTCommon.understand-below-consents.goods",
+            "$$MRTCommon.consent-personal-data-join.for-marketing.plain",
+            "$$MRTCommon.cross-border.pod-for-marketing-plain",
+            "$$MRTCommon.cross-border.personal-data-for-marketing-purposes",
+            "$$MRTCommon.marketing-mail-consent-join.receipts-plain"
+          ]
+        },
+        "$$MRTCommon.terms-and-use-join"
+      ]
+    },
+    {
+      "country" : "KR",
+      "locale" : "zh",
+      "context" : "settingsMktgPers",
+      "showSelectAll" : true,
+      "sections" : [
+        {
+          "title" : "Communication Consent",
+          "sectionType" : "settingsMktg",
+          "isRequired" : true,
+          "needsAllOrNone" : false,
+          "sortOrder" : 1,
+          "items" : [
+            "$$MRTCommon.understand-below-consents.goods",
+            "$$MRTCommon.consent-personal-data-join.for-marketing.plain",
+            "$$MRTCommon.cross-border.pod-for-marketing-plain",
+            "$$MRTCommon.cross-border.personal-data-for-marketing-purposes",
+            "$$MRTCommon.marketing-mail-consent-join.receipts-plain"
+          ]
+        },
+        {
+            "title" : "Marketing Consents",
+            "sectionType" : "personalization",
+            "isRequired" : true,
+            "needsAllOrNone" : true,
+            "sortOrder" : 2,
+            "subscriptionCodes" : "personalizedMarketing",
+            "items" : [
+              "$$MRTCommon.understand-below-consents.gpc-services",
+              "$$MRTCommon.consent-personal-data-join.for-personalization.optional",
+              "$$MRTCommon.cross-border.third-party-personalized-services",
+              "$$MRTCommon.cross-border.cross-border-personalized-services"
+            ]
+        },
+        "$$MRTCommon.terms-and-use-join"
+      ]
+    },
+    {
+      "country" : "KR",
+      "locale" : "*",
+      "context" : "consentgate",
+      "sections" : [
+          {
+              "title" : "Marketing Consents",
+              "sectionType" : "personalization",
+              "isRequired" : true,
+              "needsAllOrNone" : true,
+              "sortOrder" : 2,
+              "subscriptionCodes" : "personalizedMarketing",
+              "items" : [
+                "$$MRTCommon.understand-below-consents.gpc-services",
+                "$$MRTCommon.consent-personal-data-join.for-personalization.optional",
+                "$$MRTCommon.cross-border.third-party-personalized-services",
+                "$$MRTCommon.cross-border.cross-border-personalized-services"
+              ]
+        }
+      ]
+    },
+    {
+      "country" : "KR",
+      "locale" : "zh",
+      "context" : "consentgate",
+      "sections" : [
+          {
+              "title" : "Marketing Consents",
+              "sectionType" : "personalization",
+              "isRequired" : true,
+              "needsAllOrNone" : true,
+              "sortOrder" : 2,
+              "subscriptionCodes" : "personalizedMarketing",
+              "items" : [
+                "$$MRTCommon.understand-below-consents.gpc-services",
+                "$$MRTCommon.consent-personal-data-join.for-personalization.optional",
+                "$$MRTCommon.cross-border.third-party-personalized-services",
+                "$$MRTCommon.cross-border.cross-border-personalized-services"
+              ]                                                                                                                                                                                                                                                                                                                           
+        }
+      ]
+    },
+    {
+      "country" : "KR",
+      "locale" : "zh",
+      "context" : "reviewReservationNoSignIn",
+      "title" : "Privacy Consents",
+      "title_de" : "Einwilligung zum Datenschutz",
+      "title_es" : "Consentimientos de privacidad",
+      "title_fr" : "Consentements à la confidentialité",
+      "title_it" : "Consenso al trattamento dei dati personali",
+      "title_ja" : "プライバシーポリシーへの同意",
+      "title_ko" : "개인 정보 동의",
+      "title_ru" : "Согласие на конфиденциальность",
+      "title_zh" : "隐私同意书",
+      "title_pt" : "Consentimentos de privacidade",
+      "title_ar" : "موافقات الخصوصية",
+      "showSelectAll" : false,
+      "sections" : [
+        {
+          "title" : "Privacy Consents",
+          "sectionType" : "privacy",
+          "isRequired" : true,
+          "needsAllOrNone" : false,
+          "sortOrder" : 1,
+          "subscriptionCodes" : "core-required-consent",
+          "items" : [
+            { "$<<PropertiesFrom" : "$$MRTCommon.consent-personal-data-join.reservation-in-general",
+                "isRequired" : true, "sortOrder" : 2 },
+            "$$MRTCommon.cross-border.provision-of-data"
+          ]
+        }
+      ]
+    },
+    {
+      "country" : "KR",
+      "locale" : "*",
+      "context" : "reviewReservationNoSignIn",
+      "title" : "",
+      "title_de" : "Einwilligung zum Datenschutz",
+      "title_es" : "Consentimientos de privacidad",
+      "title_fr" : "Consentements à la confidentialité",
+      "title_it" : "Consenso al trattamento dei dati personali",
+      "title_ja" : "プライバシーポリシーへの同意",
+      "title_ko" : "개인 정보 동의",
+      "title_ru" : "Согласие на конфиденциальность",
+      "title_zh" : "隐私同意书",
+      "title_pt" : "Consentimentos de privacidade",
+      "title_ar" : "موافقات الخصوصية",
+      "showSelectAll" : false,
+      "sections" : [
+        {
+          "title" : "Privacy Consents",
+          "sectionType" : "privacy",
+          "isRequired" : true,
+          "needsAllOrNone" : false,
+          "sortOrder" : 2,
+          "subscriptionCodes" : "core-required-consent",
+          "items" : [
+              { "$<<PropertiesFrom" : "$$MRTCommon.consent-personal-data-join.reservation-in-general",
+                  "isRequired" : true },
+            "$$MRTCommon.cross-border.provision-of-data"
+          ]
+        }
+      ]
+    },
+    {
+      "country" : "CN",
+      "locale" : "*",
+      "context" : "join",
+      "title" : "Don’t miss account updates, program news and exclusive savings offers",
+      "title_de" : "Verpassen Sie keine Konto-Aktualisierungen, Programmneuigkeiten und exklusiven Sparangebote.",
+      "title_es" : "No te pierdas actualizaciones de la cuenta, noticias del programa y ofertas de ahorro exclusivas.",
+      "title_fr" : "Ne manquez pas les mises à jour de votre compte, les actualités du programme et les offres promotionnelles exclusives.",
+      "title_it" : "Non perdetevi gli aggiornamenti dell'account, le novità del programma e le offerte esclusive.",
+      "title_ja" : "アカウントの更新、プログラムニュース、お得な限定オファーをお見逃しなく。",
+      "title_ko" : "계정 업데이트와 프로그램 소식 및 독점 할인 상품을 놓치지 마세요.",
+      "title_ru" : "Не пропустите новости о личном кабинете, программе и эксклюзивные предложения со скидками.",
+      "title_zh" : "请勿错过账户动态、会员计划资讯和专属优惠信息",
+      "title_pt" : "Não perca as atualizações da conta, notícias do programa e ofertas exclusivas de promoções",
+      "title_ar" : "لا تفوت تحديثات الحساب وأخبار البرنامج وعروض التوفير الحصرية.",
+      "sections" : [
+        {
+          "title" : "Marketing",
+          "sectionType" : "marketing",
+          "isRequired" : false,
+          "needsAllOrNone" : false,
+          "sortOrder" : 1,
+          "items" : [
+              { "$<<PropertiesFrom" : "$$MRTCommon.marketing-mail-consent-join.cn-offers",
+                "isRequired" : true, "defaultedValue": false },
+              { "$<<PropertiesFrom" : "$$MRTCommon.cn-receive-3p-offers",
+                "isRequired" : true, "defaultedValue": false }
+          ]
+        },
+        {
+          "title" : "Privacy",
+          "sectionType" : "privacy",
+          "isRequired" : true,
+          "needsAllOrNone" : false,
+          "sortOrder" : 1,
+          "subscriptionCodes" : "coreRequired",
+          "items" : [
+            {
+              "id" : 33,
+              "title" : "By signing up, I agree to the Marriott Group’s Terms of Use and Loyalty Program Terms and Conditions, and to the Marriott Group’s processing of my personal data in accordance with the Mainland China Privacy Statement.",
+              "title_de" : "Mit meiner Registrierung stimme ich den Nutzungsbedingungen der Marriott Group und den Geschäftsbedingungen des Bonusprogramms sowie der Verarbeitung meiner personenbezogenen Daten durch die Marriott Group gemäß der Datenschutzerklärung für Festlandchina zu.",
+              "title_es" : "Al registrarme, acepto los Términos de uso y los Términos y condiciones del programa de lealtad del Grupo Marriott, y el procesamiento de mis datos personales por parte del Grupo Marriott de acuerdo con la Declaración de privacidad de China continental.",
+              "title_fr" : "En signant, j'accepte les conditions d'utilisation du groupe Marriott et le traitement de mes données personnelles par le groupe Marriott conformément à la Charte de confidentialité de la Chine continentale.",
+              "title_it" : "Iscrivendomi accetto i Termini di utilizzo del Gruppo Marriott e i Termini e condizioni del Programma fedeltà e fornisco il consenso all'elaborazione dei miei dati personali da parte del Gruppo Marriott in conformità con l'Informativa sulla privacy per la Cina continentale.",
+              "title_ja" : "登録することにより、私はマリオットグループの利用規約、ロイヤルティプログラム規約、マリオットグループの中国本土プライバシーステートメントの規定に基づく私の個人データの処理に同意します。",
+              "title_ko" : "본인은 가입과 동시에 메리어트 그룹 이용약관 및 로열티 프로그램 이용약관에 동의하며, 메리어트 그룹에서 중국 본토 개인정보취급방침에 따라 본인의 개인정보를 처리하는 데 동의합니다.",
+              "title_ru" : "Регистрируясь, я тем самым соглашаюсь с Условиями использования Marriott Group, Правилами и условиями программы лояльности, а также с обработкой Marriott Group моих персональных данных в соответствии с Положением о конфиденциальности для материкового Китая.",
+              "title_zh" : "通过注册，我同意万豪集团的《使用条款》和万豪旅享家《常客计划细则及条款》，并同意万豪集团根据《中国大陆隐私声明》处理我的个人信息。",
+              "title_pt" : "Ao me inscrever, eu concordo com os Termos de Uso e os Termos e Condições do Programa de Fidelidade do Grupo Marriott e com o processamento de meus dados pessoais pelo Grupo Marriott de acordo com a Declaração de Privacidade da China Continental.",
+              "title_ar" : "من خلال التسجيل، أوافق على شروط الاستخدام الخاصة بمجموعة ماريوت وشروط برنامج الولاء، وعلى معالجة مجموعة ماريوت لبياناتي الشخصية وفقًا لبيان الخصوصية الخاص بالبر الرئيسي للصين.",
+              "type" : "DeviceBOOL",
+              "url" : "",
+              "isRequired" : true,
+              "defaultedValue" : false,
+              "sortOrder" : 1,
+              "links" : [
+                "$$MRTCommon.terms-of-use-join",
+                "$$MRTCommon.terms-and-conds-join",
+                "$$MRTCommon.cross-border.china-statement"
+              ]
+            },
+            {
+              "id" : 34,
+              "title" : "I agree to the cross-border transfer of my personal data to the Marriott Group (including Marriott International) for the purposes set forth in the Mainland China Privacy Statement. ",
+              "title_de" : "Ich stimme der grenzüberschreitenden Weitergabe meiner personenbezogenen Daten an die Marriott Group (einschließlich Marriott International) für die in der Datenschutzerklärung für Festlandchina beschriebenen Zwecke zu.",
+              "title_es" : "Acepto la transferencia transfronteriza de mis datos personales al Grupo Marriott (incluido Marriott International) para los fines establecidos en la Declaración de privacidad de China continental.",
+              "title_fr" : "J'accepte le transfert transfrontalier de mes données personnelles au groupe Marriott (y compris Marriott International) aux fins énoncées dans la Charte de confidentialité de la Chine continentale.",
+              "title_it" : "Acconsento al trasferimento transfrontaliero dei miei dati personali al Gruppo Marriott (inclusa Marriott International) per le finalità descritte nell'Informativa sulla privacy per la Cina continentale.",
+              "title_ja" : "私は、中国本土にプライバシーステートメントに記載されている目的において、マリオット・インターナショナルを含むマリオットグループに、国境を越えて私の個人データを転送することに同意します。",
+              "title_ko" : "본인은 중국 본토 개인정보취급방침에 명시된 목적에 따라 본인의 개인정보를 메리어트 그룹(메리어트 인터내셔널 포함)으로 국외 이전하는 데 동의합니다.",
+              "title_ru" : "Я даю согласие компании Marriott Group (включая Marriott International) на трансграничную передачу моих персональных данных для целей, изложенных в Положении о конфиденциальности для материкового Китая.",
+              "title_zh" : "我同意将我的个人信息跨境提供至万豪集团（包括万豪国际），用于《中国大陆隐私声明》中所述的目的。",
+              "title_pt" : "Concordo com a transferência internacional dos meus dados pessoais para o Grupo Marriott (incluindo Marriott International) para os fins estabelecidos na Declaração de Privacidade da China Continental.",
+              "title_ar" : "أوافق على نقل بياناتي الشخصية عبر الحدود إلى مجموعة ماريوت (بما في ذلك ماريوت الدولية) للأغراض المنصوص عليها في بيان الخصوصية الخاص بالبر الرئيسي للصين.",
+              "type" : "DeviceBOOL",
+              "url" : "",
+              "isRequired" : true,
+              "defaultedValue" : false,
+              "sortOrder" : 2
+            }
+            ]
+         }
+        ]
+      },
+    {
+      "country" : "CN",
+      "locale" : "*",
+      "context" : "reviewReservationNoSignIn",
+      "sections" : [
+        {
+          "title" : "Privacy",
+          "sectionType" : "privacy",
+          "isRequired" : true,
+          "needsAllOrNone" : false,
+          "sortOrder" : 1,
+          "subscriptionCodes" : "core-required-consent",
+          "items" : [
+            {
+              "id" : 33,
+              "title" : "By making a reservation, I agree to the Marriott Group’s Terms of Use, and to the Marriott Group’s processing of my personal data in accordance with the Mainland China Privacy Statement.",
+              "title_de" : "Mit Durchführung der Reservierung stimme ich den Nutzungsbedingungen der Marriott Group und der Verarbeitung meiner personenbezogenen Daten durch die Marriott Group gemäß der Datenschutzerklärung für Festlandchina zu.",
+              "title_es" : "Al hacer una reserva, acepto los Términos de uso del Grupo Marriott y el procesamiento de mis datos personales por parte del Grupo Marriott de acuerdo con la Declaración de privacidad de China continental.",
+              "title_fr" : "En effectuant une réservation, j'accepte les conditions d'utilisation du groupe Marriott et le traitement de mes données personnelles par le groupe Marriott conformément à la Charte de confidentialité de la Chine continentale.",
+              "title_it" : "Effettuando una prenotazione fornisco il consenso ai Termini di utilizzo del Gruppo Marriott e all'elaborazione dei miei dati personali secondo quanto definito nell'Informativa sulla privacy per la Cina continentale.",
+              "title_ja" : "予約することにより、私はマリオットグループの利用規約およびマリオットグループの中国本土プライバシーステートメントの規定に基づく私の個人データの処理に同意します。",
+              "title_ko" : "본인은 예약과 동시에 메리어트 그룹 이용약관에 동의하며, 메리어트 그룹에서 중국 본토 개인정보취급방침에 따라 본인의 개인정보를 처리하는 데 동의합니다.",
+              "title_ru" : "Осуществляя бронирование, я соглашаюсь с Условиями использования Marriott Group, а также с тем, что Marriott Group будет обрабатывать мои персональные данные в соответствии с Положением о конфиденциальности для материкового Китая.",
+              "title_zh" : "通过预订，我同意万豪集团的《使用条款》，并同意万豪集团根据《中国大陆隐私声明》处理我的个人信息。",
+              "title_pt" : "Ao fazer uma reserva, concordo com os Termos de Uso do Grupo Marriott e com o processamento de meus dados pessoais pelo Grupo Marriott de acordo com a Declaração de Privacidade da China Continental.",
+              "title_ar" : "من خلال إجراء الحجز، فإني أوافق على شروط استخدام مجموعة ماريوت، وعلى معالجة مجموعة ماريوت لبياناتي الشخصية وفقًا لبيان الخصوصية الخاص بالبر الرئيسي للصين.",
+              "type" : "DeviceBOOL",
+              "url" : "",
+              "isRequired" : true,
+              "defaultedValue" : false,
+              "sortOrder" : 1,
+              "links" : [
+                "$$MRTCommon.terms-of-use-join",
+                "$$MRTCommon.cross-border.china-statement"
+              ]
+
+            },
+            {
+              "id" : 34,
+              "title" : "I agree to the cross-border transfer of my personal data to the Marriott Group (including Marriott International) for the purposes set forth in the Mainland China Privacy Statement.",
+              "title_de" : "Ich stimme der grenzüberschreitenden Weitergabe meiner personenbezogenen Daten an die Marriott Group (einschließlich Marriott International) für die in der Datenschutzerklärung für Festlandchina beschriebenen Zwecke zu.",
+              "title_es" : "Acepto la transferencia transfronteriza de mis datos personales al Grupo Marriott (incluido Marriott International) para los fines establecidos en la Declaración de privacidad de China continental.",
+              "title_fr" : "J'accepte le transfert transfrontalier de mes données personnelles au groupe Marriott (y compris Marriott International) aux fins énoncées dans la Charte de confidentialité de la Chine continentale.",
+              "title_it" : "Acconsento al trasferimento transfrontaliero dei miei dati personali al Gruppo Marriott (inclusa Marriott International) per le finalità descritte nell'Informativa sulla privacy per la Cina continentale.",
+              "title_ja" : "私は、中国本土にプライバシーステートメントに記載されている目的において、マリオット・インターナショナルを含むマリオットグループに、国境を越えて私の個人データを転送することに同意します。",
+              "title_ko" : "본인은 중국 본토 개인정보취급방침에 명시된 목적에 따라 본인의 개인정보를 메리어트 그룹(메리어트 인터내셔널 포함)으로 국외 이전하는 데 동의합니다.",
+              "title_ru" : "Я даю согласие компании Marriott Group (включая Marriott International) на трансграничную передачу моих персональных данных для целей, изложенных в Положении о конфиденциальности для материкового Китая.",
+              "title_zh" : "我同意将我的个人信息跨境提供至万豪集团（包括万豪国际），用于《中国大陆隐私声明》中所述的目的。",
+              "title_pt" : "Concordo com a transferência internacional dos meus dados pessoais para o Grupo Marriott (incluindo Marriott International) para os fins estabelecidos na Declaração de Privacidade da China Continental.",
+              "title_ar" : "أوافق على نقل بياناتي الشخصية عبر الحدود إلى مجموعة ماريوت (بما في ذلك ماريوت الدولية) للأغراض المنصوص عليها في بيان الخصوصية الخاص بالبر الرئيسي للصين.",
+              "type" : "DeviceBOOL",
+              "url" : "",
+              "isRequired" : true,
+              "defaultedValue" : false,
+              "sortOrder" : 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "country" : "VN",
+      "locale" : "*",
+      "context" : "join",
+      "sections" : [
+        {
+          "title" : "Marketing",
+          "sectionType" : "marketing",
+          "isRequired" : false,
+          "needsAllOrNone" : false,
+          "sortOrder" : 1,
+          "items" : [
+              { "$<<PropertiesFrom" : "$$MRTCommon.marketing-mail-consent-join.apac-specific-offers",
+                "isRequired" : true, "defaultedValue": false },
+              { "$<<PropertiesFrom" : "$$MRTCommon.apac-specific-receive-3p-offers",
+                "isRequired" : true, "defaultedValue": false }
+          ]
+        },
+        {
+          "title" : "Privacy",
+          "sectionType" : "privacy",
+          "isRequired" : true,
+          "needsAllOrNone" : false,
+          "sortOrder" : 1,
+          "subscriptionCodes" : "coreRequired",
+          "items" : [
+            {
+              "id" : 50,
+              "title" : "I have read and agreed to Marriott’s Terms of Use, Marriott Bonvoy Terms and Conditions, and my personal data being collected, used, shared and transferred in accordance with Marriott’s Global Privacy Statement. (Required) ",
+              "title_de" : "Ich habe die Nutzungsbedingungen von Marriott und die allgemeinen Geschäftsbedingungen von Marriott Bonvoy gelesen, akzeptiere diese und erkläre mich damit einverstanden, dass meine personenbezogenen Daten in Einklang mit der globalen Datenschutzerklärung von Marriott erfasst, verwendet, weitergegeben und übertragen werden. (Erforderlich).",
+              "title_es" : "He leído y acepto los Términos de uso de Marriott, los Términos y condiciones de Marriott Bonvoy y acepto que es posible que mi información personal se recopile, utilice, comparta y transfiera de acuerdo con la Declaración de privacidad global de Marriott. (Obligatorio)",
+              "title_fr" : "J’ai lu et j’accepte les conditions d’utilisation de Marriott, les conditions générales de Marriott Bonvoy ainsi que la collecte, l’utilisation, le partage et le transfert de mes données à caractère personnel conformément à la charte de confidentialité internationale de Marriott. (Obligatoire)",
+              "title_it" : "Ho letto e accetto i Termini di utilizzo di Marriott, i Termini e condizioni di Marriott Bonvoy e che i miei dati personali vengano raccolti, utilizzati, condivisi e trasferiti in conformità con l’Informativa globale sulla privacy di Marriott. (obbligatorio) ",
+              "title_ja" : "私は、マリオットご利用規約、Marriott Bonvoy規約、およびマリオットグローバルプライバシーステートメントに基づく個人データの収集、使用、共有、転送について読んだ上で同意します。(必須) ",
+              "title_ko" : "본인은 메리어트 이용약관과 메리어트 본보이 이용약관을 읽고 동의하며, 글로벌 개인정보취급방침에 따라 본인의 개인정보를 수집, 이용, 공유, 전송하는 것에 동의합니다. (필수 사항)",
+              "title_ru" : "Мною прочитаны и приняты Условия использования Marriott и Правила и условия Marriott Bonvoy, и я даю согласие на сбор, использование, обмен и передачу моих Персональных данных в соответствии с Международным положением о конфиденциальности Marriott. (Обязательные поля)",
+              "title_zh" : "我已阅读并同意万豪国际集团的使用条款、万豪旅享家常客计划细则及条款，同意根据万豪国际集团全球隐私声明收集、使用、共享和传输我的个人数据。（必选项） ",
+              "title_pt" : "Declaro ter lido e concordado com os Termos de uso da Marriott, os Termos e condições Marriott Bonvoy e com meus dados serem coletados, usados, compartilhados e transferidos de acordo com a Declaração global de privacidade da Marriott. (Obrigatório)",
+              "title_ar" : "لقد قرأت ووافقت على شروط الاستخدام الخاصة بماريوت، والشروط والأحكام الخاصة ببرنامج Marriott Bonvoy، وعلى جمع بياناتي الشخصية واستخدامها ومشاركتها ونقلها وفقًا لبيان الخصوصية العالمي الخاص بماريوت. (مطلوب)",
+              "type" : "DeviceBOOL",
+              "url" : "",
+              "isRequired" : true,
+              "defaultedValue" : false,
+              "sortOrder" : 1,
+              "links" : [
+                "$$MRTCommon.terms-of-use-join",
+                "$$MRTCommon.terms-and-conds-join",
+                "$$MRTCommon.terms-type.global-statement"
+              ]
+            },
+            {
+              "id" : 51,
+              "title" : "I agree to the cross-border transfer of my personal data to the Marriott Group for the purposes described in Marriott’s Global Privacy Statement, including my enrollment in Marriott Bonvoy and my receipt of membership services and related benefits. (Required)",
+              "title_de" : "Ich stimme der grenzübergreifenden Übermittlung meiner personenbezogenen Daten an die Marriott Group zu den in der globalen Datenschutzerklärung von Marriott beschriebenen Zwecken zu. Dazu gehören auch meine Registrierung bei Marriott Bonvoy sowie die Inanspruchnahme der Dienstleistungen im Rahmen meiner Mitgliedschaft sowie der entsprechenden Vorteile. (Erforderlich)",
+              "title_es" : "Acepto la transferencia a otros países de mi información personal al Grupo Marriott para los fines descritos en la Declaración de privacidad global de Marriott, incluyendo mi inscripción en Marriott Bonvoy y la recepción de los servicios para socios y beneficios relacionados. (Obligatorio)",
+              "title_fr" : "J’accepte le transfert transfontalier de mes données à caractère personnel au groupe Marriott aux fins décrites dans la charte de confidentialité internationale de Marriott, y compris mon adhésion au programme Marriott Bonvoy ainsi que les services et avantages liés dont je bénéficie en ma qualité de membre. (Obligatoire)",
+              "title_it" : "Acconsento al trasferimento transfrontaliero dei miei dati personali al Gruppo Marriott per gli scopi descritti nell’Informativa globale sulla privacy di Marriott, compresa la mia iscrizione a Marriott Bonvoy e la mia ricezione dei servizi di iscrizione e dei relativi vantaggi. (obbligatorio)",
+              "title_ja" : "私は、Marriott Bonvoyへの入会、会員サービスと関連特典の受取を含め、マリオットグローバルプライバシーステートメントに記載されている目的のために、私の個人データが国境を越えてマリオットグループに転送されることに同意します。(必須)",
+              "title_ko" : "본인은 메리어트 본보이 가입을 비롯해 멤버십 서비스 및 관련 혜택 제공, 이용 내역 등 메리어트 글로벌 개인정보취급방침에 명시된 그룹으로 국외 이전하는 것에 동의합니다. (필수 사항)",
+              "title_ru" : "Я даю согласие на передачу своих Персональных данных компании Marriott Group за границу в целях, описанных в Международном положении о конфиденциальности компании Marriott, включая регистрацию в программе Marriott Bonvoy и получение мною услуг, связанных с участием в программе, и соответствующих привилегий. (Обязательные поля)",
+              "title_zh" : "我同意将我的个人数据跨境传输到万豪国际集团，用于万豪国际集团全球隐私声明中说明的目的，包括加入万豪旅享家计划、享受会员服务和相关礼遇。（必选项）",
+              "title_pt" : "Concordo com a transferência internacional dos meus dados pessoais para o Grupo Marriott para as finalidades descritas na Declaração global de privacidade da Marriott, incluindo a minha participação no programa Marriott Bonvoy e o recebimento de serviços e benefícios relacionados à minha participação. (Obrigatório)",
+              "title_ar" : "أوافق على نقل بياناتي الشخصية عبر الحدود إلى مجموعة ماريوت للأغراض الموضحة في بيان الخصوصية العالمي الخاص بماريوت، بما في ذلك التسجيل في برنامج Marriott Bonvoy وتلقي خدمات العضوية والمزايا ذات الصلة. (مطلوب)",
+              "type" : "DeviceBOOL",
+              "url" : "",
+              "isRequired" : true,
+              "defaultedValue" : false,
+              "sortOrder" : 2,
+              "links" : [
+                "$$MRTCommon.marriot-group",
+                "$$MRTCommon.terms-type.global-statement"
+              ]
+            }
+            ]
+         }
+        ]
+    },
+    {
+      "country" : "VN",
+      "locale" : "*",
+      "context" : "reviewReservationNoSignIn",
+      "sections" : [
+        {
+          "title" : "Privacy",
+          "sectionType" : "privacy",
+          "isRequired" : true,
+          "needsAllOrNone" : false,
+          "sortOrder" : 1,
+          "subscriptionCodes" : "core-required-consent",
+          "items" : [
+            {
+              "id" : 52,
+              "title" : "I have read and agreed to Marriott’s Terms of Use and my personal data being collected, used, shared and transferred in accordance with Marriott’s Global Privacy Statement. (Required) ",
+              "title_de" : "Ich habe die Nutzungsbedingungen von Marriott gelesen, akzeptiere diese und erkläre mich damit einverstanden, dass meine personenbezogenen Daten im Einklang mit der globalen Datenschutzerklärung von Marriott erfasst, verwendet, weitergegeben und übertragen werden. (Erforderlich) .",
+              "title_es" : "He leído y acepto los Términos de uso de Marriott y que se recopile, utilice, comparta y transfiera mi información personal de acuerdo con la Declaración de privacidad global de Marriott. (Obligatorio)",
+              "title_fr" : "J’ai lu et j’accepte les conditions d’utilisation de Marriott ainsi que la collecte, l’utilisation, le partage et le transfert de mes données à caractère personnel conformément à la charte de confidentialité internationale de Marriott. (Obligatoire) ",
+              "title_it" : "Ho letto e accetto i Termini di utilizzo di Marriott, e che i miei dati personali vengano raccolti, utilizzati, condivisi e trasferiti in conformità con l’Informativa globale sulla privacy di Marriott. (obbligatorio) ",
+              "title_ja" : "私は、マリオットご利用規約、およびマリオットグローバルプライバシーステートメントに基づく私の個人データの収集、使用、共有、転送について読んだ上で同意します。(必須)",
+              "title_ko" : "본인은 메리어트 이용약관을 읽었고, 이에 동의하며 글로벌 개인정보취급방침에 따라 본인의 개인정보를 수집, 이용, 공유, 전송하는 것에 동의합니다. (필수 사항)",
+              "title_ru" : "Я принимаю Условия использования Marriott и даю согласие на сбор, использование, обмен и передачу своих Персональных данных в соответствии с Международным положением о конфиденциальности Marriott. (Обязательные поля) ",
+              "title_zh" : "我已阅读并同意万豪国际集团的使用条款，同意根据万豪国际集团全球隐私声明收集、使用、共享和传输我的个人数据。（必选项）  ",
+              "title_pt" : "Declaro ter lido e concordado com os Termos de uso da Marriott e com a coleta, utilização, compartilhamento e transferência dos meus dados de acordo com a Declaração global de privacidade da Marriott. (Obrigatório) ",
+              "title_ar" : "لقد قرأت ووافقت على شروط الاستخدام الخاصة بماريوت، وعلى جمع بياناتي الشخصية واستخدامها ومشاركتها ونقلها وفقًا لبيان الخصوصية العالمي الخاص بماريوت. (مطلوب) ",
+              "type" : "DeviceBOOL",
+              "url" : "",
+              "isRequired" : true,
+              "defaultedValue" : false,
+              "sortOrder" : 1,
+              "links" : [
+                "$$MRTCommon.terms-of-use-join",
+                "$$MRTCommon.terms-type.global-statement"
+              ]
+            },
+            {
+              "id" : 53,
+              "title" : "I agree to the cross-border transfer of my personal data to the Marriott Group for the purposes described in Marriott’s Global Privacy Statement, including the completion of my reservation and the provision of hotel accommodation and related services. (Required)",
+              "title_de" : "Ich stimme der grenzübergreifenden Übermittlung meiner personenbezogenen Daten an die Marriott Group zu den in der globalen Datenschutzerklärung von Marriott beschriebenen Zwecken zu. Dazu gehören auch der Abschluss meiner Reservierungen und die Bereitstellung von Hotelunterkünften sowie zugehörigen Dienstleistungen. (Erforderlich)",
+              "title_es" : "Acepto la transferencia a otros países de mi información personal al Grupo Marriott para los fines descritos en la Declaración de privacidad global de Marriott, incluyendo la finalización de mi reserva y la prestación de alojamiento hotelero y otros servicios relacionados. (Obligatorio)",
+              "title_fr" : "J’accepte le transfert transfontalier de mes données à caractère personnel au groupe Marriott aux fins décrites dans la charte de confidentialité internationale de Marriott, y compris la réalisation de ma réservation et la mise à ma disposition d’une chambre d’hôtel et de services liés. (Obligatoire)",
+              "title_it" : "Acconsento al trasferimento transfrontaliero dei miei Dati personali al Gruppo Marriott per gli scopi descritti nell’Informativa globale sulla privacy di Marriott, compreso il completamento della mia prenotazione e la fornitura di sistemazioni alberghiere e relativi servizi. (obbligatorio)",
+              "title_ja" : "私は、予約の完了、宿泊施設および関連サービスの提供を含め、マリオットグローバルプライバシーステートメントに記載されている目的のために、私の個人データが国境を越えてマリオットグループに転送されることに同意します。(必須)",
+              "title_ko" : "본인은 본인의 개인정보를 메리어트 그룹으로 국외 이전하는 것에 동의하고, 예약, 호텔 숙박 및 관련 서비스 제공 등 메리어트 글로벌 개인정보취급방침에 명시된 목적에 따릅니다. (필수 사항)",
+              "title_ru" : "Я даю согласие на передачу своих Персональных данных компании Marriott Group за границу в целях, описанных в Международном положении о конфиденциальности Marriott, включая бронирование для меня и предоставление номеров в отелях и связанных услуг. (Обязательные поля)",
+              "title_zh" : "我同意将我的个人数据跨境传输到万豪国际集团，用于万豪国际集团全球隐私声明中说明的目的，包括完成我的预订、提供酒店住宿及相关服务。（必选项）",
+              "title_pt" : "Concordo com a transferência internacional dos meus dados pessoais para o Grupo Marriott para as finalidades descritas na Declaração global de privacidade da Marriott, incluindo a realização da reserva e prestação de acomodação em hotel e serviços relacionados. (Obrigatório)",
+              "title_ar" : "أوافق على نقل بياناتي الشخصية عبر الحدود إلى مجموعة ماريوت للأغراض الموضحة في بيان الخصوصية العالمي الخاص بماريوت، بما في ذلك إكمال حجزي وتوفير الإقامة في الفنادق والخدمات ذات الصلة. (مطلوب)",
+              "type" : "DeviceBOOL",
+              "url" : "",
+              "isRequired" : true,
+              "defaultedValue" : false,
+              "sortOrder" : 2,
+              "links" : [
+                "$$MRTCommon.marriot-group",
+                "$$MRTCommon.terms-type.global-statement"
+              ]
+            }
+            ]
+         }
+        ]
+      },
+    {
+      "country" : "US",
+      "locale" : "*",
+      "context" : "join",
+      "sections" : [
+        {
+          "title" : "",
+          "sectionType" : "marketing",
+          "isRequired" : false,
+          "needsAllOrNone" : false,
+          "sortOrder" : 1,
+          "items" : [
+              { "$<<PropertiesFrom" : "$$MRTCommon.marketing-mail-consent-join.offers",
+                "isRequired" : false},
+              { "$<<PropertiesFrom" : "$$MRTCommon.receive-3p-offers",
+                "isRequired" : false, "isHidden": true}
+          ]
+        },
+        "$$MRTCommon.cali-center-and-use-join"
+      ]
+      },
+    {
+        "country" : "JP",
+        "locale" : "*",
+        "context" : "join",
+        "sections" : [
+            {
+              "title" : "Marketing",
+              "sectionType" : "marketing",
+              "isRequired" : false,
+              "needsAllOrNone" : false,
+              "sortOrder" : 1,
+              "items" : [
+                  {
+                    "$<<PropertiesFrom" : "$$MRTCommon.marketing-mail-consent-join.apac-specific-offers",
+                    "sortOrder" : 1 },
+                  "$$MRTCommon.apac-specific-receive-3p-offers"
+              ]
+            },
+            {
+              "$<<PropertiesFrom" : "$$MRTCommon.jp-personal-data.enrollment",
+              "sectionType" : "terms",
+              "isRequired" : false,
+              "type": "TEXT",
+              "needsAllOrNone" : false,
+              "sortOrder" : 1,
+              "items" : [
+                {
+                  "links" : [
+                    "$$MRTCommon.terms-of-use-join",
+                    "$$MRTCommon.terms-type.marriot-terms",
+                    "$$MRTCommon.terms-type.global-statement",
+                    "$$MRTCommon.marriot-group",
+                    "$$MRTCommon.terms-type.ppc"
+                  ]
+                }
+              ]
+            }
+        ]
+    },
+    {
+      "country" : "JP",
+      "locale" : "zh",
+      "context" : "join",
+      "sections" : [
+        {
+          "title" : "Marketing",
+          "sectionType" : "marketing",
+          "isRequired" : false,
+          "needsAllOrNone" : false,
+          "sortOrder" : 1,
+          "items" : [
+              {
+                "$<<PropertiesFrom" : "$$MRTCommon.marketing-mail-consent-join.apac-specific-offers",
+                "defaultedValue" : false, "sortOrder" : 1 },
+              { "$<<PropertiesFrom" : "$$MRTCommon.apac-specific-receive-3p-offers",
+                "isRequired" : true, "defaultedValue": false }
+          ]
+        },
+        { "$<<PropertiesFrom" : "$$MRTCommon.terms-center-and-use-join",
+          "isRequired": true }
+      ]
+    },
+    {
+        "country" : "JP",
+        "locale" : "*",
+        "context" : "reviewReservationSignedIn",
+        "sections" : [
+            {
+              "$<<PropertiesFrom" : "$$MRTCommon.jp-personal-data.booking",
+              "sectionType" : "terms",
+              "isRequired" : false,
+              "type": "TEXT",
+              "needsAllOrNone" : false,
+              "sortOrder" : 1,
+              "items" : [
+                {
+                  "links" : [
+                    "$$MRTCommon.terms-type.global-statement",
+                    "$$MRTCommon.marriot-group",
+                    "$$MRTCommon.terms-type.ppc"
+                  ]
+                }
+              ]
+            }
+        ]
+    },
+    {
+        "country" : "JP",
+        "locale" : "*",
+        "context" : "reviewReservationNoSignIn",
+        "sections" : [
+            {
+              "$<<PropertiesFrom" : "$$MRTCommon.jp-personal-data.booking",
+              "sectionType" : "terms",
+              "isRequired" : false,
+              "type": "TEXT",
+              "needsAllOrNone" : false,
+              "sortOrder" : 1,
+              "items" : [
+                {
+                  "links" : [
+                    "$$MRTCommon.terms-type.global-statement",
+                    "$$MRTCommon.marriot-group",
+                    "$$MRTCommon.terms-type.ppc"
+                  ]
+                }
+              ]
+            }
+        ]
+    },
+    {
+        "country" : "JP",
+        "locale" : "zh",
+        "context" : "reviewReservationNoSignIn",
+        "sections" : [
+            {
+              "$<<PropertiesFrom" : "$$MRTCommon.jp-personal-data.booking",
+              "sectionType" : "terms",
+              "isRequired" : false,
+              "type": "TEXT",
+              "needsAllOrNone" : false,
+              "sortOrder" : 1,
+              "items" : [
+                {
+                  "links" : [
+                    "$$MRTCommon.terms-type.global-statement",
+                    "$$MRTCommon.marriot-group",
+                    "$$MRTCommon.terms-type.ppc"
+                  ]
+                }
+              ]
+            }
+        ]
+    }
+  ],
+  "MRTCommon" : {
+    "terms-and-use-join": {
+        "sectionType" : "terms",
+        "isRequired" : false,
+        "needsAllOrNone" : false,
+        "sortOrder" : 1,
+        "items" : [
+          {
+            "links" : [
+              "$$MRTCommon.terms-of-use-join",
+              "$$MRTCommon.terms-and-conds-join"
+            ]
+          }
+        ]
+    },
+    "terms-center-and-use-join": {
+        "sectionType" : "terms",
+        "isRequired" : false,
+        "needsAllOrNone" : false,
+        "sortOrder" : 1,
+        "items" : [
+          {
+            "links" : [
+              "$$MRTCommon.terms-of-use-join",
+              "$$MRTCommon.data-center-join",
+              "$$MRTCommon.terms-and-conds-join"
+            ]
+          }
+        ]
+     },
+    "your-privacy-rights": {
+        "id" : 92610,
+        "flagName": "MRTArgosPrivacyFeature",
+        "title" : "Your Privacy Choices",
+        "title_de" : "Ihre Wahlmöglichkeiten zum Datenschutz",
+        "title_es" : "Tus opciones de privacidad",
+        "title_fr" : "Vos choix en matière de confidentialité",
+        "title_it" : "Le vostre scelte in materia di privacy",
+        "title_ja" : "プライバシー設定",
+        "title_ko" : "개인정보 관련 선택사항",
+        "title_ru" : "Ваш выбор конфиденциальности",
+        "title_pt" : "Suas opções de privacidade",
+        "title_ar" : "خيارات الخصوصية الخاصة بك",
+        "type" : "TEXT",
+        "url" : "/about/your-privacy-rights.mi",
+        "isRequired" : false,
+        "defaultedValue" : false,
+        "sortOrder" : 1,
+        "subscriptionCode" : ""
+    },
+    "use-data-center-join": {
+        "sectionType" : "terms",
+        "isRequired" : false,
+        "needsAllOrNone" : false,
+        "sortOrder" : 1,
+        "items" : [
+          {
+            "links" : [
+              "$$MRTCommon.terms-of-use-join",
+              "$$MRTCommon.data-center-join"
+            ]
+          }
+        ]
+     },
+    "cali-center-and-use-join": {
+        "sectionType" : "terms",
+        "isRequired" : false,
+        "needsAllOrNone" : false,
+        "sortOrder" : 1,
+        "items" : [
+          {
+            "links" : [
+                "$$MRTCommon.terms-of-use-join",
+              "$$MRTCommon.data-center-join",
+              "$$MRTCommon.your-privacy-rights",
+              "$$MRTCommon.california-incentives"
+            ]
+          }
+        ]
+     },
+    "contact-details" : {
+      "id" : 37,
+      "title" : "Contact Details",
+      "title_de" : "Kontaktdaten",
+      "title_es" : "Datos de contacto",
+      "title_fr" : "Coordonnées",
+      "title_it" : "Dettagli di contatto",
+      "title_ja" : "連絡先",
+      "title_ko" : "연락처 정보",
+      "title_ru" : "Контактные данные",
+      "title_zh" : "联系方式",
+      "title_pt" : "Dados de contato",
+      "title_ar" : "تفاصيل الاتصال",
+      "type" : "LINK",
+      "url" : "https://www.marriott.com/about/privacy.mi#contact-us",
+      "url_gb" : "https://www.marriott.co.uk/about/privacy.mi#contact-us",
+      "url_ar" : "https://www.arabic.marriott.com/about/privacy.mi#contact-us",
+      "url_de" : "https://www.marriott.de/ueber/datenschutzerklarung-deutschland.mi#contact-us",
+      "url_es" : "https://www.espanol.marriott.com/sobre-marriott/privacidad.mi#contact-us",
+      "url_fr" : "https://www.marriott.fr/a-propos/declaration-de-confidentialite-france.mi#contact-us",
+      "url_it" : "https://www.marriott.it/chi-siamo/informativa-sulla-privacy.mi#contact-us",
+      "url_ja" : "https://www.marriott.co.jp/about/privacy.mi#contact-us",
+      "url_ko" : "https://www.marriott.co.kr/about/privacy.mi#contact-us",
+      "url_ru" : "https://www.marriott.com.ru/about/privacy.mi#contact-us",
+      "url_zh" : "https://www.marriott.com.cn/about/privacy.mi#contact-us",
+      "url_pt" : "https://www.marriott.com.br/sobre-marriott/declaracao-de-privacidade.mi#contact-us",
+      "isRequired" : false,
+      "defaultedValue" : false,
+      "sortOrder" : 3
+    },
+    "california-incentives" : {
+        "id" : 5,
+        "title" : "California Notice of Financial Incentives",
+        "type" : "TEXT",
+        "url" : "/about/ccpa.mi#NoticeOfFinancialIncentive",
+        "isRequired" : false,
+        "defaultedValue" : false,
+        "sortOrder" : 1,
+        "subscriptionCode" : ""
+    },
+    "marriot-group" : {
+      "id" : 35,
+      "title" : "Marriott Group",
+      "title_de" : "Marriott Group",
+      "title_es" : "Grupo Marriott",
+      "title_fr" : "Groupe Marriott",
+      "title_it" : "Gruppo Marriott",
+      "title_ja" : "マリオットグループ",
+      "title_ko" : "메리어트 그룹",
+      "title_ru" : "Marriott Group",
+      "title_zh" : "万豪国际集团",
+      "title_pt" : "Grupo Marriott",
+      "title_ar" : "مجموعة ماريوت",
+      "type" : "LINK",
+      "url" : "/about/privacy/marriott-group/modal.mi",
+      "isRequired" : false,
+      "defaultedValue" : false,
+      "sortOrder" : 1
+    },
+    "understand-below-consents" : {
+      "goods" : {
+        "id" : 42,
+        "title" : "I understand that by consenting to ALL of the options below, I can receive information relating to offers or promotions from the Marriott Group and third parties. I understand that I may deny consent, in which case I may be unable to receive such information. However, other goods and services provided by the Marriott Group will continue to be available.",
+        "title_de" : "Ich möchte Kontoaktualisierungen, Programmneuigkeiten und Angebote per E-Mail und Direktwerbung erhalten.",
+        "title_es" : "Me gustaría recibir actualizaciones de la cuenta, noticias sobre el programa y ofertas por correo electrónico y postal.",
+        "title_fr" : "Je souhaite recevoir les rapports d'activité de mon compte, les nouveautés et les offres du programme par courrier électronique et par voie postale.",
+        "title_it" : "Tenetemi aggiornato sul mio account con notizie sul programma e offerte via e-mail e posta ordinaria.",
+        "title_ja" : "Eメールやダイレクトメールで、アカウントの最新情報や、プログラムのニュース、オファー情報を受け取ることを希望します。",
+        "title_ko" : "이메일 및 다이렉트 메일을 통해 계정 업데이트 및 프로그램 뉴스, 프로모션 정보를 수신하고 싶습니다.",
+        "title_ru" : "Я понимаю, что, давая ВСЕ согласия ниже, я могу получать информацию о предложениях и рекламных акциях Marriott Group и третьих лиц. Я понимаю, что могу не давать своего согласия, в результате чего я могу не получать такую информацию. Однако другие товары и услуги Marriott Group будут по-прежнему мне доступны.",
+        "title_zh" : "我希望通过电子邮件或邮寄信件接收账户更新、计划资讯和优惠等信息。",
+        "title_pt" : "Eu entendo que, ao consentir com TODAS as opções abaixo, posso receber informações relacionadas a ofertas ou promoções do Grupo Marriott e de terceiros. Eu entendo que posso negar o consentimento e, nesse caso, posso não ser capaz de receber tais informações. No entanto, outros bens e serviços fornecidos pelo Grupo Marriott continuarão disponíveis.",
+        "title_ar" : "أدرك أنه من خلال الموافقة على جميع الخيارات أدناه، فإنه يمكنني تلقي المعلومات المتعلقة بالعروض أو العروض الترويجية من مجموعة ماريوت والأطراف الثالثة. أفهم أنه يجوز لي رفض الموافقة ، وفي هذه الحالة قد لا أتمكن من تلقي مثل هذه المعلومات. ومع ذلك، ستستمر إتاحة السلع والخدمات الأخرى التي تقدمها مجموعة ماريوت.",
+        "type" : "TEXT",
+        "url" : "",
+        "isRequired" : false,
+        "defaultedValue" : false,
+        "sortOrder" : 1
+      },
+      "products" : {
+        "id" : 19,
+        "title" : "I understand by providing ALL optional consents below, I can receive information relating to offers or promotions from the Marriott Group and third parties. I understand that I may deny consent, in which case I may be unable to receive such information. However, other products and services provided by the Marriott Group will continue to be available.",
+        "title_de" : "Ich verstehe, dass ich durch die Erteilung ALLER optionalen Zustimmungen unten Informationen zu Angeboten oder Werbeaktionen der Marriott Group und Dritter erhalten kann. Ich verstehe, dass ich die Zustimmung verweigern kann. In diesem Fall kann ich solche Informationen möglicherweise nicht erhalten. Andere Produkte und Services der Marriott Group sind jedoch weiterhin verfügbar.",
+        "title_es" : "Entiendo que al proporcionar TODOS los consentimientos opcionales a continuación, puedo recibir información relacionada con ofertas o promociones de Marriott Group y de terceros. Entiendo que puedo negar el consentimiento, en cuyo caso es posible que no pueda recibir dicha información. Sin embargo, otros productos y servicios proporcionados por Marriott Group seguirán estando disponibles.",
+        "title_fr" : "Je comprends qu'en acceptant TOUTES les options ci-dessous, je peux recevoir des informations relatives aux offres ou promotions du groupe Marriott et de tiers. Je comprends que je peux refuser mon consentement, auquel cas je pourrais ne pas être en mesure de recevoir ces informations. Toutefois, d'autres produits et services fournis par Marriott Group resteront disponibles.",
+        "title_it" : "Sono consapevole che, fornendo il consenso a tutte le opzioni facoltative di seguito indicate, potrò ricevere informazioni relative a offerte o promozioni dal Gruppo Marriott e da terze parti. Sono consapevole di poter negare il consenso, nel qual caso potrei non essere in grado di ricevere tali informazioni. Tuttavia, altri prodotti e servizi forniti dal Gruppo Marriott continueranno a essere disponibili.",
+        "title_ja" : "私は、以下のすべてのオプションに同意すると、マリオットグループおよび第三者企業からのオファーやプロモーションに関する情報を受け取ることができることを理解しています。また、私は、同意しないことを選択することはできるが、その場合、当該情報を受け取れない可能性があること、ただし、マリオットグループが提供するその他の商品およびサービスは引き続き利用できることも理解しています。",
+        "title_ko" : "본인이 아래의 모든 옵션에 동의할 경우, 메리어트 그룹 및 타사 업체가 제공하는 이벤트나 프로모션에 관한 정보를 받을 수 있음을 알고 있습니다. 본인은 동의를 거부할 수 있으며, 이 경우 해당 정보를 받지 못할 수 있음을 이해합니다. 동의 여부와 상관없이 메리어트 그룹에서 제공하는 기타 상품과 서비스 정보는 수신할 수 있습니다.",
+        "title_ru" : "Я понимаю, что, давая согласие на ВСЕ необязательные пункты ниже, я получаю возможность читать предложения и рекламные акции Marriott Group и третьих лиц. Я понимаю, что могу не давать согласие, в результате чего могу не получать такую информацию. Но это не повлияет на доступность других товаров и услуг компании Marriott Group.",
+        "title_zh" : "本人理解：如果同意以下全部可选项，我可以接收到来自万豪集团和第三方的优惠或促销信息。本人理解可以拒绝同意，但同时也无法接收此类信息。但本人可以继续使用由万豪国际集团提供的其他产品和服务。",
+        "title_pt" : "Entendo que, ao fornecer TODOS os consentimentos opcionais abaixo, posso receber informações relacionadas a ofertas ou promoções do Grupo Marriott e de terceiros. Compreendo que posso negar o consentimento e, neste caso, fico impossibilitado(a) de receber tais informações. No entanto, outros produtos e serviços fornecidos pelo Grupo Marriott continuarão disponíveis.",
+        "title_ar" : "أدرك أنه من خلال تقديم جميع الموافقات الاختيارية أدناه، يمكنني تلقي معلومات تتعلق بالعروض أو العروض الترويجية من مجموعة ماريوت والأطراف الثالثة. أفهم أنني قد أرفض الموافقة، وفي هذه الحالة قد لا أتمكن من تلقي هذه المعلومات. وبالرغم من ذلك، ستظل المنتجات والخدمات الأخرى التي تقدمها مجموعة ماريوت متاحة.",
+        "type" : "TEXT",
+        "url" : "",
+        "isRequired" : false,
+        "defaultedValue" : false,
+        "sortOrder" : 1
+      },
+      "gpc-services": {
+          "id" : 68,
+          "title" : "I understand that by providing ALL optional consents below, I can receive personalized services provided by the Marriott Group based on my Personal Data. I understand that I may deny consent, in which case I may be unable to receive such services. However, other products and services provided by the Marriott Group will continue to be available.",
+          "title_de" : "Ich verstehe, dass ich durch die Erteilung ALLER optionaler Zustimmungen unten personalisierte Services der Marriott Group auf der Grundlage meiner persönlichen Daten erhalten kann. Ich verstehe, dass ich die Zustimmung verweigern kann. In diesem Fall kann ich solche Services möglicherweise nicht erhalten. Andere Produkte und Services der Marriott Group sind jedoch weiterhin verfügbar.",
+          "title_es" : "Entiendo que al proporcionar TODOS los consentimientos opcionales a continuación, puedo recibir servicios personalizados proporcionados por Marriott Group en función de mis datos personales. Entiendo que puedo denegar el consentimiento, en cuyo caso es posible que no pueda recibir dichos servicios. Sin embargo, otros productos y servicios proporcionados por Marriott Group seguirán estando disponibles.",
+          "title_fr" : "Je comprends qu'en fournissant TOUS les consentements facultatifs ci-dessous, je peux recevoir des services personnalisés de la part de Marriott Group sur la base de mes données personnelles. Je comprends que je peux refuser mon consentement, auquel cas je risque de ne pas pouvoir bénéficier de ces services. Toutefois, d'autres produits et services fournis par Marriott Group resteront disponibles.",
+          "title_it" : "Sono consapevole che, fornendo TUTTI i consensi facoltativi seguenti, potrò ricevere servizi personalizzati dal Gruppo Marriott basati sui miei Dati Personali. Sono consapevole di poter negare il consenso, nel qual caso potrei non essere in grado di ricevere tali servizi. Tuttavia, altri prodotti e servizi forniti dal Gruppo Marriott continueranno a essere disponibili.",
+          "title_ja" : "私は、以下の任意の同意事項すべてに同意することで、私の個人データに基づいてマリオットグループからパーソナライズされたサービスを受けられることを理解しています。私は、同意しないことを選択することができるが、その場合、パーソナライズされたサービスを受けられない可能性があること、ただし、マリオットグループが提供するその他の商品およびサービスは引き続き利用できることも理解しています。",
+          "title_ko" : "본인이 아래의 모든 옵션에 동의할 경우, 메리어트 그룹 및 타사 업체가 제공하는 이벤트나 프로모션에 관한 정보를 받을 수 있음을 알고 있습니다. 본인은 동의를 거부할 수 있으며, 이 경우에는 해당 서비스를 받을 수 없음을 이해합니다. 동의 여부와 상관없이 메리어트 그룹에서 제공하는 기타 상품과 서비스 정보는 수신할 수 있습니다.",
+          "title_ru" : "Я понимаю, что, дав согласие на ВСЕ необязательные пункты ниже, я получаю возможность пользоваться услугами Marriott Group, персонализированными на основе моих персональных данных. Я понимаю, что могу не давать согласие, в результате чего, возможно, не смогу получать такие услуги. Но это не повлияет на доступность других товаров и услуг компании Marriott Group.",
+          "title_zh" : "本人理解在同意接受以下全部选项后，便可得到万豪国际集团基于个人数据提供的个性化服务。本人理解可以拒绝同意，但同时也无法得到此类服务。但本人可以继续使用由万豪国际集团提供的其他产品和服务。",
+          "title_pt" : "Entendo que, ao fornecer TODOS os consentimentos opcionais abaixo, posso receber serviços personalizados fornecidos pelo Grupo Marriott com base em meus Dados Pessoais. Entendo que posso negar o consentimento e, nesse caso, posso não conseguir receber tais serviços. No entanto, outros produtos e serviços fornecidos pelo Grupo Marriott continuarão disponíveis.",
+          "title_ar" : "أدرك أنه من خلال تقديم كلتا الموافقتين الاختياريتين أدناه، يمكنني الحصول على خدمات مخصصة من مجموعة ماريوت استنادًا إلى بياناتي الشخصية. أفهم أنني قد أرفض الموافقة، وفي هذه الحالة قد لا أتمكن من تلقي هذه الخدمات. وبالرغم من ذلك، ستظل المنتجات والخدمات الأخرى التي تقدمها مجموعة ماريوت متاحة.",
+          "type" : "TEXT",
+          "url" : "",
+          "isRequired" : false,
+          "defaultedValue" : false,
+          "sortOrder" : 1
+      }
+    },
+    "data-center-join" : {
+      "id" : 6,
+      "title" : "Data Privacy Center",
+      "title_de" : "Datenschutzbestimmungen",
+      "title_es" : "Centro de Privacidad de Datos",
+      "title_fr" : "Centre de Confidentialité des Données",
+      "title_it" : "Centro per la privacy",
+      "title_ja" : "データプライバシーセンター",
+      "title_ko" : "개인정보 처리방침",
+      "title_ru" : "Центр защиты данных",
+      "title_zh" : "万豪国际集团全球隐私声明",
+      "title_pt" : "Centro de privacidade de dados",
+      "title_ar" : "Data Privacy Center (مركز خصوصية البيانات)",
+      "type" : "TEXT",
+      "url" : "/about/privacy.mi",
+      "isRequired" : false,
+      "defaultedValue" : false,
+      "sortOrder" : 2
+    },
+    "cn-receive-3p-offers" :  {
+        "id" : 54,
+        "title" : "I would like for the Marriott Group to share my personal data with Select Authorized Licensees, as defined in the Mainland China Privacy Statement, so I may receive offers and marketing.",
+        "title_de" : "Ich möchte, dass die Marriott Group meine personenbezogenen Daten wie in der globalen Datenschutzerklärung für Festlandchina dargelegt an ausgewählte autorisierte Lizenznehmer weitergibt, damit ich Angebote und Marketinginformationen erhalten kann.",
+        "title_es" : "Deseo que el Grupo Marriott comparta mis datos personales con licenciatarios autorizados seleccionados, tal como se define en la Declaración de privacidad de China continental, para poder recibir ofertas y comunicaciones de marketing.",
+        "title_fr" : "Je souhaite que le groupe Marriott partage mes données personnelles avec les titulaires de licences agréés, tels que définis dans la Charte internationale de confidentialité, afin de pouvoir recevoir des offres et des propositions commerciales par e-mail.",
+        "title_it" : "Desidero che il Gruppo Marriott condivida i miei dati personali con Licenziatari autorizzati selezionati, secondo quanto definito nell'Informativa sulla privacy per la Cina continentale, per consentirmi di ricevere offerte e contenuti di marketing.",
+        "title_ja" : "私は、オファーおよびマーケティング情報を受信できるよう、マリオット中国本土プライバシーステートメントの規定に従って、マリオットグループが私の個人データを一部の認定ライセンシーと共有することを希望します。",
+        "title_ko" : "중국 본토 개인정보보호정책에 따라 메리어트 그룹에서 개인 정보를 일부 공인 라이선스 업체와 공유하는 데 동의하며, 호텔 프로모션이나 마케팅 정보를 수신합니다.",
+        "title_ru" : "Компания Marriott Group может передавать мои персональные данные отдельным официальным лицензиатам в соответствии с Положением о конфиденциальности для материкового Китая, с тем чтобы у меня была возможность получать предложения и маркетинговые сообщения.",
+        "title_zh" : "我同意万豪集团与精选受权许可方（定义请参见《中国大陆隐私声明》）共享我的个人信息，因此我可能收到优惠与营销信息。",
+        "title_pt" : "Gostaria que o Grupo Marriott compartilhasse meus dados pessoais com Licenciados Autorizados Selecionados, conforme definido na Declaração de Privacidade da China Continental, para que eu possa receber ofertas e marketing.",
+        "title_ar" : "أرغب في أن تشارك مجموعة ماريوت بياناتي الشخصية مع معتمدين ومرخصين مختارين، على النحو المحدد في بيان الخصوصية العالمي، حتى يمكنني تلقي عروضًا وإعلانات تسويقية.",
+        "type" : "DeviceBOOL",
+        "url" : "",
+        "isRequired" : false,
+        "defaultedValue" : true,
+        "sortOrder" : 2,
+        "subscriptionCode" : "subscriptions3rdparty"
+    },
+    "apac-specific-receive-3p-offers" :  {
+        "id" : 57,
+        "title" : "I would like for the Marriott Group to share my personal data with Authorized Licensees so I may receive personalized offers and marketing via email, mobile phone notifications, text messages, and other channels, as described in the Global Privacy Statement.",
+        "title_de" : "Ich möchte, dass die Marriott Group meine personenbezogenen Daten an autorisierte Lizenznehmer weitergibt, damit ich personalisierte Angebote und Marketing per E-Mail, Mobiltelefonbenachrichtigungen, Textnachrichten und über andere Kanäle erhalten kann, wie in der globalen Datenschutzerklärung beschrieben.",
+        "title_es" : "Me gustaría que el Grupo Marriott comparta mis datos personales con Licenciatarios autorizados para poder recibir ofertas personalizadas y marketing por correo electrónico, notificaciones de teléfonos móviles, mensajes de texto y otros canales, como se describe en la Declaración de privacidad global.",
+        "title_fr" : "Je souhaite que le groupe Marriott partage mes données personnelles avec les détenteurs de licence agréés afin que je puisse recevoir des offres personnalisées et du marketing par courrier électronique, notifications sur téléphone portable, messages textuels et autres canaux, comme décrit dans la déclaration globale de confidentialité.",
+        "title_it" : "Desidero che il Gruppo Marriott condivida i miei dati personali con i Licenziatari autorizzati in modo da poter ricevere offerte e marketing personalizzati tramite e-mail, notifiche sul cellulare, messaggi di testo e altri canali, come descritto nell'Informativa globale sulla privacy.",
+        "title_ja": "グローバルプライバシーステートメントに規定する通り、パーソナライズされたオファーおよびマーケティング情報をメール、携帯電話の通知、テキストメッセージその他の方法で受信できるよう、マリオットグループが私の個人データを認定ライセンシーと共有することを希望します。",
+        "title_ko" : "글로벌 개인정보취급방침에 명시된 대로 메리어트 그룹에서 이메일과 휴대폰 알림, 문자 메시지, 기타 채널을 통해 맞춤형 혜택 및 마케팅 정보를 받을 수 있도록 본인의 개인정보를 공인 라이선스 업체와 공유하는 데 동의합니다.",
+        "title_ru" : "Я хочу, чтобы Marriott Group передавала мои персональные данные уполномоченным лицензиатам, с тем чтобы у меня была возможность получать персонализированные предложения и маркетинговую рассылку в виде электронных писем, уведомлений в мобильном телефоне, текстовых и других сообщений согласно Международному положению о конфиденциальности.",
+        "title_zh" : "我同意万豪集团按照全球隐私声明向受权许可方分享我的个人数据，因此我可能通过电子邮件、手机通知、短信和其他渠道提供的个性化优惠和营销信息。",
+        "title_pt" : "Gostaria que o Grupo Marriott compartilhasse meus dados pessoais com Licenciados Autorizados para que eu pudesse receber ofertas personalizadas e marketing por e-mail, notificações por celular, SMS e outros canais, conforme descrito na Declaração de Privacidade Global.",
+        "title_ar" : "أود أن تشارك مجموعة ماريوت بياناتي الشخصية مع المرخص لهم المعتمدين حتى أتمكن من تلقي العروض المخصصة والتسويق عبر البريد الإلكتروني وإشعارات الهاتف المحمول والرسائل النصية والقنوات الأخرى، كما هو موضح في بيان الخصوصية العالمي.",
+        "type" : "DeviceBOOL",
+        "url" : "",
+        "isRequired" : false,
+        "defaultedValue" : true,
+        "sortOrder" : 2,
+        "subscriptionCode" : "subscriptions3rdparty"
+    },
+    "receive-3p-offers" :  {
+        "smartling": "CONSENT_JSON_COMMUNICATION_PREFERENCES_TOGGLE_OFFERS_SUBTITLE",
+        "id" : 31,
+        "title" : "I would like for the Marriott Group to share my personal data with Select Authorized Licensees, as defined in the Global Privacy Statement, so I may receive offers and marketing",
+        "title_de" : "Ich möchte, dass die Marriott Group meine personenbezogenen Daten wie in der globalen Datenschutzerklärung dargelegt an ausgewählte autorisierte Lizenznehmer weitergibt, damit ich Angebote und Marketinginformationen erhalten kann.",
+        "title_es" : "Deseo que el Grupo Marriott comparta mis datos personales con licenciatarios autorizados selectos, como se define en la Declaración de privacidad global, para que pueda recibir ofertas y comunicaciones de marketing por correo electrónico.",
+        "title_fr" : "Je souhaite que le groupe Marriott partage mes données personnelles avec les titulaires de licences agréés, tels que définis dans la Charte internationale de confidentialité, afin de pouvoir recevoir des offres et des propositions commerciales par e-mail.",
+        "title_it" : "Desidero che il Gruppo Marriott condivida i miei dati personali con Licenziatari autorizzati selezionati, secondo quanto definito nell'Informativa globale sulla privacy, per consentirmi di ricevere offerte e contenuti di marketing",
+        "title_ja" : "私は、オファーおよびマーケティング情報を受信できるよう、グローバルプライバシーステートメントに規定に従って、マリオットグループが私の個人データを一部の認定ライセンシーと共有することを希望します。",
+        "title_ko" : "글로벌 개인정보보호정책에 따라 메리어트 그룹에서 개인 정보를 일부 공인 라이선스 업체와 공유하는 데 동의하며, 호텔 프로모션이나 마케팅 정보를 수신합니다.",
+        "title_ru" : "Я хочу, чтобы Marriott Group передавала мои персональные данные уполномоченным лицензиатам, с тем чтобы у меня была возможность получать персонализированные предложения и маркетинговую рассылку в виде электронных писем, уведомлений в мобильном телефоне, текстовых и других сообщений согласно Международному положению о конфиденциальности.",
+        "title_zh" : "我同意万豪集团与受权许可方（定义详见《全球隐私声明》）共享我的个人数据，因此我可能收到优惠与营销信息。",
+        "title_pt" : "Eu desejo que o Grupo Marriott compartilhe meus dados pessoais com licenciados autorizados selecionados, conforme definido na declaração de privacidade global, para que eu possa receber ofertas e marketing.",
+        "title_ar" : "أرغب في أن تشارك مجموعة ماريوت بياناتي الشخصية مع معتمدين ومرخصين مختارين، على النحو المحدد في بيان الخصوصية العالمي، حتى يمكنني تلقي عروضًا وإعلانات تسويقية.",
+        "type" : "DeviceBOOL",
+        "url" : "",
+        "isRequired" : false,
+        "defaultedValue" : true,
+        "sortOrder" : 2,
+        "subscriptionCode" : "subscriptions3rdparty"
+    },
+    "terms-and-conds-join": {
+        "id": 28,
+        "title": "Loyalty Program Terms & Conditions",
+        "title_de" : "Allgemeine Geschäftsbedingungen des Bonusprogramms",
+        "title_es" : "Términos y condiciones del programa de lealtad",
+        "title_fr" : "Conditions générales du programme de fidélité",
+        "title_it" : "Termini e condizioni del Programma fedeltà",
+        "title_ja" : "ロイヤルティプログラム規約",
+        "title_ko" : "로열티 프로그램 이용약관",
+        "title_ru" : "Правила и условия Программы лояльности",
+        "title_zh": "常客计划细则及条款",
+        "title_pt" : "Termos e condições do programa de fidelidade",
+        "title_ar" : "شروط وأحكام برنامج الولاء",
+        "type": "TEXT",
+        "url": "/loyalty/terms.mi",
+        "isRequired": false,
+        "defaultedValue": false,
+        "sortOrder": 2
+    },
+    "terms-of-use-join": {
+        "id": 5,
+        "title": "Terms of Use",
+        "title_de" : "Nutzungsbedingungen",
+        "title_es" : "Términos de uso",
+        "title_fr" : "Conditions d’utilisation",
+        "title_it" : "Termini di utilizzo",
+        "title_ja" : "ご利用規約",
+        "title_ko" : "이용약관",
+        "title_ru" : "Условия использования",
+        "title_zh": "使用条款",
+        "title_pt" : "Termos de uso",
+        "title_ar" : "شروط الاستخدام",
+        "type": "TEXT",
+        "url": "/about/terms-of-use.mi",
+        "url_de": "/ueber/nutzungsbedingungen-deutschland.mi",
+        "url_es": "/sobre-marriott/condiciones-de-uso.mi",
+        "url_fr": "/a-propos/conditions-utilisation-france.mi",
+        "url_it": "/chi-siamo/condizioni-di-utilizzo.mi",
+        "url_pt": "/sobre-marriott/termos-de-uso-brasil.mi",
+        "isRequired": false,
+        "defaultedValue": false,
+        "sortOrder": 1
+    },
+    "marketing-mail-consent-join" : {
+      "receipts-plain" : {
+        "id" : 40,
+        "title" : "Consent to electronic receipt of marketing information (Optional).",
+        "title_de" : "Zustimmung zum elektronischen Empfang von Marketinginformationen (Optional).",
+        "title_es" : "Consentimiento para la recepción electrónica de información de marketing (Opcional).",
+        "title_fr" : "Consentement à la réception électronique d'informations commerciales (Facultatif).",
+        "title_it" : "Consenso alla ricezione di comunicazioni di marketing in formato elettronico (Facoltativo).",
+        "title_ja" : "マーケティング情報の電子媒体を通じた受信に同意する (オプション).",
+        "title_ko" : "광고⋅홍보 관련 정보 이메일 수신에 동의합니다 (선택 사항).",
+        "title_ru" : "Согласие на получение маркетинговой онлайн (необязательно).",
+        "title_zh" : "同意接收营销信息的电子资料（可选）",
+        "title_pt" : "Consentimento para recebimento eletrônico de informações de marketing (Opcional).",
+        "title_ar" : "الموافقة على الاستلام الإلكتروني للمعلومات التسويقية. عرض الشروط.",
+        "type" : "DeviceBOOL",
+        "url" : "/loyalty/terms/privacy/consentMarketingChannel.mi?client=mobileapp",
+        "isRequired" : true,
+        "defaultedValue" : false,
+        "sortOrder" : 4
+      },
+      "receipts" : {
+        "id" : 22,
+        "title" : "Consent to electronic receipt of marketing information (Optional).",
+        "title_de" : "Zustimmung zum elektronischen Empfang von Marketinginformationen (Optional).",
+        "title_es" : "Consentimiento para la recepción electrónica de información de marketing (Opcional).",
+        "title_fr" : "Consentement à la réception électronique d'informations commerciales (Facultatif).",
+        "title_it" : "Consenso alla ricezione di comunicazioni di marketing in formato elettronico (Facoltativo).",
+        "title_ja" : "マーケティング情報の電子媒体を通じた受信に同意する (オプション).",
+        "title_ko" : "광고⋅홍보 관련 정보 이메일 수신에 동의합니다 (선택 사항).",
+        "title_ru" : "Согласие на получение маркетинговой онлайн (необязательно).",
+        "title_zh" : "同意接收营销信息的电子资料（可选）",
+        "title_pt" : "Consentimento para recebimento eletrônico de informações de marketing (Opcional).",
+        "title_ar" : "الموافقة على الاستلام الإلكتروني للمعلومات التسويقية. عرض الشروط.",
+        "type" : "DeviceBOOL",
+        "url" : "/loyalty/terms/privacy/consentMarketingChannel.mi?client=mobileapp",
+        "isRequired" : true,
+        "defaultedValue" : false,
+        "sortOrder" : 4
+      },
+      "offers" : {
+        "id" : 30,
+        "title" : "I would like to receive personalized communications, including offers, details about promotions, and travel-related products from the Marriott Group via email.",
+        "title_de" : "Ich möchte personalisierte Nachrichten, einschließlich Angeboten, Aktionen und reisebezogenen Produkten von der Marriott Group per E-Mail erhalten.",
+        "title_es" : "Deseo recibir comunicaciones personalizadas del Grupo Marriott, incluido ofertas, detalles sobre promociones y productos relacionados con viajes por correo electrónico.",
+        "title_fr" : "Je souhaite recevoir des communications personnalisées du groupe Marriott par e-mail, y compris des offres, des détails sur les promotions et des produits liés au voyage.",
+        "title_it" : "Desidero ricevere comunicazioni personalizzate via e-mail, inclusi offerte, dettagli su promozioni e prodotti relativi ai viaggi dal Gruppo Marriott.",
+        "title_ja" : "私はマリオットグループからEメールでオファー、プロモーションの詳細、旅行関連商品の情報などを含むパーソナライズされたお知らせを受け取ることを希望します。",
+        "title_ko" : "메리어트 그룹에서 발송하는 호텔 상품 및 프로모션, 여행 관련 제품 등 개인 맞춤형 정보를 이메일로 받겠습니다.",
+        "title_ru" : "Компания Marriott Group может посылать мне персонализированные сообщения по электронной почте, в том числе о предложениях, акциях и товарах.",
+        "title_zh" : "我同意通过电子邮件接收来自万豪国际集团的个性化通信服务，包括优惠、推广详情和旅行相关产品信息。",
+        "title_pt" : "Desejo receber comunicados personalizados, incluindo ofertas, detalhes sobre promoções e produtos relacionados a viagens do Grupo Marriott por email.",
+        "title_ar" : "أرغب في تلقي رسائل مخصصة، بما في ذلك العروض والتفاصيل حول العروض الترويجية والمنتجات المتعلقة بالسفر من مجموعة ماريوت عبر البريد الإلكتروني.",
+        "type" : "DeviceBOOL",
+        "url" : "",
+        "isRequired" : false,
+        "defaultedValue" : true,
+        "sortOrder" : 1,
+        "subscriptionCode" : "subscriptionsoffers"
+      },
+      "cn-offers" : {
+        "id" : 55,
+        "title" : "I would like to receive personalized communications, including offers and promotions from the Marriott Group via email, text messages and other channels.",
+        "title_de" : "Ich möchte von der Marriott Group personalisierte Mitteilungen über E-Mail, Textnachrichten und andere Kanäle erhalten, einschließlich Angeboten und Werbeaktionen.",
+        "title_es" : "Me gustaría recibir comunicaciones personalizadas, incluidas ofertas y promociones de Marriott Group por correo electrónico, mensajes de texto y otros canales.",
+        "title_fr" : "Je souhaite recevoir des communications personnalisées, y compris des offres et des promotions du groupe Marriott par email, sms et autres canaux.",
+        "title_it" : "Desidero ricevere comunicazioni personalizzate, tra cui offerte e promozioni da parte del Gruppo Marriott tramite e-mail, messaggi di testo e altri canali.",
+        "title_ja" : "私は、オファーやプロモーションを含むパーソナライズされた通知をマリオットグループからメール、テキストメッセージ、その他の方法で受信することを希望します。",
+        "title_ko" : "이메일, 문자 메시지, 기타 채널을 통해 메리어트 그룹에서 보내는 호텔 상품 및 프로모션 등 개인 맞춤형 정보를 받겠습니다.",
+        "title_ru" : "Я хочу получать от Marriott Group персонализированную рассылку, в том числе предложения и акции, в виде текстовых сообщений, по электронной почте и другим каналам связи.",
+        "title_zh" : "我同意接收万豪集团提供的个性化通信，包括通过电子邮件、短信等提供的优惠和营销信息。",
+        "title_pt" : "Gostaria de receber comunicações personalizadas, incluindo ofertas e promoções do Marriott Group por e-mail, SMS e outros canais.",
+        "title_ar" : "أرغب في تلقي اتصالات مخصصة، بما في ذلك العروض والعروض الترويجية من مجموعة ماريوت عبر البريد الإلكتروني والرسائل النصية والقنوات الأخرى.",
+        "type" : "DeviceBOOL",
+        "url" : "",
+        "isRequired" : false,
+        "defaultedValue" : true,
+        "sortOrder" : 1,
+        "isReadMoreItem": true,
+        "subscriptionCode" : "subscriptionsoffers"
+      },
+      "apac-specific-offers" : {
+        "id" : 56,
+        "title" : "I would like to receive personalized communications, including offers, details about promotions, and travel-related products from the Marriott Group via email, mobile phone notifications, text messages, and other channels, as described in the Global Privacy Statement.",
+        "title_de" : "Ich möchte von der Marriott Group personalisierte Mitteilungen per E-Mail, Handy-Benachrichtigungen, Textnachrichten und andere Kanäle erhalten, einschließlich Angeboten, Details zu Werbeaktionen und reisebezogenen Produkten, wie in der globalen Datenschutzerklärung beschrieben.",
+        "title_es" : "Me gustaría recibir comunicaciones personalizadas, incluidas ofertas, detalles sobre promociones y productos relacionados con viajes del Grupo Marriott por correo electrónico, notificaciones de teléfonos móviles, mensajes de texto y otros canales, como se describe en la Declaración de privacidad global.",
+        "title_fr" : "Je souhaite recevoir des communications personnalisées, y compris des offres, des détails sur les promotions et des produits liés aux voyages du groupe Marriott par courrier électronique, notifications sur téléphone portable, messages texte et autres canaux, comme décrit dans la Charte internationale de confidentialité.",
+        "title_it" : "Desidero ricevere comunicazioni personalizzate, tra cui offerte, dettagli sulle promozioni e prodotti legati ai viaggi da parte del Gruppo Marriott tramite e-mail, notifiche sul cellulare, messaggi di testo e altri canali, come descritto nell'Informativa globale sulla privacy.",
+        "title_ja": "グローバルプライバシーステートメントに規定する通り、オファー、プロモーションの詳細、旅行関連商品など、パーソナライズされた情報をマリオットグループからメール、携帯電話の通知、テキストメッセージその他の方法で受信することを希望します。",
+        "title_ko" : "글로벌 개인정보취급방침에 명시된 대로 이메일, 휴대폰 알림, 문자 메시지, 기타 채널을 통해 메리어트 그룹에서 발송하는 호텔 상품 및 프로모션 세부 정보, 여행 관련 상품을 포함한 맞춤형 정보를 받겠습니다.",
+        "title_ru" : "Я хочу получать от Marriott Group персонализированную рассылку, в том числе предложения, информацию об акциях и товарах для путешествий, по электронной почте, в виде уведомлений и сообщений на мобильный телефон и другим образом согласно Международному положению о конфиденциальности.",
+        "title_zh" : "我同意接收万豪集团按照全球隐私声明提供的个性化通信，包括通过电子邮件、手机通知、短信和其他渠道提供的优惠、推广详情和旅游相关产品。",
+        "title_pt" : "Gostaria de receber comunicações personalizadas, incluindo ofertas, detalhes sobre promoções e produtos relacionados a viagens do Grupo Marriott por e-mail, notificações por celular, SMS e outros canais, conforme descrito na Declaração de privacidade global.",
+        "title_ar" : " أرغب في تلقي اتصالات مخصصة، بما في ذلك العروض والتفاصيل حول العروض الترويجية والمنتجات المتعلقة بالسفر من مجموعة ماريوت عبر البريد الإلكتروني وإشعارات الهاتف المحمول والرسائل النصية والقنوات الأخرى، كما هو موضح في بيان الخصوصية العالمي.",
+        "type" : "DeviceBOOL",
+        "url" : "",
+        "isRequired" : false,
+        "defaultedValue" : true,
+        "sortOrder" : 1,
+        "subscriptionCode" : "subscriptionsoffers"
+      }
+    },
+    "cross-border" : {
+      "china-statement": {
+          "id" : 36,
+          "title" : "Mainland China Privacy Statement",
+          "title_de" : "Datenschutzerklärung für Festlandchina",
+          "title_es" : "Declaración de privacidad de China continental",
+          "title_fr" : "Charte de confidentialité pour la Chine continentale",
+          "title_it" : "Informativa sulla privacy per la Cina continentale",
+          "title_ja" : "マリオット中国本土プライバシーステートメント",
+          "title_ko" : "중국 본토 개인정보취급방침",
+          "title_ru" : "Положение о конфиденциальности для материкового Китая",
+          "title_zh" : "中国大陆隐私声明",
+          "title_pt" : "Declaração de Privacidade da China Continental",
+          "title_ar" : "بيان خصوصية البر الرئيسي للصين",
+          "type" : "LINK",
+          "url" : "https://www.marriott.com/about/privacy-cn.mi",
+          "url_zh" : "https://www.marriott.com.cn/about/privacy.mi",
+          "isRequired" : false,
+          "defaultedValue" : false,
+          "sortOrder" : 2
+        },
+      "pod-for-marketing-plain" : {
+        "id" : 39,
+        "title" : "Consent to provision of Personal Data to third parties for marketing purposes (Optional)",
+        "title_de" : "Zustimmung zur Bereitstellung personenbezogener Daten an Dritte für Marketingzwecke (optional)",
+        "title_es" : "Consentimiento para el suministro de Datos personales a terceros con fines de marketing (opcional)",
+        "title_fr" : "Consentement à la transmission des Données personnelles à des tiers à des fins commerciales (facultatif)",
+        "title_it" : "Consenso al conferimento dei Dati personali a terzi per finalità di marketing (facoltativo)",
+        "title_ja" : "マーケティングの目的で個人データを第三者に提供することへの同意 (オプション)",
+        "title_ko" : "광고⋅홍보 목적의 개인정보 제3자 제공 동의 (선택 사항) ",
+        "title_ru" : "Согласие на предоставление Персональных данных третьим сторонам в маркетинговых целях (необязательно)",
+        "title_zh" : "同意提供“个人数据”以用于市场推广（可选项）",
+        "title_pt" : "Consentimento para fornecimento de Dados Pessoais a terceiros para fins de marketing (Opcional)",
+        "title_ar" : "الموافقة على توفير البيانات الشخصية لأطراف ثالثة لأغراض التسويق (اختياري)",
+        "type" : "DeviceBOOL",
+        "url" : "/loyalty/terms/privacy/provisionDataUseMarketing.mi?client=mobileapp",
+        "isRequired" : true,
+        "defaultedValue" : false,
+        "sortOrder" : 4
+      },
+      "pod-for-marketing-purposes" : {
+        "id" : 21,
+        "title" : "Consent to provision of Personal Data to third parties for marketing purposes (Optional)",
+        "title_de" : "Zustimmung zur Bereitstellung personenbezogener Daten an Dritte für Marketingzwecke (optional)",
+        "title_es" : "Consentimiento para el suministro de Datos personales a terceros con fines de marketing (opcional)",
+        "title_fr" : "Consentement à la transmission des Données personnelles à des tiers à des fins commerciales (facultatif)",
+        "title_it" : "Consenso al conferimento dei Dati personali a terzi per finalità di marketing (facoltativo)",
+        "title_ja" : "マーケティングの目的で個人データを第三者に提供することへの同意 (オプション)",
+        "title_ko" : "광고⋅홍보 목적의 개인정보 제3자 제공 동의 (선택 사항) ",
+        "title_ru" : "Согласие на предоставление Персональных данных третьим сторонам в маркетинговых целях (необязательно)",
+        "title_zh" : "同意提供“个人数据”以用于市场推广（可选项）",
+        "title_pt" : "Consentimento para fornecimento de Dados Pessoais a terceiros para fins de marketing (Opcional)",
+        "title_ar" : "الموافقة على توفير البيانات الشخصية لأطراف ثالثة لأغراض التسويق (اختياري)",
+        "type" : "DeviceBOOL",
+        "url" : "/loyalty/terms/privacy/provisionDataUseMarketing.mi?client=mobileapp",
+        "isRequired" : true,
+        "defaultedValue" : false,
+        "sortOrder" : 4
+      },
+      "personal-data-for-marketing-purposes" : {
+        "id" : 23,
+        "title" : "Consent to cross-border transfer of Personal Data for marketing purposes (Optional)",
+        "title_de" : "Zustimmung zur grenzüberschreitenden Bereitstellung personenbezogener Daten für Marketingzwecke (optional)",
+        "title_es" : "Consentimiento para la transferencia transfronteriza de Datos personales con fines de marketing (opcional)",
+        "title_fr" : "Consentement à fourniture transfrontière des Données personnelles à des fins commerciales (facultatif)",
+        "title_it" : "Consenso al trasferimento transfrontaliero dei Dati personali per finalità di marketing (facoltativo)",
+        "title_ja" : "マーケティングの目的で個人データを国境を越えて提供することへの同意 (オプション)",
+        "title_ko" : "광고⋅홍보 목적의 개인정보 국외 이전 동의 (선택 사항) ",
+        "title_ru" : "Согласие на передачу за границу Персональных данных в маркетинговых целях (необязательно)",
+        "title_zh" : "同意跨境转移“个人数据”以用于市场推广（可选项）",
+        "title_pt" : "Consentimento para transferência transfronteiriça de Dados Pessoais para fins de marketing (Opcional)",
+        "title_ar" : "الموافقة على نقل البيانات الشخصية عبر الحدود لأغراض التسويق (اختياري)",
+        "type" : "DeviceBOOL",
+        "url" : "/loyalty/terms/privacy/consentCrossBorderuseMarketing.mi",
+        "isRequired" : true,
+        "defaultedValue" : false,
+        "sortOrder" : 4
+      },
+      "provision-of-data" : {
+        "id" : 12,
+        "title" : "Consent to cross-border transfer of Personal Data (Required)",
+        "title_de" : "Zustimmung zur grenzüberschreitenden Bereitstellung personenbezogener Daten (erforderlich)",
+        "title_es" : "Consentimiento para la transferencia transfronteriza de datos personales (obligatorio)",
+        "title_fr" : "Consentement à la fourniture transfrontière des Données personnelles (obligatoire)",
+        "title_it" : "Consenso al trasferimento transfrontaliero dei Dati personali (obbligatorio)",
+        "title_ja" : "個人データを国境を越えて提供することへの同意 (必須)",
+        "title_ko" : "개인정보의 국외 이전 동의 (필수 사항)",
+        "title_ru" : "Согласие на передачу за границу Персональных данных (обязательно)",
+        "title_zh" : "同意跨境转移提供“个人数据”（必选项）",
+        "title_pt" : "Consentimento para transferência transfronteiriça de Dados Pessoais (Obrigatório)",
+        "title_ar" : "الموافقة على نقل البيانات الشخصية عبر الحدود (مطلوب)",
+        "type" : "DeviceBOOL",
+        "url" : "/loyalty/terms/privacy/provisionsPersonalData.mi?client=mobileapp",
+        "isRequired" : true,
+        "defaultedValue" : false,
+        "sortOrder" : 2
+      },
+      "third-party-personalized-services" : {
+          "title" : "Consent to provision of Personal Data to third parties for personalized services (Optional)",
+          "title_de" : "Zustimmung zur Bereitstellung personenbezogener Daten an Dritte für personalisierte Dienstleistungen (optional)",
+          "title_es" : "Consentimiento para el suministro de Datos Personales a terceros para servicios personalizados (opcional)",
+          "title_fr" : "Consentement à la transmission des Données personnelles à des tiers pour des services personnalisés (obligatoire)",
+          "title_it" : "Consenso al conferimento dei Dati personali a terzi per servizi personalizzati (facoltativo)",
+          "title_ja" : "パーソナライズされたサービスのために個人データを第三者に提供することへの同意 (オプション)",
+          "title_ko" : "개인 맞춤형 서비스 제공을 위한 개인정보 제3자 제공 동의 (선택 사항) ",
+          "title_ru" : "Согласие на предоставление Персональных данных третьим сторонам для персонализированных услуг (необязательно)",
+          "title_zh" : "同意提供“个人数据”给第三方以用于个性化服务（可选项）",
+          "title_pt" : "Consentimento para fornecimento de Dados Pessoais a terceiros para serviços personalizados (Opcional)",
+          "title_ar" : "الموافقة على توفير البيانات الشخصية لأطراف ثالثة للخدمات الشخصية (اختياري)",
+          "type" : "DeviceBOOL",
+          "url" : "/loyalty/terms/privacy/provisionsPersonalDataForPersonalizedServices.mi?client=mobileapp",
+          "isRequired" : true,
+          "defaultedValue" : false,
+          "sortOrder" : 3
+      },
+      "cross-border-personalized-services" : {
+        "id" : 24,
+        "title" : "Consent to cross-border transfer of Personal Data for personalized services (Optional).",
+        "title_de" : "Zustimmung zur grenzüberschreitenden Bereitstellung personenbezogener Daten für personalisierte Dienstleistungen (optional)",
+        "title_es" : "Consentimiento para la transferencia transfronteriza de Datos Personales para servicios personalizados (opcional)",
+        "title_fr" : "Consentement à la fourniture transfrontière des Données personnelles à des tiers pour des services personnalisés (obligatoire)",
+        "title_it" : "Consenso al trasferimento transfrontaliero dei Dati personali per servizi personalizzati (facoltativo)",
+        "title_ja" : "パーソナライズされたサービスのために個人データを国境を越えて提供することへの同意 (オプション)",
+        "title_ko" : "개인 맞춤형 서비스 제공을 위한 개인정보 국외 이전 동의 (선택 사항) ",
+        "title_ru" : "Согласие на передачу за границу Персональных данных для персонализированных услуг (необязательно)",
+        "title_zh" : "同意跨境转移“个人数据”给第三方以用于个性化服务（可选项）",
+        "title_pt" : "Consentimento para transferência transfronteiriça de Dados Pessoais para serviços personalizados (Opcional)",
+        "title_ar" : "الموافقة على نقل البيانات الشخصية عبر الحدود للخدمات الشخصية (اختياري)",
+        "type" : "DeviceBOOL",
+        "url" : "/loyalty/terms/privacy/provisionsCrossBorderPersonalDataForPersonalizedServices.mi",
+        "isRequired" : true,
+        "defaultedValue" : false,
+        "sortOrder" : 4
+      }
+    },
+    "consent-personal-data-join" : {
+      "for-marketing" : {
+        "plain" : {
+          "id" : 43,
+          "title" : "Consent to collection and use of Personal Data for marketing purposes (Optional).",
+          "title_de" : "Zustimmung zur Erhebung und Verwendung personenbezogener Daten für Marketingzwecke (Optional).",
+          "title_es" : "Consentimiento para la recopilación y el uso de Datos personales con fines de marketing (Opcional).",
+          "title_fr" : "Consentement à la collecte et à l'utilisation des données personnelles à des fins commerciales (Facultatif).",
+          "title_it" : "Consenso alla raccolta e all’utilizzo dei Dati personali per scopi di marketing (Facoltativo).",
+          "title_ja" : "マーケティング目的での個人データの収集および使用に同意する(オプション)。",
+          "title_ko" : "광고⋅홍보 목적의 개인 정보 수집 및 이용에 동의합니다 (선택 사항).",
+          "title_ru" : "Согласие на сбор и использование Персональных данных в маркетинговых целях (необязательно).",
+          "title_zh" : "同意收集和使用用于营销目的的个人数据（可选）。",
+          "title_pt" : "Consentimento para coleta e uso de dados pessoais para fins de marketing (Opcional).",
+          "title_ar" : "الموافقة على جمع واستخدام البيانات الشخصية لأغراض التسويق. (اختياري)",
+          "type" : "DeviceBOOL",
+          "url" : "/loyalty/terms/privacy/personalDataUseMarketing.mi?client=mobileapp",
+          "isRequired" : true,
+          "defaultedValue" : false,
+          "sortOrder" : 2
+        },
+        "optional" : {
+          "id" : 20,
+          "title" : "Consent to collection and use of Personal Data for marketing purposes (Optional).",
+          "title_de" : "Zustimmung zur Erhebung und Verwendung personenbezogener Daten für Marketingzwecke (Optional).",
+          "title_es" : "Consentimiento para la recopilación y el uso de Datos personales con fines de marketing (Opcional).",
+          "title_fr" : "Consentement à la collecte et à l'utilisation des données personnelles à des fins commerciales (Facultatif).",
+          "title_it" : "Consenso alla raccolta e all’utilizzo dei Dati personali per scopi di marketing (Facoltativo).",
+          "title_ja" : "マーケティング目的での個人データの収集および使用に同意する(オプション)。",
+          "title_ko" : "광고⋅홍보 목적의 개인 정보 수집 및 이용에 동의합니다 (선택 사항).",
+          "title_ru" : "Согласие на сбор и использование Персональных данных в маркетинговых целях (необязательно).",
+          "title_zh" : "同意收集和使用用于营销目的的个人数据（可选）。",
+          "title_pt" : "Consentimento para coleta e uso de dados pessoais para fins de marketing (Opcional).",
+          "title_ar" : "الموافقة على جمع واستخدام البيانات الشخصية لأغراض التسويق. (اختياري)",
+          "type" : "DeviceBOOL",
+          "url" : "/loyalty/terms/privacy/personalDataUseMarketing.mi?client=mobileapp",
+          "isRequired" : true,
+          "defaultedValue" : false,
+          "sortOrder" : 2
+        },
+        "required" : {}
+      },
+      "for-personalization" : {
+          "plain": {},
+          "optional": {
+              "title" : "Consent to collection and use of Personal Data for personalized services (Optional)",
+              "title_de" : "Einwilligung zur Erhebung und Nutzung personenbezogener Daten für individuell abgestimmte Dienstleistungen (optional)",
+              "title_es" : "Consentimiento para recopilar y utilizar Datos personales para servicios personalizados (Opcional)",
+              "title_fr" : "Consentement au recueil et à l’utilisation de données à caractère personnel pour des services personnalisés (facultatif)",
+              "title_it" : "Consenso alla raccolta e all’utilizzo dei Dati personali a fini di servizi personalizzati (facoltativo)",
+              "title_ja" : "パーソナライズされたサービスを目的とする個人データの収集と使用に同意する (任意)",
+              "title_ko" : "개인 맞춤형 서비스 제공을 위한 개인정보 수집 및 이용 동의 (선택 사항)",
+              "title_ru" : "Согласие на сбор и использование Персональных данных с целью получения персонального обслуживания (необязательно)",
+              "title_zh" : "同意收集和使用“个人数据”用于个性化服务（可选）",
+              "title_pt" : "Consentimento de coleta e uso de Dados Pessoais para serviços personalizados (Opcional)",
+              "title_ar" : "الموافقة على جمع واستخدام البيانات الشخصية لأغراض الخدمة الشخصية (اختياري)",
+              "id": 5,
+              "type" : "DeviceBOOL",
+              "url" : "/loyalty/terms/privacy/collectUsePersonalDataForPersonalizedServices.mi?client=mobileapp",
+              "isRequired" : true,
+              "defaultedValue" : false,
+              "sortOrder" : 2
+          }
+      },
+      "in-general" : {
+          "id" : 11,
+          "title" : "Consent to provision of Personal Data to third parties (Required)",
+          "title_de" : "Zustimmung zur Bereitstellung personenbezogener Daten an Dritte (erforderlich)",
+          "title_es" : "Consentimiento para el suministro de Datos Personales a terceros (obligatorio)",
+          "title_fr" : "Consentement à la transmission des Données personnelles à des tiers (obligatoire)",
+          "title_it" : "Consenso al conferimento dei Dati personali a terzi (obbligatorio)",
+          "title_ja" : "個人データを第三者に提供することへの同意 (必須)",
+          "title_ko" : "개인정보 제3자 제공 동의 (필수 사항)",
+          "title_ru" : "Согласие на предоставление Персональных данных третьим сторонам (обязательно)",
+          "title_zh" : "同意提供“个人数据”给第三方（必选项）",
+          "title_pt" : "Consentimento para fornecimento de Dados Pessoais a terceiros (Obrigatório)",
+          "title_ar" : "الموافقة على توفير البيانات الشخصية لأطراف ثالثة (مطلوب)",
+          "type" : "DeviceBOOL",
+          "url" : "/loyalty/terms/privacy/collectionUsePersonalData.mi?client=mobileapp",
+          "isRequired" : false,
+          "defaultedValue" : false,
+          "sortOrder" : 1
+       },
+      "reservation-in-general" : {
+          "id" : 14,
+          "title" : "Consent to provision of Personal Data (Required)",
+          "title_de" : "Zustimmung zur Bereitstellung personenbezogener Daten (erforderlich)",
+          "title_es" : "Consentimiento para el suministro de datos personales (obligatorio)",
+          "title_fr" : "Consentement à la fourniture des données personnelles (obligatoire)",
+          "title_it" : "Consenso al conferimento dei Dati personali (obbligatorio)",
+          "title_ja" : "個人データを提供することへの同意 (必須)",
+          "title_ko" : "개인정보 제3자 제공 동의 (필수 사항)",
+          "title_ru" : "Согласие на предоставление Персональных данных третьим сторонам (обязательно)",
+          "title_zh" : "同意提供“个人数据”（必选项）",
+          "title_pt" : "Consentimento para fornecimento de Dados Pessoais (Obrigatório)",
+          "title_ar" : "الموافقة على توفير البيانات الشخصية (مطلوب)",
+          "type" : "DeviceBOOL",
+          "url" : "/loyalty/terms/privacy/collectionUsePersonalData.mi?client=mobileapp",
+          "isRequired" : false,
+          "defaultedValue" : false,
+          "sortOrder" : 1
+        }
+    },
+    "jp-personal-data": {
+        "booking": {
+            "title": "By making a reservation, I agree to my personal data being collected, used, shared with third parties, and transferred globally in accordance with Marriott’s Global Privacy Statement. I understand that my personal data may be transferred to locations in which Marriott Group entities are located, and that I may refer to the PPC’s website for more information about data protection in various locations.",
+            "title_de": "Mit der Durchführung einer Reservierung erkläre ich mich damit einverstanden, dass meine personenbezogenen Daten erfasst, genutzt, mit Dritten geteilt und global in Einklang mit der globalen Datenschutzerklärung von Marriott übertragen werden. Mir ist bewusst, dass meine personenbezogenen Daten an Standorte von Einrichtungen der Marriott Group übertragen werden können und ich weitere Informationen zum Datenschutz an den unterschiedlichen Standorten auf der PPC-Website nachlesen kann.",
+            "title_es": "Al hacer una reserva, acepto que mis datos personales se recopilen, utilicen, compartan con terceros y se transfieran globalmente de acuerdo con la Declaración de privacidad global de Marriott. Entiendo que mis datos personales pueden transferirse a los lugares en los que se encuentren las entidades del Grupo Marriott y que puedo consultar el sitio web de la Comisión de Protección de Datos Personales (PPC) para obtener más información sobre la protección de datos en varios lugares.",
+            "title_fr": "En effectuant une réservation, j’accepte la collecte, l’utilisation et le partage de mes données à caractère personnel avec des tiers, ainsi que leur transfert à l’échelle mondiale conformément à la Charte de confidentialité internationale de Marriott. Je comprends que mes données à caractère personnel pourront être transférées vers des destinations où se trouvent des organismes du Groupe Marriott, et que je peux consulter le site internet de PPC pour de plus amples informations sur la protection des données dans diverses destinations.",
+            "title_it": "Accetto che, con l’effettuazione di una prenotazione, i miei dati personali siano raccolti, utilizzati, condivisi con terze parti e trasferiti in tutto il mondo in conformità con l’informativa globale sulla privacy di Marriott. Sono consapevole che i miei dati personali potrebbero essere trasferiti in località in cui hanno sede entità del Gruppo Marriott e che posso consultare il sito web PPC per ottenere ulteriori informazioni sulla protezioni dei dati in varie aree.",
+            "title_ja": "予約することにより、私は、マリオットのグローバルプライバシーステートメントに従って私の個人データが収集、使用、第三者と共有、国外に転送されることに同意します。私は、私の個人データがマリオットグループの事業体が位置する場所に転送される可能性があること、また各地域におけるデータ保護に関する詳細情報については個人情報保護委員会 (PPC) のウェブサイトを参照できることを理解しています。",
+            "title_ko": "예약을 함으로써, 본인은 메리어트의 글로벌 개인정보취급방침에 따라 본인의 개인정보를 수집, 이용, 제3자와 공유, 국외로 전송하는 것에 동의합니다. 본인의 개인 정보가 메리어트 그룹 기업이 위치한 곳으로 전송될 수 있으며 다양한 호텔에서의 정보 보호에 대한 자세한 내용은 PPC 웹사이트를 참조할 수 있음을 이해합니다.",
+            "title_ru": "Бронируя, я даю согласие на сбор, использование и передачу третьим лицам и в другие страны своих персональных данных в соответствии с Общим положением о конфиденциальности компании Marriott. Я понимаю, что мои персональные данные могут передаваться в страны, в которых расположены входящие в Marriott Group компании, и что на веб-сайте PPC можно ознакомиться с дополнительной информацией о защите данных в разных странах.",
+            "title_pt": "Fazendo uma reserva, concordo que meus dados pessoais sejam coletados, usados, compartilhados com terceiros e transferidos globalmente em conformidade com a Declaração de privacidade global da Marriott. Entendo que meus dados pessoais podem ser transferidos para locais nos quais entidades do Grupo Marriot estejam localizadas e que eu posso consultar o site da PPC para obter mais informações sobre proteção de dados em vários locais.",
+            "title_ar": "من خلال إجراء الحجز، أوافق على جمع بياناتي الشخصية واستخدامها ومشاركتها مع جهات خارجية، ونقلها عالميًا وفقًا لبيان الخصوصية العالمي لماريوت. أفهم أنه قد يتم نقل بياناتي الشخصية إلى مواقع توجد بها كيانات تابعة لمجموعة ماريوت، وأنه يجوز لي الرجوع إلى موقع PPC للحصول على مزيد من المعلومات حول حماية البيانات في مواقع مختلفة.",
+            "title_zh": "进行预订即表示我同意：万豪国际集团可以根据其全球隐私声明收集和使用我的个人数据，并与第三方共享和在全球范围内传输该等数据。我了解，我的个人数据可能会被传输至万豪国际集团旗下实体所在地，并且我可以参考 PPC 的网站详细了解上述实体所在地的数据保护政策。"
+        },
+        "enrollment": {
+            "title": "By signing up, I agree to Marriott’s Terms of Use and Marriott Bonvoy Terms and Conditions. I also agree to my personal data being collected, used, shared with third parties, and transferred globally in accordance with Marriott’s Global Privacy Statement. I understand that my personal data may be transferred to locations in which Marriott Group entities are located, and that I may refer to the PPC’s website for more information about data protection in various locations.",
+            "title_de": "Durch meine Anmeldung stimme ich den Nutzungsbedingungen von Marriott und den Allgemeinen Geschäftsbedingungen von Marriott Bonvoy zu. Außerdem erkläre ich mich damit einverstanden, dass meine personenbezogenen Daten erfasst, genutzt, mit Dritten geteilt und global in Einklang mit der globalen Datenschutzerklärung von Marriott übertragen werden. Mir ist bewusst, dass meine personenbezogenen Daten an Standorte von Einrichtungen der Marriott Group übertragen werden können und ich weitere Informationen zum Datenschutz an den unterschiedlichen Standorten auf der PPC-Website nachlesen kann.",
+            "title_es": "Al inscribirme, acepto los Términos de uso de Marriott y los Términos y condiciones del programa Marriott Bonvoy. También acepto que mis datos personales se recopilen, usen, compartan con terceros y se transfieran globalmente de acuerdo con la Declaración de privacidad global de Marriott. Entiendo que mis datos personales pueden transferirse a los lugares en los que se encuentren las entidades del Grupo Marriott y que puedo consultar el sitio web de la Comisión de Protección de Datos Personales (PPC) para obtener más información sobre la protección de datos en varios lugares.",
+            "title_fr": "En m’inscrivant, j’accepte les Conditions d’utilisation de Marriott ainsi que les Conditions générales du programme Marriott Bonvoy. J’accepte aussi la collecte, l’utilisation et le partage de mes données à caractère personnel avec des tiers, ainsi que leur transfert à l’échelle mondiale conformément à la Charte de confidentialité internationale de Marriott. Je comprends que mes données à caractère personnel pourront être transférées vers des destinations où se trouvent des organismes du Groupe Marriott, et que je peux consulter le site internet de PPC pour de plus amples informations sur la protection des données dans diverses destinations.",
+            "title_it": "Iscrivendomi, accetto i Termini di utilizzo di Marriott e i Termini e condizioni di Marriott Bonvoy. Accetto inoltre che i miei dati personali siano raccolti, utilizzati, condivisi con terze parti e trasferiti in tutto il mondo in conformità con l’Informativa globale sulla privacy di Marriott. Sono consapevole che i miei dati personali potrebbero essere trasferiti in località in cui hanno sede entità del Gruppo Marriott e che posso consultare il sito web PPC per ottenere ulteriori informazioni sulla protezione dei dati in varie aree.",
+            "title_ja": "登録することにより、私はマリオットご利用規約およびMarriott Bonvoy規約に同意します。また、私はマリオットのグローバルプライバシーステートメントに従って私の個人データが収集、使用、第三者と共有、国外に転送されることに同意します。私は、私の個人データがマリオットグループの事業体が位置する場所に転送される可能性があること、また各地域におけるデータ保護に関する詳細情報については個人情報保護委員会 (PPC) のウェブサイトを参照できることを理解しています。",
+            "title_ko": "본인은 회원 가입과 함께 메리어트의 이용약관 및 메리어트 본보이 이용약관에 동의합니다. 또한 본인은 메리어트의 글로벌 개인정보취급방침에 따라 본인의 개인정보를 수집, 이용, 제3자와 공유, 국외로 전송하는 것에 동의합니다. 본인의 개인정보가 메리어트 그룹 기업이 위치한 곳으로 전송될 수 있으며 다양한 호텔에서의 정보 보호에 대한 자세한 내용은 PPC 웹사이트를 참조할 수 있음을 이해합니다.",
+            "title_ru": "Регистрируясь, я принимаю условия использования компании Marriott и правила и условия программы Marriott Bonvoy. Я также даю согласие на сбор, использование и передачу третьим лицам и в другие страны своих персональных данных в соответствии с Общим положением о конфиденциальности компании Marriott. Я понимаю, что мои персональные данные могут передаваться в страны, в которых расположены входящие в Marriott Group компании, и что на веб-сайте PPC можно ознакомиться с дополнительной информацией о защите данных в разных странах.",
+            "title_pt": "Ao me inscrever, concordo com os Termos de uso da Marriott e com os Termos e condições do Marriott Bonvoy. Também concordo que meus dados pessoais sejam coletados, usados, compartilhados com terceiros e transferidos globalmente em conformidade com a Declaração de privacidade global da Marriott. Entendo que meus dados pessoais podem ser transferidos para locais nos quais entidades do Grupo Marriot estejam localizadas e que eu posso consultar o site da PPC para obter mais informações sobre proteção de dados em vários locais.",
+            "title_ar": "من خلال هذا التسجيل ، أوافق على شروط الإستخدام لماريوت وشروط وأحكام برنامج Marriott Bonvoy. أوافق أيضًا على جمع بياناتي الشخصية واستخدامها ومشاركتها مع جهات خارجية ونقلها عالميًا وفقًا لبيان الخصوصية العالمي لماريوت. أفهم أنه قد يتم نقل بياناتي الشخصية إلى مواقع توجد بها كيانات مجموعة ماريوت ، وأنه يجوز لي الرجوع إلى موقع PPC على الويب للحصول على مزيد من المعلومات حول حماية البيانات في مواقع مختلفة."
+        }
+    },
+    "terms-type": {
+        "marriot-terms": {
+            "id" : 40,
+            "title" : "Marriott Bonvoy Terms and Conditions",
+            "title_de" : "Allgemeinen Geschäftsbedingungen von Marriott Bonvoy",
+            "title_es" : "Términos y condiciones del programa Marriott Bonvoy",
+            "title_fr" : "Conditions générales du programme Marriott Bonvoy",
+            "title_it" : "Termini e condizioni di Marriott Bonvoy",
+            "title_ja" : "Marriott Bonvoy規約",
+            "title_ko" : "메리어트 본보이 이용약관",
+            "title_ru" : "Правила и условия программы Marriott Bonvoy",
+            "title_pt" : "Termos e condições do Marriott Bonvoy",
+            "title_ar" : "شروط وأحكام برنامج Marriott Bonvoy",
+            "type" : "LINK",
+            "url" : "/loyalty/terms.mi",
+            "isRequired" : false,
+            "defaultedValue" : false,
+            "sortOrder" : 4
+          },
+        "global-statement": {
+              "id" : 36,
+              "title" : "Global Privacy Statement",
+              "title_de" : "Globale Datenschutzerklärung",
+              "title_es" : "Declaración de privacidad global",
+              "title_fr" : "Charte de confidentialité internationale",
+              "title_it" : "Informativa globale sulla privacy",
+              "title_ja" : "グローバルプライバシーステートメント",
+              "title_ko" : "글로벌 개인정보취급방침",
+              "title_ru" : "Общее положение о конфиденциальности",
+              "title_pt" : "Declaração de privacidade global",
+              "title_ar" : "بيان الخصوصية العالمي لماريوت",
+              "title_zh" : "全球隐私声明",
+              "type" : "LINK",
+              "url" : "/marriott/privacy-modal.mi",
+              "isRequired" : false,
+              "defaultedValue" : false,
+              "sortOrder" : 2
+          },
+        "ppc": {
+            "id" : 40,
+            "title" : "PPC Website",
+            "title_de" : "PPC-Website",
+            "title_es" : "Sitio web de la Comisión de Protección de Datos Personales (PPC)",
+            "title_fr" : "Site internet de PPC",
+            "title_it" : "Sito web PPC",
+            "title_ja" : "個人情報保護委員会 (PPC) のウェブサイト",
+            "title_ko" : "PPC 웹사이트",
+            "title_ru" : "Веб-сайт PPC",
+            "title_pt" : "Site da PPC",
+            "title_ar" : "موقع PPC",
+            "title_zh" : "PPC 的网站",
+            "type" : "LINK",
+            "url" : "https://www.ppc.go.jp/personalinfo/legal/kaiseihogohou/#gaikoku",
+            "isRequired" : false,
+            "defaultedValue" : false,
+            "sortOrder" : 4
+          }
+    }
+  }
+}

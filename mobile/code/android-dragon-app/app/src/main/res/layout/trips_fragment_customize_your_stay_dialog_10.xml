@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.trips.sub_features.customize_your_stay.view_model.CustomizeYourStayViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/customize_your_stay_container_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/customize_your_stay_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/customize_your_stay_grab_bar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_medium"
+                android:importantForAccessibility="no"
+                android:src="@drawable/drag_bar_image"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/customize_your_stay_close_image"
+                style="@style/ImageView.Close"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/space_xlarge"
+                android:contentDescription="@string/CLOSE_ADA"
+                android:elevation="10dp"
+                android:foreground="?android:attr/selectableItemBackground"
+                android:onClick="@{() -> viewModel.onBackClicked()}"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/customize_your_stay_header_text" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/customize_your_stay_header_text"
+                style="@style/Text.SubTitle.Large"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_demi_xlarge"
+                android:text="@{@string/NON_ROOM_PRODUCTS_TITLE}"
+                android:textAlignment="center"
+                app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/customize_your_stay_close_image"
+                app:layout_constraintTop_toBottomOf="@+id/customize_your_stay_grab_bar" />
+
+            <View
+                android:id="@+id/customize_your_stay_divider_view"
+                style="@style/Divider.Horizontal"
+                android:layout_height="@dimen/border_width_thin"
+                android:layout_marginTop="@dimen/space_demi_xlarge"
+                android:importantForAccessibility="no"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/customize_your_stay_header_text" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/customize_your_stay_recycler_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:paddingVertical="@dimen/space_large"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintBottom_toTopOf="@+id/customize_your_stay_done_button_layout"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/customize_your_stay_container"
+            app:setTileItems="@{viewModel.viewState.nrpCardList}"
+            tools:itemCount="3"
+            tools:listitem="@layout/commerce_nrp_card_item_10">
+        </androidx.recyclerview.widget.RecyclerView>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/customize_your_stay_done_button_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <View
+                android:id="@+id/non_room_products_divider"
+                style="@style/Divider.Horizontal"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/border_width_thin"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/customize_your_stay_products_fee_info"
+                style="@style/Text.Body.XSmall.Alternate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_xlarge"
+                android:layout_marginBottom="@dimen/space_large"
+                android:text="@{viewModel.viewState.messageDisplay}"
+                android:textAlignment="center"
+                android:visibility="@{viewModel.viewState.showAddToStayCTA}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/non_room_products_divider"
+                tools:visibility="gone" />
+
+            <com.marriott.mrt.v10.ui.common.views.MProgressButton
+                android:id="@+id/customize_your_stay_products_rate_button"
+                style="@style/Button.Primary.Group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_large"
+                android:layout_marginBottom="@dimen/space_large"
+                android:enabled="@{viewModel.viewState.shouldEnableButton}"
+                android:onClick="@{() -> viewModel.onAddToStayClicked()}"
+                android:visibility="@{viewModel.viewState.showAddToStayCTA}"
+                app:contentPaddingLeft="@dimen/space_none"
+                app:contentPaddingRight="@dimen/space_none"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:buttonEndText="@{viewModel.viewState.productCosts}"
+                app:isLoading="@{viewModel.viewState.isLoading}"
+                app:loadingText="@string/NON_ROOM_PRODUCTS_ADD_TO_STAY_BUTTON"
+                app:contentDescriptionLoading="@string/GENERAL_LOADING_BUTTON"
+                app:buttonStartText="@string/NON_ROOM_PRODUCTS_ADD_TO_STAY_BUTTON"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/customize_your_stay_products_fee_info"
+                tools:visibility="gone" />
+
+            <com.marriott.mrt.v10.ui.common.views.MProgressButton
+                android:id="@+id/customize_your_stay_save_changes_button"
+                style="@style/Button.Primary.Group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_large"
+                android:layout_marginBottom="@dimen/space_large"
+                android:enabled="@{viewModel.viewState.shouldEnableButton}"
+                android:onClick="@{() -> viewModel.onAddToStayClicked()}"
+                android:visibility="@{viewModel.viewState.showSaveChangesCTA}"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:isLoading="@{viewModel.viewState.isLoading}"
+                app:loadingText="@string/CYS_NRP_SAVE_CHANGES"
+                app:contentDescriptionLoading="@string/GENERAL_LOADING_BUTTON"
+                app:buttonText="@string/CYS_NRP_SAVE_CHANGES"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/customize_your_stay_products_fee_info"
+                tools:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/customize_your_stay_products_confirmation_button"
+                style="@style/Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_large"
+                android:layout_marginBottom="@dimen/space_large"
+                android:onClick="@{() -> viewModel.onBackClicked()}"
+                android:text="@string/DONE_BUTTON_TITLE"
+                android:visibility="@{!viewModel.viewState.anyProductSelected}"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/customize_your_stay_products_fee_info"
+                tools:visibility="visible" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

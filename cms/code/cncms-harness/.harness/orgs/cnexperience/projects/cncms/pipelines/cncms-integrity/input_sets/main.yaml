@@ -1,0 +1,14 @@
+inputSet:
+  name: main
+  identifier: main
+  orgIdentifier: cnexperience
+  projectIdentifier: cncms
+  pipeline:
+    identifier: cncms_integrity
+    properties:
+      ci:
+        codebase:
+          build:
+            type: branch
+            spec:
+              branch: <+trigger.branch>

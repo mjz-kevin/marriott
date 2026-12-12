@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.loyalty.account_hub.earn_summary.view_model.EarnSummaryViewModel" />
+
+    </data>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/earn_summary_grab_bar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_medium"
+                android:importantForAccessibility="no"
+                android:src="@drawable/drag_bar_image"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/earn_summary_close_imageview"
+                style="@style/ImageView.Close"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_medium"
+                android:layout_marginEnd="@dimen/space_xlarge"
+                android:contentDescription="@string/CLOSE_ADA"
+                android:onClick="@{() -> viewModel.onCloseClicked()}"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/earn_summary_grab_bar"
+                app:touchPadding="@{@dimen/space_medium}" />
+
+            <androidx.core.widget.NestedScrollView
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/earn_summary_close_imageview">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <androidx.coordinatorlayout.widget.CoordinatorLayout
+                        android:id="@+id/earn_summary_header_frame"
+                        android:layout_width="157dp"
+                        android:layout_height="140dp"
+                        android:visibility="@{!viewModel.viewState.isPropertyLoading}"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/image_text_stack_card_view_square"
+                            style="@style/Card.Type7"
+                            android:layout_width="137dp"
+                            android:layout_height="132dp"
+                            android:layout_gravity="start"
+                            android:importantForAccessibility="no"
+                            app:cardCornerRadius="@dimen/border_radius_demi_xlarge"
+                            app:layout_constraintBottom_toTopOf="@id/image_text_stack_card_title_square"
+                            app:layout_constraintDimensionRatio="1:1"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <ImageView
+                                android:id="@+id/earn_summary_header_image_view"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:importantForAccessibility="no"
+                                android:scaleType="centerCrop"
+                                app:errorDrawableRes="@{R.drawable.default_image_blank_10}"
+                                app:glideImageUrl="@{viewModel.viewState.propertyImageUrl}"
+                                app:skeletonLoader="@{skeletonHeaderImageView}" />
+
+                            <com.marriott.components.skeleton.SkeletonComponent
+                                android:id="@+id/skeleton_header_image_view"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:importantForAccessibility="no"
+                                app:cardCornerRadius="@dimen/border_radius_card_sharp"
+                                app:skeleton_background="@color/card_border_default"
+                                tools:visibility="gone"/>
+
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/hotel_details_map_icon_card_view"
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            app:brandCodeForCardView="@{viewModel.viewState.propertyBrandCode}"
+                            app:cardCornerRadius="30dp"
+                            app:contentPadding="6dp"
+                            app:layout_anchor="@id/earn_summary_header_image_view"
+                            app:layout_anchorGravity="bottom|end">
+
+                            <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:importantForAccessibility="no"
+                                android:src="@{viewModel.viewState.hotelLogoResId}"
+                                app:brandCodeForAction="@{viewModel.viewState.propertyBrandCode}"
+                                tools:src="@drawable/ic_brand_marriott_10" />
+
+                        </com.google.android.material.card.MaterialCardView>
+                    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+                    <com.marriott.components.skeleton.SkeletonComponent
+                        android:id="@+id/earn_summary_header_img_skeleton_view"
+                        android:layout_width="137dp"
+                        android:layout_height="134dp"
+                        android:visibility="@{viewModel.viewState.isPropertyLoading}"
+                        app:cardCornerRadius="@dimen/border_radius_card_default"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:skeleton_background="@color/card_border_default"/>
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/earn_summary_header_title_text_view"
+                        style="@style/Text.Title.Small"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_large"
+                        android:gravity="center"
+                        android:text="@string/EARN_SUMMARY_THANKS_FOR_STAYING"
+                        android:visibility="@{!viewModel.viewState.isPropertyLoading}"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/earn_summary_header_frame" />
+
+                    <com.marriott.components.skeleton.SkeletonComponent
+                        android:id="@+id/earn_summary_header_thanks_skeleton_view"
+                        android:layout_width="233dp"
+                        android:layout_height="24dp"
+                        android:layout_marginTop="28dp"
+                        android:visibility="@{viewModel.viewState.isPropertyLoading}"
+                        app:cardCornerRadius="@dimen/border_radius_card_default"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/earn_summary_header_img_skeleton_view"
+                        app:skeleton_background="@color/card_border_default"
+                        tools:visibility="gone"/>
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/earn_summary_header_body_text_view"
+                        style="@style/Text.Body.Medium"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/space_xlarge"
+                        android:layout_marginTop="@dimen/space_medium"
+                        android:gravity="center"
+                        android:text="@{viewModel.viewState.propertyName}"
+                        android:visibility="@{!viewModel.viewState.isPropertyLoading}"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/earn_summary_header_title_text_view"
+                        tools:text="Gaylord Palms Resort and Convention Center" />
+
+                    <com.marriott.components.skeleton.SkeletonComponent
+                        android:id="@+id/earn_summary_header_name_skeleton_view"
+                        android:layout_width="308dp"
+                        android:layout_height="12dp"
+                        android:layout_marginTop="17dp"
+                        android:visibility="@{viewModel.viewState.propertyLoading}"
+                        app:cardCornerRadius="@dimen/border_radius_card_default"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/earn_summary_header_thanks_skeleton_view"
+                        app:skeleton_background="@color/card_border_default"
+                        tools:visibility="gone"/>
+
+                    <androidx.constraintlayout.widget.Barrier
+                        android:id="@+id/earn_summary_propertyInfo_barrier"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:barrierDirection="bottom"
+                        app:constraint_referenced_ids="earn_summary_header_name_skeleton_view,earn_summary_header_body_text_view" />
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/earn_summary_what_you_earned_card_view"
+                        style="@style/Card.Type10"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/space_xlarge"
+                        android:layout_marginTop="@dimen/space_demi_xlarge"
+                        app:layout_constraintBottom_toTopOf="@id/bottom_divider_view"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/earn_summary_propertyInfo_barrier">
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <ImageView
+                                android:id="@+id/earn_summary_ribbon_image_view"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/space_medium"
+                                android:focusable="false"
+                                android:importantForAccessibility="no"
+                                android:layout_marginBottom="@dimen/space_medium"
+                                android:src="@{viewModel.viewState.memberRibbonImageResourceId}"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                tools:layout_height="8dp" />
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/earning_summary_rv"
+                                setTileItems="@{viewModel.viewState.loyaltyEarningsListItems}"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:nestedScrollingEnabled="false"
+                                android:orientation="vertical"
+                                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@id/earn_summary_ribbon_image_view"
+                                tools:itemCount="3"
+                                tools:listitem="@layout/loyalty_list_item_earn_summary_what_you_earned_10" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <View
+                        android:id="@+id/bottom_divider_view"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/space_medium"
+                        android:layout_marginTop="@dimen/space_demi_xlarge"
+                        android:background="@color/base_background"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/earn_summary_what_you_earned_card_view" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/earning_summary_shop_title_text_view"
+                        style="@style/Text.Overline"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_demi_xlarge"
+                        android:text="@string/EARN_SUMMARY_SHOP_BRAND_TITLE"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/bottom_divider_view" />
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/earning_summary_shop_image_card_view"
+                        style="@style/Card.Type7"
+                        android:layout_width="0dp"
+                        android:layout_height="252dp"
+                        android:layout_gravity="start"
+                        android:layout_marginHorizontal="@dimen/space_xlarge"
+                        android:layout_marginTop="@dimen/space_demi_xlarge"
+                        android:layout_marginBottom="@dimen/space_large"
+                        android:importantForAccessibility="no"
+                        android:onClick="@{()->viewModel.onShopBrandClicked()}"
+                        app:cardCornerRadius="@dimen/border_radius_card_default"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/earning_summary_shop_title_text_view">
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent">
+
+                            <ImageView
+                                android:layout_width="0dp"
+                                android:layout_height="0dp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                android:alpha="0.8"
+                                android:foreground="@drawable/bg_property_details_gradient_bottom"
+                                android:importantForAccessibility="no"
+                                android:scaleType="centerCrop"
+                                app:errorDrawableRes="@{R.drawable.default_image_blank_10}"
+                                app:glideImageUrl="@{viewModel.viewState.shopBrandImgUrl}"
+                                app:skeletonLoader="@{skeletonHeaderImageView}" />
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:id="@+id/earning_summary_shop_header_text_view"
+                                style="@style/Text.SubTitle.XLarge.Inverse"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginHorizontal="@dimen/space_large"
+                                android:layout_marginBottom="@dimen/space_small"
+                                android:text="@{viewModel.viewState.shopBrandHeader}"
+                                app:layout_constraintBottom_toTopOf="@+id/earning_summary_shop_description_text_view"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                tools:text="Shop JW Marriott" />
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:id="@+id/earning_summary_shop_description_text_view"
+                                style="@style/Text.Body.Small.Inverse"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginHorizontal="@dimen/space_large"
+                                android:layout_marginBottom="@dimen/space_large"
+                                android:text="@{viewModel.viewState.shopBrandDescription}"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                tools:text="Explore bedding, bath, and more." />
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.core.widget.NestedScrollView>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </RelativeLayout>
+</layout>

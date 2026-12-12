@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.base.CarouselBaseTileActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.base.CarouselBaseTileListItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <include
+            layout="@layout/carousel_header_include_10"
+            app:adapterAction="@{adapterAction}"
+            app:item="@{item}" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/carousel_base_recyclerview"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintDimensionRatio="1:0.75"
+            android:clipToPadding="false"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/space_xlarge"
+            android:paddingBottom="@dimen/space_large"
+            app:addCarouselSnapHelper="@{item.snapScroll}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintTop_toBottomOf="@+id/carousel_base_root_relative_layout"
+            app:setTileItems="@{item.carouselTileList}"
+            app:visibilityWithList="@{item.carouselTileList}"
+            app:spaceDecoration="@{@dimen/space_large}"
+            app:tileItemWidthPercent="@{item.tileItemWidthPercent}"
+            tools:listitem="@layout/list_item_explore_more_tile_10" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

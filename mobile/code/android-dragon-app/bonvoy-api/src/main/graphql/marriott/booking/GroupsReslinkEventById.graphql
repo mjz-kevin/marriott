@@ -1,0 +1,48 @@
+query androidGroupsReslinkEventById($input: GroupsReslinkEventByIdInput!) {
+    groupsReslinkEventById(input: $input) {
+        ... on GroupsReslinkEvent {
+            id
+            eventName
+            eventDescription
+            eventCustomLinks {
+                link
+                name
+            }
+            customImageURLs {
+                link
+                name
+            }
+            startDate
+            endDate
+            isActive
+            hotelDetails {
+                property {
+                    id
+                }
+                groupCodes
+                overriddenEndDate
+                overriddenStartDate
+                miniHotelInfo {
+                    node {
+                        basicInformation {
+                            cutoffDate
+                        }
+                        rates {
+                            rateAmounts {
+                                amount {
+                                    currency
+                                    amount
+                                    valueDecimalPoint
+                                }
+                            }
+                            groupCode
+                            startDate
+                            endDate
+                        }
+                        isHousingProtected
+                    }
+                }
+            }
+        }
+    }
+}

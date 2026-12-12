@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="&quot;Microsoft YaHei&quot;, Arial, sans-serif" data-pptx-page-role="content">
+  <defs>
+    <marker id="arrowLight" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <polygon points="0,0 10,5 0,10" fill="#0091DA"/>
+    </marker>
+  </defs>
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#F2F4F7"/>
+  <rect id="header-band" data-pptx-role="decoration" x="0" y="0" width="1280" height="200" fill="#00338D"/>
+
+  <g id="header" data-pptx-bounds="60 48 900 140">
+    <rect x="64" y="58" width="6" height="128" fill="#00B8F5"/>
+    <text x="88" y="76" font-size="16" font-weight="bold" fill="#00B8F5">01 调研背景 · 02 方案设计</text>
+    <text x="88" y="134" font-size="38" font-weight="bold" fill="#FFFFFF">自研一个 MCP 网关，由它转发到各官方 MCP</text>
+    <text x="88" y="176" font-size="22" fill="#C9D9F0">用户只装一个 MCP、只申请一个 token；网关按用户身份转发并统一审计</text>
+  </g>
+
+  <g id="chapter-tracker" data-pptx-bounds="984 56 240 48">
+    <line x1="1000" y1="70" x2="1200" y2="70" stroke="#5C7AB8" stroke-width="2"/>
+    <circle cx="1000" cy="70" r="6" fill="#00B8F5"/><circle cx="1050" cy="70" r="6" fill="#00B8F5"/>
+    <g fill="#FFFFFF" stroke="#5C7AB8" stroke-width="2">
+      <circle cx="1100" cy="70" r="6"/><circle cx="1150" cy="70" r="6"/><circle cx="1200" cy="70" r="6"/>
+    </g>
+    <g font-size="14" fill="#C9D9F0" text-anchor="middle">
+      <text x="1000" y="96" fill="#00B8F5">背景</text><text x="1050" y="96" fill="#00B8F5">方案</text>
+      <text x="1100" y="96">身份</text><text x="1150" y="96">可行性</text><text x="1200" y="96">排期</text>
+    </g>
+  </g>
+
+  <g id="pain-points" data-pptx-bounds="60 212 352 360">
+    <text x="64" y="232" font-size="16" font-weight="bold" fill="#5B6675">现状的问题</text>
+    <g fill="#FFFFFF">
+      <rect x="64" y="248" width="340" height="96"/><rect x="64" y="356" width="340" height="96"/><rect x="64" y="464" width="340" height="96"/>
+    </g>
+    <g font-size="30" font-weight="bold" fill="#005EB8">
+      <text x="84" y="290">01</text><text x="84" y="398">02</text><text x="84" y="506">03</text>
+    </g>
+    <g font-size="22" font-weight="bold" fill="#1B1F24">
+      <text x="136" y="284">接入分散</text><text x="136" y="392">凭证不可控</text><text x="136" y="500">无法审计</text>
+    </g>
+    <g font-size="18" fill="#5B6675">
+      <text x="136" y="314">每人装 4–5 个 MCP 和多个 PAT</text>
+      <text x="136" y="422">散落在本地配置，无法统一吊销</text>
+      <text x="136" y="530">不知道 AI 以谁的身份调了什么</text>
+    </g>
+  </g>
+
+  <g id="architecture" data-pptx-bounds="436 212 788 360">
+    <text x="444" y="232" font-size="16" font-weight="bold" fill="#5B6675">方案：聚合转发架构</text>
+    <rect x="444" y="300" width="132" height="200" fill="#FFFFFF"/>
+    <text x="510" y="330" font-size="14" fill="#5B6675" text-anchor="middle">AI 客户端</text>
+    <g font-size="18" font-weight="bold" fill="#1B1F24" text-anchor="middle">
+      <text x="510" y="378">Cursor</text><text x="510" y="418">VS Code</text><text x="510" y="458">Claude</text>
+    </g>
+    <line x1="576" y1="400" x2="616" y2="400" stroke="#0091DA" stroke-width="2.5" marker-end="url(#arrowLight)"/>
+    <rect x="620" y="248" width="300" height="312" fill="#FFFFFF" stroke="#C9D2DD" stroke-width="1"/>
+    <text x="770" y="284" font-size="22" font-weight="bold" fill="#00338D" text-anchor="middle">MCP Gateway</text>
+    <text x="770" y="306" font-size="14" fill="#5B6675" text-anchor="middle">一个地址 · 一个 token</text>
+    <g fill="#F2F4F7">
+      <rect x="640" y="324" width="260" height="66"/><rect x="640" y="400" width="260" height="66"/><rect x="640" y="476" width="260" height="66"/>
+    </g>
+    <g font-size="18" font-weight="bold" fill="#1B1F24">
+      <text x="656" y="352">AI 专用 token 校验</text><text x="656" y="428">路由转发</text><text x="656" y="504">审计日志</text>
+    </g>
+    <g font-size="14" fill="#5B6675">
+      <text x="656" y="376">识别申请人与 AI 客户端</text>
+      <text x="656" y="452">工具名加系统前缀，注入用户凭证</text>
+      <text x="656" y="528">谁 · 哪个 AI · 哪个系统 · 结果</text>
+    </g>
+    <g stroke="#0091DA" stroke-width="1.5">
+      <line x1="920" y1="272" x2="996" y2="272" marker-end="url(#arrowLight)"/>
+      <line x1="920" y1="332" x2="996" y2="332" marker-end="url(#arrowLight)"/>
+      <line x1="920" y1="392" x2="996" y2="392" marker-end="url(#arrowLight)"/>
+      <line x1="920" y1="452" x2="996" y2="452" marker-end="url(#arrowLight)"/>
+    </g>
+    <line x1="920" y1="524" x2="996" y2="524" stroke="#0091DA" stroke-width="1.5" stroke-dasharray="4,4" marker-end="url(#arrowLight)"/>
+    <g fill="#FFFFFF">
+      <rect x="1000" y="248" width="216" height="48"/><rect x="1000" y="308" width="216" height="48"/>
+      <rect x="1000" y="368" width="216" height="48"/><rect x="1000" y="428" width="216" height="48"/>
+    </g>
+    <rect x="1000" y="500" width="216" height="48" fill="none" stroke="#5B6675" stroke-width="1" stroke-dasharray="4,4"/>
+    <use data-icon="tabler-outline/server-2" x="1012" y="262" width="20" height="20" fill="#005EB8" stroke-width="2"/>
+    <use data-icon="simple-icons/github" x="1012" y="322" width="20" height="20" fill="#1B1F24"/>
+    <use data-icon="simple-icons/atlassian" x="1012" y="382" width="20" height="20" fill="#0052CC"/>
+    <use data-icon="simple-icons/figma" x="1012" y="442" width="20" height="20" fill="#F24E1E"/>
+    <use data-icon="tabler-outline/plug-connected" x="1012" y="514" width="20" height="20" fill="#5B6675" stroke-width="2"/>
+    <g font-size="16" fill="#1B1F24">
+      <text x="1042" y="278"><tspan font-weight="bold">Harness</tspan> 官方 MCP</text>
+      <text x="1042" y="338"><tspan font-weight="bold">GitHub</tspan> 官方 MCP</text>
+      <text x="1042" y="398"><tspan font-weight="bold">Atlassian</tspan> 官方 MCP</text>
+      <text x="1042" y="458"><tspan font-weight="bold">Figma</tspan> 官方 MCP</text>
+      <text x="1042" y="530" fill="#5B6675">自研工具（兜底）</text>
+    </g>
+  </g>
+
+  <g id="footer" data-pptx-bounds="60 640 1164 44">
+    <line x1="64" y1="648" x2="1216" y2="648" stroke="#C9D2DD" stroke-width="1"/>
+    <text x="64" y="676" font-size="14" fill="#5B6675">来源：MCP Gateway 方案设计与转发原型</text>
+    <text x="1216" y="676" font-size="14" fill="#5B6675" text-anchor="end">02</text>
+  </g>
+</svg>

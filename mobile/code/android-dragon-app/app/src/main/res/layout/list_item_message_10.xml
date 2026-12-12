@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.booking.adapter_model.MessageTileActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.booking.adapter_model.MessageTileItem" />
+    </data>
+
+    <com.marriott.components.messages.MessageInlineView
+        android:id="@+id/list_item_rewards_message"
+        style="@style/MessageInline.Informative"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clickable="@{item.clickable}"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:onClick="@{() -> adapterAction.onMessageTileClicked(item.isRewards)}"
+        android:paddingVertical="@dimen/space_demi_xlarge"
+        app:accessibilityRole="@{@string/BUTTON_ADA}"
+        app:bottomMargin="@{item.bottomMargin}"
+        app:hideAccessibilityRole="@{!item.clickable}"
+        app:horizontalMargin="@{item.horizontalMargin}"
+        app:message="@{item.messageText}"
+        app:messageButtonClick="@{() -> adapterAction.onMessageTileClicked(item.isRewards)}"
+        app:messageButtonIconColorResId="@{item.buttonIconTint}"
+        app:messageButtonIconResId="@{item.buttonIcon}"
+        app:messageButtonText="@{item.buttonText}"
+        app:messageColorResId="@{item.textColorResId}"
+        app:messageIconColorResId="@{item.iconColorResId}"
+        app:messageIconResId="@{item.inlineIconResId}"
+        app:strokeColorResId="@{item.strokeColorResId}"
+        app:topMargin="@{item.topMargin}" />
+</layout>

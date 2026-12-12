@@ -1,0 +1,104 @@
+query iOSChinaPropertyRestaurantsQuery($propertyId: ID!, $limit: Int, $offset: Int) {
+    property(id: $propertyId) {
+        restaurants(limit: $limit, offset: $offset) {
+            edges {
+                node {
+                    id
+                    productId
+					name
+					description
+                    basicInformation {
+                        name
+                        shortDescription
+                        isFeatured
+                        attire
+                        url
+                        reservationURL
+                    }
+                    diningExperience {
+                        mealsOffered {
+                            isOpenForBreakfast
+                            isOpenForDinner
+                            isOpenForLunch
+                        }
+                        cuisines
+                    }
+                    properties {
+                        edges {
+                            node {
+                                property {
+                                    id
+                                }
+                                distance
+                                onProperty
+                            }
+                        }
+                    }
+                    operationalDetails {
+                        requiresReservation
+                        sittingServed
+                        schedule {
+                            sunday {
+                                ...iOSChinaDailyOperatingHoursFragment
+                            }
+                            monday {
+                                ...iOSChinaDailyOperatingHoursFragment
+                            }
+                            tuesday {
+                                ...iOSChinaDailyOperatingHoursFragment
+                            }
+                            wednesday {
+                                ...iOSChinaDailyOperatingHoursFragment
+                            }
+                            thursday {
+                                ...iOSChinaDailyOperatingHoursFragment
+                            }
+                            friday {
+                                ...iOSChinaDailyOperatingHoursFragment
+                            }
+                            saturday {
+                                ...iOSChinaDailyOperatingHoursFragment
+                            }
+                        }
+                    }
+                    contactInfo {
+                        address {
+                            line1
+                            city
+                            stateProvince
+                            country {
+                                ...iOSChinaCommonDataCodeDescriptionFragment
+                                label
+                            }
+                            postalCode
+                        }
+                        contactNumbers {
+                            phoneNumber {
+                                display
+                            }
+                        }
+                        emails
+                    }
+					contactInformation {
+						address {
+							line1
+							city
+							stateProvince
+							country {
+								...iOSChinaCommonDataCodeDescriptionFragment
+								label
+							}
+							postalCode
+						}
+						phones
+						emails
+					}
+                    media {
+                        ...iOSChinaCommonDataDacMediaFragment
+                    }
+                }
+            }
+            total
+        }
+    }
+}

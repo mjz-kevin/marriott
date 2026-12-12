@@ -1,0 +1,19 @@
+mutation iOSChinaMobileKeyCheckInMutation($input: HotelOpsCreateDigitalCheckInInput!) {
+	hotelOperations {
+		guestServices {
+			createDigitalCheckIn(input: $input) {
+				... on HotelOpsCreateDigitalCheckInResponseErrors {
+					errors {
+						... on ResponseError {
+							code
+							errors {
+								code
+								message
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

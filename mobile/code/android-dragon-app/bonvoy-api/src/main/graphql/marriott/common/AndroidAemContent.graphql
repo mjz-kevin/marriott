@@ -1,0 +1,24 @@
+query androidAemContent($input: AemContentByQueryNameInput!)
+@edgeCachedQuery(desiredMaxAge: 43200) {
+    content {
+        aemContentByQueryName(input: $input)  {
+            ... on AemContentByQueryNameResponseSuccess {
+                content
+            }
+            ... on ResponseError {
+                code
+                errors {
+                    code
+                    devMessage
+                    message
+                }
+                httpStatus
+            }
+        }
+    }
+}
+
+
+
+
+

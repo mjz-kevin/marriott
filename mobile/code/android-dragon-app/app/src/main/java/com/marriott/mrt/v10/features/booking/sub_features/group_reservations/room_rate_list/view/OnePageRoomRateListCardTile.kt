@@ -1,0 +1,443 @@
+package com.marriott.mrt.v10.features.booking.sub_features.group_reservations.room_rate_list.view
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PagerLayoutInfo
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.painter.ColorPainter
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.marriott.mrt.R
+import com.marriott.mrt.bonvoy_components.composables.Card
+import com.marriott.mrt.bonvoy_components.composables.CarouselIndicator
+import com.marriott.mrt.bonvoy_components.composables.PrimaryButton
+import com.marriott.mrt.bonvoy_components.composables.Text
+import com.marriott.mrt.bonvoy_components.composables.TextButton
+import com.marriott.mrt.bonvoy_components.dynamic_image.DynamicImage
+import com.marriott.mrt.bonvoy_components.theme.BonvoyTheme
+import com.marriott.mrt.bonvoy_components.theme.BonvoyTheme.colors
+import com.marriott.mrt.bonvoy_components.theme.BonvoyTheme.generalDimens
+import com.marriott.mrt.bonvoy_components.theme.MrtPreview
+import com.marriott.mrt.bonvoy_components.theme.StaticBonvoyColors
+import com.marriott.mrt.core.extensions.getOrFalse
+import com.marriott.mrt.core.extensions.nullIfEmpty
+import com.marriott.mrt.v10.core.persistence.models.room_product.RoomProductModel
+import com.marriott.mrt.v10.core.persistence.models.rooms_rates.RoomTypeLowestRate
+import com.marriott.mrt.v10.features.booking.sub_features.group_reservations.room_rate_list.view.adapter_items.RoomRateTileItem
+import com.marriott.mrt.v10.features.booking.sub_features.group_reservations.room_rate_list.view.adapter_items.RoomRateTileItemState
+import com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.RoomGalleryTileComposeItem
+
+private const val INFO_ICON_TXT = " ⓘ"
+
+@Composable
+fun OnePageRoomRateListCardTile(
+    item: RoomRateTileItem,
+    modifier: Modifier = Modifier,
+    onRoomDetailsSelected: (RoomProductModel?) -> Unit = {},
+    onRoomSelected: (RoomTypeLowestRate) -> Unit = {},
+    onRateDetailsSelected: (RoomTypeLowestRate) -> Unit = {},
+    onMandatoryFeesDetailsSelected: () -> Unit = {},
+    onGalleryImageClick: (RoomTypeLowestRate?, RoomGalleryTileComposeItem) -> Unit
+) {
+    val roomTileItemState = item.viewState.observeAsState()
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+    LaunchedEffect(Unit) {
+        item.onItemCreated(lifecycleOwner)
+    }
+    Card(
+        type = Card.Type.TYPE_1,
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = generalDimens.space_large)
+            .padding(top = generalDimens.space_large)
+    ) {
+        RoomRateCardCarousel(
+            galleryTileItems = roomTileItemState.value?.galleryTileItems ?: emptyList(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(160.dp),
+            roomTypeLowestRate = item.roomTypeLowestRate,
+            onGalleryImageClick = onGalleryImageClick
+        )
+        RoomRateCardRateContent(
+            state = roomTileItemState.value,
+            roomTypeDescription = item.roomTypeDescription,
+            modifier = Modifier.fillMaxWidth(),
+            onRoomDetailsSelected = {
+                onRoomDetailsSelected(item.roomModel)
+            },
+            onRoomSelected = {
+                onRoomSelected(item.roomTypeLowestRate)
+            },
+            onRateDetailsSelected = {
+                onRateDetailsSelected(item.roomTypeLowestRate)
+            },
+            onMandatoryFeesDetailsSelected = onMandatoryFeesDetailsSelected
+        )
+    }
+}
+
+@Composable
+private fun RoomRateCardRateContent(
+    state: RoomRateTileItemState?,
+    roomTypeDescription: String?,
+    modifier: Modifier = Modifier,
+    onRoomDetailsSelected: () -> Unit = {},
+    onRoomSelected: () -> Unit = {},
+    onRateDetailsSelected: () -> Unit = {},
+    onMandatoryFeesDetailsSelected: () -> Unit = {}
+) {
+    Column(modifier = modifier) {
+        RoomRateCardContentHeader(roomTypeDescription, onRoomDetailsSelected)
+
+        HorizontalDivider(
+            modifier = Modifier.padding(horizontal = generalDimens.space_large),
+            thickness = generalDimens.divider_height,
+            color = colors.divider
+        )
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onRoomSelected)
+                .padding(generalDimens.space_large)
+        ) {
+            Row(
+                modifier = Modifier
+                    .padding(bottom = generalDimens.space_demi_large)
+                    .clickable(onClick = onRateDetailsSelected),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = stringResource(R.string.GROUP_RESERVATION_ROOM_PRICE) + INFO_ICON_TXT,
+                    type = Text.Type.SUB_TITLE,
+                    textSize = Text.Size.SMALL,
+                    colorType = Text.ColorType.DEFAULT,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+
+            RoomRateCardContentRateRow(
+                state = state,
+                onRoomSelected = onRoomSelected,
+                onMandatoryFeesDetailsSelected = onMandatoryFeesDetailsSelected,
+            )
+        }
+    }
+}
+
+@Composable
+private fun RoomRateCardContentRateRow(
+    state: RoomRateTileItemState?,
+    modifier: Modifier = Modifier,
+    onRoomSelected: () -> Unit = {},
+    onMandatoryFeesDetailsSelected: () -> Unit = {},
+) {
+    val isSingleLine = state?.mandatoryFeeDescription.nullIfEmpty() == null &&
+        !state?.shouldDisplayFullPrice.getOrFalse()
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.End,
+        verticalAlignment = if (isSingleLine) Alignment.CenterVertically else Alignment.Top,
+    ) {
+        RoomRateCardContentRateDetail(
+            state = state,
+            onMandatoryFeesDetailsSelected = onMandatoryFeesDetailsSelected,
+        )
+        Spacer(modifier = Modifier.width(generalDimens.space_medium))
+        RoomRateCardContentRateButton(onRoomSelected)
+    }
+}
+
+@Composable
+private fun RoomRateCardContentHeader(roomTypeDescription: String?, onRoomDetailsSelected: () -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onRoomDetailsSelected)
+            .padding(generalDimens.space_large)
+    ) {
+        roomTypeDescription?.let {
+            Text(
+                text = roomTypeDescription,
+                type = Text.Type.SUB_TITLE,
+                textSize = Text.Size.MEDIUM,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(end = 8.dp)
+            )
+        }
+        TextButton(
+            label = stringResource(R.string.ROOM_DETAILS_HEADER),
+            modifier = Modifier.padding(top = generalDimens.space_medium),
+            rightIcon = R.drawable.ic_right_arrow_10,
+            labelColor = colors.iconDefault,
+            padding = PaddingValues(0.dp)
+        ) {
+            onRoomDetailsSelected()
+        }
+    }
+}
+
+@Composable
+private fun RoomRateCardContentRateDetail(
+    state: RoomRateTileItemState?,
+    modifier: Modifier = Modifier,
+    onMandatoryFeesDetailsSelected: () -> Unit = {}
+) {
+    Column(modifier = modifier, horizontalAlignment = Alignment.End) {
+        RoomCardRatePrimaryPrice(state)
+        RoomCardContentTaxAndFees(state, onMandatoryFeesDetailsSelected)
+    }
+}
+
+@Composable
+private fun RoomCardRatePrimaryPrice(state: RoomRateTileItemState?) {
+    Row {
+        state?.getFormattedRate(
+            stringResource(R.string.DECIMAL_FORMAT_BIG_NUMBERS),
+            state.primaryPrice,
+            state.primaryCurrencySymbol
+        ).nullIfEmpty()?.let {
+            Text(
+                text = it,
+                type = Text.Type.PRICE,
+                textSize = Text.Size.MEDIUM,
+                modifier = Modifier.alignByBaseline()
+            )
+        }
+        state?.primaryCurrency?.let {
+            Text(
+                text = it,
+                type = Text.Type.PRICE_CURRENCY_CN,
+                textSize = Text.Size.SMALL,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier
+                    .padding(start = generalDimens.space_small)
+                    .alignByBaseline()
+            )
+        }
+    }
+}
+
+@Composable
+private fun RoomCardContentTaxAndFees(
+    state: RoomRateTileItemState?,
+    onMandatoryFeesDetailsSelected: () -> Unit
+) {
+    state?.mandatoryFeeDescription.nullIfEmpty()?.let {
+        val mandatoryFeeClickable = state?.mandatoryFeesLabelClickable.getOrFalse()
+        Text(
+            text = it,
+            type = Text.Type.PRICE_CURRENCY_CN,
+            textSize = Text.Size.SMALL,
+            modifier = Modifier
+                .clickable(enabled = mandatoryFeeClickable) {
+                    onMandatoryFeesDetailsSelected()
+                },
+            textDecoration = if (mandatoryFeeClickable) TextDecoration.Underline else TextDecoration.None,
+            colorType = Text.ColorType.ALTERNATE,
+            maxLines = 2,
+        )
+    }
+    if (state?.shouldDisplayFullPrice.getOrFalse()) {
+        Text(
+            text = stringResource(R.string.FULL_PRICE_DISPLAY_LABEL),
+            type = Text.Type.PRICE_CURRENCY_CN,
+            textSize = Text.Size.SMALL,
+            colorType = Text.ColorType.ALTERNATE,
+            maxLines = 2,
+        )
+    }
+}
+
+@Composable
+private fun RoomRateCardContentRateButton(onRoomSelected: () -> Unit = {}) {
+    CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) {
+        PrimaryButton(
+            label = stringResource(R.string.GROUP_RESERVATION_BOOK_CTA),
+            type = PrimaryButton.Type.SMALL,
+            onClick = onRoomSelected,
+        )
+    }
+}
+
+@Composable
+private fun RoomRateCardCarousel(
+    galleryTileItems: List<RoomGalleryTileComposeItem>,
+    modifier: Modifier = Modifier,
+    roomTypeLowestRate: RoomTypeLowestRate?,
+    onGalleryImageClick: (RoomTypeLowestRate?, RoomGalleryTileComposeItem) -> Unit
+) {
+    Box(modifier = modifier) {
+        var startPosition by rememberSaveable { mutableIntStateOf(0) }
+        val pagerState = rememberPagerState(startPosition, pageCount = { galleryTileItems.size })
+        LaunchedEffect(pagerState) {
+            snapshotFlow { pagerState.layoutInfo }
+                .collect { layoutInfo ->
+                    startPosition = findFirstCompletelyVisibleItem(layoutInfo) ?: startPosition
+                }
+        }
+        HorizontalPager(
+            state = pagerState,
+            modifier = Modifier.fillMaxSize(),
+            beyondViewportPageCount = 2
+        ) { page ->
+            DynamicImage(
+                url = galleryTileItems[page].imageURL,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clickable { onGalleryImageClick(roomTypeLowestRate, galleryTileItems[page]) },
+                contentDescription = galleryTileItems[page].contentDescription(),
+                loadingPainter = ColorPainter(StaticBonvoyColors.neutral_30),
+                errorDrawable = R.drawable.default_image_blank_10,
+                contentScale = ContentScale.Crop
+            )
+        }
+
+        if (galleryTileItems.size > 1) {
+            CarouselIndicator(
+                itemCount = galleryTileItems.size,
+                maximumIndicatorCount = 5,
+                startPosition = startPosition,
+                pagerState = pagerState,
+                modifier = Modifier
+                    .padding(bottom = generalDimens.space_large)
+                    .align(Alignment.BottomCenter),
+            )
+        }
+    }
+}
+
+private fun findFirstCompletelyVisibleItem(layoutInfo: PagerLayoutInfo): Int? {
+    val viewPortStart = layoutInfo.viewportStartOffset
+    val viewPortEnd = layoutInfo.viewportEndOffset
+    return layoutInfo.visiblePagesInfo.firstOrNull { pageInfo ->
+        pageInfo.offset >= viewPortStart && pageInfo.offset + layoutInfo.pageSize <= viewPortEnd
+    }?.index
+}
+
+@MrtPreview
+@Composable
+private fun RoomRateCardContentRateRowPreview() {
+    BonvoyTheme {
+        Column(Modifier.fillMaxWidth()) {
+            RoomRateCardContentRateRow(
+                state = RoomRateTileItemState(
+                    primaryPrice = 256.0,
+                    primaryCurrencySymbol = "$",
+                    primaryCurrency = "USD / Night",
+                    roomTypeIds = emptyList(),
+                ),
+            )
+            HorizontalDivider()
+
+            RoomRateCardContentRateRow(
+                state = RoomRateTileItemState(
+                    primaryPrice = 256.0,
+                    primaryCurrencySymbol = "$",
+                    primaryCurrency = "USD / Night",
+                    mandatoryFeeDescription = "Includes 55 USD Resort Fee",
+                    roomTypeIds = emptyList(),
+                ),
+            )
+            HorizontalDivider()
+
+            RoomRateCardContentRateRow(
+                state = RoomRateTileItemState(
+                    primaryPrice = 256.0,
+                    primaryCurrencySymbol = "$",
+                    primaryCurrency = "USD / Night",
+                    mandatoryFeeDescription = "Includes 55 USD Resort Fee",
+                    shouldDisplayFullPrice = true,
+                    roomTypeIds = emptyList(),
+                ),
+            )
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun RoomRateCardRateContentPreview() {
+    BonvoyTheme {
+        RoomRateCardRateContent(
+            state = RoomRateTileItemState(
+                galleryTileItems = listOf(
+                    RoomGalleryTileComposeItem(
+                        imageURL = "imageUrl",
+                    )
+                ),
+                primaryPrice = 256.89,
+                primaryCurrencySymbol = "$",
+                primaryCurrency = "USD / Night",
+                secondaryPrice = 8500.30,
+                secondaryCurrency = "Points / Stay",
+                alternatePrice = 212.5,
+                alternateCurrencySymbol = "$",
+                alternateCurrency = "USD / Night",
+                mandatoryFeeDescription = "Includes 55 USD Resort Fee",
+                shouldDisplayFullPrice = true,
+                bannerTitle = "2 Rooms Left",
+                bannerIconResId = R.drawable.icon_dining_10,
+                roomTypeIds = emptyList()
+            ),
+            roomTypeDescription = "Oceanview Suite, 1 King Bed, Terrace Level",
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(generalDimens.space_large),
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun RoomRateCardCarouselPreview() {
+    BonvoyTheme {
+        RoomRateCardCarousel(
+            galleryTileItems = listOf(
+                RoomGalleryTileComposeItem(
+                    imageURL = "imageUrl",
+                )
+            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(160.dp),
+            roomTypeLowestRate = null,
+            onGalleryImageClick = { _, _ -> }
+        )
+    }
+}

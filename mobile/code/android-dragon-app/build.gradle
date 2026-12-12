@@ -1,0 +1,134 @@
+import groovy.json.JsonSlurper
+
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+buildscript {
+
+    ext {
+        config = [
+                compileSdkVersion: 36,
+                minSdkVersion    : 29, // Minimum Android support version Android 10
+                targetSdkVersion : 36
+        ]
+    }
+
+    repositories {
+        mavenCentral()
+        maven {
+            // Google Maven Repository
+            url 'https://maven.google.com'
+        }
+        maven { url 'https://developer.huawei.com/repo/' }
+        google()
+        gradlePluginPortal()
+    }
+    dependencies {
+        classpath libs.navigation.safe.args.gradle.plugin
+        classpath libs.gradle
+        classpath libs.google.services
+        classpath libs.embrace.swazzler
+        classpath libs.agcp
+        classpath libs.oss.licenses.plugin
+    }
+}
+
+plugins {
+    alias(libs.plugins.kotlin.android) apply false
+    alias(libs.plugins.kotlin.kapt) apply false
+    alias(libs.plugins.kotlin.parcelize) apply false
+    alias(libs.plugins.compose.compiler) apply false
+    alias(libs.plugins.hilt.android) apply false
+    alias(libs.plugins.kotlin.ksp) apply false
+    alias(libs.plugins.sonarcube)
+    alias(libs.plugins.detekt)
+
+}
+
+allprojects {
+
+    repositories {
+        mavenCentral()
+
+        maven {
+            // Google Maven Repository
+            url 'https://maven.google.com'
+        }
+        maven { url 'https://developer.huawei.com/repo/' }
+        google()
+        gradlePluginPortal()
+    }
+
+    subprojects {
+        afterEvaluate { project ->
+            if (isAndroidProject(project)) {
+                project.apply from: "$rootDir/gradle/jacoco.gradle"
+            }
+            project.apply from: "$rootDir/gradle/detekt.gradle"
+        }
+    }
+}
+
+sonar {
+    properties {
+        property "sonar.tests", ["src/test/java"]
+        property "sonar.sourceEncoding", "UTF-8"
+        property "sonar.sources", "src/main/java"
+        property "sonar.java.coveragePlugin", "jacoco"
+        property 'sonar.coverage.jacoco.xmlReportPaths', "build/coverage-report/jacocoTestReport.xml"
+        property "sonar.junit.reportPaths", "build/test-results/testOneTstDebugUnitTest"
+        property "sonar.exclusions", '*.json,' +
+                '*.java,' +
+                "**/*.java," +
+                "**/*.json,"
+                '**/.gradle/**,' +
+                '**/R.class'
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}
+
+def getConfigBuildProperty(String key) {
+    // def project = rootProject
+    if (project.hasProperty(key)) {
+        return project.ext[key]
+    } else {
+        //value not found, lets see if the config variables need loading
+        prepareConfigVariables()
+        if (project.hasProperty(key)) {
+            return project.ext[key]
+        }
+        return ""
+    }
+}
+
+def prepareConfigVariables() {
+    //We may have already loaded the json into memory. Check and then use accordingly
+    def parsedJson = null
+    if (project.ext.hasProperty("parsedJson")) {
+        parsedJson = project.ext["parsedJson"]
+    } else {
+        if (project.file("secret_android_api_keys.json").exists()) {
+            def filePath = "secret_android_api_keys.json"
+            def jsonFile = file(filePath)
+            parsedJson = new JsonSlurper().parseText(jsonFile.text)
+
+            project.ext["parsedJson"] = parsedJson
+        } else {
+            throw new GradleException('API Key file is missing : secret_android_api_keys.json')
+        }
+    }
+    def itr = parsedJson.entrySet().iterator()
+    def appProject = rootProject.getChildProjects().get("app")
+    while (itr.hasNext()) {
+        def keySet = itr.next()
+        appProject.android.defaultConfig.buildConfigField "String", "${keySet.key}", "\"${keySet.value}\""
+        project.ext.set("${keySet.key}", "${keySet.value}")
+    }
+}
+
+static def isAndroidProject(Project project) {
+    return project.plugins.hasPlugin('com.android.application') ||
+        project.plugins.hasPlugin('com.android.library')
+}

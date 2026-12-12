@@ -1,0 +1,75 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.base.CarouselBaseTileListItem" />
+    </data>
+
+    <merge>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/carousel_header_with_content_base_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/carousel_header_with_view_all_tile_layout"
+            android:paddingBottom="@dimen/space_demi_xlarge"
+            android:visibility="@{item.contentCarouselHeader}"
+            tools:visibility="visible">
+
+            <View
+                android:id="@+id/carousel_header_with_content_divider_view"
+                style="@style/Divider.Horizontal"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/space_medium"
+                android:visibility="@{item.showHeaderDivider}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:visibility="visible" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/carousel_header_with_content_title_text_view"
+                style="@style/Text.SubTitle.Large"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_demi_xlarge"
+                android:drawablePadding="@dimen/space_medium"
+                android:ellipsize="end"
+                android:importantForAccessibility="yes"
+                android:maxLines="1"
+                app:drawableEndIconRes="@{item.categoryDrawableRes}"
+                app:drawableTint="@color/icon_default"
+                app:layout_constraintBottom_toTopOf="@id/carousel_header_with_content_sub_title_text_view"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/carousel_header_with_content_divider_view"
+                app:textWithVisibility="@{item.categoryTitleText}"
+                tools:drawableEnd="@drawable/ic_airport_medium_10"
+                tools:text="Dining"
+                tools:visibility="visible" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/carousel_header_with_content_sub_title_text_view"
+                style="@style/Text.Body.Small"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_small"
+                android:ellipsize="end"
+                android:importantForAccessibility="yes"
+                android:maxLines="2"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/carousel_header_with_content_title_text_view"
+                app:textWithVisibility="@{item.categorySubTitleText}"
+                tools:text="Earn on all eligible hotel dining purchases, plus enjoy more rewards with our partners"
+                tools:visibility="visible" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </merge>
+</layout>

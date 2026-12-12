@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.member_card.view_model.HotelOwnerTooltipBottomSheetViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/space_xlarge"
+        tools:context=".v10.features.loyalty.sub_features.member_card.view.HotelOwnerTooltipBottomSheetFragment">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/hotel_owner_tooltip_bottom_sheet_header"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            android:gravity="center"
+            android:text="@string/HOTEL_OWNER_BENEFITS_MESSAGE_TITLE"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/hotel_owner_tooltip_close_button"
+            style="@style/ImageView.Close"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/CLOSE_ADA"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:onClick="@{() -> viewModel.onClickCrossIcon()}"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_large"
+            android:src="@drawable/ic_close_10"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <View
+            android:id="@+id/hotel_owner_tooltip_title_divider"
+            style="@style/Divider.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/border_width_thin"
+            android:layout_marginTop="@dimen/space_large"
+            app:layout_constraintTop_toBottomOf="@+id/hotel_owner_tooltip_bottom_sheet_header" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/hotel_owner_tooltip_bottom_sheet_body"
+            style="@style/Text.Body.Small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            android:text="@{viewModel.viewState.bodyText}"
+            app:layout_constraintTop_toBottomOf="@+id/hotel_owner_tooltip_title_divider" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

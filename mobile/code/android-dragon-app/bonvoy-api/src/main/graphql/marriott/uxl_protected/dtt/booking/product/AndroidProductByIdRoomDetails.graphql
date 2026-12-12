@@ -1,0 +1,23 @@
+query androidProductByIdRoomDetails($productId: ID!) {
+    commerce {
+        product {
+            productById(id: $productId) {
+                ...AndroidRoomDetails
+                ...AndroidDttResponseStatus
+            }
+        }
+    }
+}
+
+fragment AndroidRoomDetails on HotelRoom {
+    descriptions {
+        name
+        description
+        details {
+            descriptions
+            type {
+                ...AndroidLookup
+            }
+        }
+    }
+}

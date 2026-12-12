@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.trips.sub_features.nua.view_model.NUARequestFlowViewModel" />
+    </data>
+
+    <com.marriott.components.motion.MRTMotionLayout
+        android:id="@+id/eligible_awards_root_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/content_background"
+        app:applyStatusInsetPadding="@{true}"
+        app:layoutDescription="@xml/collapsable_header_scene_10">
+
+        <include
+            android:id="@+id/included_header_layout"
+            layout="@layout/collapsable_header_layout_10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:hideRightButton="@{true}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:onLeftAction="@{() -> viewModel.onBackPressed()}"
+            app:titleRes="@{viewModel.viewState.headerTitle}" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/anchor_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:background="@color/base_background"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:paddingBottom="@dimen/space_large"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintBottom_toTopOf="@id/nua_bottom_divider"
+            app:layout_constraintTop_toBottomOf="@+id/header_bottom_barrier"
+            app:setTileItems="@{viewModel.viewState.upgradeItems}"
+            tools:itemCount="3"
+            tools:listitem="@layout/trips_item_nua_request_upgrade_10" />
+
+        <View
+            android:id="@+id/nua_bottom_divider"
+            style="@style/Divider.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/border_width_thin"
+            android:layout_marginBottom="@dimen/space_large"
+            android:tag="@string/tag_snackbar_anchor"
+            app:layout_constraintBottom_toTopOf="@+id/nua_submit_button" />
+
+        <com.marriott.mrt.v10.ui.common.views.MProgressButton
+            android:id="@+id/nua_submit_button"
+            style="@style/Button.Primary.Group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginBottom="@dimen/space_demi_xlarge"
+            android:onClick="@{() -> viewModel.onSubmitPressed()}"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:buttonText="@string/SUITE_NIGHT_AWARDS_ACTION_BUTTON_TITLE"
+            app:contentDescriptionLoading="@string/GENERAL_LOADING_BUTTON"
+            app:isLoading="@{viewModel.viewState.isLoading}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+    </com.marriott.components.motion.MRTMotionLayout>
+</layout>

@@ -1,0 +1,75 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+plugins {
+    id 'com.android.library'
+    alias(libs.plugins.kotlin.android)
+    id 'com.apollographql.apollo3' version '3.8.2'
+}
+
+android {
+    namespace 'com.marriott.mrt.bonvoy_api'
+    compileSdk config.compileSdkVersion
+
+    defaultConfig {
+        minSdk config.minSdkVersion
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_17)
+        }
+    }
+}
+
+apollo {
+    //this is a temporary schema to support DTT development and will be removed once the DTT elements are promoted to our normal schema
+    service("dtt") {
+        packageName.set("com.marriott.mrt.bonvoy_api.apollo.dtt.marriott")
+        srcDir("src/main/graphql/dtt/marriott")
+        decapitalizeFields = true
+        warnOnDeprecatedUsages = false
+    }
+    service("marriott") {
+        packageName.set("com.marriott.mrt.bonvoy_api.apollo.marriott")
+        srcDir("src/main/graphql/marriott")
+        decapitalizeFields = true
+        warnOnDeprecatedUsages = false
+    }
+    service("cms") {
+        packageName.set("com.marriott.mrt.bonvoy_api.apollo.cms.marriott")
+        srcDir("src/main/graphql/cms")
+        decapitalizeFields = true
+        warnOnDeprecatedUsages = false
+    }
+}
+
+dependencies {
+    implementation libs.androidx.core.ktx
+    implementation libs.kotlin
+    implementation libs.kotlinx.coroutines.android
+    implementation libs.kotlinx.coroutines.core
+    //api libs.okhttp
+    api platform(libs.okhttp.bom)
+    api libs.okhttp3.okhttp
+    api libs.okhttp3.logginginterceptor
+
+    api libs.apollo3.client
+    api libs.apollo3.api
+
+    api libs.retrofit
+    api libs.retrofit.converter.gson
+
+}

@@ -1,0 +1,9 @@
+fragment iOSChinaUXLResponseStatusFragment on ResponseStatus {
+    code
+    httpStatus
+    messages {
+        user {
+            ...iOSChinaResponseMessageFragment
+        }
+    }
+}

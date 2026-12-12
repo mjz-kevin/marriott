@@ -1,0 +1,698 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		294CD3A02DB8110C00C4FAC3 /* Loyalty in Frameworks */ = {isa = PBXBuildFile; productRef = 294CD39F2DB8110C00C4FAC3 /* Loyalty */; };
+		29B4BDED2DBC1FAE00E994FD /* UXL in Frameworks */ = {isa = PBXBuildFile; productRef = 29B9C4932D1B5D0800806BD1 /* UXL */; };
+		29B4BE572DC1CE2200E994FD /* Loyalty.xctestplan in Resources */ = {isa = PBXBuildFile; fileRef = 29B4BE562DC1CE2200E994FD /* Loyalty.xctestplan */; };
+		4B3094732DCD4346002418AB /* SnapshotTesting in Frameworks */ = {isa = PBXBuildFile; productRef = 4B3094722DCD4346002418AB /* SnapshotTesting */; };
+		4B7C89D32E020E390031FEE7 /* UITestUtilities in Frameworks */ = {isa = PBXBuildFile; productRef = 4B7C89D22E020E390031FEE7 /* UITestUtilities */; };
+		4B88A5232E020C1800B2A7E9 /* CoreTestUtilities in Frameworks */ = {isa = PBXBuildFile; productRef = 4B88A5222E020C1800B2A7E9 /* CoreTestUtilities */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		29A2ED972CAF614200038244 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29A2ED7D2CAF614000038244 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 29A2ED842CAF614000038244;
+			remoteInfo = MarriottLoyaltyHarnessApp;
+		};
+		29A2EDA12CAF614200038244 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29A2ED7D2CAF614000038244 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 29A2ED842CAF614000038244;
+			remoteInfo = MarriottLoyaltyHarnessApp;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		29A2ED852CAF614000038244 /* LoyaltyHarnessApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LoyaltyHarnessApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		29A2ED962CAF614200038244 /* LoyaltyHarnessAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LoyaltyHarnessAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		29A2EDA02CAF614200038244 /* LoyaltyHarnessAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LoyaltyHarnessAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		29B4BE562DC1CE2200E994FD /* Loyalty.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = Loyalty.xctestplan; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		4B4BB6FC2EA706FB004C5A95 /* Exceptions for "LoyaltyHarnessApp" folder in "LoyaltyHarnessApp" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 29A2ED842CAF614000038244 /* LoyaltyHarnessApp */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		29A2ED872CAF614000038244 /* LoyaltyHarnessApp */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				4B4BB6FC2EA706FB004C5A95 /* Exceptions for "LoyaltyHarnessApp" folder in "LoyaltyHarnessApp" target */,
+			);
+			path = LoyaltyHarnessApp;
+			sourceTree = "<group>";
+		};
+		29A2ED992CAF614200038244 /* LoyaltyHarnessAppTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LoyaltyHarnessAppTests;
+			sourceTree = "<group>";
+		};
+		29A2EDA32CAF614200038244 /* LoyaltyHarnessAppUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LoyaltyHarnessAppUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		29A2ED822CAF614000038244 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				29B4BDED2DBC1FAE00E994FD /* UXL in Frameworks */,
+				4B88A5232E020C1800B2A7E9 /* CoreTestUtilities in Frameworks */,
+				294CD3A02DB8110C00C4FAC3 /* Loyalty in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		29A2ED932CAF614200038244 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4B3094732DCD4346002418AB /* SnapshotTesting in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		29A2ED9D2CAF614200038244 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4B7C89D32E020E390031FEE7 /* UITestUtilities in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		29595F7B2DB05BC800F5A614 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		29A2ED7C2CAF614000038244 = {
+			isa = PBXGroup;
+			children = (
+				29B4BE562DC1CE2200E994FD /* Loyalty.xctestplan */,
+				29A2ED872CAF614000038244 /* LoyaltyHarnessApp */,
+				29A2ED992CAF614200038244 /* LoyaltyHarnessAppTests */,
+				29A2EDA32CAF614200038244 /* LoyaltyHarnessAppUITests */,
+				29595F7B2DB05BC800F5A614 /* Frameworks */,
+				29A2ED862CAF614000038244 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		29A2ED862CAF614000038244 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				29A2ED852CAF614000038244 /* LoyaltyHarnessApp.app */,
+				29A2ED962CAF614200038244 /* LoyaltyHarnessAppTests.xctest */,
+				29A2EDA02CAF614200038244 /* LoyaltyHarnessAppUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		29A2ED842CAF614000038244 /* LoyaltyHarnessApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 29A2EDAA2CAF614200038244 /* Build configuration list for PBXNativeTarget "LoyaltyHarnessApp" */;
+			buildPhases = (
+				29A2ED812CAF614000038244 /* Sources */,
+				29A2ED822CAF614000038244 /* Frameworks */,
+				29A2ED832CAF614000038244 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				29A2ED872CAF614000038244 /* LoyaltyHarnessApp */,
+			);
+			name = LoyaltyHarnessApp;
+			packageProductDependencies = (
+				29B9C4932D1B5D0800806BD1 /* UXL */,
+				294CD39F2DB8110C00C4FAC3 /* Loyalty */,
+				4B88A5222E020C1800B2A7E9 /* CoreTestUtilities */,
+			);
+			productName = MarriottLoyaltyHarnessApp;
+			productReference = 29A2ED852CAF614000038244 /* LoyaltyHarnessApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		29A2ED952CAF614200038244 /* LoyaltyHarnessAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 29A2EDAD2CAF614200038244 /* Build configuration list for PBXNativeTarget "LoyaltyHarnessAppTests" */;
+			buildPhases = (
+				29A2ED922CAF614200038244 /* Sources */,
+				29A2ED932CAF614200038244 /* Frameworks */,
+				29A2ED942CAF614200038244 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				29A2ED982CAF614200038244 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				29A2ED992CAF614200038244 /* LoyaltyHarnessAppTests */,
+			);
+			name = LoyaltyHarnessAppTests;
+			packageProductDependencies = (
+				4B3094722DCD4346002418AB /* SnapshotTesting */,
+			);
+			productName = MarriottLoyaltyHarnessAppTests;
+			productReference = 29A2ED962CAF614200038244 /* LoyaltyHarnessAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		29A2ED9F2CAF614200038244 /* LoyaltyHarnessAppUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 29A2EDB02CAF614200038244 /* Build configuration list for PBXNativeTarget "LoyaltyHarnessAppUITests" */;
+			buildPhases = (
+				29A2ED9C2CAF614200038244 /* Sources */,
+				29A2ED9D2CAF614200038244 /* Frameworks */,
+				29A2ED9E2CAF614200038244 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				29A2EDA22CAF614200038244 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				29A2EDA32CAF614200038244 /* LoyaltyHarnessAppUITests */,
+			);
+			name = LoyaltyHarnessAppUITests;
+			packageProductDependencies = (
+				4B7C89D22E020E390031FEE7 /* UITestUtilities */,
+			);
+			productName = MarriottLoyaltyHarnessAppUITests;
+			productReference = 29A2EDA02CAF614200038244 /* LoyaltyHarnessAppUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		29A2ED7D2CAF614000038244 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1630;
+				TargetAttributes = {
+					29A2ED842CAF614000038244 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					29A2ED952CAF614200038244 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 29A2ED842CAF614000038244;
+					};
+					29A2ED9F2CAF614200038244 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 29A2ED842CAF614000038244;
+					};
+				};
+			};
+			buildConfigurationList = 29A2ED802CAF614000038244 /* Build configuration list for PBXProject "LoyaltyHarnessApp" */;
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"zh-Hans",
+			);
+			mainGroup = 29A2ED7C2CAF614000038244;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				4B3094712DCD4346002418AB /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */,
+				AAA58AEA2EF7B2A800A3B4C2 /* XCLocalSwiftPackageReference "../../ios-dragon-library-uitest" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 29A2ED862CAF614000038244 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				29A2ED842CAF614000038244 /* LoyaltyHarnessApp */,
+				29A2ED952CAF614200038244 /* LoyaltyHarnessAppTests */,
+				29A2ED9F2CAF614200038244 /* LoyaltyHarnessAppUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		29A2ED832CAF614000038244 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				29B4BE572DC1CE2200E994FD /* Loyalty.xctestplan in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		29A2ED942CAF614200038244 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		29A2ED9E2CAF614200038244 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		29A2ED812CAF614000038244 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		29A2ED922CAF614200038244 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		29A2ED9C2CAF614200038244 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		29A2ED982CAF614200038244 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 29A2ED842CAF614000038244 /* LoyaltyHarnessApp */;
+			targetProxy = 29A2ED972CAF614200038244 /* PBXContainerItemProxy */;
+		};
+		29A2EDA22CAF614200038244 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 29A2ED842CAF614000038244 /* LoyaltyHarnessApp */;
+			targetProxy = 29A2EDA12CAF614200038244 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		29A2EDA82CAF614200038244 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		29A2EDA92CAF614200038244 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		29A2EDAB2CAF614200038244 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = LoyaltyHarnessApp/LoyaltyHarnessApp.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = Q2QZWKB95H;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = LoyaltyHarnessApp/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Loyalty;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.travel";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 14.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.marriott.china.ios.loyalty;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				XROS_DEPLOYMENT_TARGET = 2.0;
+			};
+			name = Debug;
+		};
+		29A2EDAC2CAF614200038244 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = LoyaltyHarnessApp/LoyaltyHarnessApp.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = Q2QZWKB95H;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = LoyaltyHarnessApp/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Loyalty;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.travel";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 14.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.marriott.china.ios.loyalty;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				XROS_DEPLOYMENT_TARGET = 2.0;
+			};
+			name = Release;
+		};
+		29A2EDAE2CAF614200038244 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.marriott.china.ios.MarriottLoyaltyHarnessAppTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LoyaltyHarnessApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LoyaltyHarnessApp";
+				XROS_DEPLOYMENT_TARGET = 2.0;
+			};
+			name = Debug;
+		};
+		29A2EDAF2CAF614200038244 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.marriott.china.ios.MarriottLoyaltyHarnessAppTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LoyaltyHarnessApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LoyaltyHarnessApp";
+				XROS_DEPLOYMENT_TARGET = 2.0;
+			};
+			name = Release;
+		};
+		29A2EDB12CAF614200038244 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.marriott.china.ios.MarriottLoyaltyHarnessAppUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_TARGET_NAME = LoyaltyHarnessApp;
+				XROS_DEPLOYMENT_TARGET = 2.0;
+			};
+			name = Debug;
+		};
+		29A2EDB22CAF614200038244 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.marriott.china.ios.MarriottLoyaltyHarnessAppUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_TARGET_NAME = LoyaltyHarnessApp;
+				XROS_DEPLOYMENT_TARGET = 2.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		29A2ED802CAF614000038244 /* Build configuration list for PBXProject "LoyaltyHarnessApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				29A2EDA82CAF614200038244 /* Debug */,
+				29A2EDA92CAF614200038244 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		29A2EDAA2CAF614200038244 /* Build configuration list for PBXNativeTarget "LoyaltyHarnessApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				29A2EDAB2CAF614200038244 /* Debug */,
+				29A2EDAC2CAF614200038244 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		29A2EDAD2CAF614200038244 /* Build configuration list for PBXNativeTarget "LoyaltyHarnessAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				29A2EDAE2CAF614200038244 /* Debug */,
+				29A2EDAF2CAF614200038244 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		29A2EDB02CAF614200038244 /* Build configuration list for PBXNativeTarget "LoyaltyHarnessAppUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				29A2EDB12CAF614200038244 /* Debug */,
+				29A2EDB22CAF614200038244 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		AAA58AEA2EF7B2A800A3B4C2 /* XCLocalSwiftPackageReference "../../ios-dragon-library-uitest" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "../../ios-dragon-library-uitest";
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		4B3094712DCD4346002418AB /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pointfreeco/swift-snapshot-testing";
+			requirement = {
+				kind = exactVersion;
+				version = 1.18.3;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		294CD39F2DB8110C00C4FAC3 /* Loyalty */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Loyalty;
+		};
+		29B9C4932D1B5D0800806BD1 /* UXL */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = UXL;
+		};
+		4B3094722DCD4346002418AB /* SnapshotTesting */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4B3094712DCD4346002418AB /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */;
+			productName = SnapshotTesting;
+		};
+		4B7C89D22E020E390031FEE7 /* UITestUtilities */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = UITestUtilities;
+		};
+		4B88A5222E020C1800B2A7E9 /* CoreTestUtilities */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CoreTestUtilities;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 29A2ED7D2CAF614000038244 /* Project object */;
+}

@@ -1,0 +1,19 @@
+query androidProductByIdProductExtras($productId: ID!) {
+    commerce {
+        product {
+            productById(id: $productId) {
+                ...AndroidProductExtra
+                ...AndroidDttResponseStatus
+            }
+        }
+    }
+}
+
+fragment AndroidProductExtra on HotelRoom {
+    acceptedPaymentMethods {
+        ...AndroidHotelRoomAcceptedPaymentMethod
+    }
+    availableAddOnsRelationship {
+        ...AndroidHotelRoomAvailableAddOns
+    }
+}

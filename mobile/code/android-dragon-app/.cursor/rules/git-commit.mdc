@@ -1,0 +1,23 @@
+---
+description: Apply when creating git commits — message format and no AI tool attribution
+alwaysApply: false
+---
+
+# Git Commit Rules
+
+Apply these rules only when the user asks to commit, amend, or write a commit message.
+
+When creating commits for this project:
+
+- Never add AI tool attribution to commit messages. This includes `Co-authored-by` trailers (e.g. `Co-authored-by: Cursor <cursoragent@cursor.com>`), `--trailer` flags, or any other AI assistant credit.
+- Do not use `git commit --trailer` for co-authorship or attribution.
+- Commit messages should contain only the ticket, description, and relevant technical context.
+- Follow the project format: `[CNAPP-XXXXXX] description` (description must be at least 20 characters).
+
+Example:
+
+```
+[CNAPP-4952] Always attach EdgeOne attestation token header on requests.
+
+Remove the null/blank guard so the X_ATTEST_TOKEN header is sent on every request.
+```

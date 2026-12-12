@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/m_list_link_view_parent_constraint_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!--hack view to constrain our start with a barrier-->
+        <FrameLayout
+            android:id="@+id/m_list_link_start_view"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/m_list_link_view_start_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:importantForAccessibility="no"
+            android:paddingEnd="@dimen/space_large"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/m_list_link_view_over_line_text_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/icon_default"
+            app:touchPadding="@{@dimen/space_xlarge}"
+            tools:src="@drawable/ic_spa_10"
+            tools:visibility="visible" />
+
+        <ImageView
+            android:id="@+id/m_list_link_view_end_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/space_medium"
+            android:importantForAccessibility="no"
+            android:paddingStart="@dimen/space_medium"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/m_list_link_view_header_one_text_view"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/m_list_link_view_header_one_text_view"
+            app:tint="@color/icon_default"
+            app:touchPadding="@{@dimen/space_xlarge}"
+            tools:src="@drawable/ic_arrow_right_10"
+            tools:visibility="visible" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/m_list_link_view_header_end_barrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="start"
+            app:constraint_referenced_ids="m_list_link_view_end_image_view" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/m_list_link_view_header_start_barrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="end"
+            app:constraint_referenced_ids="m_list_link_view_start_image_view, m_list_link_start_view" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/m_list_link_view_over_line_text_view"
+            style="@style/Text.Overline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:importantForAccessibility="no"
+            android:paddingBottom="@dimen/space_medium"
+            android:visibility="gone"
+            app:layout_constraintBottom_toTopOf="@+id/m_list_link_view_header_one_text_view"
+            app:layout_constraintStart_toEndOf="@+id/m_list_link_view_start_image_view"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Overline"
+            tools:visibility="visible" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/m_list_link_view_header_one_text_view"
+            style="@style/Text.SubTitle.Large"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:importantForAccessibility="no"
+            android:maxLines="2"
+            android:visibility="gone"
+            app:layout_constraintBottom_toTopOf="@+id/m_list_link_view_body_text_view"
+            app:layout_constraintEnd_toStartOf="@id/m_list_link_view_header_end_barrier"
+            app:layout_constraintHorizontal_bias="0"
+            app:layout_constraintStart_toEndOf="@+id/m_list_link_view_header_start_barrier"
+            app:layout_constraintTop_toBottomOf="@+id/m_list_link_view_over_line_text_view"
+            app:layout_constrainedWidth="true"
+            tools:text="Header One"
+            tools:visibility="visible" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/m_list_link_view_badge_count_text_view"
+            style="@style/Text.Badge"
+            android:layout_marginStart="@dimen/space_medium"
+            android:importantForAccessibility="no"
+            android:textColor="@color/brand_action_reverse"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@+id/m_list_link_view_header_one_text_view"
+            app:layout_constraintStart_toEndOf="@+id/m_list_link_view_header_one_text_view"
+            app:layout_constraintTop_toTopOf="@+id/m_list_link_view_header_one_text_view"
+            tools:text="3"
+            tools:visibility="visible" />
+
+        <ImageView
+            android:id="@+id/m_list_link_view_badge_icon_image_view"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:layout_marginStart="@dimen/space_medium"
+            android:importantForAccessibility="no"
+            android:src="@drawable/bg_m_list_link_badge_icon_10"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@+id/m_list_link_view_header_one_text_view"
+            app:layout_constraintEnd_toStartOf="@+id/m_list_link_view_header_two_text_view"
+            app:layout_constraintStart_toEndOf="@+id/m_list_link_view_badge_count_text_view"
+            app:layout_constraintTop_toTopOf="@+id/m_list_link_view_header_one_text_view"
+            tools:visibility="visible" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/m_list_link_view_header_two_text_view"
+            style="@style/Text.SubTitle.Medium.Alternate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginStart="@dimen/space_small"
+            android:importantForAccessibility="no"
+            android:visibility="gone"
+            app:layout_constraintBaseline_toBaselineOf="@+id/m_list_link_view_header_one_text_view"
+            app:layout_constraintStart_toEndOf="@+id/m_list_link_view_badge_icon_image_view"
+            app:layout_constraintTop_toBottomOf="@+id/m_list_link_view_over_line_text_view"
+            tools:text="Header Two"
+            tools:visibility="visible" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/m_list_link_view_body_text_view"
+            style="@style/Text.Body.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:importantForAccessibility="no"
+            android:paddingTop="@dimen/space_small"
+            android:visibility="gone"
+            app:layout_constraintBottom_toTopOf="@+id/m_list_link_view_label_text_view"
+            app:layout_constraintEnd_toStartOf="@id/m_list_link_view_end_image_view"
+            app:layout_constraintStart_toEndOf="@+id/m_list_link_view_start_image_view"
+            app:layout_constraintTop_toBottomOf="@+id/m_list_link_view_header_one_text_view"
+            tools:text="Body"
+            tools:visibility="visible" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/m_list_link_view_label_text_view"
+            style="@style/Text.Body.Small.Alternate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:importantForAccessibility="no"
+            android:paddingTop="6dp"
+            android:visibility="gone"
+            app:layout_constraintBottom_toTopOf="@+id/m_list_link_view_divider_view"
+            app:layout_constraintEnd_toStartOf="@+id/m_list_link_view_end_image_view"
+            app:layout_constraintStart_toEndOf="@+id/m_list_link_view_start_image_view"
+            app:layout_constraintTop_toBottomOf="@+id/m_list_link_view_body_text_view"
+            tools:text="Label"
+            tools:visibility="visible" />
+
+        <View
+            android:id="@+id/m_list_link_view_divider_view"
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/border_width_thin"
+            android:layout_marginTop="@dimen/space_large"
+            android:importantForAccessibility="no"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/m_list_link_view_label_text_view"
+            tools:visibility="visible" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

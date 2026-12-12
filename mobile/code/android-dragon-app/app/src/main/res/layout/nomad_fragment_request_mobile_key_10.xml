@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.trips.sub_features.guest_experience.request_mobile_key.view_model.RequestMobileKeyViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            app:layout_constraintTop_toBottomOf="@+id/header_bottom_barrier"
+            tools:ignore="UnknownIdInLayout,NotSibling">
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/start_header_guideline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_begin="@dimen/space_xlarge" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/end_header_guideline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_end="@dimen/space_xlarge" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/request_mobile_key_subtitle"
+                style="@style/Text.Body.Medium"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@{viewModel.viewState.message}"
+                app:layout_constraintEnd_toStartOf="@id/end_header_guideline"
+                app:layout_constraintStart_toEndOf="@id/start_header_guideline"
+                app:layout_constraintTop_toTopOf="parent"/>
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/request_mobile_key_subtitle_2"
+                style="@style/Text.Body.Medium"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@id/request_mobile_key_subtitle"
+                app:layout_constraintStart_toStartOf="@id/start_header_guideline"
+                app:layout_constraintEnd_toEndOf="@id/end_header_guideline"
+                android:layout_marginTop="@dimen/space_large"
+                app:textResIdWithVisibility="@{viewModel.viewState.messageTwo}"
+                tools:text="@string/MOBILE_KEY_STAY_ACCEPT_TC_MESSAGE_TWO"
+                tools:visibility="visible"
+                />
+
+            <View
+                android:id="@+id/request_mobile_key_divider"
+                style="@style/Divider.Horizontal"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/border_width_thin"
+                android:layout_marginTop="@dimen/space_demi_xlarge"
+                app:layout_constraintEnd_toStartOf="@id/end_header_guideline"
+                app:layout_constraintStart_toEndOf="@id/start_header_guideline"
+                app:layout_constraintTop_toBottomOf="@+id/request_mobile_key_subtitle_2" />
+
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/request_mobile_key_terms_text"
+                style="@style/Text.Body.Small"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_large"
+                android:layout_marginEnd="@dimen/space_medium"
+                android:labelFor="@+id/request_mobile_key_switcher"
+                android:onClick="@{() -> viewModel.viewTermsAndConditions()}"
+                android:text="@string/MOBILE_KEY_STAY_ACCEPT_TC"
+                android:foreground="?android:attr/selectableItemBackground"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:layout_constraintEnd_toStartOf="@+id/request_mobile_key_switcher"
+                app:layout_constraintStart_toStartOf="@id/start_header_guideline"
+                app:layout_constraintTop_toBottomOf="@+id/request_mobile_key_divider" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/request_mobile_key_switcher"
+                style="@style/Input.Switch"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:checked="true"
+                android:gravity="center"
+                app:layout_constraintBottom_toBottomOf="@+id/request_mobile_key_terms_text"
+                app:layout_constraintEnd_toEndOf="@id/end_header_guideline"
+                app:layout_constraintTop_toTopOf="@+id/request_mobile_key_terms_text" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/request_mobile_key_button"
+                style="@style/Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_xlarge"
+                android:layout_marginTop="42dp"
+                android:layout_marginEnd="@dimen/space_xlarge"
+                android:layout_marginBottom="@dimen/space_demi_xlarge"
+                android:onClick="@{() -> viewModel.requestMobileKey()}"
+                android:text="@string/MOBILE_KEY_REQUEST_MOBILE_KEY"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/request_mobile_key_terms_text" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <include
+            android:id="@+id/included_header_layout"
+            layout="@layout/collapsable_header_layout_10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_medium"
+            app:hideLeftButton="@{false}"
+            app:hideRightButton="@{true}"
+            app:isDialog="@{true}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:leftIcon="@{@drawable/ic_close_10}"
+            app:leftIconContentDescription="@{@string/CLOSE_ADA}"
+            app:onLeftAction="@{()->viewModel.goBack()}"
+            app:title="@{@string/MOBILE_KEY_STAY_ALMOST_THERE}" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

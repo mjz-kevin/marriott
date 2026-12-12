@@ -1,0 +1,99 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.base.CarouselBaseTileListItem" />
+    </data>
+
+    <merge>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/carousel_message_card_view"
+            style="@style/Card.Type1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/carousel_header_with_content_base_layout"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginBottom="@dimen/space_large"
+            android:outlineAmbientShadowColor="@android:color/transparent"
+            android:outlineSpotShadowColor="@android:color/transparent"
+            android:visibility="@{item.nativePlacementInfo.isNativePlacementHeader}"
+            app:cardBackgroundAlpha="@{item.nativePlacementInfo.nativePlacementAlpha}"
+            app:cardBackgroundColorRes="@{item.nativePlacementInfo.nativePlacementBackgroundColorRes}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:cardBackgroundColor="@color/gold_solid">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/carousel_message_inline_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/space_large"
+                tools:visibility="visible">
+
+                <ImageView
+                    android:id="@+id/native_placement_icon"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_marginEnd="@dimen/space_large"
+                    android:importantForAccessibility="no"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:srcWithVisibility="@{item.nativePlacementInfo.nativePlacementIconRes}"
+                    app:tint="@{item.nativePlacementInfo.nativePlacementIconTintRes}"
+                    tools:src="@drawable/ic_new_10" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/native_placement_sub_title_text_view"
+                    style="@style/Text.SubTitle.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:importantForAccessibility="yes"
+                    android:paddingStart="@dimen/space_semi_large"
+                    android:paddingEnd="@dimen/space_large"
+                    android:paddingBottom="@dimen/space_small"
+                    app:layout_constraintStart_toEndOf="@+id/native_placement_icon"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:textResIdWithVisibility="@{item.nativePlacementInfo.nativePlacementSubtitleRes}"
+                    tools:text="Earn Without a Stay"
+                    tools:visibility="visible" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/native_placement_body_text_view"
+                    style="@style/Text.Body.XSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="@dimen/space_semi_large"
+                    android:paddingEnd="@dimen/space_large"
+                    android:paddingBottom="@dimen/space_small"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/native_placement_icon"
+                    app:layout_constraintTop_toBottomOf="@id/native_placement_sub_title_text_view"
+                    app:textResIdWithVisibility="@{item.nativePlacementInfo.nativePlacementBodyRes}"
+                    tools:text="Earn on dining, golf, spa and more at participating hotels and resorts. Simply link a payment method or scan your member card!" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/native_placement_button_text"
+                    style="@style/Button.Text.Arrow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:drawableEnd="@drawable/ic_forward_arrow_10"
+                    android:onClick="@{()->item.itemActionCallback.onInlineMessageActionItemClicked(item)}"
+                    android:paddingStart="@dimen/space_semi_large"
+                    android:paddingEnd="@dimen/space_semi_large"
+                    app:buttonTextResIdWithVisibility="@{item.nativePlacementInfo.nativePlacementButtonTextRes}"
+                    app:iconPadding="@dimen/space_small"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/native_placement_icon"
+                    app:layout_constraintTop_toBottomOf="@id/native_placement_body_text_view"
+                    tools:text="@string/LEARN_MORE" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </merge>
+</layout>

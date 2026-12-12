@@ -1,0 +1,27 @@
+query androidCustomerPreferenceExperience($customerId: ID!) {
+    customer(id: $customerId) {
+        featuresByGroup {
+            experience {
+                liveEvents {
+                    sports {
+                        value
+                        code
+                    }
+                    music {
+                        value
+                        code
+                    }
+                    otherEvents {
+                        value
+                        code
+                    }
+                }
+                auditInfo {
+                    updateSource
+                    updateSubSource
+                    updatedTimestamp
+                }
+            }
+        }
+    }
+}

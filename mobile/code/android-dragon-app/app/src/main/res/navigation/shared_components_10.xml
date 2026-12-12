@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/shared_components_10"
+    app:startDestination="@id/messageDialogFragment">
+
+    <dialog
+        android:id="@+id/messageDialogFragment"
+        android:name="com.marriott.mrt.v10.features.common.message_dialog.view.MessageDialogFragment"
+        android:label="MessageDialogFragment"
+        tools:layout="@layout/platform_fragment_message_dialog_10">
+        <action
+            android:id="@+id/action_mfaFragment_to_webViewFragment"
+            app:destination="@id/webViewFragment" />
+        <action
+            android:id="@+id/action_tripsFragment_to_webFragment"
+            app:destination="@+id/webViewFragment" />
+        <action
+            android:id="@+id/action_myAccountFragment_to_webViewFragment"
+            app:destination="@+id/webViewFragment" />
+        <argument
+            android:name="titleRes"
+            android:defaultValue="0"
+            app:argType="integer" />
+        <argument
+            android:name="bodyRes"
+            android:defaultValue="0"
+            app:argType="integer" />
+        <argument
+            android:name="titleString"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="bodyString"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="detailsResList"
+            app:argType="integer[]"
+            app:nullable="true"
+            android:defaultValue="@null" />
+        <argument
+            android:name="buttonRes"
+            android:defaultValue="0"
+            app:argType="integer" />
+        <argument
+            android:name="button2Res"
+            android:defaultValue="0"
+            app:argType="integer" />
+        <argument
+            android:name="isTitleCenterAligned"
+            app:argType="boolean"
+            android:defaultValue="false" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/messageDialogWithButtonFragment"
+        android:name="com.marriott.mrt.v10.features.common.message_dialog.view.MessageDialogWithButtonFragment"
+        android:label="MessageDialogWithButtonFragment"
+        tools:layout="@layout/trips_fragment_message_dialog_with_button_10">
+        <action
+            android:id="@+id/action_tripsFragment_to_findReservationFragment"
+            app:destination="@+id/findReservationDialogFragment" />
+        <argument
+            android:name="titleRes"
+            app:argType="integer" />
+        <argument
+            android:name="bodyRes"
+            app:argType="integer" />
+        <argument
+            android:name="detailsResList"
+            app:argType="integer[]"
+            app:nullable="true"
+            android:defaultValue="@null" />
+        <argument
+            android:name="buttonRes"
+            app:argType="integer" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/pointsExpirationTipsDialogFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sub_features.my_accounts.points_expired_tips.view.PointsExpirationTipsDialogFragment"
+        android:label="PointsExpirationTipsDialogFragment">
+        <action android:id="@+id/action_myAccountFragment_to_webViewFragment"
+            app:destination="@+id/webViewFragment" />
+        <action
+            android:id="@+id/action_accountHubFragment_to_webViewFragment"
+            app:destination="@+id/webViewFragment" />
+        <argument
+            android:name="titleRes"
+            app:argType="integer" />
+        <argument
+            android:name="body"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="pointsExpireTip"
+            app:argType="string" />
+        <argument
+            android:name="qualifyingActivityTip"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="termsAndConditionsButtonRes"
+            app:argType="integer" />
+        <argument
+            android:name="missingStayButtonRes"
+            app:argType="integer" />
+
+    </dialog>
+
+    <dialog
+        android:id="@+id/actionDialogFragment"
+        android:name="com.marriott.mrt.v10.features.trips.common.actiondialog.view.ActionDialogFragment"
+        android:label="ActionDialogFragment"
+        tools:layout="@layout/trips_fragment_action_dialog_10">
+        <argument
+            android:name="brandCode"
+            app:argType="string" />
+        <argument
+            android:name="iconRes"
+            android:defaultValue="0"
+            app:argType="integer" />
+        <argument
+            android:name="imageRes"
+            android:defaultValue="0"
+            app:argType="integer" />
+        <argument
+            android:name="titleRes"
+            android:defaultValue="0"
+            app:argType="integer" />
+        <argument
+            android:name="titleString"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="titleStyle"
+            android:defaultValue="0"
+            app:argType="integer" />
+        <argument
+            android:name="subtitleRes"
+            app:argType="integer" />
+        <argument
+            android:name="buttonRes"
+            app:argType="integer" />
+        <argument
+            android:name="negativeButtonRes"
+            android:defaultValue="0"
+            app:argType="integer" />
+        <argument
+            android:name="dialogId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+    </dialog>
+
+    <fragment
+        android:id="@+id/globalStandardWebViewFragment"
+        android:name="com.marriott.mrt.v10.features.web.standard.view.StandardWebViewFragment"
+        android:label="GlobalStandardWebViewFragment">
+        <argument
+            android:name="url"
+            app:argType="string" />
+
+        <argument
+            android:name="title"
+            android:defaultValue=""
+            app:argType="string" />
+    </fragment>
+
+    <dialog
+        android:id="@+id/groupReservationEntryDialogFragment"
+        android:name="com.marriott.mrt.v10.features.booking.sub_features.group_reservations.entry.GroupReservationEntryDialogFragment"
+        android:label="GroupReservationEntryDialogFragment">
+        <argument
+            android:name="deeplink"
+            app:argType="string" />
+    </dialog>
+
+    <fragment
+        android:id="@+id/standardWebViewFragment"
+        android:name="com.marriott.mrt.v10.features.web.standard.view.StandardWebViewFragment"
+        android:label="StandardWebViewFragment">
+        <argument
+            android:name="url"
+            app:argType="string" />
+
+        <argument
+            android:name="title"
+            android:defaultValue=""
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/jsBridgeWebViewFragment"
+        android:name="com.marriott.mrt.v10.features.web.base.jsbridge.JsBridgeWebViewFragment"
+        android:label="JsBridgeWebViewFragment">
+        <argument
+            android:name="url"
+            android:defaultValue=""
+            app:argType="string"
+            app:nullable="false" />
+
+        <argument
+            android:name="title"
+            android:defaultValue=""
+            app:argType="string" />
+
+        <argument
+            android:name="showShareButton"
+            android:defaultValue="false"
+            app:argType="boolean" />
+    </fragment>
+
+</navigation>

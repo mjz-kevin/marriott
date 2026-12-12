@@ -1,0 +1,56 @@
+inputSet:
+  pipeline:
+    identifier: DiDiCICDFE
+    template:
+      templateInputs:
+        stages:
+          - stage:
+              identifier: CI
+              template:
+                templateInputs:
+                  type: CI
+                  spec:
+                    execution:
+                      steps:
+                        - insert:
+                            identifier: Pre_Build_Step
+                            steps: <+input>
+                        - parallel:
+                            - stepGroup:
+                                identifier: push
+                                template:
+                                  templateInputs:
+                                    steps:
+                                      - stepGroup:
+                                          identifier: Docker_Build_and_Push
+                                          template:
+                                            templateInputs:
+                                              steps:
+                                                - step:
+                                                    identifier: Build_and_Push
+                                                    type: BuildAndPushDockerRegistry
+                                                    timeout: 30m
+                        - insert:
+                            identifier: Post_Build_Step
+                            steps: <+input>
+                  variables:
+                    - name: customtag
+                      type: String
+                      value: v1.0.0
+                    - name: dockerfilename
+                      type: String
+                      value: Dockerfile.didi
+                    - name: build_arg_media_assets_base_url
+                      type: String
+                      value: https://dxp-assets.marriott.com.cn
+        properties:
+          ci:
+            codebase:
+              build:
+                type: tag
+                spec:
+                  tag: v1.0.0
+  name: proddeploy
+  identifier: proddeploy
+  orgIdentifier: cnexperience
+  projectIdentifier: cncms

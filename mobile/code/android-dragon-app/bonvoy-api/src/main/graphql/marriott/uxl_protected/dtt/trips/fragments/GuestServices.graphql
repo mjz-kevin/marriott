@@ -1,0 +1,17 @@
+fragment AndroidGuestServices on HotelOpsServiceConnection {
+    edges {
+        node {
+            isDueDateAllowed
+            code
+            category {
+                code
+                description
+            }
+            isGuestVisible
+            maxCount
+            minCount
+            isRequestNoteRequired
+            description
+        }
+    }
+}

@@ -1,0 +1,14 @@
+mutation iOSChinaMobileKeyUsedMutation($input: HotelOpsUpdateDigitalKeyUsedInput!) {
+    hotelOperations {
+        guestServices {
+            updateDigitalKeyUsed(input: $input) {
+                ...iOSChinaMobileKeyResponseStatusFragment
+                ... on HotelOpsUpdateDigitalKeyUsedErrors {
+                    responseErrors: errors {
+                        ...iOSChinaMobileKeyResponseStatusFragment
+                    }
+                }
+            }
+        }
+    }
+}

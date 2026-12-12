@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.guest_experience.view_model.nested_view_model.dining_and_activities.adapter_model.GuestExperienceDiningNearbyCardItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.guest_experience.view_model.nested_view_model.dining_and_activities.adapter_model.GuestExperienceDiningNearbyCardTileActions" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/guest_experience_dining_nearby_card_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/guest_experience_dining_nearby_card_view"
+            style="@style/Card.Type1"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:focusable="true"
+            android:importantForAccessibility="yes"
+            android:onClick="@{()->adapterAction.onNearbyDiningOptionsClicked(item.nearByDining)}"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHeight_percent="0.8"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/content_center_guideline"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:orientation="horizontal"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintGuide_percent="0.5"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <ImageView
+                    android:id="@+id/guest_experience_dining_nearby_image_view"
+                    android:layout_width="@dimen/space_xlarge"
+                    android:layout_height="@dimen/space_xlarge"
+                    android:layout_marginBottom="@dimen/space_small"
+                    android:contentDescription="@string/DINING_NEARBY_ADA"
+                    android:src="@drawable/ic_drink_dine_10"
+                    app:brandCodeForIcon="@{item.brandCode}"
+                    app:layout_constraintBottom_toTopOf="@+id/content_center_guideline"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/guest_experience_dining_nearby_text_view"
+                    style="@style/Text.SubTitle.Small"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_demi_xlarge"
+                    android:layout_marginTop="@dimen/space_medium"
+                    android:gravity="center_horizontal"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/content_center_guideline"
+                    app:placeholderValueWithVisibility="@{item.nearByDining}"
+                    app:stringResourceId="@{R.string.MORE_DINING_OPTIONS_NEAR_BY}"
+                    tools:text="Near By" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

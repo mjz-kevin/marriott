@@ -1,0 +1,143 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.check_in_legacy.adapter.CheckInHeaderItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/check_in_constraint_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/content_background">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/end_header_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_end="@dimen/space_xlarge" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/start_header_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_begin="@dimen/space_xlarge" />
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/check_in_reservation_image"
+            android:layout_width="103dp"
+            android:layout_height="132dp"
+            android:layout_marginTop="@dimen/space_xlarge"
+            android:layout_marginBottom="@dimen/space_xlarge"
+            android:contentDescription="@{item.propertyName}"
+            android:scaleType="centerCrop"
+            app:accessibilityRole="@{@string/IMAGE_ROLE_ADA}"
+            app:errorDrawable="@{@drawable/default_image_blank_10}"
+            app:imageUrl="@{item.propertyImage}"
+            app:layout_constraintStart_toEndOf="@id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/check_in_subtitle_text"
+            app:placeHolderDrawable="@{@drawable/ic_gray_loading}"
+            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Image.Rounded.Default"
+            tools:src="@drawable/mbop_default_01" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/check_in_subtitle_text"
+            style="@style/Text.Body.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            app:layout_constraintEnd_toStartOf="@+id/end_header_guideline"
+            app:layout_constraintStart_toEndOf="@+id/start_header_guideline"
+            app:layout_constraintTop_toTopOf="parent"
+            app:placeholderValue="@{item.guestName}"
+            app:stringResourceId="@{item.subtitleResId}"
+            tools:text="Hi Brittany. Let's get you checked in for your stay" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/check_in_reservation_image_header_text"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_large"
+            android:text="@{item.propertyName}"
+            app:layout_constraintBottom_toTopOf="@+id/check_in_reservation_date_and_nights"
+            app:layout_constraintEnd_toStartOf="@id/end_header_guideline"
+            app:layout_constraintStart_toEndOf="@+id/check_in_reservation_image"
+            app:layout_constraintTop_toTopOf="@+id/check_in_reservation_image"
+            app:layout_constraintVertical_chainStyle="packed"
+            tools:text="The London Edition" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/check_in_reservation_date_and_nights"
+            style="@style/Text.Label.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:minHeight="20dp"
+            android:text="@{item.stayDateAndNights}"
+            app:layout_constraintBottom_toTopOf="@+id/check_in_reservation_rooms_and_guests"
+            app:layout_constraintEnd_toStartOf="@id/end_header_guideline"
+            app:layout_constraintStart_toStartOf="@+id/check_in_reservation_image_header_text"
+            app:layout_constraintTop_toBottomOf="@+id/check_in_reservation_image_header_text"
+            tools:text="October 25-27, 2 nights" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/check_in_reservation_rooms_and_guests"
+            style="@style/Text.Label.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:minHeight="20dp"
+            android:text="@{item.numberOfRoomsAndGuests}"
+            app:layout_constraintBottom_toTopOf="@+id/check_in_reservation_room_type"
+            app:layout_constraintEnd_toStartOf="@id/end_header_guideline"
+            app:layout_constraintStart_toStartOf="@+id/check_in_reservation_date_and_nights"
+            app:layout_constraintTop_toBottomOf="@+id/check_in_reservation_date_and_nights"
+            tools:text="2 Rooms, 4 Guests" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/check_in_reservation_room_type"
+            style="@style/Text.Label.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:minHeight="20dp"
+            android:text="@{item.roomDescription}"
+            app:layout_constraintBottom_toBottomOf="@+id/check_in_reservation_image"
+            app:layout_constraintEnd_toStartOf="@id/end_header_guideline"
+            app:layout_constraintStart_toStartOf="@+id/check_in_reservation_date_and_nights"
+            app:layout_constraintTop_toBottomOf="@+id/check_in_reservation_rooms_and_guests"
+            tools:text="Guest Room, 1 King" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/check_in_reservation_number"
+            style="@style/Text.Overline"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xlarge"
+            android:text="@string/CONFIRMATION_NUMBER_TITLE"
+            app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+            app:layout_constraintEnd_toStartOf="@+id/end_header_guideline"
+            app:layout_constraintStart_toEndOf="@+id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/check_in_reservation_image" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/check_in_reservation_number_value"
+            style="@style/Text.SubTitle.Large"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:text="@{item.reservationNumber}"
+            app:numericContentDescription="@{item.reservationNumber}"
+            app:layout_constraintEnd_toStartOf="@+id/end_header_guideline"
+            app:layout_constraintStart_toEndOf="@+id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/check_in_reservation_number"
+            tools:text="1234566" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

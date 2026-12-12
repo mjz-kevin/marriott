@@ -1,0 +1,155 @@
+inputSet:
+  pipeline:
+    identifier: DiDiCICDFE
+    template:
+      templateInputs:
+        stages:
+          - stage:
+              identifier: CI
+              template:
+                templateInputs:
+                  type: CI
+                  spec:
+                    execution:
+                      steps:
+                        - insert:
+                            identifier: Pre_Build_Step
+                            steps: <+input>
+                        - parallel:
+                            - stepGroup:
+                                identifier: push
+                                template:
+                                  templateInputs:
+                                    steps:
+                                      - stepGroup:
+                                          identifier: Docker_Build_and_Push
+                                          template:
+                                            templateInputs:
+                                              steps:
+                                                - step:
+                                                    identifier: Build_and_Push
+                                                    type: BuildAndPushDockerRegistry
+                                                    timeout: 30m
+                        - insert:
+                            identifier: Post_Build_Step
+                            steps: <+input>
+                  variables:
+                    - name: customtag
+                      type: String
+                      value: featapicall
+                    - name: dockerfilename
+                      type: String
+                      value: Dockerfile.didi
+          - stage:
+              identifier: Setup_CD
+              template:
+                templateInputs:
+                  type: Deployment
+                  spec:
+                    environment:
+                      environmentRef: stg
+                      infrastructureDefinitions:
+                        - identifier: milzacksharedperfrcnsh
+                    service:
+                      serviceRef: didi_renderer
+                      serviceInputs:
+                        serviceDefinition:
+                          type: Kubernetes
+                          spec:
+                            artifacts:
+                              primary:
+                                primaryArtifactRef: didi_renderer
+                                sources:
+                                  - identifier: didi_renderer
+                                    type: DockerRegistry
+                                    spec:
+                                      tag: featapicall
+                            manifests:
+                              - manifest:
+                                  identifier: values1
+                                  type: Values
+                                  spec:
+                                    store:
+                                      type: Github
+                                      spec:
+                                        branch: feat-api-call
+                    execution:
+                      steps:
+                        - insert:
+                            identifier: Predeployment_step
+                            steps: <+input>
+          - parallel:
+              - stage:
+                  identifier: Deploy_Staging
+                  template:
+                    templateInputs:
+                      type: Deployment
+                      spec:
+                        execution:
+                          steps:
+                            - parallel:
+                                - stepGroup:
+                                    identifier: VerifyCR
+                                    template:
+                                      templateInputs:
+                                        variables:
+                                          - name: chg_number
+                                            type: String
+                                            value: <+input>
+                            - parallel:
+                                - stepGroup:
+                                    identifier: Create_Monitored_Service
+                                    template:
+                                      templateInputs:
+                                        variables:
+                                          - name: create_monitored_service_enabled
+                                            type: String
+                                            value: "false"
+                                          - name: dynatrace_key_requests
+                                            type: String
+                                            value: <+input>
+                            - stepGroup:
+                                identifier: Tosca
+                                template:
+                                  templateInputs:
+                                    variables:
+                                      - name: run_events
+                                        type: String
+                                        value: <+input>
+                                      - name: tosca_enabled
+                                        type: String
+                                        value: "false"
+                            - step:
+                                identifier: Send_Deployment_Results
+                                template:
+                                  templateInputs:
+                                    type: Email
+                                    spec:
+                                      cc: <+input>
+                        environments:
+                          values:
+                            - environmentRef: stg
+                              deployToAll: true
+                              infrastructureDefinitions:
+                                - identifier: milzacksharedperfrcnsz
+                                - identifier: milzacksharedperfrcnsh
+                      variables:
+                        - name: canary_increment_list
+                          type: String
+                          default: "27"
+                          value: "27"
+                        - name: deploy_timeout
+                          type: String
+                          default: 10m
+                          value: 10m
+        properties:
+          ci:
+            codebase:
+              build:
+                type: branch
+                spec:
+                  branch: feat-api-call
+  name: stgenv
+  identifier: stgenv
+  orgIdentifier: cnexperience
+  projectIdentifier: cncms

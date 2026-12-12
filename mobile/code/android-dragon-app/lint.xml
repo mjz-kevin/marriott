@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- we will NOT lint check our strings. Too many false positives due to how translations work -->
+    <issue id="DataExtractionRules">
+        <ignore path="*"/>
+    </issue>
+
+    <issue id="all">
+        <ignore path="res/values-de/strings_10.xml" />
+        <ignore path="res/values-zh/strings_10.xml" />
+        <ignore path="res/values-es/strings_10.xml" />
+        <ignore path="res/values-ja/strings_10.xml" />
+        <ignore path="res/values-fr/strings_10.xml" />
+        <ignore path="res/values-ko-rKR/strings_10.xml" />
+        <ignore path="res/values/strings_10.xml" />
+
+        <ignore path="res/values-de/strings_plural_10.xml" />
+        <ignore path="res/values-zh/strings_plural_10.xml" />
+        <ignore path="res/values-es/strings_plural_10.xml" />
+        <ignore path="res/values-ja/strings_plural_10.xml" />
+        <ignore path="res/values-fr/strings_plural_10.xml" />
+        <ignore path="res/values-ko-rKR/strings_plural_10.xml" />
+        <ignore path="res/values/strings_plural_10.xml" />
+    </issue>
+
+    <!--Due to how we name some of our styles, false lint positives are firing. -->
+    <issue id="ResourceCycle">
+        <ignore path="res/values/styles_general_3.xml" />
+        <ignore path="res/values/styles_list_link_3.xml" />
+        <ignore path="res/values/styles_list_toggle_3.xml" />
+        <ignore path="res/values/styles_toast_3.xml" />
+    </issue>
+
+    <!-- Ignore unused resources that are false positives due to them being used in json files.-->
+    <issue id="UnusedResources">
+        <ignore path="**/bookbrands_*" />
+        <ignore path="**/discover_brand_image_*" />
+        <ignore path="res/values/colors_3.xml" />
+        <ignore path="res/values/dates_10.xml" />
+        <ignore path="components/src/main/res/layout/generic_adapter_view_holder.xml" />
+        <ignore path="res/layout/generic_adapter_view_holder.xml" />
+    </issue>
+
+    <!-- For Theme Demo. -->
+    <issue id="TooManyViews">
+        <ignore path="res/layout/activity_theme_demo.xml" />
+    </issue>
+
+    <!--Proceed on SSL Error for debug builds only.-->
+    <issue id="WebViewClientOnReceivedSslError">
+        <ignore path="*" />
+    </issue>
+
+    <!--Custom trust manager for debug builds only.-->
+    <issue id="CustomX509TrustManager">
+        <ignore path="*" />
+    </issue>
+    <!--Various checks that are not valid for our project-->
+    <issue id="MissingTranslation">
+        <ignore path="*" />
+    </issue>
+    <issue id="VectorPath">
+        <ignore path="*" />
+    </issue>
+    <issue id="VectorRaster">
+        <ignore path="*" />
+    </issue>
+    <issue id="RtlSymmetry">
+        <ignore path="*" />
+    </issue>
+    <issue id="RtlHardcoded">
+        <ignore path="*" />
+    </issue>
+    <issue id="CustomSplashScreen">
+        <ignore path="*" />
+    </issue>
+
+</lint>

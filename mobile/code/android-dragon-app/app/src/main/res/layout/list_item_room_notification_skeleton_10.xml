@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/GENERAL_LOADING_BUTTON">
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/room_notification_room_number_skeleton_component"
+            android:layout_width="0dp"
+            android:layout_height="12dp"
+            android:layout_marginStart="@dimen/space_xlarge"
+            app:cardCornerRadius="@dimen/border_radius_card_default"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.536"
+            app:skeleton_background="@color/card_border_default" />
+
+        <View
+            android:id="@+id/room_notification_divider_view"
+            style="@style/Divider.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/border_width_thin"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_xlarge"
+            app:layout_constraintTop_toBottomOf="@id/room_notification_room_number_skeleton_component" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/room_notification_membership_skeleton_component"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/space_medium"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_xlarge"
+            app:cardCornerRadius="@dimen/border_radius_card_default"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/room_notification_divider_view"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/room_notification_membership_2_skeleton_component"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/space_medium"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_large"
+            app:cardCornerRadius="@dimen/border_radius_card_default"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/room_notification_membership_skeleton_component"
+            app:layout_constraintWidth_percent="0.62"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/room_notification_subtitle_skeleton_component"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/space_medium"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_xlarge"
+            app:cardCornerRadius="@dimen/border_radius_card_default"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/room_notification_membership_2_skeleton_component"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/room_notification_subtitle_2_skeleton_component"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/space_medium"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_large"
+            app:cardCornerRadius="@dimen/border_radius_card_default"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/room_notification_subtitle_skeleton_component"
+            app:layout_constraintWidth_percent="0.62"
+            app:skeleton_background="@color/card_border_default" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

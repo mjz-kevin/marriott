@@ -1,0 +1,65 @@
+query androidPropertyRestaurantsQuery($propertyId: ID!, $limit: Int, $offset: Int) {
+    property(id: $propertyId) {
+        restaurants(limit: $limit, offset: $offset) {
+            edges {
+                node {
+                    basicInformation {
+                        name
+                        description
+                        attire
+                        isFeatured
+                        url
+                        reservationUrl
+                    }
+                    properties {
+                        edges {
+                            node {
+                                distance
+                                onProperty
+                            }
+                        }
+                    }
+                    operationalDetails {
+                        sittingServed
+                        requiresReservation
+                        schedule {
+                            ...DailyOperationSchedule
+                        }
+                    }
+                    diningExperience {
+                        mealsOffered {
+                            isOpenForBreakfast
+                            isOpenForLunch
+                            isOpenForDinner
+                        }
+                        cuisines
+                    }
+                    contactInfo {
+                        address {
+                            line1
+                            city
+                            postalCode
+                            stateProvince
+                            country {
+                                description
+                            }
+                        }
+                        contactNumbers {
+                            phoneNumber {
+                                number
+                            }
+                        }
+                        emails
+                    }
+                    id
+                    productId
+                    distance
+                    media {
+                        ...DacMedia
+                    }
+                }
+            }
+            total
+        }
+    }
+}

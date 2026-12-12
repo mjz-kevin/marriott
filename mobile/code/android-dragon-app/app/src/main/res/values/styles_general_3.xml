@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+    All General styles are defined here to align with the UI Marriott Library
+    https://marriott.invisionapp.com/d/main#/projects/prototypes/18791497
+    -->
+    <!--
+    DIVIDER HORIZONTAL
+    https://marriott.invisionapp.com/d/main#/console/18791497/396608124/preview
+    -->
+    <style name="Divider.Horizontal" parent="Divider.Horizontal.Light" />
+
+    <style name="Divider.Horizontal.Light">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/border_width_thin</item>
+        <item name="android:background">@color/divider_light</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="Divider.Horizontal.Inverse" parent="Divider.Horizontal.Light">
+        <item name="android:background">@color/divider_inverse</item>
+    </style>
+
+    <style name="Divider.Horizontal.Dark" parent="Divider.Horizontal.Light">
+        <item name="android:background">@color/divider_dark</item>
+    </style>
+
+    <style name="Divider.Horizontal.Bold" parent="Divider.Horizontal.Light.Bold" />
+
+    <style name="Divider.Horizontal.Light.Bold">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/border_width_thin</item>
+        <item name="android:background">@color/icon_default_light</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="Divider.Horizontal.Dark.Bold" parent="Divider.Horizontal.Light.Bold">
+        <item name="android:background">@color/icon_default_dark</item>
+    </style>
+    <!--
+    DIVIDER VERTICAL
+    https://marriott.invisionapp.com/d/main#/console/18791497/396608124/preview
+    -->
+    <style name="Divider.Vertical" parent="Divider.Vertical.Light" />
+
+    <style name="Divider.Vertical.Light">
+        <item name="android:background">@color/divider_light</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_width">@dimen/border_width_thin</item>
+    </style>
+
+    <style name="Divider.Vertical.Inverse" parent="Divider.Vertical.Light">
+        <item name="android:background">@color/divider_inverse</item>
+    </style>
+
+    <style name="Divider.Vertical.Dark" parent="Divider.Vertical.Light">
+        <item name="android:background">@color/divider_dark</item>
+    </style>
+    <!--
+    NAVIGATION BOTTOM
+    https://marriott.invisionapp.com/d/main#/console/18791497/395097873/preview
+    -->
+    <style name="NavigationBottom">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/navigation_bottom_height</item>
+        <item name="android:background">@drawable/bg_navigation_bottom_10</item>
+        <item name="android:elevation">50dp</item>
+        <item name="elevation">50dp</item>
+        <item name="itemActiveIndicatorStyle">@style/NavigationBottom.ActiveIndicator</item>
+        <item name="itemBackground">@null</item>
+        <item name="itemHorizontalTranslationEnabled">false</item>
+        <item name="itemIconTint">@color/navigation_bottom_state_10</item>
+        <item name="itemPaddingBottom">10dp</item>
+        <item name="itemPaddingTop">9dp</item>
+        <item name="itemTextAppearanceActive">@style/Text.Label.XSmall</item>
+        <item name="itemTextAppearanceInactive">@style/Text.Label.XSmall</item>
+        <item name="itemTextColor">@color/navigation_bottom_state_10</item>
+        <item name="labelVisibilityMode">labeled</item>
+        <item name="materialThemeOverlay">@style/NavigationBottom.Overlay</item>
+    </style>
+
+    <style name="NavigationBottom.Overlay" parent="ThemeOverlay.Material3.BottomNavigationView">
+        <item name="badgeStyle">@style/NavigationBottom.Badge</item>
+    </style>
+
+    <style name="NavigationBottom.Badge" parent="Widget.Material3.BottomNavigation.Badge">
+        <item name="badgeWidth">12dp</item>
+        <item name="badgeHeight">12dp</item>
+        <item name="horizontalOffset">7dp</item>
+        <item name="verticalOffset">12dp</item>
+    </style>
+
+    <!-- Modify the active indicator to hide the indicator background and the spacing it creates -->
+    <style name="NavigationBottom.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@null</item>
+        <item name="android:width">0dp</item>
+        <item name="android:height">0dp</item>
+        <item name="marginHorizontal">0dp</item>
+    </style>
+
+    <!--
+    BOTTOM SHEET DIALOG
+    https://marriott.invisionapp.com/console/Marriott-Native-Library-3.0-ckqn0bo9zges901y4c7y8b9y7/ckqn0novya95s01xe4nxu307f/play
+    -->
+    <style name="BottomSheetDialog.Rounded" parent="BottomSheetDialog.Rounded.Default" />
+
+    <style name="BottomSheetDialog.Rounded.Default" parent="@style/ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/BottomSheet.Rounded.Default</item>
+        <item name="snackbarStyle">@style/BottomSheetDialog.Snackbar</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="enableEdgeToEdge">true</item>
+        <item name="android:windowIsFloating">false</item>
+    </style>
+
+    <style name="BottomSheetDialog.Rounded.Inverse" parent="BottomSheetDialog.Rounded.Default">
+        <item name="bottomSheetStyle">@style/BottomSheet.Rounded.Inverse</item>
+    </style>
+
+    <style name="BottomSheetDialog.Snackbar" parent="Widget.Material3.Snackbar">
+        <!-- Snackbars were appearing behind BottomSheetDialogFragments because of their elevation -->
+        <!-- default Snackbar elevation is 6dp, BottomSheetDialog elevation is 16dp, so this sets
+         BottomSheetDialog Snackbar elevation to be 16 + 6 -->
+        <item name="elevation">22dp</item>
+    </style>
+
+    <style name="BottomSheet.Rounded" parent="BottomSheet.Rounded.Default" />
+
+    <style name="BottomSheet.Rounded.Default" parent="Widget.Material3.BottomSheet">
+        <item name="android:background">@color/content_background_light</item>
+        <item name="android:backgroundTint">@color/content_background_light</item>
+        <item name="behavior_fitToContents">true</item>
+        <item name="behavior_hideable">true</item>
+        <item name="behavior_peekHeight">0dp</item>
+        <item name="behavior_skipCollapsed">true</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.BottomSheet.Rounded</item>
+    </style>
+
+    <style name="BottomSheet.Rounded.Inverse" parent="BottomSheet.Rounded.Default">
+        <item name="android:background">@color/content_background_dark</item>
+        <item name="android:backgroundTint">@color/content_background_dark</item>
+    </style>
+
+    <style name="ShapeAppearanceOverlay.BottomSheet.Rounded" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+        <item name="cornerSizeTopLeft">24dp</item>
+        <item name="cornerSizeTopRight">24dp</item>
+    </style>
+
+    <!--
+    PROGRESS INDICATORS
+    https://marriott.invisionapp.com/console/Marriott-Native-Library-3.0-ckqn0bo9zges901y4c7y8b9y7/ckta9ym0406hx012yd0zvc33s/play
+    -->
+    <style name="ProgressIndicator.CircularProgressIndicator" parent="Widget.Material3.CircularProgressIndicator.ExtraSmall">
+        <item name="indicatorColor">@color/neutral_40</item>
+        <item name="trackThickness">2dp</item>
+        <item name="android:indeterminate">true</item>
+        <item name="android:clickable">false</item>
+        <item name="android:focusable">false</item>
+        <item name="android:focusableInTouchMode">false</item>
+    </style>
+
+    <style name="ProgressIndicator.CircularProgressIndicator.Inverse" parent="ProgressIndicator.CircularProgressIndicator">
+        <item name="indicatorColor">@color/base_20</item>
+    </style>
+
+    <style name="ProgressIndicator.CircularProgressIndicator.Small" parent="ProgressIndicator.CircularProgressIndicator">
+        <item name="indicatorSize">12dp</item>
+    </style>
+
+    <style name="ProgressIndicator.CircularProgressIndicator.Small.Inverse" parent="ProgressIndicator.CircularProgressIndicator.Inverse">
+        <item name="indicatorSize">12dp</item>
+    </style>
+
+    <style name="ProgressIndicator.CircularProgressIndicator.Medium" parent="ProgressIndicator.CircularProgressIndicator">
+        <item name="indicatorSize">16dp</item>
+    </style>
+
+    <style name="ProgressIndicator.CircularProgressIndicator.Medium.Inverse" parent="ProgressIndicator.CircularProgressIndicator.Inverse">
+        <item name="indicatorSize">16dp</item>
+    </style>
+
+    <style name="ProgressIndicator.CircularProgressIndicator.Large" parent="ProgressIndicator.CircularProgressIndicator">
+        <item name="indicatorSize">36dp</item>
+    </style>
+
+    <style name="ProgressIndicator.CircularProgressIndicator.Large.Inverse" parent="ProgressIndicator.CircularProgressIndicator.Inverse">
+        <item name="indicatorSize">36dp</item>
+    </style>
+
+    <style name="ProgressIndicator.ProgressDialog" parent="Theme.MaterialComponents.Dialog">
+        <item name="android:windowBackground">@color/overlay_solid</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+    <!--
+    GENERAL STYLES
+    -->
+    <!--
+    Below style is used by MessageInlineView for its content padding.
+    -->
+    <style name="MessageInLineContentPadding">
+        <item name="android:paddingStart">@dimen/space_large</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingEnd">@dimen/space_large</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
+    <!--Below style used for ImageIcon-->
+    <style name="Image.Icon.Primary" parent="Image.Icon.Primary.Default" />
+
+    <style name="Image.Icon.Primary.Default">
+        <item name="android:tint">@color/icon_default</item>
+    </style>
+    <!-- Progress Bar with gradient as progress drawable -->
+    <style name="ProgressBar.Horizontal" parent="Widget.Material3.LinearProgressIndicator">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:progressDrawable">@drawable/bg_progress_bar_10</item>
+    </style>
+
+    <style name="ProgressBar.WebLoading" parent="Widget.Material3.LinearProgressIndicator">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="indicatorColor">@color/web_loading_progress</item>
+        <item name="trackColor">@color/web_loading_progress_track</item>
+        <item name="android:progressDrawable">@drawable/bg_progress_bar_web_10</item>
+    </style>
+
+    <!--Below style for Back Arrow Images-->
+    <style name="ImageView.Back.Arrow" parent="ImageView.Back.Arrow.Default" />
+
+    <style name="ImageView.Back.Arrow.Default">
+        <item name="android:id">@id/back_image_view</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:contentDescription">@string/BACK_ADA</item>
+        <item name="android:tint">@color/icon_default_light</item>
+        <item name="android:src">@drawable/ic_arrow_back_10</item>
+    </style>
+
+    <style name="ImageView.Back.Arrow.Inverse" parent="ImageView.Back.Arrow.Default">
+        <item name="tint">@color/icon_default_dark</item>
+    </style>
+
+    <!--Below style for Forward Arrow Images-->
+    <style name="ImageView.Forward.Arrow" parent="ImageView.Forward.Arrow.Default" />
+
+    <style name="ImageView.Forward.Arrow.Default">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="tint">@color/icon_default_light</item>
+        <item name="android:src">@drawable/ic_forward_arrow_large_10</item>
+    </style>
+
+    <style name="ImageView.Forward.Arrow.Inverse" parent="ImageView.Forward.Arrow.Default">
+        <item name="tint">@color/icon_default_dark</item>
+    </style>
+
+    <!--Below style for Right Arrow Images-->
+    <style name="ImageView.Right.Arrow" parent="ImageView.Right.Arrow.Default" />
+
+    <style name="ImageView.Right.Arrow.Default">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="tint">@color/icon_default_light</item>
+    </style>
+
+    <style name="ImageView.Right.Arrow.Inverse" parent="ImageView.Right.Arrow.Default">
+        <item name="tint">@color/icon_default_dark</item>
+    </style>
+
+    <!--Below style for close Images-->
+    <style name="ImageView.Close" parent="ImageView.Close.Default" />
+
+    <style name="ImageView.Close.Default" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:src">@drawable/ic_close_10</item>
+        <item name="tint">@color/icon_default_light</item>
+    </style>
+
+    <style name="ImageView.Close.Inverse" parent="ImageView.Close.Default">
+        <item name="tint">@color/icon_default_dark</item>
+    </style>
+
+    <!--Below style for Rating Bar-->
+    <style name="RatingBar.Circle.Small" parent="RatingBar.Circle.Small.Default" />
+
+    <style name="RatingBar.Circle.Small.Default" parent="@android:style/Widget.RatingBar">
+        <item name="android:progressDrawable">@drawable/rtg_custom_rating_10</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:maxHeight">50dp</item>
+    </style>
+
+    <style name="RatingBar.Circle.Small.Inverse" parent="RatingBar.Circle.Small.Default">
+        <item name="android:progressDrawable">@drawable/rtg_custom_rating_inverse_10</item>
+    </style>
+
+    <!--Below style for Material Toolbar-->
+    <style name="Toolbar" parent="Toolbar.Light" />
+
+    <style name="Toolbar.Light" parent="Widget.Material3.Toolbar">
+        <item name="colorOnPrimary">@color/base_10</item>
+        <item name="android:background">@color/header_background_light</item>
+        <item name="titleTextAppearance">@style/Text.SubTitle.Medium.Default</item>
+        <item name="titleTextColor">@null</item>
+    </style>
+
+    <style name="Toolbar.Dark" parent="Toolbar.Light">
+        <item name="colorOnPrimary">@color/base_20</item>
+        <item name="android:background">@color/header_background_dark</item>
+        <item name="titleTextAppearance">@style/Text.SubTitle.Medium.Inverse</item>
+    </style>
+
+    <!--  ImageView Shape Overlay  -->
+    <style name="ShapeAppearanceOverlay.Image.Rounded.Default" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/border_radius_lg</item>
+    </style>
+
+    <style name="ShapeAppearanceOverlay.Image.Rounded.XSmall" parent="ShapeAppearanceOverlay.Image.Rounded.Default">
+        <item name="cornerSize">@dimen/border_radius_xs</item>
+    </style>
+
+    <style name="ShapeAppearanceOverlay.Image.Rounded.Medium" parent="ShapeAppearanceOverlay.Image.Rounded.Default">
+        <item name="cornerSize">@dimen/border_radius_m</item>
+    </style>
+
+    <!--Below style for Material Dialogs-->
+    <style name="Dialog.Light" parent="@style/Theme.Material3.DayNight.Dialog">
+        <item name="colorAccent">@color/base_10</item>
+        <item name="colorPrimary">@color/action_background_light</item>
+        <item name="colorPrimaryVariant">@color/neutral_00</item>
+        <item name="colorSurface">@color/content_background_light</item>
+        <item name="colorOnBackground">@color/base_10</item>
+        <item name="colorOnSurface">@color/base_10</item>
+        <item name="colorOnPrimary">@color/base_20</item>
+        <item name="materialAlertDialogTitleTextStyle">@style/Text.SubTitle.Large</item>
+        <item name="materialAlertDialogBodyTextStyle">@style/Text.Body.Medium</item>
+        <item name="textAppearanceButton">@style/Dialog.Button</item>
+    </style>
+
+    <style name="Dialog.Dark" parent="Dialog.Light">
+        <item name="colorAccent">@color/base_20</item>
+        <item name="colorPrimary">@color/action_background_dark</item>
+        <item name="colorPrimaryVariant">@color/neutral_10</item>
+        <item name="colorSurface">@color/content_background_dark</item>
+        <item name="colorOnBackground">@color/base_20</item>
+        <item name="colorOnSurface">@color/base_20</item>
+        <item name="colorOnPrimary">@color/base_10</item>
+    </style>
+
+    <style name="Dialog.Button" parent="@style/Text.Button.Large">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">@dimen/text_size_body_medium</item>
+    </style>
+
+    <style name="MaterialAlertDialog.DropdownMenu" parent="@style/ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="materialAlertDialogTitleTextStyle">@style/Text.Body.XSmall.Alternate
+        </item>
+        <item name="materialAlertDialogBodyTextStyle">@style/Text.Body.Large</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+    </style>
+
+    <style name="AmbientPlayer">
+        <item name="auto_play">true</item>
+        <item name="auto_play_audio">false</item>
+        <item name="use_controller">false</item>
+        <item name="loop_video">true</item>
+        <item name="resize_mode">zoom</item>
+    </style>
+
+    <style name="EducationalPlayer">
+        <item name="auto_play">false</item>
+        <item name="auto_play_audio">true</item>
+        <item name="show_mute_button">true</item>
+        <item name="auto_show">false</item>
+        <item name="show_buffering">when_playing</item>
+        <item name="show_fastforward_button">false</item>
+        <item name="show_next_button">false</item>
+        <item name="show_previous_button">false</item>
+        <item name="show_rewind_button">false</item>
+        <item name="show_subtitle_button">true</item>
+        <item name="loop_video">false</item>
+    </style>
+
+</resources>

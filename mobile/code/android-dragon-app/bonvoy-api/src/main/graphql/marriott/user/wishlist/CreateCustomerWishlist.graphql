@@ -1,0 +1,7 @@
+mutation androidCreateCustomerWishlist($input: CreateCustomerWishlistInput!) {
+  createCustomerWishlist(input: $input) {
+    status {
+      ...responseStatus
+    }
+  }
+}

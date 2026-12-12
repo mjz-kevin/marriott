@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.account_hub.benefits.view_model.AccountHubBenefitsCarouselListItem" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Card.Type1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_medium"
+        android:layout_marginEnd="@dimen/space_medium"
+        app:strokeWidth="@dimen/shadow_none"
+        app:cardElevation="@dimen/shadow_none">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:drawableBackground="@{item.memberGradientBackground}">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/member_level_header"
+                style="@style/Text.SubTitle.Large.Inverse"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@{item.memberLevelText}"
+                android:layout_marginTop="@dimen/space_demi_xlarge"
+                android:layout_marginStart="@dimen/space_demi_xlarge"
+                app:layout_constraintEnd_toStartOf="@id/carousel_icon"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="Test"
+                tools:textColor="@color/base_10" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/member_info_subtitle"
+                style="@style/Text.Label.Small.Alternate.Inverse"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_small"
+                android:text="@{item.subTitle}"
+                android:layout_marginBottom="@dimen/space_demi_xlarge"
+                android:layout_marginStart="@dimen/space_demi_xlarge"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/carousel_icon"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/member_level_header"
+                tools:text="test"
+                tools:textColor="@color/base_10" />
+
+            <ImageView
+                android:id="@+id/carousel_icon"
+                android:layout_width="@dimen/space_demi_xlarge"
+                android:layout_height="@dimen/space_demi_xlarge"
+                android:importantForAccessibility="no"
+                android:src="@{item.memberIcon}"
+                android:layout_marginEnd="@dimen/space_demi_xlarge"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/icon_default_inverse"
+                tools:src="@drawable/ic_reward_nightly_upgrade_award_10"
+                tools:tint="@color/base_10"/>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+</layout>

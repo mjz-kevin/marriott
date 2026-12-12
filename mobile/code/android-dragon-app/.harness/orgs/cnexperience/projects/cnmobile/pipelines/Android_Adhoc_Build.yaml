@@ -1,0 +1,323 @@
+pipeline:
+  name: Android Adhoc Build
+  identifier: Android_Adhoc_Build
+  projectIdentifier: cnmobile
+  orgIdentifier: cnexperience
+  tags:
+    android: ""
+  properties:
+    ci:
+      codebase:
+        connectorRef: gittemp
+        repoName: android-dragon-app
+        build: <+input>
+  stages:
+    - stage:
+        name: Build Adhoc APK
+        identifier: Build_Adhoc_APK
+        description: ""
+        type: CI
+        spec:
+          cloneCodebase: true
+          caching:
+            enabled: true
+            override: false
+          platform:
+            os: Linux
+            arch: Amd64
+          runtime:
+            type: Cloud
+            spec:
+              size: xlarge
+              nestedVirtualization: true
+              imageSpec:
+                imageName: ubuntu-24
+          execution:
+            steps:
+              - step:
+                  type: Run
+                  name: Gather Build Parameters
+                  identifier: Gather_Build_Parameters
+                  spec:
+                    shell: Bash
+                    command: |-
+                      echo "Flavor: $flavor"
+                      echo "Variant: $variant"
+                      echo "Appdome Input: $appdomeInput"
+                      echo "Appdome for BrowserStack: $appdomeForBrowserStack"
+                      echo "Appdome with Logs: $appdomeWithLogs"
+                      echo "Appdome Fusion Set: $appdomeFusionSet"
+
+                      buildName=${flavor}_${variant}.apk
+                      echo "Build Name: $buildName"
+
+                      builtFile=<+pipeline.variables.buildOutput>/${buildName}
+                      echo "Built File: $builtFile"
+
+                      if [ $appdomeWithLogs == "true" ]; then
+                        appdomeWithLogsFlag="-bl"
+                      else
+                        appdomeWithLogsFlag=""
+                      fi
+
+                      if [ $appdomeForBrowserStack == "true" ]; then
+                        appdomeForBrowserStackFlag="--build_to_test_vendor browserstack"
+                      else
+                        appdomeForBrowserStackFlag=""
+                      fi
+                    envVariables:
+                      flavor: <+input>.default(Tst).allowedValues(Tst,Tst2,Uat2,Stg,Perf,Prod)
+                      variant: <+input>.default(debug).allowedValues(debug,release)
+                      appdomeInput: <+input>.default(false).allowedValues(true,false)
+                      appdomeForBrowserStack: <+input>.default(false).allowedValues(true,false)
+                      appdomeWithLogs: <+input>.default(false).allowedValues(true,false)
+                      appdomeFusionSet: <+input>.default(LLE).allowedValues(LLE,Prod)
+                    outputVariables:
+                      - name: buildName
+                      - name: builtFile
+                      - name: appdomeWithLogsFlag
+                      - name: appdomeForBrowserStackFlag
+              - parallel:
+                  - step:
+                      type: Run
+                      name: Decode Keystore
+                      identifier: Decode_Keystore
+                      spec:
+                        shell: Bash
+                        command: echo '<+secrets.getValue("androidKeyStoreLLE")>' | base64 -d > app/signing.keystore
+                      description: Decode LLE keystore
+                  - step:
+                      type: Run
+                      name: Decode Keys
+                      identifier: Decode_Keys
+                      spec:
+                        shell: Bash
+                        command: echo '<+secrets.getValue("hashicorpvault://Vault_Android/secret_android_api_keys/<+pipeline.variables.apiClientId>")>' > secret_android_api_keys.json
+                      description: Decode Vault Keys
+                  - step:
+                      type: Run
+                      name: Validate Figma Design Colors
+                      identifier: Validate_Figma_Design_Colors
+                      spec:
+                        shell: Bash
+                        command: |-
+                          cd tools/figma-cli
+                          python3 validate_figma_kt.py
+                          python3 validate_figma_xml.py
+              - step:
+                  type: Run
+                  name: Build App
+                  identifier: Build_App
+                  spec:
+                    shell: Bash
+                    command: |-
+                      export PATH=$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin
+
+                      update-java-alternatives --set /usr/lib/jvm/temurin-17-jdk-amd64
+
+                      export JAVA_HOME=$JAVA_HOME_17_X64
+                      echo "JAVA_HOME: "$JAVA_HOME
+                      which java
+                      java -version
+
+                      chmod +x gradlew
+                      ./gradlew clean assembleOne<+execution.steps.Gather_Build_Parameters.spec.envVariables.flavor><+execution.steps.Gather_Build_Parameters.spec.envVariables.variant> --no-daemon --stacktrace --no-build-cache
+                    envVariables:
+                      SIGNING_KEY_ALIAS: <+secrets.getValue("android_keyAlias_LLE")>
+                      SIGNING_KEY_PASSWORD: <+secrets.getValue("android_keyPassword_LLE")>
+                      SIGNING_STORE_PASSWORD: <+secrets.getValue("android_keyStorePassword_LLE")>
+                      BUILD_NUMBER: <+pipeline.sequenceId>
+                      IS_ACTION_RUNNER: "true"
+                      LOCALCMS_PREVIEWSECRET: <+pipeline.variables.LOCALCMS_PREVIEWSECRET>
+                  description: Build app
+              - step:
+                  type: Run
+                  name: Rename APK
+                  identifier: Rename_APK
+                  spec:
+                    shell: Bash
+                    command: |-
+                      mv <+pipeline.variables.buildOutput>/app-one<+execution.steps.Gather_Build_Parameters.spec.envVariables.flavor>-<+execution.steps.Gather_Build_Parameters.spec.envVariables.variant>.apk \
+                        <+execution.steps.Gather_Build_Parameters.output.outputVariables.builtFile>
+              - step:
+                  type: Run
+                  name: Perform Package Size Checks
+                  identifier: Perform_Package_Size_Checks
+                  spec:
+                    shell: Bash
+                    command: |-
+                      python3 .github/scripts/check-asset-size.py \
+                        --cpath <+execution.steps.Gather_Build_Parameters.output.outputVariables.builtFile> \
+                        --restriction webp:1300000:warn \
+                        --restriction gif:8730000:warn \
+                        --restriction mp4:3200000:warn
+              - parallel:
+                  - step:
+                      type: Run
+                      name: Apply Appdome LLE
+                      identifier: Apply_Appdome_LLE
+                      spec:
+                        shell: Bash
+                        command: |-
+                          python3 tools/appdome-cli/appdome_api.py \
+                              --app <+execution.steps.Gather_Build_Parameters.output.outputVariables.builtFile> \
+                              <+execution.steps.Gather_Build_Parameters.output.outputVariables.appdomeWithLogsFlag> \
+                              --sign_on_appdome \
+                              --keystore app/signing.keystore \
+                              --keystore_pass <+execution.steps.Apply_Appdome_LLE.spec.envVariables.SIGNING_STORE_PASSWORD> \
+                              --keystore_alias <+execution.steps.Apply_Appdome_LLE.spec.envVariables.SIGNING_KEY_ALIAS> \
+                              --key_pass <+execution.steps.Apply_Appdome_LLE.spec.envVariables.SIGNING_KEY_PASSWORD> \
+                              --output <+execution.steps.Apply_Appdome_LLE.spec.envVariables.APPDOME_BUILD_PATH> \
+                              --certificate_json <+execution.steps.Apply_Appdome_LLE.spec.envVariables.APPDOME_CERTIFICATE_PATH> \
+                              -fs '<+pipeline.variables.appdomeFusionSetId>' \
+                              -t '<+pipeline.variables.appdomeTeamId>' \
+                              <+execution.steps.Gather_Build_Parameters.output.outputVariables.appdomeForBrowserStackFlag> \
+                              -key '<+pipeline.variables.APPDOME_API_KEY>'
+                        envVariables:
+                          APPDOME_BUILD_PATH: <+pipeline.variables.buildOutput>/appdome_<+execution.steps.Gather_Build_Parameters.output.outputVariables.buildName>
+                          APPDOME_CERTIFICATE_PATH: <+pipeline.variables.buildOutput>/app-certificate.json
+                          SIGNING_KEY_ALIAS: <+secrets.getValue("android_keyAlias_LLE")>
+                          SIGNING_KEY_PASSWORD: <+secrets.getValue("android_keyPassword_LLE")>
+                          SIGNING_STORE_PASSWORD: <+secrets.getValue("android_keyStorePassword_LLE")>
+                        outputVariables:
+                          - name: APPDOME_BUILD_PATH
+                          - name: APPDOME_CERTIFICATE_PATH
+                      when:
+                        stageStatus: Success
+                        condition: (<+execution.steps.Gather_Build_Parameters.spec.envVariables.appdomeInput> == "true" || <+execution.steps.Gather_Build_Parameters.spec.envVariables.appdomeForBrowserStack> == "true") && <+execution.steps.Gather_Build_Parameters.spec.envVariables.appdomeFusionSet> == "LLE"
+                  - step:
+                      type: Run
+                      name: Apply Appdome Prod
+                      identifier: Apply_Appdome_Prod
+                      spec:
+                        shell: Bash
+                        command: |-
+                          python3 tools/appdome-cli/appdome_api.py \
+                              --app <+execution.steps.Gather_Build_Parameters.output.outputVariables.builtFile> \
+                              <+execution.steps.Gather_Build_Parameters.output.outputVariables.appdomeWithLogsFlag> \
+                              --sign_on_appdome \
+                              --keystore app/signing.keystore \
+                              --keystore_pass <+execution.steps.Apply_Appdome_Prod.spec.envVariables.SIGNING_STORE_PASSWORD> \
+                              --keystore_alias <+execution.steps.Apply_Appdome_Prod.spec.envVariables.SIGNING_KEY_ALIAS> \
+                              --key_pass <+execution.steps.Apply_Appdome_Prod.spec.envVariables.SIGNING_KEY_PASSWORD> \
+                              --output <+execution.steps.Apply_Appdome_Prod.spec.envVariables.APPDOME_BUILD_PATH> \
+                              --certificate_json <+execution.steps.Apply_Appdome_Prod.spec.envVariables.APPDOME_CERTIFICATE_PATH> \
+                              -fs '<+pipeline.variables.appdomeProdFusionSetId>' \
+                              -t '<+pipeline.variables.appdomeProdTeamId>' \
+                              <+execution.steps.Gather_Build_Parameters.output.outputVariables.appdomeForBrowserStackFlag> \
+                              -key '<+pipeline.variables.APPDOME_API_KEY>'
+                        envVariables:
+                          APPDOME_BUILD_PATH: <+pipeline.variables.buildOutput>/appdome_<+execution.steps.Gather_Build_Parameters.output.outputVariables.buildName>
+                          APPDOME_CERTIFICATE_PATH: <+pipeline.variables.buildOutput>/app-certificate.json
+                          SIGNING_KEY_ALIAS: <+secrets.getValue("android_keyAlias_LLE")>
+                          SIGNING_KEY_PASSWORD: <+secrets.getValue("android_keyPassword_LLE")>
+                          SIGNING_STORE_PASSWORD: <+secrets.getValue("android_keyStorePassword_LLE")>
+                        outputVariables:
+                          - name: APPDOME_BUILD_PATH
+                          - name: APPDOME_CERTIFICATE_PATH
+                      when:
+                        stageStatus: Success
+                        condition: (<+execution.steps.Gather_Build_Parameters.spec.envVariables.appdomeInput> == "true" || <+execution.steps.Gather_Build_Parameters.spec.envVariables.appdomeForBrowserStack> == "true") && <+execution.steps.Gather_Build_Parameters.spec.envVariables.appdomeFusionSet> == "Prod"
+              - step:
+                  type: Run
+                  name: Set App File Path
+                  identifier: Set_App_File_Path
+                  spec:
+                    shell: Bash
+                    command: |-
+                      if [ <+execution.steps.Apply_Appdome_LLE.status> == "SUCCEEDED" ]; then
+                        appPath=<+execution.steps.Apply_Appdome_LLE.spec.envVariables.APPDOME_BUILD_PATH>
+                      elif [ <+execution.steps.Apply_Appdome_Prod.status> == "SUCCEEDED" ]; then
+                        appPath=<+execution.steps.Apply_Appdome_Prod.spec.envVariables.APPDOME_BUILD_PATH>
+                      else
+                        appPath=<+execution.steps.Gather_Build_Parameters.output.outputVariables.builtFile>
+                      fi
+                    outputVariables:
+                      - name: appPath
+                  description: Set the path to the generated app file based on the type of build
+              - step:
+                  type: Run
+                  name: Upload to Appcircle
+                  identifier: Upload_to_Appcircle
+                  spec:
+                    shell: Bash
+                    command: |-
+                      echo "App: "<+pipeline.variables.appcircleAppId>
+                      echo "Package: "<+execution.steps.Set_App_File_Path.output.outputVariables.appPath>
+
+                      if ! command -v appcircle-cli >/dev/null 2>&1 ; then
+                          npm i @appcircle/cli@2.3.2
+                          npm i -g @appcircle/cli@2.3.2
+                      fi
+
+                      if [ -s <+pipeline.variables.changeLog> ]; then
+                          message=$(cat <+pipeline.variables.changeLog>)
+                          echo "Message: ${message}"
+                          appcircle login --pat '<+secrets.getValue("appcircleToken")>'
+                          appcircle testing-distribution upload \
+                              --message "$message" \
+                              --distProfileId <+pipeline.variables.appcircleAppId> \
+                              --app '<+execution.steps.Set_App_File_Path.output.outputVariables.appPath>'
+                      else
+                          appcircle login --pat '<+secrets.getValue("appcircleToken")>'
+                          appcircle testing-distribution upload \
+                              --message "Harness generated release notes coming soon." \
+                              --distProfileId <+pipeline.variables.appcircleAppId> \
+                              --app '<+execution.steps.Set_App_File_Path.output.outputVariables.appPath>'
+                      fi
+  variables:
+    - name: changeLog
+      type: String
+      description: ""
+      required: false
+      value: changes.txt
+    - name: buildOutput
+      type: String
+      description: ""
+      required: false
+      value: app/build/outputs/apk/one<+execution.steps.Gather_Build_Parameters.spec.envVariables.flavor>/<+execution.steps.Gather_Build_Parameters.spec.envVariables.variant>
+    - name: appcircleToken
+      type: String
+      description: ""
+      required: false
+      value: <+secrets.getValue("appCircleToken")>
+    - name: appcircleAppId
+      type: String
+      description: ""
+      required: false
+      value: 0bc9666d-045e-405a-9490-94b431e2ffe5
+    - name: APPDOME_API_KEY
+      type: String
+      description: ""
+      required: false
+      value: <+secrets.getValue("hashicorpvault://Vault_Android/appdome#APPDOME_API_KEY")>
+    - name: appdomeFusionSetId
+      type: String
+      description: ""
+      required: false
+      value: <+input>.default(921a0457-45b5-443e-8505-83d72213495b)
+    - name: appdomeTeamId
+      type: String
+      description: ""
+      required: false
+      value: <+input>.default(a9ea09d0-6e71-11ec-bfc1-394092a5574f)
+    - name: appdomeProdFusionSetId
+      type: String
+      description: ""
+      required: false
+      value: <+input>.default(59e4fff4-0bf6-4638-a9f6-8d056bb52e90)
+    - name: appdomeProdTeamId
+      type: String
+      description: ""
+      required: false
+      value: <+input>.default(3ee6a130-7578-11ec-9cae-ede3e4b164db)
+    - name: apiClientId
+      type: String
+      description: ""
+      required: true
+      value: <+input>.default(marriott_android).selectOneFrom(cn_marriott_android,marriott_android)
+    - name: LOCALCMS_PREVIEWSECRET
+      type: String
+      description: ""
+      required: false
+      value: <+input>

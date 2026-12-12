@@ -1,0 +1,45 @@
+{
+	"messages": [{
+		"type": "dev",
+		"field": "corp rate type",
+		"message": "Rate type: the word, corp, cannot be used in availability or rate searches.",
+		"details": "Rate type: the word, corp, cannot be used in availability or rate searches. Whenever the corp rate is used, the users need to be asked to enter the actual corporate\\promotional code manually, which instead will be used in availability or rate searches."
+	}, {
+		"type": "dev",
+		"field": "group rate type",
+		"message": "Rate type: the word, group, cannot be used in availability or rate searches.",
+		"details": "Rate type: the word, group, cannot be used in availability or rate searches. Whenever the group rate is used, the users  need to be asked to enter the actual group code manually, which instead will be used in availability or rate searches. It is only valid for a single property search"
+	}],
+	"rateTypes": [{
+		"id": "aaa",
+		"href": "https://gatewaydsaptst1.marriott.com/v2/rate-types/aaa",
+		"name": "AAA / CAA",
+		"descriptions": ["Save up to 15% on hotel rooms, spas and amenities at more than 3,600 Marriott hotels worldwide.", "Earn Marriott Rewards Points in addition to discount.", "ID required at check-in (American or Canadian Automobile Association)."]
+	}, {
+		"id": "S9R",
+		"href": "https://gatewaydsaptst1.marriott.com/v2/rate-types/S9R",
+		"name": "Senior Discount",
+		"descriptions": ["Save up to 15% on hotel rooms, spas and amenities at more than 3,600 Marriott hotels worldwide.", "Must be 62 or older."]
+	}, {
+		"id": "gov",
+		"href": "https://gatewaydsaptst1.marriott.com/v2/rate-types/gov",
+		"name": "Government & Military",
+		"descriptions": ["Search availability of discount rates at Marriott hotels worldwide.", "Qualified guests only.", "Government per diem rates at individual Marriott hotels subject to availability."]
+	}, {
+		"id": "standard",
+		"href": "https://gatewaydsaptst1.marriott.com/v2/rate-types/standard",
+		"name": "Standard Rate",
+		"descriptions": ["The standard rate at more than 3,600 Marriott hotels worldwide."]
+	}, {
+		"id": "group",
+		"href": "https://gatewaydsaptst1.marriott.com/v2/rate-types/group",
+		"name": "Group Code",
+		"descriptions": ["Seven (7) character long Group/Convention Rate. It is only valid for single property search."]
+	}, {
+		"id": "corp",
+		"href": "https://gatewaydsaptst1.marriott.com/v2/rate-types/corp",
+		"name": "Corporate / Promo / SET#",
+		"descriptions": ["Valid corporate ID required at check-in", "Some rates subject to availability at individual Marriott brand hotels"]
+	}],
+	"total": 6
+}

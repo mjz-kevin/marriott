@@ -1,0 +1,2526 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="HardcodedText,DuplicateIncludedIds">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="activity"
+            type="com.marriott.mrt.v10.ui.demo.kotlin.ThemeDemoActivity" />
+    </data>
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/main_coordinator_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/toggle_dark_mode_button"
+                    style="@style/Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:text="Toggle Dark Mode" />
+
+                <View
+                    style="@style/Divider.Horizontal.Inverse"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/border_width_thin"
+                    android:layout_marginBottom="@dimen/space_large" />
+
+                <!-- Expandable List View-->
+                <!--https://marriott.invisionapp.com/console/Marriott-Native-Library-3.0-ckqn0bo9zges901y4c7y8b9y7/clrqqosgp47t301b43ag6dfo8/inspect-->
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Expandable List" />
+
+                <include
+                    layout="@layout/platform_m_list_expandable_view_layout_10"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginVertical="@dimen/space_xlarge"
+                    app:item="@{activity.listExpandableItem}" />
+
+                <com.marriott.components.controls.ControlToggleView
+                    style="@style/ControlToggleView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginTop="@dimen/space_small"
+                    android:layout_marginBottom="@dimen/space_large"
+                    app:controlToggleClicked="@{(clicked) -> activity.toggleControlToggleSwitchState(clicked)}"
+                    app:control_toggle_left_label="Disabled"
+                    app:control_toggle_right_label="Enabled"
+                    app:isControlToggleChecked="@{activity.controlToggleSwitchState}" />
+
+                <com.marriott.components.controls.ControlToggleView
+                    style="@style/ControlToggleView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginTop="@dimen/space_small"
+                    android:layout_marginBottom="@dimen/space_large"
+                    app:control_toggle_left_label="Disabled"
+                    app:control_toggle_right_label="Enabled"
+                    app:isControlToggleChecked="@{activity.controlToggleSwitchState}"
+                    app:toggleEnabled="@{false}" />
+
+                <com.marriott.components.card.CardMobileKeySetupView
+                    style="@style/CardMobileKeySetup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginTop="@dimen/space_small"
+                    android:layout_marginBottom="@dimen/space_large"
+                    app:card_mobile_key_button_title="Button"
+                    app:card_mobile_key_subtitle="Lorem ipsum dolor sit amet consectetur. Convallis vestibulum vitae."
+                    app:card_mobile_key_title="Lorem Ipsum"
+                    app:isCardMobileKeyComplete="@{activity.controlToggleSwitchState}"
+                    app:onCardButtonClicked="@{() -> activity.toggleCardMobileKeySetupCompleted()}"
+                    />
+
+                <!--List Link View-->
+                <!--https://marriott.invisionapp.com/d/main#/console/18791497/395095614-->
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="List Link" />
+
+                <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:clickable="true"
+                    app:headerOneText="Long Beach ,"
+                    app:headerTwoText="USA" />
+
+                <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:clickable="true"
+                    app:headerOneText="Current Location"
+                    app:startImageIcon="@drawable/ic_nearby_10" />
+
+                <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                    style="@style/MListLink.Type3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:clickable="true"
+                    app:endImageIcon="@drawable/ic_call_10"
+                    app:headerOneText="Call Restaurant (Type 3)" />
+
+                <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                    style="@style/MListLink.Type4"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:paddingTop="@dimen/space_demi_xlarge"
+                    app:headerOneText="Free Breakfast (Type 4)" />
+
+                <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                    style="@style/MListLink.Type5"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:paddingTop="@dimen/space_demi_xlarge"
+                    app:headerOneText="Premium King, 1 King (Type 5)"
+                    app:overlineText="Room Type" />
+
+                <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                    style="@style/MListLink.Type6"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:paddingTop="@dimen/space_demi_xlarge"
+                    app:endImageIcon="@drawable/ic_call_10"
+                    app:headerOneText="Member support (Type 6)"
+                    app:textLabelText="USA &amp; Canada (800) 675-756" />
+
+                <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                    style="@style/MListLink.Type7"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:paddingTop="@dimen/space_demi_xlarge"
+                    app:badgeCounterNumber="3"
+                    app:headerOneText="Suite Nights (Type 7)"
+                    app:overlineText="Awards" />
+
+                <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                    style="@style/MListLink.Type8"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:paddingTop="@dimen/space_demi_xlarge"
+                    app:bodyText="Stay 75 nights/year."
+                    app:headerOneText="Titanium Elite (Type 8)"
+                    app:startImageIcon="@drawable/ic_spa_10" />
+
+                <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                    style="@style/MListLink.Type8A"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:paddingTop="@dimen/space_demi_xlarge"
+                    app:headerOneText="Fitness (Type 8A)"
+                    app:startImageIcon="@drawable/ic_spa_10" />
+
+                <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                    style="@style/MListLink.Type8B"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:clickable="true"
+                    app:headerOneText="+1 (646) 640-3830 (Type 8B)"
+                    app:startImageIcon="@drawable/ic_call_10" />
+
+                <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                    style="@style/MListLink.Type8B"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:clickable="true"
+                    app:endImageIcon="@drawable/ic_arrow_right_10"
+                    app:headerOneText="Call Restaurant (Type 8B)"
+                    app:startImageIcon="@drawable/ic_call_10" />
+
+                <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                    style="@style/MListLink.Type8C"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:clickable="true"
+                    app:headerOneText="+Hello World (Type 8C)"
+                    app:startImageIcon="@drawable/ic_call_10" />
+
+                <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                    style="@style/MListLink.Type8D"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:clickable="true"
+                    app:headerOneText="+Hello World (Type 8D)"
+                    app:startImageIcon="@drawable/ic_call_10" />
+
+                <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                    style="@style/MListLink.Type9"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:paddingTop="@dimen/space_demi_xlarge"
+                    app:badgeVisible="true"
+                    app:contentDescriptionBadge="Updates available (Type 9)"
+                    app:headerOneText="My Requests" />
+
+                <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:paddingTop="@dimen/space_demi_xlarge"
+                    app:badgeCounterNumber="3"
+                    app:badgeVisible="true"
+                    app:bodyText="Body"
+                    app:endImageIcon="@drawable/ic_arrow_right_10"
+                    app:headerOneText="Header One"
+                    app:headerTwoText="Header Two"
+                    app:horizontalDividerVisible="true"
+                    app:overlineText="Overline"
+                    app:startImageIcon="@drawable/ic_spa_10"
+                    app:textLabelText="Label" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_large"
+                    android:text="Image List Link" />
+
+                <com.marriott.mrt.v10.ui.common.views.MImageListLinkView
+                    android:id="@+id/small_image_list_link"
+                    style="@style/MImageListLink.Small"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:descriptionText="5:00 PM • 2mi"
+                    app:headerText="Polo at the St. Regis"
+                    app:imageRes="@drawable/mobile_dining_tile_default_10" />
+
+                <com.marriott.mrt.v10.ui.common.views.MImageListLinkView
+                    style="@style/MImageListLink.Small"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:descriptionText="Description with Divider"
+                    app:endImageIcon="@drawable/ic_arrow_right_10"
+                    app:headerText="Heading"
+                    app:horizontalDividerVisible="true"
+                    app:imageRes="@drawable/mobile_dining_tile_default_10" />
+
+                <com.marriott.mrt.v10.ui.common.views.MImageListLinkView
+                    android:id="@+id/medium_image_list_link"
+                    style="@style/MImageListLink.Medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:descriptionText="Description"
+                    app:headerText="Heading"
+                    app:imageRes="@drawable/mobile_dining_tile_default_10" />
+
+                <com.marriott.mrt.v10.ui.common.views.MImageListLinkView
+                    style="@style/MImageListLink.Medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:descriptionText="Description"
+                    app:headerText="Heading"
+                    app:startImageIcon="@drawable/ic_alert_10" />
+
+                <com.marriott.mrt.v10.ui.common.views.MImageListLinkView
+                    style="@style/MImageListLink.Medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:descriptionText="Description"
+                    app:headerText="Heading"
+                    app:imageUrl="https://cache.marriott.com/marriottassets/marriott/LONEB/loneb-exterior-0022-hor-clsc.jpg" />
+
+                <com.marriott.mrt.v10.ui.common.views.MImageListLinkView
+                    style="@style/MImageListLink.Medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:descriptionText="Description with Divider and End Icon"
+                    app:endImageIcon="@drawable/ic_heart_10"
+                    app:headerText="Heading"
+                    app:horizontalDividerVisible="true"
+                    app:imageRes="@drawable/mobile_dining_tile_default_10" />
+
+                <com.marriott.mrt.v10.ui.common.views.MImageListLinkView
+                    android:id="@+id/button_image_list_link"
+                    style="@style/MImageListLink.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:descriptionText="Description"
+                    app:headerText="Heading"
+                    app:imageRes="@drawable/mobile_dining_tile_default_10"
+                    app:onClickImageListLink="@{activity.onImageListLinkClick}"
+                    app:tertiaryButtonText="Tertiary Button" />
+
+                <com.marriott.mrt.v10.ui.common.views.MImageListLinkView
+                    style="@style/MImageListLink.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:descriptionText="Description with Divider"
+                    app:headerText="Heading"
+                    app:horizontalDividerVisible="true"
+                    app:imageRes="@drawable/mobile_dining_tile_default_10"
+                    app:tertiaryButtonText="Tertiary Button" />
+
+                <com.marriott.mrt.v10.ui.common.views.MImageListLinkView
+                    style="@style/MImageListLink.Small"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:descriptionText="This is a sample description text to test header with arrow as clickable"
+                    app:headerClickable="true"
+                    app:headerText="Manage Reservation"
+                    app:horizontalDividerVisible="true"
+                    app:imageRes="@drawable/mobile_dining_tile_default_10"
+                    app:imageSize="72dp" />
+
+                <com.marriott.components.list.ListItemNotificationView
+                    style="@style/ListItemNotification"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginVertical="@dimen/space_large"
+                    app:brandCodeForListItemNotificationView="@{activity.brandCode}"
+                    app:notification_icon="@drawable/ic_bed_10"
+                    app:notification_title_text="List Link Notification: Standard" />
+
+                <com.marriott.components.list.ListItemNotificationView
+                    style="@style/ListItemNotification"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginVertical="@dimen/space_large"
+                    app:brandCodeForListItemNotificationView="@{activity.brandCode}"
+                    app:notification_icon="@drawable/ic_concierge_service_10"
+                    app:notification_title_text="List Link Notification: Benefit "
+                    app:rewardLevel="@{activity.rewardLevel}" />
+
+                <com.marriott.components.list.ListItemNotificationView
+                    style="@style/ListItemNotification"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginVertical="@dimen/space_large"
+                    app:brandCodeForListItemNotificationView="@{activity.brandCode}"
+                    app:notification_icon="@drawable/ic_casino_10"
+                    app:notification_title_text="List Link Notification: Tooltip "
+                    app:notification_tooltip_text="More Info"
+                    app:onTooltipClick="@{() -> activity.onShowMessageClick(`Tooltip Clicked`)}"
+                    app:rewardLevel="@{activity.rewardLevel}" />
+
+                <com.marriott.components.list.ListItemNotificationView
+                    style="@style/ListItemNotification"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginVertical="@dimen/space_large"
+                    app:brandCodeForListItemNotificationView="@{activity.brandCode}"
+                    app:notification_icon="@drawable/ic_heart_10"
+                    app:notification_title_text="List Link Notification: Benefit + Tooltip Two Lines"
+                    app:notification_tooltip_text="Find out how it works"
+                    app:onTooltipClick="@{() -> activity.onShowMessageClick(`Tooltip Clicked`)}"
+                    app:rewardLevel="@{activity.rewardLevel}" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Input.TextInputLayout.DropdownMenu"
+                    android:layout_width="300dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_xlarge"
+                    android:enabled="false"
+                    android:hint="Disabled dropdown">
+
+                    <AutoCompleteTextView
+                        style="@style/Input.AutoCompleteTextView.DropdownMenu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/error_menu_text_input_layout"
+                    style="@style/Input.TextInputLayout.DropdownMenu"
+                    android:layout_width="300dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_xlarge"
+                    android:error="@{`Some error message`}"
+                    android:hint="Error dropdown">
+
+                    <AutoCompleteTextView
+                        style="@style/Input.AutoCompleteTextView.DropdownMenu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Error dropdown selection" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/brand_menu_text_input_layout"
+                    style="@style/Input.TextInputLayout.DropdownMenu"
+                    android:layout_width="300dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:hint="Select a brand code">
+
+                    <AutoCompleteTextView
+                        style="@style/Input.AutoCompleteTextView.DropdownMenu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:dropDownItemList="@{activity.brandCodes}"
+                        app:selectedItem="@={activity.brandCode}" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_medium"
+                    android:layout_marginEnd="@dimen/space_medium"
+                    android:layout_marginBottom="@dimen/space_xlarge"
+                    android:adjustViewBounds="true"
+                    android:maxWidth="@dimen/brand_logo_overlay_max_width"
+                    android:maxHeight="@dimen/brand_logo_overlay_max_height"
+                    android:scaleType="fitCenter"
+                    android:visibility="@{activity.brandCode}"
+                    app:brandLogo="@{activity.brandCode}"
+                    app:tint="@color/brand_action" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/brand_action_background_text_view"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="@dimen/space_medium"
+                    android:layout_marginEnd="@dimen/space_medium"
+                    android:text="Brand Action:"
+                    android:visibility="@{activity.brandCode}" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/brand_button"
+                    style="@style/Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_medium"
+                    android:layout_marginEnd="@dimen/space_medium"
+                    android:layout_marginBottom="@dimen/space_xlarge"
+                    android:text="Brand Button"
+                    android:visibility="@{activity.brandCode}"
+                    app:brandCodeForButton="@{activity.brandCode}" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/brand_text_link_color_text_view"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="@dimen/space_medium"
+                    android:layout_marginEnd="@dimen/space_medium"
+                    android:layout_marginBottom="@dimen/space_xlarge"
+                    android:text="Brand Text Link"
+                    android:visibility="@{activity.brandCode}"
+                    app:brandCodeForText="@{activity.brandCode}" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/brand_icon_color_text_view"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="@dimen/space_medium"
+                    android:layout_marginEnd="@dimen/space_medium"
+                    android:text="Brand Icon:"
+                    android:visibility="@{activity.brandCode}" />
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_medium"
+                    android:layout_marginEnd="@dimen/space_medium"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:src="@drawable/ic_info_10"
+                    android:visibility="@{activity.brandCode}"
+                    app:brandCodeForIcon="@{activity.brandCode}" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/brand_background_text_view"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="@dimen/space_medium"
+                    android:layout_marginEnd="@dimen/space_medium"
+                    android:text="Brand Background:"
+                    android:visibility="@{activity.brandCode}" />
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/space_xxxlarge"
+                    android:layout_marginStart="@dimen/space_medium"
+                    android:layout_marginEnd="@dimen/space_medium"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:visibility="@{activity.brandCode}"
+                    app:brandCodeForBackground="@{activity.brandCode}" />
+
+                <View
+                    style="@style/Divider.Horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/border_width_thin"
+                    android:layout_marginTop="@dimen/space_large"
+                    android:layout_marginBottom="@dimen/space_large" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Title.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Title Small" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.SubTitle.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="SubTitle Small" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.SubTitle.Small.Alternate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="SubTitle Small Alternate" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.SubTitle.Medium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="SubTitle Medium" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.SubTitle.Medium.Alternate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="SubTitle Medium Alternate" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.SubTitle.Large"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="SubTitle Large" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.SubTitle.Large.Alternate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="SubTitle Large Alternate" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.SubTitle.XLarge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="SubTitle XLarge" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.SubTitle.XLarge.Alternate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="SubTitle XLarge Alternate" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Body.XSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Body XSmall" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Body.XSmall.Alternate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Body XSmall Alternate" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Body.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Body Small" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Body.Small.Alternate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Body Small Alternate" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Body.Medium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Body Medium" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Body.Medium.Alternate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Body Medium Alternate" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Body.Large"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Body Large" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Body.Large.Alternate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Body Large Alternate" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Label.XSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Label XSmall" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Label.XSmall.Alternate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Label XSmall Alternate" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Label.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Label Small" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Label.Small.Alternate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Label Small Alternate" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.FormLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Form Label" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.FormInput.Large"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Form Input Large" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.FormInput.XLarge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Form Input XLarge" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.FormHint.Large"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Form Hint Large" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.FormHint.XLarge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Form Hint XLarge" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Error.XSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Error XSmall" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Error.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Error Small" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Warning.XSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Warning XSmall" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Warning.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Warning Small" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Overline.Alternate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Overline Alternate" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Overline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Overline" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/result_card_badge_text_view"
+                    style="@style/Text.Label.Overlay"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:importantForAccessibility="no"
+                    android:text="Recently Viewed"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Numeric.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="123" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Numeric.Large"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="123" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Price.Active"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="$123.00" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Currency.Active"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="USD" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Price.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="$123.00" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Currency.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="USD" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Price.Saving.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="$123.00" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Price.Saving.Medium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="$123.00" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Price.Saving.Large"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="$123.00" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Price.Saving.XLarge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="$123.00" />
+
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:enabled="true"
+                    android:text="Button Primary" />
+
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:enabled="false"
+                    android:text="Button Primary Disabled" />
+
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Button.Primary.Medium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:enabled="true"
+                    android:text="Button Primary Medium" />
+
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Button.Primary.Medium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:enabled="false"
+                    android:text="Button Primary Medium Disabled" />
+
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Button.Primary.Medium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:enabled="true"
+                    android:text="Button Primary Medium Icon"
+                    app:icon="@drawable/ic_ambassador_10" />
+
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Button.Primary.Medium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:enabled="false"
+                    android:text="Button Primary Medium Icon Disabled"
+                    app:icon="@drawable/ic_ambassador_10" />
+
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Button.Primary.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:enabled="true"
+                    android:text="Button Primary Small" />
+
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Button.Primary.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:enabled="false"
+                    android:text="Button Primary Small Disabled" />
+
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Button.Primary.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:enabled="true"
+                    android:text="Button Primary Small Icon"
+                    app:icon="@drawable/ic_ambassador_10" />
+
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Button.Primary.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:enabled="false"
+                    android:text="Button Primary Small Icon Disabled"
+                    app:icon="@drawable/ic_ambassador_10" />
+
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Button.Secondary.Large"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:enabled="true"
+                    android:text="Button Secondary Large" />
+
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Button.Secondary.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:enabled="true"
+                    android:text="Button Secondary Small" />
+
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Button.Secondary.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:enabled="true"
+                    android:text="Button Secondary Small Icon"
+                    app:icon="@drawable/ic_ambassador_10" />
+
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Button.Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/space_small"
+                    android:text="Button Text"
+                    app:applyMinTouchTarget="@{true}" />
+
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Button.Text.Arrow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/space_small"
+                    android:text="Button Text Arrow" />
+
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Button.Primary.Round"
+                    android:layout_width="@dimen/size_button_round"
+                    android:layout_height="@dimen/size_button_round"
+                    android:layout_margin="@dimen/space_small"
+                    app:icon="@drawable/ic_arrow_back_10" />
+
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Button.Secondary.Round"
+                    android:layout_width="@dimen/size_button_round"
+                    android:layout_height="@dimen/size_button_round"
+                    android:layout_margin="@dimen/space_small"
+                    app:icon="@drawable/ic_arrow_back_10" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.SubTitle.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_small"
+                    android:text="Square Button:" />
+
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Button.Primary.Square"
+                    android:layout_width="@dimen/size_button_square"
+                    android:layout_height="@dimen/size_button_square"
+                    android:layout_margin="@dimen/space_small"
+                    app:icon="@drawable/ic_arrow_back_10" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.SubTitle.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_small"
+                    android:text="Square Inverse Button:" />
+
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Button.Primary.Square.Inverse"
+                    android:layout_width="@dimen/size_button_square"
+                    android:layout_height="@dimen/size_button_square"
+                    android:layout_margin="@dimen/space_small"
+                    app:icon="@drawable/ic_arrow_back_10" />
+
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Button.Overlay.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:clickable="true"
+                    android:text="Button Overlay" />
+
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Button.Overlay.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:clickable="true"
+                    android:text="Button Overlay Icon"
+                    app:icon="@drawable/ic_resort_10" />
+
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Button.Overlay.Round"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:clickable="true"
+                    app:icon="@drawable/ic_button_plus_10" />
+
+                <com.marriott.mrt.v10.ui.common.views.MSearchInputButton
+                    style="@style/Button.SearchInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="16dp"
+                    android:onClick="@{() -> activity.onShowMessageClick(`Edit Location Clicked`)}"
+                    app:locationText="Richmond, VA, US"
+                    app:optionsText="1 Room, 1 Guest"
+                    app:setOnBackClickListener="@{() -> activity.onShowMessageClick(`Back Clicked`)}" />
+
+                <com.marriott.mrt.v10.ui.common.views.MSearchInputButton
+                    style="@style/Button.SearchInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="16dp"
+                    app:isLoading="true" />
+
+                <com.marriott.mrt.v10.ui.common.views.MTextInputButton
+                    style="@style/Button.TextInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="16dp"
+                    app:buttonIcon="@drawable/ic_ambassador_10"
+                    app:hintText="Some hint text"
+                    app:labelText="Some label"
+                    app:selectionText="Some selection text"
+                    app:showLabel="true" />
+
+                <com.marriott.mrt.v10.ui.common.views.MTextInputButton
+                    style="@style/Button.TextInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="16dp"
+                    app:buttonIcon="@drawable/ic_ambassador_10"
+                    app:hintText="Some hint text" />
+
+                <com.marriott.mrt.v10.ui.common.views.MTextInputButton
+                    style="@style/Button.TextInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="16dp"
+                    app:isLoading="true" />
+
+                <com.google.android.material.checkbox.MaterialCheckBox
+                    style="@style/Input.CheckBox"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Check Box" />
+
+                <com.google.android.material.checkbox.MaterialCheckBox
+                    style="@style/Input.CheckBox"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:enabled="false"
+                    android:text="Check Box Disabled" />
+
+                <RadioGroup
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small">
+
+                    <com.google.android.material.radiobutton.MaterialRadioButton
+                        style="@style/Input.RadioButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Radio Button 1" />
+
+                    <com.google.android.material.radiobutton.MaterialRadioButton
+                        style="@style/Input.RadioButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Radio Button 2" />
+
+                    <com.google.android.material.radiobutton.MaterialRadioButton
+                        style="@style/Input.RadioButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:enabled="false"
+                        android:text="Radio Button Disabled" />
+                </RadioGroup>
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    style="@style/Input.Switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:checked="true" />
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    style="@style/Input.Switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:checked="false" />
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    style="@style/Input.Switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:checked="true"
+                    android:enabled="false" />
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    style="@style/Input.Switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:checked="false"
+                    android:enabled="false" />
+
+                <com.google.android.material.slider.Slider
+                    style="@style/Input.Slider"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:valueFrom="0.0"
+                    android:valueTo="100.0" />
+
+                <com.google.android.material.slider.RangeSlider
+                    android:id="@+id/two_value_slider"
+                    style="@style/Input.Slider"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:valueFrom="0.0"
+                    android:valueTo="100.0"
+                    app:values="@array/demo_initial_range_slider_values" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Badge"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="3" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Input.TextInputLayout"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/space_medium"
+                        android:layout_weight="1"
+                        android:hint="Text Input">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            style="@style/Input.TextInputEditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Input.TextInputLayout.DropdownMenu"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_medium"
+                        android:layout_weight="1"
+                        android:hint="Dropdown">
+
+                        <AutoCompleteTextView
+                            style="@style/Input.AutoCompleteTextView.DropdownMenu"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:dropDownItemList="@{activity.brandCodes}" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Input.TextInputLayout.Clear"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:hint="Clear Input">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        style="@style/Input.TextInputEditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Input.TextInputLayout.Password"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:hint="Password Input"
+                    app:endIconMode="password_toggle">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        style="@style/Input.TextInputEditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPassword" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/error_text_input_layout"
+                    style="@style/Input.TextInputLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:hint="Error Text Input">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        style="@style/Input.TextInputEditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Input.TextInputLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:enabled="false"
+                    android:hint="Disabled Text Input">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        style="@style/Input.TextInputEditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.marriott.mrt.v10.ui.common.views.CardCenteredView
+                    style="@style/Card.Centered.Standard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginVertical="@dimen/space_large"
+                    app:buttonClick="@{() -> activity.onShowMessageClick(`Button Clicked`)}"
+                    app:cardCenteredBody="Experience apartments and boutique hotels across the US, Canada and Europe. Enjoy mobile-first service 24/7 chat support, all while earning Bonvoy points."
+                    app:cardCenteredButtonText="Know Before You Go"
+                    app:cardCenteredHeader="Sonder is a New Way to Stay"
+                    app:isButtonPrimary="false" />
+
+                <com.marriott.mrt.v10.ui.common.views.CardCenteredView
+                    style="@style/Card.Centered.Standard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginVertical="@dimen/space_large"
+                    app:buttonClick="@{() -> activity.onShowMessageClick(`Button Clicked`)}"
+                    app:cardCenteredBody="Experience apartments and boutique hotels across the US, Canada and Europe. Enjoy mobile-first service 24/7 chat support, all while earning Bonvoy points."
+                    app:cardCenteredButtonText="Know Before You Go"
+                    app:cardCenteredHeader="Sonder is a New Way to Stay"
+                    app:isButtonPrimary="true" />
+
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Card.Type1"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/space_xxxlarge"
+                    android:layout_margin="@dimen/space_xlarge">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="Card Type 1" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Card.Type2"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/space_xxxlarge"
+                    android:layout_margin="@dimen/space_xlarge">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="Card Type 2" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Card.Type3"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/space_xxxlarge"
+                    android:layout_margin="@dimen/space_xlarge">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="Card Type 3" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Card.Type4"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/space_xxxlarge"
+                    android:layout_margin="@dimen/space_xlarge">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="Card Type 4" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Card.Type6"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/space_xxxlarge"
+                    android:layout_margin="@dimen/space_xlarge">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="Card Type 6" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <FrameLayout
+                    style="@style/Card.Type8"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/space_xxxlarge"
+                    android:layout_margin="@dimen/space_xlarge">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="Card Type 8" />
+                </FrameLayout>
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Card.Type9"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/space_xxxlarge"
+                    android:layout_margin="@dimen/space_xlarge">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="Card Type 9" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Card.Type10"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/space_xxxlarge"
+                    android:layout_margin="@dimen/space_xlarge">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="Card Type 10" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.marriott.components.skeleton.SkeletonComponent
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp"
+                    android:layout_margin="@dimen/space_xlarge"
+                    app:cardCornerRadius="@dimen/border_radius_card_default" />
+
+                <com.marriott.components.expandable_text.ExpandableTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="@dimen/space_large"
+                    android:paddingEnd="@dimen/space_large"
+                    android:paddingBottom="@dimen/space_large"
+                    app:action_color="@color/brand_al_primary_button"
+                    app:action_drawable="@drawable/ic_dropdown_arrow_10"
+                    app:action_style="@style/Text.Body.Medium"
+                    app:body_style="@style/Text.Body.Medium"
+                    app:body_text="Something that is amazingly long so that it would wrap to multiple lines. Then the user can click on the See More button and view all the text. This then reveals a hide button so they can collapse it back down."
+                    app:collapse_text="See Less"
+                    app:collapsed_line_count="2"
+                    app:expand_text="See More" />
+
+                <com.marriott.components.expandable_text.ExpandableTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="@dimen/space_large"
+                    android:paddingEnd="@dimen/space_large"
+                    android:paddingBottom="@dimen/space_large"
+                    app:action_color="@{activity.brandCode}"
+                    app:action_drawable="@drawable/ic_dropdown_arrow_10"
+                    app:action_style="@style/Text.Body.Medium"
+                    app:body_style="@style/Text.Body.Medium"
+                    app:body_text="Something that is amazingly long so that it would wrap to multiple lines. Then the user can click on the See More button and view all the text. This then reveals a hide button so they can collapse it back down."
+                    app:collapse_text="See Less"
+                    app:collapsed_line_count="2"
+                    app:expand_text="See More" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_large"
+                    android:layout_marginBottom="@dimen/space_small"
+                    android:text="m-message-inline" />
+
+                <com.marriott.components.messages.MessageInlineView
+                    style="@style/MessageInline.Informative"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginVertical="@dimen/space_large"
+                    app:message_body="MessageInlineView Type Informative body text and custom icon"
+                    app:message_icon="@drawable/ic_keyless_entry_10" />
+
+                <com.marriott.components.messages.MessageInlineView
+                    style="@style/MessageInline.Informative"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginVertical="@dimen/space_large"
+                    android:clickable="true"
+                    android:foreground="?android:attr/selectableItemBackground"
+                    app:messageButtonClick="@{() -> activity.onShowMessageClick(`Message Clicked`)}"
+                    app:message_body="MessageInlineView Type Informative clickable with body icon"
+                    app:message_body_icon="@drawable/ic_info_10" />
+
+                <com.marriott.components.messages.MessageInlineView
+                    style="@style/MessageInline.Informative"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginVertical="@dimen/space_large"
+                    app:messageButtonClick="@{() -> activity.onShowMessageClick(`Message Clicked`)}"
+                    app:message_body="MessageInlineView Type Informative clickable with button icon and header"
+                    app:message_button_icon="@drawable/ic_forward_arrow_10"
+                    app:message_button_icon_color="@color/icon_default"
+                    app:message_button_text="Button"
+                    app:message_header="Informative Headline" />
+
+                <com.marriott.components.messages.MessageInlineView
+                    style="@style/MessageInline.Informative"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginVertical="@dimen/space_large"
+                    app:closeButtonClick="@{() -> activity.onShowMessageClick(`Close Clicked`)}"
+                    app:isMessageCloseButtonVisible="@{true}"
+                    app:messageButtonClick="@{() -> activity.onShowMessageClick(`Message Clicked`)}"
+                    app:message_body="MessageInlineView Type Informative with button body text and close button"
+                    app:message_button_icon="@drawable/ic_forward_arrow_10"
+                    app:message_button_icon_color="@color/icon_default"
+                    app:message_button_text="Button" />
+
+                <com.marriott.components.messages.MessageInlineView
+                    style="@style/MessageInline.Attention"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginVertical="@dimen/space_large"
+                    app:message_body="MessageInlineView Type Attention with body text" />
+
+                <com.marriott.components.messages.MessageInlineView
+                    style="@style/MessageInline.Attention"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginVertical="@dimen/space_large"
+                    app:closeButtonClick="@{() -> activity.onShowMessageClick(`Close Clicked`)}"
+                    app:isMessageCloseButtonVisible="@{true}"
+                    app:message_body="MessageInlineView Type Attention with header, close button, and body"
+                    app:message_header="Attention Headline" />
+
+                <com.marriott.components.messages.MessageInlineView
+                    style="@style/MessageInline.Attention"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginVertical="@dimen/space_large"
+                    app:closeButtonClick="@{() -> activity.onShowMessageClick(`Close Clicked`)}"
+                    app:isMessageCloseButtonVisible="@{true}"
+                    app:messageButtonClick="@{() -> activity.onShowMessageClick(`Message Clicked`)}"
+                    app:message_body="MessageInlineView Type Attention with header, body, and close button"
+                    app:message_button_icon="@drawable/ic_forward_arrow_10"
+                    app:message_button_text="Button"
+                    app:message_header="Attention Headline" />
+
+                <com.marriott.components.messages.MessageInlineView
+                    style="@style/MessageInline.Error"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginVertical="@dimen/space_large"
+                    app:message_body="MessageInlineView Type Error body text" />
+
+                <com.marriott.components.messages.MessageInlineView
+                    style="@style/MessageInline.Error"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginVertical="@dimen/space_large"
+                    app:closeButtonClick="@{() -> activity.onShowMessageClick(`Close Clicked`)}"
+                    app:isMessageCloseButtonVisible="@{true}"
+                    app:message_body="MessageInlineView Type Error with header, body, and close button"
+                    app:message_header="Error Headline" />
+
+                <com.marriott.components.messages.MessageInlineView
+                    style="@style/MessageInline.Error"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginVertical="@dimen/space_large"
+                    app:messageButtonClick="@{() -> activity.onShowMessageClick(`Message Clicked`)}"
+                    app:message_body="MessageInlineView Type Error with button body text"
+                    app:message_button_icon="@drawable/ic_forward_arrow_10"
+                    app:message_button_icon_color="@color/icon_default"
+                    app:message_button_text="Button"
+                    app:message_header="Error Headline" />
+
+                <com.marriott.components.messages.MessageInlineView
+                    style="@style/MessageInline.Branded"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginVertical="@dimen/space_large"
+                    app:brandCodeForMessageInlineView="@{activity.brandCode}"
+                    app:message_body="MessageInlineView Type Branded with body" />
+
+                <com.marriott.components.messages.MessageInlineView
+                    style="@style/MessageInline.Branded"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginVertical="@dimen/space_large"
+                    app:brandCodeForMessageInlineView="@{activity.brandCode}"
+                    app:closeButtonClick="@{() -> activity.onShowMessageClick(`Close Clicked`)}"
+                    app:isMessageCloseButtonVisible="@{true}"
+                    app:message_body="MessageInlineView Type Branded with body and close button" />
+
+                <com.marriott.components.messages.MessageInlineView
+                    style="@style/MessageInline.Branded"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginVertical="@dimen/space_large"
+                    app:brandCodeForMessageInlineView="@{activity.brandCode}"
+                    app:messageButtonClick="@{() -> activity.onShowMessageClick(`Message Clicked`)}"
+                    app:message_body="MessageInlineView Type Branded with button body text"
+                    app:message_button_icon="@drawable/ic_forward_arrow_10"
+                    app:message_button_icon_color="@color/icon_default"
+                    app:message_button_text="Button"
+                    app:message_header="Branded Headline" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Input.TextInputLayout.DropdownMenu"
+                    android:layout_width="300dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:hint="Select a brand code">
+
+                    <AutoCompleteTextView
+                        style="@style/Input.AutoCompleteTextView.DropdownMenu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:dropDownItemList="@{activity.brandCodes}"
+                        app:selectedItem="@={activity.brandCode}" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_large"
+                    android:layout_marginBottom="@dimen/space_small"
+                    android:text="m-message-inline-loyalty" />
+
+                <com.marriott.components.messages.MessageInlineView
+                    style="@style/MessageInline.Icon"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginVertical="@dimen/space_large"
+                    app:closeButtonClick="@{() -> activity.onShowMessageClick(`Close Clicked`)}"
+                    app:isMessageCloseButtonVisible="@{true}"
+                    app:message_body="MessageInlineView Type Icon with with header, body, and close button"
+                    app:message_header="Icon Headline"
+                    app:rewardLevelForMessageInlineView="@{activity.rewardLevel}" />
+
+                <com.marriott.components.messages.MessageInlineView
+                    style="@style/MessageInline.Icon"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginVertical="@dimen/space_large"
+                    app:messageButtonClick="@{() -> activity.onShowMessageClick(`Message Clicked`)}"
+                    app:message_body="MessageInlineView Type Icon with button body text and custom icon"
+                    app:message_button_icon="@drawable/ic_forward_arrow_10"
+                    app:message_button_icon_color="@color/icon_default"
+                    app:message_button_text="Button"
+                    app:message_header="Icon Headline"
+                    app:message_icon="@drawable/ic_keyless_entry_10"
+                    app:rewardLevelForMessageInlineView="@{activity.rewardLevel}" />
+
+                <com.marriott.components.messages.MessageInlineView
+                    style="@style/MessageInline.Badge"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginVertical="@dimen/space_large"
+                    app:isBadgeType="@{true}"
+                    app:message_body="MessageInlineView Type Badge with body message and no header"
+                    app:rewardLevelForMessageInlineView="@{activity.rewardLevel}" />
+
+                <com.marriott.components.messages.MessageInlineView
+                    style="@style/MessageInline.Badge"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginVertical="@dimen/space_large"
+                    app:isBadgeType="@{true}"
+                    app:message_body="MessageInlineView Type Badge with body message and header"
+                    app:message_header="Badge Headline"
+                    app:rewardLevelForMessageInlineView="@{activity.rewardLevel}" />
+
+                <com.marriott.components.messages.MessageInlineView
+                    style="@style/MessageInline.Badge"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginVertical="@dimen/space_large"
+                    app:closeButtonClick="@{() -> activity.onShowMessageClick(`Close Clicked`)}"
+                    app:isBadgeType="@{true}"
+                    app:isMessageCloseButtonVisible="@{true}"
+                    app:messageButtonClick="@{() -> activity.onShowMessageClick(`Message Clicked`)}"
+                    app:message_body="MessageInlineView Type Badge with button body text and close button"
+                    app:message_button_icon="@drawable/ic_forward_arrow_10"
+                    app:message_button_icon_color="@color/icon_default"
+                    app:message_button_text="Button"
+                    app:message_header="Badge Headline"
+                    app:rewardLevelForMessageInlineView="@{activity.rewardLevel}" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_large"
+                    android:text="o-card-loyalty-button" />
+
+                <com.marriott.components.buttons.CardLoyaltyButtonView
+                    style="@style/CardLoyaltyButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginTop="@dimen/space_small"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:onClick="@{() -> activity.onShowMessageClick(`Loyalty Button Clicked!`)}"
+                    app:rewardLevelForCardLoyaltyButtonView="@{activity.rewardLevel}" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/reward_level_menu_text_input_layout"
+                    style="@style/Input.TextInputLayout.DropdownMenu"
+                    android:layout_width="300dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:hint="Select a reward level">
+
+                    <AutoCompleteTextView
+                        style="@style/Input.AutoCompleteTextView.DropdownMenu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:dropDownItemList="@{activity.rewardLevels}"
+                        app:selectedItem="@={activity.rewardLevel}" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_large"
+                    android:text="m-card-button" />
+
+                <com.marriott.components.buttons.CardButtonView
+                    style="@style/CardButtonView.Shadowed"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginTop="@dimen/space_small"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:onClick="@{() -> activity.toggleShowMore()}"
+                    app:card_show_less_label="Show Less Details"
+                    app:card_show_more_label="Show More Details"
+                    app:showMoreForCardButtonView="@{activity.showMore}" />
+
+                <com.marriott.components.buttons.CardButtonView
+                    style="@style/CardButtonView.Outlined"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginTop="@dimen/space_small"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:onClick="@{() -> activity.onShowMessageClick(`Card Button Clicked!`)}"
+                    app:card_show_more_icon="@drawable/ic_info_10"
+                    app:card_show_more_label="More Info" />
+
+                <com.marriott.mrt.v10.ui.common.views.MListToggleView
+                    android:id="@+id/m_toggle_view_test"
+                    style="@style/MListToggle.Type1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_xlarge"
+                    app:headerOneText="MListToggleView-Type1 - "
+                    app:headerTwoText="Room 1234" />
+
+                <com.marriott.mrt.v10.ui.common.map_tile.MapTileView
+                    style="@style/Card.Type4"
+                    android:layout_width="match_parent"
+                    android:layout_height="300dp"
+                    android:layout_margin="@dimen/space_xlarge"
+                    app:draggable="false"
+                    app:latitude="39.0247621"
+                    app:longitude="-77.1402267"
+                    app:zoom="18" />
+
+                <com.marriott.mrt.v10.ui.common.map_tile.MapTileView
+                    style="@style/Card.Type4"
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp"
+                    android:layout_margin="@dimen/space_xlarge"
+                    app:latitude="@{activity.latitude}"
+                    app:longitude="@{activity.longitude}"
+                    app:marker="@drawable/ic_location_accent_10" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/show_simple_dialog_button"
+                    style="@style/Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:text="Show Simple Dialog" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/show_positive_negative_dialog_button"
+                    style="@style/Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:text="Show Pos Neg Dialog" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/show_single_choice_dialog_button"
+                    style="@style/Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:text="Show Single Choice" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/show_snackbar_message_button"
+                    style="@style/Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:text="Show Snackbar Message Auto Dismiss" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/show_snackbar_alert_button"
+                    style="@style/Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:text="Show Snackbar Alert Auto Dismiss" />
+
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/show_snackbar_message_button_user_dismiss"
+                    style="@style/Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:text="Show Snackbar Message Manual Dismiss" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/show_snackbar_message_button_user_dismiss_twoButtons"
+                    style="@style/Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:text="Show Snackbar Message Manual Dismiss" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/show_snackbar_alert_button_user_dismiss"
+                    style="@style/Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:text="Show Snackbar Alert Manual Dismiss" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/show_snackbar_alert_button_user_dismiss_twoButtons"
+                    style="@style/Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:text="Show Snackbar Alert Manual Dismiss" />
+
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:enabled="true"
+                    android:onClick="@{() -> activity.onProgressDialogButtonClick()}"
+                    android:text="Show Progress Dialog" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/show_pop_up_window_button"
+                    style="@style/Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:text="Show CoachMark" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/show_pop_up_chain_window_button"
+                    style="@style/Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:text="Start CoachMark Chain" />
+
+                <com.marriott.mrt.v10.ui.common.views.MProgressButton
+                    style="@style/Button.Primary.Group"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:onClick="@{() -> activity.onProgressButtonClick()}"
+                    app:buttonText="Progress Button"
+                    app:contentDescriptionLoading="Loading"
+                    app:isLoading="@{activity.isProgressButtonLoading()}"
+                    app:loadingText="Loading..." />
+
+                <com.marriott.mrt.v10.ui.common.views.MProgressButton
+                    style="@style/Button.Primary.Group"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:onClick="@{() -> activity.onProgressButtonClick()}"
+                    app:buttonEndText="199 USD"
+                    app:buttonStartText="Book Now"
+                    app:contentDescriptionLoading="Booking"
+                    app:isLoading="@{activity.isProgressButtonLoading()}"
+                    app:loadingText="Booking..." />
+
+
+                <com.marriott.mrt.v10.ui.common.views.MProgressButton
+                    style="@style/Button.Primary.Group.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:onClick="@{() -> activity.onProgressButtonClick()}"
+                    app:buttonText="Small Progress Button"
+                    app:isLoading="@{activity.isProgressButtonLoading()}"
+                    app:loadingText="Loading..." />
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:clipToPadding="false"
+                    android:paddingHorizontal="@dimen/app_margin">
+
+                    <com.google.android.material.chip.ChipGroup
+                        style="@style/ChipGroup.Singeline"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chip1_choice"
+                            style="@style/Chip.ButtonFilter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Filter Set 1" />
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chip2_choice"
+                            style="@style/Chip.ButtonFilter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Filter Set 2"
+                            app:chipIcon="@drawable/ic_location_10" />
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chip3_choice"
+                            style="@style/Chip.ButtonFilter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Filter Set 3" />
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chip4_choice"
+                            style="@style/Chip.ButtonFilter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Filter Set 4" />
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chip5_choice"
+                            style="@style/Chip.ButtonFilter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Filter Set 5" />
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chip6_choice"
+                            style="@style/Chip.ButtonFilter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Filter Set 6" />
+
+                    </com.google.android.material.chip.ChipGroup>
+                </HorizontalScrollView>
+
+                <com.marriott.mrt.v10.ui.common.views.MChipFilter
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    app:chipLabel="Chip Filter" />
+
+                <com.marriott.mrt.v10.ui.common.views.MChipFilter
+                    android:id="@+id/filter_chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    app:chipCounter="@{activity.filterCount}"
+                    app:chipEndIconImage="@{R.drawable.ic_dropdown_down_10}"
+                    app:chipLabel="Chip Filter" />
+
+                <com.marriott.mrt.v10.ui.common.views.MChipFilter
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    app:chipActivatedText="Distance"
+                    app:chipLabel="Chip Filter Sort" />
+
+                <com.google.android.material.chip.ChipGroup
+                    style="@style/ChipGroup.Multiline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:paddingHorizontal="@dimen/app_margin"
+                    app:singleSelection="false">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip1_action"
+                        style="@style/Chip.Action"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Chip Action 1"
+                        app:chipIcon="@drawable/ic_location_10" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip2_action"
+                        style="@style/Chip.Action"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Chip Action 2"
+                        app:chipIcon="@drawable/ic_alert_large_10" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip3_action"
+                        style="@style/Chip.Action"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Chip Action 3" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip4_action"
+                        style="@style/Chip.Action"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Chip Action 4" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip5_action"
+                        style="@style/Chip.Action"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Chip Action 5" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip6_action"
+                        style="@style/Chip.Action"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Chip Action 6" />
+                </com.google.android.material.chip.ChipGroup>
+
+                <!-- List CheckBox -->
+                <!-- https://marriott.invisionapp.com/console/Marriott-Native-Library-3.0-ckqn0bo9zges901y4c7y8b9y7/ckqn0novya96001xexjj6ghgj/play -->
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_medium"
+                    android:text="List CheckBox (Large, Medium, Small)" />
+
+                <include
+                    layout="@layout/platform_layout_m_list_checkbox_large_item"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:item="@{activity.checkBoxLargeItemEnd}" />
+
+                <include
+                    layout="@layout/platform_layout_m_list_checkbox_large_item"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:item="@{activity.checkBoxLargeItemStart}" />
+
+                <include
+                    layout="@layout/platform_layout_m_list_checkbox_large_item"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:item="@{activity.checkBoxLargeItemEndDescription}" />
+
+                <include
+                    layout="@layout/platform_layout_m_list_checkbox_large_item"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:item="@{activity.checkBoxLargeItemStartDescription}" />
+
+                <include
+                    layout="@layout/platform_layout_m_list_checkbox_large_item"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:item="@{activity.checkBoxLargeItemEndError}" />
+
+                <include
+                    layout="@layout/platform_layout_m_list_checkbox_large_item"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:item="@{activity.checkBoxLargeItemStartError}" />
+
+                <include
+                    layout="@layout/platform_layout_m_list_checkbox_large_item"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    app:item="@{activity.checkBoxLargeItemIcon}" />
+
+                <include
+                    layout="@layout/platform_layout_m_list_checkbox_medium_item"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:item="@{activity.checkBoxMediumEndItem}" />
+
+                <include
+                    layout="@layout/platform_layout_m_list_checkbox_medium_item"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:item="@{activity.checkBoxMediumStartItem}" />
+
+                <include
+                    layout="@layout/platform_layout_m_list_checkbox_small_item"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:item="@{activity.checkBoxSmallEndItem}" />
+
+                <include
+                    layout="@layout/platform_layout_m_list_checkbox_small_item"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    app:item="@{activity.checkBoxSmallStartItem}" />
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:clipToPadding="false"
+                    android:paddingHorizontal="@dimen/app_margin">
+
+                    <com.google.android.material.chip.ChipGroup
+                        style="@style/ChipGroup.Singeline"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chip1_selection"
+                            style="@style/Chip.Selection"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Selection" />
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chip2_selection"
+                            style="@style/Chip.Selection.Accent"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Selection Accent" />
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chip3_filter"
+                            style="@style/Chip.Filter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Filter Checkable" />
+                    </com.google.android.material.chip.ChipGroup>
+                </HorizontalScrollView>
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Zoomable Image View" />
+
+                <!--FSD-73485 : webp drawable wasn't working with android:src-->
+                <com.marriott.components.image_zoom.ZoomableImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="400dp"
+                    app:interceptParentTouch="true"
+                    app:srcWithVisibility="@{activity.sampleImage}" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_large"
+                    android:text="Image Text Stack Card Tall" />
+
+                <include
+                    layout="@layout/platform_m_tall_image_text_stack_card_layout_10"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    app:adapterAction="@{activity}"
+                    app:item="@{activity.cardItemTall}" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_large"
+                    android:text="Image Text Stack Card Tall Carousel" />
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginVertical="@dimen/space_large"
+                    android:clipToPadding="false"
+                    android:paddingHorizontal="@dimen/app_margin">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <include
+                            layout="@layout/platform_m_tall_image_text_stack_card_layout_10"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginHorizontal="@dimen/space_medium"
+                            android:layout_marginBottom="@dimen/space_large"
+                            app:adapterAction="@{activity}"
+                            app:item="@{activity.cardItemTall}" />
+
+                        <include
+                            layout="@layout/platform_m_tall_image_text_stack_card_layout_10"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginHorizontal="@dimen/space_medium"
+                            android:layout_marginBottom="@dimen/space_large"
+                            app:adapterAction="@{activity}"
+                            app:item="@{activity.cardItemTall}" />
+
+                        <include
+                            layout="@layout/platform_m_tall_image_text_stack_card_layout_10"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginHorizontal="@dimen/space_medium"
+                            android:layout_marginBottom="@dimen/space_large"
+                            app:adapterAction="@{activity}"
+                            app:item="@{activity.cardItemTall}" />
+
+                        <include
+                            layout="@layout/platform_m_tall_image_text_stack_card_layout_10"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginHorizontal="@dimen/space_medium"
+                            android:layout_marginBottom="@dimen/space_large"
+                            app:adapterAction="@{activity}"
+                            app:item="@{activity.cardItemTall}" />
+
+                    </LinearLayout>
+                </HorizontalScrollView>
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_large"
+                    android:text="Image Text Stack Card Square" />
+
+                <include
+                    layout="@layout/platform_m_square_image_text_stack_card_layout_10"
+                    android:layout_width="147dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    app:adapterAction="@{activity}"
+                    app:item="@{activity.cardItemSquare}" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Image Text Stack Card Square Grid" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginHorizontal="@dimen/space_large"
+                    app:gridManagerWithColumnCount="@{2}"
+                    app:setTileItems="@{activity.cardItems}" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Hero Property Loading State" />
+
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Button.Secondary.Large"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{() -> activity.onLoadingStateClick()}"
+                    android:text="Load Hero" />
+
+                <include
+                    layout="@layout/hero_property_view_layout_10"
+                    android:layout_width="393dp"
+                    android:layout_height="851dp"
+                    android:layout_marginBottom="@dimen/space_large"
+                    app:action="@{activity}"
+                    app:item="@{activity.heroItemLoading}" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Hero Property Long Logo" />
+
+                <include
+                    layout="@layout/hero_property_view_layout_10"
+                    android:layout_width="393dp"
+                    android:layout_height="851dp"
+                    android:layout_marginBottom="@dimen/space_large"
+                    app:action="@{activity}"
+                    app:item="@{activity.heroItemLongLogo}" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Hero Property Tall Logo" />
+
+                <include
+                    layout="@layout/hero_property_view_layout_10"
+                    android:layout_width="393dp"
+                    android:layout_height="851dp"
+                    android:layout_marginBottom="@dimen/space_large"
+                    app:action="@{activity}"
+                    app:item="@{activity.heroItemTallLogo}" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Hero Property Long Name" />
+
+                <include
+                    layout="@layout/hero_property_view_layout_10"
+                    android:layout_width="393dp"
+                    android:layout_height="851dp"
+                    android:layout_marginBottom="@dimen/space_large"
+                    app:action="@{activity}"
+                    app:item="@{activity.heroItemLongName}" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Hero Property Long Logo No Button" />
+
+                <include
+                    layout="@layout/hero_property_view_layout_10"
+                    android:layout_width="393dp"
+                    android:layout_height="851dp"
+                    android:layout_marginBottom="@dimen/space_large"
+                    app:action="@{activity}"
+                    app:item="@{activity.heroItemLongLogoNoButton}" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Hero Property Tall Logo No Button" />
+
+                <include
+                    layout="@layout/hero_property_view_layout_10"
+                    android:layout_width="393dp"
+                    android:layout_height="851dp"
+                    android:layout_marginBottom="@dimen/space_large"
+                    app:action="@{activity}"
+                    app:item="@{activity.heroItemTallLogoNoButton}" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Hero Property Long Name No Button" />
+
+                <include
+                    layout="@layout/hero_property_view_layout_10"
+                    android:layout_width="393dp"
+                    android:layout_height="851dp"
+                    android:layout_marginBottom="@dimen/space_large"
+                    app:action="@{activity}"
+                    app:item="@{activity.heroItemLongNameNoButton}" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Hero Property Long Name Large Screen" />
+
+                <include
+                    layout="@layout/hero_property_view_layout_10"
+                    android:layout_width="800dp"
+                    android:layout_height="1280dp"
+                    android:layout_marginBottom="@dimen/space_large"
+                    app:action="@{activity}"
+                    app:item="@{activity.heroItemLongNameLargeScreen}" />
+
+                <!--List Toggle Views Room Number Hide or Show-->
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="List Toggle View With Cell (Large):"
+                    android:textStyle="bold" />
+
+                <include
+                    layout="@layout/trips_layout_room_number_toggle_item"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_medium"
+                    android:layout_marginBottom="@dimen/space_large"
+                    app:item="@{activity.listToggleItem}" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="List Toggle View Without Cell (Medium):"
+                    android:textStyle="bold" />
+
+                <include
+                    layout="@layout/trips_layout_room_number_toggle_item"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_medium"
+                    android:layout_marginBottom="@dimen/space_large"
+                    app:item="@{activity.listToggleWithoutCellItem}" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="List Toggle View Without Cell (Medium) Multi Line:"
+                    android:textStyle="bold" />
+
+                <include
+                    layout="@layout/trips_layout_room_number_toggle_item"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_medium"
+                    android:layout_marginBottom="@dimen/space_large"
+                    app:item="@{activity.listToggleWithoutCellMultiLineItem}" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="List Toggle View With Divider (Small):"
+                    android:textStyle="bold" />
+
+                <include
+                    layout="@layout/trips_layout_room_number_toggle_item"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_medium"
+                    android:layout_marginBottom="@dimen/space_large"
+                    app:item="@{activity.listToggleWithDividerItem}" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_small"
+                    android:text="Quick Action Card" />
+
+                <com.marriott.mrt.v10.ui.common.views.MQuickActionCard
+                    android:id="@+id/m_quick_action_card"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:actionBrandCode="MC"
+                    app:actionIcon="@drawable/ic_info_10"
+                    app:actionTitle="@string/ABOUT_MENU_TERMS_TITLE" />
+
+                <com.marriott.mrt.v10.ui.common.views.MQuickActionCard
+                    android:id="@+id/m_quick_action_card_from_state"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:actionBrandCode="@{activity.sampleQACState.brandCode}"
+                    app:actionIcon="@{activity.sampleQACState.actionIcon}"
+                    app:actionPrimary="@{activity.sampleQACState.primary}"
+                    app:actionTitle="@{activity.sampleQACState.title}" />
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginVertical="@dimen/space_large"
+                    android:clipToPadding="false"
+                    android:paddingHorizontal="@dimen/app_margin">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <com.marriott.mrt.v10.ui.common.views.MQuickActionCard
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/space_medium"
+                            app:actionBrandCode="OX"
+                            app:actionIcon="@drawable/ic_mobile_key_10"
+                            app:actionPrimary="true"
+                            app:actionTitle="Mobile Key"
+                            app:onClickQuickActionCard="@{activity.onQuickActionButtonClick}" />
+
+                        <com.marriott.mrt.v10.ui.common.views.MQuickActionCard
+                            android:id="@+id/m_quick_action_card_laundry"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/space_medium"
+                            app:actionBrandCode="OX"
+                            app:actionIcon="@drawable/ic_laundry_services_10"
+                            app:actionTitle="Laundry" />
+
+                        <com.marriott.mrt.v10.ui.common.views.MQuickActionCard
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/space_medium"
+                            app:actionBrandCode="OX"
+                            app:actionIcon="@drawable/ic_heart_10"
+                            app:actionTitle="Favorite" />
+
+                        <com.marriott.mrt.v10.ui.common.views.MQuickActionCard
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/space_medium"
+                            app:actionBrandCode="OX"
+                            app:actionIcon="@drawable/ic_luggage_10"
+                            app:actionTitle="Luggage" />
+
+                        <com.marriott.mrt.v10.ui.common.views.MQuickActionCard
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/space_medium"
+                            app:actionBrandCode="OX"
+                            app:actionIcon="@drawable/ic_mail_10"
+                            app:actionTitle="Mail" />
+
+                    </LinearLayout>
+                </HorizontalScrollView>
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_large"
+                    android:text="Square Quick Action Card" />
+
+                <include
+                    layout="@layout/platform_square_quick_action_card_layout_10"
+                    android:layout_width="148dp"
+                    android:layout_height="148dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="@dimen/space_medium"
+                    android:layout_marginBottom="@dimen/space_large"
+                    app:adapterAction="@{activity}"
+                    app:item="@{activity.squareQuickActionCard}" />
+
+            </LinearLayout>
+        </ScrollView>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</layout>

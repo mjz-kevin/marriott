@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <merge tools:parentTag="com.google.android.material.card.MaterialCardView">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/loading_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:importantForAccessibility="no"
+            tools:visibility="gone">
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/icon_skeleton"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginStart="@dimen/space_large"
+                android:importantForAccessibility="no"
+                app:cardCornerRadius="@dimen/space_demi_xlarge"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:skeleton_background="@color/card_border_default" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/text1_skeleton"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/space_medium"
+                android:layout_marginStart="@dimen/space_medium"
+                android:layout_marginEnd="@dimen/space_large"
+                android:layout_marginBottom="6dp"
+                android:importantForAccessibility="no"
+                app:cardCornerRadius="@dimen/space_demi_xlarge"
+                app:layout_constraintBottom_toTopOf="@+id/text2_skeleton"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/icon_skeleton"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_chainStyle="packed"
+                app:skeleton_background="@color/card_border_default" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/text2_skeleton"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/space_medium"
+                android:layout_marginStart="@dimen/space_medium"
+                android:layout_marginTop="6dp"
+                android:layout_marginEnd="@dimen/space_large"
+                android:importantForAccessibility="no"
+                app:cardCornerRadius="@dimen/space_demi_xlarge"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintStart_toEndOf="@+id/icon_skeleton"
+                app:layout_constraintTop_toBottomOf="@+id/text1_skeleton"
+                app:layout_constraintVertical_chainStyle="packed"
+                app:layout_constraintWidth_percent="0.55"
+                app:skeleton_background="@color/card_border_default" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/content_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingVertical="@dimen/space_medium">
+
+            <ImageView
+                android:id="@+id/back_image_view"
+                style="@style/ImageView.Back.Arrow"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/BACK_ADA"
+                android:foreground="?android:attr/selectableItemBackground"
+                android:paddingStart="@dimen/space_large"
+                android:paddingEnd="@dimen/space_medium"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/location_text_view"
+                style="@style/Text.Body.Small"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/space_medium"
+                android:layout_marginBottom="2dp"
+                android:ellipsize="end"
+                android:importantForAccessibility="no"
+                android:maxLines="1"
+                app:autoSizeTextType="@integer/auto_text_size_disabled"
+                app:layout_constraintBottom_toTopOf="@+id/options_text_view"
+                app:layout_constraintEnd_toStartOf="@+id/edit_image_view"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintStart_toEndOf="@+id/back_image_view"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_chainStyle="packed"
+                tools:text="City Name, ST, USA" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/options_text_view"
+                style="@style/Text.Body.XSmall.Alternate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:layout_marginEnd="@dimen/space_medium"
+                android:ellipsize="end"
+                android:importantForAccessibility="no"
+                android:maxLines="1"
+                app:autoSizeTextType="@integer/auto_text_size_disabled"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/edit_image_view"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintStart_toEndOf="@+id/back_image_view"
+                app:layout_constraintTop_toBottomOf="@+id/location_text_view"
+                app:layout_constraintVertical_chainStyle="packed"
+                tools:text="Jul 26-28 • 1 Guest, 1 Room, Pet(s)" />
+
+            <ImageView
+                android:id="@+id/edit_image_view"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginEnd="@dimen/space_large"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_edit_10"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/icon_default" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </merge>
+</layout>

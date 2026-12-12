@@ -1,0 +1,27 @@
+import { pickPreviewRegistry } from './allBlocks'
+
+export const marketingPagesPreviewRegistry = pickPreviewRegistry([
+  'marketing-section',
+  'carousel',
+  'section-header',
+  'sub-section-header',
+  'card-list',
+  'bottom-sheet',
+  'hero-banner',
+  'campaign-card',
+  'promotion-card',
+  'hotel-card',
+  'mini-card',
+  'vertical-card',
+  'circular-card',
+  'cobrand-card',
+  'option-card',
+  'regular-tag',
+  'points-per-night-tag',
+  'auction-qualifier-tag',
+  'bottom-sheet-item',
+  'terms-and-conditions',
+  'cta',
+  'cta-button',
+  'cta-text',
+])

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.room_upgrade.adapter.RoomUpgradeCurrentRoomItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.room_upgrade.adapter.RoomUpgradeCurrentItemActions" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/room_upgrade_current_room_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/space_xxxlarge"
+        android:paddingHorizontal="@dimen/space_xlarge"
+        android:paddingBottom="@dimen/space_xlarge">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/room_upgrade_current_room_title_text_view"
+            style="@style/Text.SubTitle.Large"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xlarge"
+            android:layout_marginBottom="@dimen/space_large"
+            android:text="@string/SNA_REQUEST_CURRENT_HEADER"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintHorizontal_bias="0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/room_upgrade_current_room_image_card_view"
+            style="@style/Card.Type2"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/room_upgrade_current_room_title_text_view"
+            app:layout_constraintVertical_bias="0">
+
+            <ImageView
+                android:id="@+id/room_upgrade_current_room_imageView"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:adjustViewBounds="true"
+                android:foreground="@drawable/bg_property_image_overlay_gradient_10"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                app:accessibilityRole="@{@string/IMAGE_ROLE_ADA}"
+                app:glideImageUrl="@{item.roomImage}"
+                app:layout_constraintDimensionRatio="H,2:1"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:skeletonLoader="@{heroRoomImageSkeletonView}"
+                tools:src="@drawable/mbop_default_01" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/hero_room_image_skeleton_view"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:skeleton_background="@color/card_border_default" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/room_upgrade_current_room_text_view"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_large"
+            android:text="@{item.roomName}"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintBottom_toTopOf="@+id/room_upgrade_room_details_button"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0"
+            app:layout_constraintStart_toEndOf="@+id/room_upgrade_current_room_image_card_view"
+            app:layout_constraintTop_toTopOf="@+id/room_upgrade_current_room_image_card_view"
+            app:layout_constraintVertical_chainStyle="packed"
+            tools:text="Guest room, king" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/room_upgrade_room_details_button"
+            style="@style/Text.Button.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_large"
+            android:layout_marginTop="@dimen/space_medium"
+            android:drawableEnd="@drawable/ic_right_carrot_10"
+            android:drawableTint="@color/icon_default"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:onClick="@{() -> adapterAction.onRoomDetailsClicked()}"
+            android:paddingEnd="@dimen/space_demi_xlarge"
+            android:text="@string/ROOM_DETAILS_HEADER"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:layout_constraintBottom_toBottomOf="@+id/room_upgrade_current_room_image_card_view"
+            app:layout_constraintStart_toEndOf="@+id/room_upgrade_current_room_image_card_view"
+            app:layout_constraintTop_toBottomOf="@+id/room_upgrade_current_room_text_view"
+            app:layout_constraintVertical_chainStyle="packed"
+            tools:text="Room Details" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

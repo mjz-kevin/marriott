@@ -1,0 +1,93 @@
+inputSet:
+  name: "test-deploy"
+  identifier: testdeploy
+  orgIdentifier: cnexperience
+  projectIdentifier: cncms
+  pipeline:
+    identifier: CampaignRendererCICDFE
+    variables:
+      - name: build
+        type: String
+        value: "true"
+      - name: deploy_to_env
+        type: String
+        value: test
+      - name: deploy_to_region
+        type: String
+        value: sh
+    stages:
+      - stage:
+          identifier: CI
+          template:
+            templateInputs:
+              type: CI
+              variables:
+                - name: customtag
+                  type: String
+                  value: changeme
+                - name: build_arg_cn_cms_subgraph_url
+                  type: String
+                  value: "https://dxp-test.marriott.com.cn/api/subgraph"
+                - name: build_arg_campaign_static_slugs
+                  type: String
+                  value: campaign1
+                - name: build_arg_campaign_public_base_path
+                  type: String
+                  value: /campaign
+                - name: build_arg_next_public_asset_prefix
+                  type: String
+                  value: /campaign
+                - name: build_arg_next_public_server_url
+                  type: String
+                  value: "https://travelpartner-test.marriott.com.cn"
+                - name: build_arg_next_public_cms_server_url
+                  type: String
+                  value: "https://dxp-test.marriott.com.cn"
+                - name: build_arg_media_assets_base_url
+                  type: String
+                  value: changeme
+      - stage:
+          identifier: Deploy
+          template:
+            templateInputs:
+              type: Deployment
+              spec:
+                service:
+                  serviceInputs:
+                    serviceDefinition:
+                      type: Kubernetes
+                      spec:
+                        artifacts:
+                          primary:
+                            sources:
+                              - identifier: campaign_renderer
+                                type: DockerRegistry
+                                spec:
+                                  tag: changeme
+                        manifests:
+                          - manifest:
+                              identifier: helmvalues
+                              type: Values
+                              spec:
+                                store:
+                                  type: Github
+                                  spec:
+                                    branch: changeme
+                execution:
+                  steps:
+                    - parallel:
+                        - stepGroup:
+                            identifier: VerifyCR
+                            template:
+                              templateInputs:
+                                variables:
+                                  - name: chg_number
+                                    type: String
+                                    value: "<+input>"
+    properties:
+      ci:
+        codebase:
+          build:
+            type: branch
+            spec:
+              branch: main

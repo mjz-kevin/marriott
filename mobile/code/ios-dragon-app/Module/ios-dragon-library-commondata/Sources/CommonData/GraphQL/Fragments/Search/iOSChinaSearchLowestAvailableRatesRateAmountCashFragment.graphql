@@ -1,0 +1,20 @@
+fragment iOSChinaSearchLowestAvailableRatesRateAmountCashFragment on SearchLowestAvailableRatesRateAmountCash {
+    amount {
+        ...iOSChinaSearchRateMonetaryAmountFragment
+    }
+    fees {
+        ...iOSChinaSearchRateMonetaryAmountFragment
+    }
+    taxes {
+        ...iOSChinaSearchRateMonetaryAmountFragment
+    }
+    totalAmount {
+        ...iOSChinaSearchRateMonetaryAmountFragment
+    }
+    amountPlusMandatoryFees {
+        ...iOSChinaSearchRateMonetaryAmountFragment
+    }
+    mandatoryFees {
+        ...iOSChinaSearchRateMonetaryAmountFragment
+    }
+}

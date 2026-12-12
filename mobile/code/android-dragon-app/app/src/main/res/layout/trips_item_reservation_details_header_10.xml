@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.reservation_details_legacy.adapter.ReservationDetailsHeaderItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/reservation_details_header_constraint_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/content_background"
+        android:paddingStart="@dimen/space_xlarge"
+        android:paddingTop="@dimen/space_xlarge"
+        android:paddingEnd="@dimen/space_xlarge">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/reservation_details_property_image_view"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:contentDescription="@{item.propertyName}"
+            android:scaleType="centerCrop"
+            app:imageUrl="@{item.propertyImageUrl}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:errorDrawable="@{@drawable/default_image_blank_10}"
+            app:placeHolderDrawable="@{@color/neutral_20}"
+            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Image.Rounded.XSmall"
+            app:accessibilityRole="@{@string/IMAGE_ROLE_ADA}"
+            tools:src="@drawable/mbop_default_01" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/reservation_details_property_name_text_view"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_large"
+            android:text="@{item.propertyName}"
+            app:layout_constraintBottom_toBottomOf="@id/reservation_details_property_image_view"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/reservation_details_property_image_view"
+            app:layout_constraintTop_toTopOf="@id/reservation_details_property_image_view"
+            tools:text="Protea Hotels" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/reservation_details_confirmation_number_text"
+            style="@style/Text.Overline.Default"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:text="@string/RESERVATION_DETAILS_MARRIOTT_CONFIRMATION_NUMBER_LABEL"
+            app:layout_constraintTop_toBottomOf="@+id/reservation_details_property_image_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/reservation_details_confirmation_number_value"
+            style="@style/Text.SubTitle.Large"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            android:text="@{item.confirmationNumber}"
+            app:numericContentDescription="@{item.confirmationNumber}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/reservation_details_confirmation_number_text"
+            tools:text="12345678" />
+
+        <View
+            android:id="@+id/reservation_details_confirmation_divider"
+            style="@style/Divider.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/border_width_thin"
+            android:layout_marginTop="@dimen/space_large"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/reservation_details_confirmation_number_value" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

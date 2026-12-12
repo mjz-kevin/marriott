@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.trips.sub_features.guest_experience.view_model.GuestExperienceViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/guest_experience_toolbar_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guest_experience_start_header_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_begin="@dimen/space_xlarge" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guest_experience_status_barrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_begin="@dimen/space_xxlarge" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guest_experience_end_header_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_end="@dimen/space_xlarge" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/guest_experience_back_button"
+            style="@style/Button.Primary.Square"
+            android:layout_width="@dimen/size_button_square"
+            android:layout_height="@dimen/size_button_square"
+            android:contentDescription="@string/BACK_ADA"
+            android:focusable="@{!viewModel.viewState.toolbarVisible}"
+            android:importantForAccessibility="@{!viewModel.viewState.toolbarVisible}"
+            android:onClick="@{() -> viewModel.onBackPressed()}"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:icon="@drawable/ic_arrow_back_10"
+            app:layout_constraintStart_toStartOf="@id/guest_experience_start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@id/guest_experience_status_barrier" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/guest_experience_trip_updates_button"
+            style="@style/Button.Primary.Square"
+            android:layout_width="@dimen/size_button_square"
+            android:layout_height="@dimen/size_button_square"
+            android:contentDescription="@string/ALERTS"
+            android:focusable="@{!viewModel.viewState.toolbarVisible}"
+            android:importantForAccessibility="@{!viewModel.viewState.toolbarVisible}"
+            android:onClick="@{() -> viewModel.onClickTripUpdates()}"
+            android:visibility="@{!viewModel.viewState.hasTripUpdate}"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:icon="@drawable/ic_bell_10"
+            app:layout_constraintEnd_toEndOf="@id/guest_experience_end_header_guideline"
+            app:layout_constraintTop_toBottomOf="@id/guest_experience_status_barrier" />
+
+        <com.airbnb.lottie.LottieAnimationView
+            android:id="@+id/guest_experience_trip_updates_animation_view"
+            android:layout_width="@dimen/size_button_square"
+            android:layout_height="@dimen/size_button_square"
+            android:contentDescription="@string/ALERTS"
+            android:focusable="@{!viewModel.viewState.toolbarVisible}"
+            android:importantForAccessibility="@{!viewModel.viewState.toolbarVisible}"
+            android:alpha="1.0"
+            android:background="@drawable/bg_item_details_toolbar_10"
+            android:onClick="@{() -> viewModel.onClickTripUpdates()}"
+            android:scaleType="centerInside"
+            android:tint="@color/base_20"
+            android:visibility="@{viewModel.viewState.hasTripUpdate}"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:layout_constraintEnd_toEndOf="@id/guest_experience_end_header_guideline"
+            app:layout_constraintTop_toBottomOf="@id/guest_experience_status_barrier"
+            app:lottie_autoPlay="true"
+            app:lottie_loop="false"
+            app:lottie_rawRes="@raw/bell_ringing_animation"/>
+
+        <ImageView
+            android:id="@+id/guest_experience_alert_indicator"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:importantForAccessibility="no"
+            android:elevation="@dimen/size_button_square"
+            android:paddingTop="2dp"
+            android:paddingEnd="2dp"
+            android:src="@drawable/bg_m_list_link_badge_icon_10"
+            android:visibility="@{viewModel.viewState.hasTripUpdate}"
+            app:layout_constraintBottom_toTopOf="@id/guest_experience_trip_updates_button"
+            app:layout_constraintEnd_toEndOf="@id/guest_experience_trip_updates_button"
+            app:layout_constraintStart_toEndOf="@id/guest_experience_trip_updates_button"
+            app:layout_constraintTop_toTopOf="@id/guest_experience_trip_updates_button" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

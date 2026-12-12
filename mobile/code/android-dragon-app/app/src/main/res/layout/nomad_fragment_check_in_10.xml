@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.trips.sub_features.check_in.view_model.CheckInViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/check_in_root_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.coordinatorlayout.widget.CoordinatorLayout
+            android:id="@+id/check_in_coordinator_layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <include
+                android:id="@+id/check_in_header_layout"
+                layout="@layout/nomad_check_in_header_layout_10"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:viewModel="@{viewModel}" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/check_in_bottom_sheet_layout"
+                style="@style/BottomSheet.Rounded"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:behavior_halfExpandedRatio="0.82"
+                app:behavior_hideable="false"
+                app:gestureInsetBottomIgnored="true"
+                app:layout_behavior="@string/bottom_sheet_behavior"
+                tools:behavior_peekHeight="620dp">
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/check_in_top_guideline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:animateLayoutChanges="true"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_begin="@dimen/space_xlarge" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/check_in_recycler_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:clipToPadding="false"
+                    android:orientation="vertical"
+                    android:paddingBottom="@dimen/space_demi_xlarge"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    app:layout_behavior="@string/appbar_scrolling_view_behavior"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/check_in_top_guideline"
+                    app:setTileItems="@{viewModel.viewState.checkInItemList}" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

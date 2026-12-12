@@ -1,0 +1,39 @@
+query iOSChinaUserRelationshipInformation($customerId: ID!) {
+    customer(id: $customerId) {
+        partnerRelationshipConnection {
+            ...iOSChinaUserRelationshipFieldsFragment
+        }
+        qualifiedRateValidation {
+            ... on QualifiedRateValidation {
+                explore {
+                    friendOrFamily @contentError {
+                        ... on QrvExploreFriendOrFamily {
+                            exploreDiscountGroup {
+                                eligibleRateCodes {
+                                    description
+                                }
+                            }
+                        }
+                        ...iOSChinaStatusFragment
+                    }
+
+                    participant @contentError {
+                        ... on QrvExploreParticipant {
+                            exploreDiscountGroup {
+                                canAddFriendsAndFamily
+                                eligibleRateCodes {
+                                    description
+                                }
+                                groupCode {
+                                    code
+                                    description
+                                }
+                            }
+                        }
+                        ...iOSChinaStatusFragment
+                    }
+                }
+            }
+        }
+    }
+}

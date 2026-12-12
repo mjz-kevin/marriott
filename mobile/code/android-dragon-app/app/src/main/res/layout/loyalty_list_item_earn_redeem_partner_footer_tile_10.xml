@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.account_hub.earn_redeem_pages.earn_redeem_partners.adapter_model.EarnRedeemPartnerFooterTile" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/earn_redeem_partner_terms_condition_button"
+            style="@style/Button.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> item.action.onNavigateToWebClicked(item.termsAndConditionsUrlKey)}"
+            android:paddingTop="@dimen/space_demi_xlarge"
+            android:text="@string/TERMS_AND_CONDITIONS_TITLE"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <View
+            android:id="@+id/earn_redeem_partner_terms_condition_divider_bottom"
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/border_width_thin"
+            android:layout_marginHorizontal="@dimen/space_small"
+            android:layout_marginBottom="@dimen/space_small"
+            android:background="@color/icon_default"
+            app:layout_constraintBottom_toBottomOf="@id/earn_redeem_partner_terms_condition_button"
+            app:layout_constraintEnd_toEndOf="@id/earn_redeem_partner_terms_condition_button"
+            app:layout_constraintStart_toStartOf="@id/earn_redeem_partner_terms_condition_button" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/earn_more_partner_link_account_button"
+            style="@style/Button.Primary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xlarge"
+            android:layout_marginBottom="@dimen/space_medium"
+            android:onClick="@{() -> item.action.onNavigateToWebClicked(item.linkAccountUrlKey)}"
+            android:text="@{item.textRes}"
+            app:layout_constraintBottom_toTopOf="@id/earn_redeem_partner_learn_more_button"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/earn_redeem_partner_terms_condition_button"
+            tools:text="Open Starbucks" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/earn_redeem_partner_learn_more_button"
+            style="@style/Button.Text.Arrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> item.action.onNavigateToWebClicked(item.learnMoreUrlKey)}"
+            android:paddingBottom="@dimen/space_large"
+            android:text="@string/CONFIG_LEARN_MORE"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/earn_more_partner_link_account_button" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/account_linked_text_view"
+            style="@style/Text.Body.XSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawableStart="@drawable/ic_check_small_10"
+            android:drawablePadding="@dimen/space_small"
+            android:drawableTint="@color/icon_default"
+            android:gravity="center_horizontal"
+            android:paddingVertical="@dimen/space_medium"
+            android:text="@string/EARN_REDEEM_ACCOUNT_LINKED_STARBUCKS"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/earn_more_partner_link_account_button"
+            tools:text="Account Linked" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

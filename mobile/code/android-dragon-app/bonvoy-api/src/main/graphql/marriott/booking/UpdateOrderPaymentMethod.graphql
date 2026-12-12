@@ -1,0 +1,16 @@
+mutation androidUpdateOrderPaymentMethod($input: UpdateOrderLineItemPaymentMethodsInput!) {
+    updateOrderLineItemPaymentMethods(input: $input) {
+        status {
+            ...responseStatus
+        }
+        order {
+            id
+            items {
+                id
+                paymentMethods {
+                    id
+                }
+            }
+        }
+    }
+}

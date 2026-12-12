@@ -1,0 +1,23 @@
+query androidDigitalKeyShareToken($input: HotelOpsDigitalKeyShareTokenInput!) {
+    hotelOperations {
+        guestServices {
+            digitalKeyShareToken(input: $input) {
+                ... on HotelOpsDigitalKeyShareToken {
+                    token
+                    reservation {
+                        propertyCode
+                        departureDate
+                        confirmationNumber
+                        arrivalDate
+                    }
+                    orderId
+                }
+                ... on HotelOpsDigitalKeyShareTokenErrors {
+                    errors {
+                        ...AndroidDttResponseStatus
+                    }
+                }
+            }
+        }
+    }
+}

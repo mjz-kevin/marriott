@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <import type="com.marriott.mrt.R" />
+        <import type="org.apache.commons.lang3.StringUtils"/>
+        <import type="android.view.View"/>
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.reservation_details_legacy.adapter.ReservationDetailsActionCallback" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.reservation_details_legacy.adapter.ReservationDetailsAdapterItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/reservation_details_item_constraint_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/space_xlarge"
+        android:onClick="@{() -> adapterAction.onReservationDetailsItemClicked(item)}"
+        android:clickable="@{item.isClickable}"
+        app:accessibilityRole="@{item.accessibilityRoleAda}">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/reservation_details_item_overline_header_text_view"
+            style="@style/Text.Overline.Default"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            android:text="@{item.overlineHeaderText}"
+            android:visibility="@{StringUtils.isEmpty(item.overlineHeaderText) ? View.GONE : View.VISIBLE}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Overline Header" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/reservation_details_item_header_text_view"
+            style="@style/Text.SubTitle.Large"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@{item.headerText}"
+            android:layout_marginEnd="@dimen/space_small"
+            android:layout_marginTop="@dimen/space_large"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/reservation_details_item_overline_header_text_view"
+            app:layout_constraintEnd_toStartOf="@id/reservation_details_item_end_image_view"
+            tools:text="Header One"/>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/reservation_details_item_sub_header_text_view"
+            style="@style/Text.Label.XSmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_small"
+            android:visibility="@{StringUtils.isEmpty(item.subHeaderText)?View.GONE:View.VISIBLE}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/reservation_details_item_header_text_view"
+            app:textWithVisibility="@{item.subHeaderText}"
+            tools:text="American" />
+
+        <ImageView
+            android:id="@+id/reservation_details_item_end_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="@id/reservation_details_item_header_text_view"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/reservation_details_item_header_text_view"
+            app:tint="@color/icon_default"
+            android:src="@drawable/ic_arrow_right_10"
+            android:visibility="@{item.endIconVisibility()}"/>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/res_details_body_text_view"
+            style="@style/Text.Body.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/space_medium"
+            android:text="@{item.bodyText}"
+            app:textWithVisibility="@{item.bodyText}"
+            app:layout_constraintEnd_toStartOf="@id/reservation_details_item_end_image_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/reservation_details_item_sub_header_text_view"
+            tools:text="Body" />
+
+        <TextView
+            android:id="@+id/review_details_pet_policy_text_view"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:onClick="@{() -> adapterAction.onPetPolicyClicked()}"
+            android:visibility="@{item.showPetPolicy}"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:drawableEnd="@{R.drawable.ic_arrow_right_10}"
+            app:drawableTint="@{R.color.icon_default}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/res_details_body_text_view"
+            app:stringRes="@{@string/PETS_POLICY}"
+            tools:visibility="gone"/>
+
+        <View
+            android:id="@+id/res_details_divider_view"
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/border_width_thin"
+            android:layout_marginTop="@dimen/space_large"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/review_details_pet_policy_text_view" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

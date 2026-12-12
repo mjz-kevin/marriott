@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/shared_booking_10"
+    app:startDestination="@id/nuaRequestFlowFragment">
+
+    <fragment
+        android:id="@+id/nuaRequestFlowFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.nua.view.NUARequestFlowFragment"
+        android:label="NUARequestFragment"
+        tools:layout="@layout/fragment_nua_request_flow_10">
+        <argument
+            android:name="tripId"
+            app:argType="string"
+            app:nullable="false" />
+
+        <argument
+            android:name="isEdit"
+            android:defaultValue="false"
+            app:argType="boolean" />
+
+        <action
+            android:id="@+id/action_nuaRequest_to_nuaInfoFragment"
+            app:destination="@+id/nuaRequestInfoFragment" />
+
+        <action
+            android:id="@+id/action_nuaRequest_to_roomDetailsFragment"
+            app:destination="@id/roomDetailsFragment" />
+
+        <action
+            android:id="@+id/action_nuaRequest_to_tripUpdatesFragment"
+            app:destination="@id/tripUpdatesFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/photoFragment"
+        android:name="com.marriott.mrt.v10.features.booking.sub_features.hotel_details_photos.photo.view.PhotoFragment"
+        android:label="PhotoFragment">
+        <argument
+            android:name="mediaType"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="roomType"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="image"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="propertyCode"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="shouldAnimate"
+            android:defaultValue="false"
+            app:argType="boolean" />
+        <argument
+            android:name="propertyName"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/webViewFragment"
+        android:name="com.marriott.mrt.v10.features.web.standard.view.StandardWebViewFragment"
+        android:label="StandardWebViewFragment">
+        <argument
+            android:name="url"
+            app:argType="string" />
+
+        <argument
+            android:name="title"
+            android:defaultValue=""
+            app:argType="string"
+            app:nullable="false" />
+    </fragment>
+
+    <dialog
+        android:id="@+id/roomDetailsFragment"
+        android:name="com.marriott.mrt.v10.features.booking.sub_features.room_details.view.RoomDetailsFragment"
+        android:label="RoomDetailsFragment">
+        <argument
+            android:name="tripId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="propertyCode"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="roomTypeId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/nuaRequestInfoFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.nua.view.NUARequestInfoFragment"
+        android:label="NUARequestInfoFragment"
+        tools:layout="@layout/fragment_nua_request_info_10" />
+
+    <dialog
+        android:id="@+id/nuaModifyFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.nua.view.NUAModifyMenuFragment"
+        android:label="NUAModifyFragment"
+        tools:layout="@layout/fragment_nua_modify_menu_10">
+
+        <argument
+            android:name="brandCode"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+
+    </dialog>
+
+    <dialog
+        android:id="@+id/rateDetailsFragment"
+        android:name="com.marriott.mrt.v10.features.booking.sub_features.rate_details.view.RateDetailsFragment"
+        android:label="RateDetailFragment">
+        <argument
+            android:name="tripId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="isTerms"
+            android:defaultValue="false"
+            app:argType="boolean" />
+        <argument
+            android:name="isRateListScreen"
+            android:defaultValue="false"
+            app:argType="boolean" />
+
+        <action
+            android:id="@+id/action_rateDetailsFragment_to_reviewReservationFragment"
+            app:destination="@+id/reviewReservationFragment" />
+
+        <action
+            android:id="@+id/action_rateDetailsFragment_to_webViewFragment"
+            app:destination="@+id/webViewFragment" />
+
+        <action
+            android:id="@+id/action_rateDetailsFragment_to_customizeYourStayDialogFragment"
+            app:destination="@+id/customizeYourStayDialogFragment" />
+
+        <action
+            android:id="@+id/action_rateDetailsFragment_to_rateVerificationFragment"
+            app:destination="@id/rateVerificationFragment" />
+    </dialog>
+
+    <fragment
+        android:id="@+id/hotelAmenitiesFragment"
+        android:name="com.marriott.mrt.v10.features.booking.sub_features.hotel_details_amenities.amenities.view.HotelAmenitiesFragment"
+        android:label="HotelAmenitiesFragment">
+
+        <argument
+            android:name="tripId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+
+        <argument
+            android:name="propertyCode"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/hotelDiningFragment"
+        android:name="com.marriott.mrt.v10.features.booking.sub_features.hotel_details_amenities.dining.view.HotelDiningFragment"
+        android:label="HotelDiningFragment">
+
+        <deepLink
+            android:id="@+id/hotelDiningDeepLink"
+            app:uri="marriott://mobile?fid=rst&amp;confirmationno={tripId}" />
+        <deepLink
+            android:id="@+id/hotelDiningDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=rst&amp;confirmationno={tripId}" />
+    
+
+        <argument
+            android:name="tripId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+
+        <argument
+            android:name="propertyCode"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+
+        <argument
+            android:name="originPageName"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+
+        <action
+            android:id="@+id/action_hotelDining_to_hotelDiningDetailsFragment"
+            app:destination="@+id/diningDetailsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/diningDetailsFragment"
+        android:name="com.marriott.mrt.v10.features.booking.sub_features.dining_details.view.DiningDetailsFragment"
+        android:label="DiningDetailsFragment"
+        tools:layout="@layout/fragment_dining_details_10">
+
+        <deepLink
+            android:id="@+id/diningDetailsDeepLink"
+            app:uri="marriott://mobile?fid=dd&amp;m={propertyCode}&amp;di={diningId}" />
+        <deepLink
+            android:id="@+id/diningDetailsDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=dd&amp;m={propertyCode}&amp;di={diningId}" />
+    
+        <argument
+            android:name="propertyCode"
+            app:argType="string" />
+        <argument
+            android:name="diningId"
+            app:argType="string" />
+        <argument
+            android:name="originPageName"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/hotelSpaFragment"
+        android:name="com.marriott.mrt.v10.features.booking.sub_features.hotel_details_amenities.spa.view.HotelSpaFragment"
+        android:label="HotelSpaFragment">
+
+        <deepLink
+            android:id="@+id/hotelSpaDeepLink"
+            app:uri="marriott://mobile?fid=spa&amp;confirmationno={tripId}" />
+        <deepLink
+            android:id="@+id/hotelSpaDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=spa&amp;confirmationno={tripId}" />
+    
+
+        <argument
+            android:name="tripId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/hotelFitnessFragment"
+        android:name="com.marriott.mrt.v10.features.booking.sub_features.hotel_details_amenities.fitness.view.HotelFitnessFragment"
+        android:label="HotelFitnessFragment">
+
+        <deepLink
+            android:id="@+id/hotelFitnessDeepLink"
+            app:uri="marriott://mobile?fid=fit&amp;confirmationno={tripId}" />
+        <deepLink
+            android:id="@+id/hotelFitnessDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=fit&amp;confirmationno={tripId}" />
+    
+
+        <argument
+            android:name="tripId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/hotelAttractionsFragment"
+        android:name="com.marriott.mrt.v10.features.booking.sub_features.hotel_details_amenities.attractions.view.HotelAttractionsFragment"
+        android:label="HotelAttractionsFragment">
+
+
+        <argument
+            android:name="tripId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+    </fragment>
+
+    <dialog
+        android:id="@+id/rateVerificationFragment"
+        android:name="com.marriott.mrt.v10.features.booking.sub_features.rate_verification.view.RateVerificationFragment"
+        android:label="RateVerificationFragment">
+        <argument
+            android:name="rateType"
+            android:defaultValue="NONE"
+            app:argType="com.marriott.mrt.bonvoy_api.apollo.marriott.type.HotelRoomRateRestrictedType" />
+        <argument
+            android:name="pageSource"
+            android:defaultValue=""
+            app:argType="string" />
+
+        <action
+            android:id="@+id/action_rateVerificationFragment_to_webViewFragment"
+            app:destination="@id/qrvCorporateWebFragment" />
+    </dialog>
+
+    <fragment
+        android:id="@+id/qrvCorporateWebFragment"
+        android:name="com.marriott.mrt.v10.features.web.qrv_corporate.view.QRVCorporateWebFragment"
+        android:label="QrvCorporateWebFragment">
+        <argument
+            android:name="url"
+            android:defaultValue=""
+            app:argType="string" />
+    </fragment>
+</navigation>

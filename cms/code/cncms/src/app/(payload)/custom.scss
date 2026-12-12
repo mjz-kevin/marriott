@@ -1,0 +1,265 @@
+:root {
+  --marriott-orange: #ec5b24;
+  --marriott-orange-hover: #d44f1e;
+  --marriott-sidebar-bg: #1c1c1c;
+  --marriott-sidebar-title: var(--color-base-400);
+  --marriott-sidebar-subtitle: var(--color-base-0);
+  --marriott-sidebar-subtitle-hover: var(--marriott-orange);
+  --marriott-sidebar-content-width: 180px;
+  --marriott-sidebar-section-gap: calc(var(--base) * 1.1);
+  --marriott-nav-width: 240px;
+  --marriott-nav-gutter: calc(var(--base) * 1);
+  --nav-width: var(--marriott-nav-width);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --nav-width: 100vw;
+  }
+}
+
+// step-nav is inside __wrap; sidebar .nav is a sibling under .template-default.
+.template-default__wrap:has(.gutter.dashboard) .app-header__step-nav .step-nav__home,
+.template-default__wrap:has(.gutter.dashboard) .app-header__step-nav .step-nav__home + span {
+  display: none;
+}
+
+@mixin sidebar-nav-link-active {
+  &,
+  .nav__link-label {
+    color: var(--marriott-orange);
+  }
+
+  .nav__link-label {
+    border-bottom: 1px solid var(--marriott-orange);
+    padding-bottom: 1px;
+  }
+
+  font-weight: 600;
+}
+
+@mixin sidebar-nav-link-hover {
+  .nav__link-label {
+    color: var(--marriott-orange);
+    border-bottom-color: transparent;
+  }
+
+  text-decoration: none;
+}
+
+// Dark sidebar only — main admin content stays on the light theme.
+aside.nav {
+  width: var(--marriott-nav-width);
+  background-color: var(--marriott-sidebar-bg);
+  border-right-color: rgb(255 255 255 / 0.06);
+  color: var(--color-base-0);
+
+  // Payload dark-theme tokens scoped to the nav subtree.
+  --theme-bg: var(--marriott-sidebar-bg);
+  --theme-text: var(--color-base-0);
+  --theme-elevation-0: var(--color-base-900);
+  --theme-elevation-50: var(--color-base-850);
+  --theme-elevation-100: var(--color-base-800);
+  --theme-elevation-150: var(--color-base-750);
+  --theme-elevation-200: var(--color-base-700);
+  --theme-elevation-400: var(--color-base-450);
+  --theme-elevation-800: var(--color-base-100);
+  --theme-elevation-1000: var(--color-base-0);
+}
+
+aside.nav .nav__scroll {
+  --nav-padding-block-start: calc(var(--app-header-height) + var(--base) * 0.5);
+  --nav-padding-inline-start: var(--marriott-nav-gutter);
+  --nav-padding-inline-end: var(--marriott-nav-gutter);
+  --nav-padding-block-end: calc(var(--base) * 1.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+aside.nav .nav__wrap {
+  width: var(--marriott-sidebar-content-width);
+  max-width: 100%;
+  align-items: flex-start;
+}
+
+aside.nav .nav__top-logo {
+  display: block;
+  width: fit-content;
+  margin-bottom: calc(var(--base) * 1.25);
+  color: var(--color-base-0);
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-base-0);
+  }
+}
+
+aside.nav .nav__top-logo-mark {
+  display: block;
+  width: min(148px, 100%);
+  height: auto;
+}
+
+// Sub-items (links under section headers).
+aside.nav a.nav__link,
+aside.nav .nav__link {
+  width: 100%;
+  padding-block: calc(var(--base) * 0.14);
+  text-decoration: none;
+}
+
+aside.nav a.nav__link .nav__link-label,
+aside.nav .nav__link .nav__link-label {
+  color: var(--marriott-sidebar-subtitle);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+}
+
+// Hover — orange on non-active links; active items keep underline styling.
+aside.nav a.nav__link:not(.active):not(:has(.nav__link-indicator)):hover,
+aside.nav a.nav__link:not(.active):not(:has(.nav__link-indicator)):focus-visible,
+aside.nav .nav__link:not(.active):not(:has(.nav__link-indicator)):hover,
+aside.nav .nav__link:not(.active):not(:has(.nav__link-indicator)):focus-visible {
+  @include sidebar-nav-link-hover;
+}
+
+aside.nav a.nav__link.active:hover,
+aside.nav a.nav__link.active:focus-visible,
+aside.nav a.nav__link:has(.nav__link-indicator):hover,
+aside.nav a.nav__link:has(.nav__link-indicator):focus-visible,
+aside.nav .nav__link.active:hover,
+aside.nav .nav__link.active:focus-visible,
+aside.nav .nav__link:has(.nav__link-indicator):hover,
+aside.nav .nav__link:has(.nav__link-indicator):focus-visible {
+  @include sidebar-nav-link-active;
+  text-decoration: none;
+}
+
+// Payload collection/global active items — orange text + underline (reference UI).
+aside.nav a.nav__link.active,
+aside.nav .nav__link:has(.nav__link-indicator) {
+  @include sidebar-nav-link-active;
+}
+
+// Hide Payload's default left bar; reference uses underline instead.
+aside.nav .nav__link-indicator {
+  display: none;
+}
+
+// Custom top-level links — .nav lives under .template-default, not inside __wrap.
+.template-default:has(.gutter.dashboard) aside.nav a.nav__link[href='/admin'],
+.template-default:has(.gutter.dashboard) aside.nav a.nav__link[href='/admin/'] {
+  @include sidebar-nav-link-active;
+}
+
+.template-default:has(.payload-settings) aside.nav a.nav__link[href$='/account'] {
+  @include sidebar-nav-link-active;
+}
+
+.template-default:has(input[placeholder='Search components...']),
+.template-default:has(input[placeholder='搜索组件…']) {
+  aside.nav a.nav__link[href$='/component-catalog'] {
+    @include sidebar-nav-link-active;
+  }
+}
+
+// Section spacing — margins only, no divider lines.
+aside.nav .nav-group {
+  width: 100%;
+  margin-bottom: calc(var(--base) * 0.15);
+}
+
+aside.nav .nav-group + .nav-group {
+  margin-top: var(--marriott-sidebar-section-gap);
+}
+
+aside.nav .nav__top-logo + a.nav__link {
+  margin-bottom: calc(var(--base) * 0.65);
+}
+
+// Section titles (muted gray) vs sub-items (white).
+aside.nav .nav-group__toggle {
+  width: 100%;
+  margin-bottom: calc(var(--base) * 0.25);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+
+  &:hover,
+  &:focus-visible {
+    .nav-group__label {
+      color: var(--marriott-sidebar-subtitle-hover);
+    }
+
+    .stroke {
+      stroke: var(--marriott-sidebar-subtitle-hover);
+    }
+  }
+
+  .stroke {
+    stroke: var(--color-base-500);
+  }
+}
+
+aside.nav .nav-group__label {
+  color: var(--marriott-sidebar-title);
+  font-size: calc(var(--base) * 0.7);
+  font-weight: 600;
+  line-height: calc(var(--base) * 0.95);
+}
+
+aside.nav .nav__wrap > a.nav__link[href$='/account'] {
+  margin-top: var(--marriott-sidebar-section-gap);
+}
+
+aside.nav .nav__controls {
+  width: var(--marriott-sidebar-content-width);
+  max-width: 100%;
+  margin-top: var(--marriott-sidebar-section-gap);
+}
+
+aside.nav .nav__log-out {
+  color: var(--marriott-sidebar-subtitle);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--marriott-sidebar-subtitle-hover);
+  }
+}
+
+@media (max-width: 768px) {
+  aside.nav {
+    width: var(--nav-width);
+  }
+
+  aside.nav .nav__scroll {
+    --nav-padding-inline-start: var(--gutter-h);
+    --nav-padding-inline-end: var(--gutter-h);
+  }
+}
+
+@media (max-width: 1024px) {
+  aside.nav .nav__scroll {
+    --nav-padding-inline-start: var(--marriott-nav-gutter);
+    --nav-padding-inline-end: var(--marriott-nav-gutter);
+  }
+}
+
+// Light dashboard: gray page canvas so white cards read clearly (matches reference UI).
+html:not([data-theme='dark']) .template-default__wrap:has(.gutter.dashboard) {
+  background: var(--theme-elevation-50);
+}
+
+html[data-theme='dark'] .template-default__wrap:has(.gutter.dashboard) {
+  background: var(--theme-bg);
+}
+
+// Payload modular dashboard widgets — replaced by the announcement quick-access cards.
+.gutter.dashboard .modular-dashboard {
+  display: none !important;
+}
+
+@import '../../components/admin/AdminAnnouncementBanner/AdminAnnouncementBanner.scss';

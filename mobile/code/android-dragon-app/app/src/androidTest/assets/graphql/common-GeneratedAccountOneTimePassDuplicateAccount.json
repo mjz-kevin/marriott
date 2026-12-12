@@ -1,0 +1,21 @@
+{
+	"data": {
+		"generateAccountOneTimePassword": {
+			"__typename": "EmailDuplicateError",
+			"code": "DUPLICATE_EMAIL_ADDRESS",
+			"httpStatus": 422,
+			"messages": [{
+				"dev": null,
+				"user": {
+					"__typename": "ResponseMessage",
+					"details": null,
+					"field": "email.duplicate.marriott.account.already.exists",
+					"id": null,
+					"message": "您提交的电子邮箱地址已被另一个账户占用。请使用其他电子邮箱地址。",
+					"type": null
+				},
+				"ops": null
+			}]
+		}
+	}
+}

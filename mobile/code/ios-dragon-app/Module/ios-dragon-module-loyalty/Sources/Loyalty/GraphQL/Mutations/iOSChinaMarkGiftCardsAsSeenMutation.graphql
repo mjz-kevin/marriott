@@ -1,0 +1,14 @@
+mutation iOSChinaMarkGiftCardsAsSeenMutation($input: CommercePaymentGiftCardMarkCardsAsSeenInput!) {
+  commerce {
+    payment {
+      giftcard {
+        markCardsAsSeen(input: $input) {
+          ... on CommercePaymentGiftCardMarkCardsAsSeenSuccess {
+            success
+          }
+          ...iOSChinaStatusFragment
+        }
+      }
+    }
+  }
+}

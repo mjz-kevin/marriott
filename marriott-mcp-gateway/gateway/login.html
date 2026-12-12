@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登录 · Marriott MCP Gateway</title>
+<style>
+  :root { --bg:#f6f4f1; --card:#fff; --ink:#1f1d1a; --mute:#6b665f; --line:#e4dfd8;
+          --brand:#8a1538; --ok:#1a7f37; --bad:#c62828; --warn:#a15c00; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif;
+         background:var(--bg); color:var(--ink); }
+  header { background:var(--brand); color:#fff; padding:18px 28px; }
+  header h1 { margin:0; font-size:18px; font-weight:600; }
+  main { max-width:640px; margin:24px auto 60px; padding:0 18px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+  h2 { margin:0 0 4px; font-size:15px; }
+  .hint { margin:0 0 14px; color:var(--mute); font-size:12.5px; }
+  .client { display:flex; gap:12px; align-items:center; padding:12px 14px; border-radius:8px; background:#faf3f5;
+            border:1px solid #f0d6de; margin-bottom:4px; }
+  .client b { font-size:15px; }
+  .client small { display:block; color:var(--mute); font-size:12px; word-break:break-all; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; }
+  .row > label { flex:1; min-width:200px; }
+  label { display:block; font-size:12px; color:var(--mute); margin-bottom:10px; }
+  input[type=text], input[type=email], input[type=password] { display:block; width:100%; margin-top:4px; padding:8px 10px;
+    font:inherit; border:1px solid var(--line); border-radius:6px; }
+  input:focus { outline:2px solid #e8c3cf; border-color:var(--brand); }
+  .tool { border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin-bottom:10px; }
+  .tool.off .fields { display:none; }
+  .tool-head { display:flex; align-items:center; gap:10px; }
+  .tool-head small { color:var(--mute); }
+  .tool-head .st { margin-left:auto; font-size:12px; text-align:right; }
+  .fields { margin-top:10px; }
+  .fields a { color:var(--brand); font-size:12px; }
+  .st.ok { color:var(--ok); } .st.bad { color:var(--bad); } .st.run { color:var(--warn); }
+  button { font:inherit; padding:9px 18px; border-radius:6px; border:1px solid var(--brand); background:var(--brand);
+           color:#fff; cursor:pointer; }
+  button.ghost { background:#fff; color:var(--brand); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .msg { font-size:13px; } .msg.ok { color:var(--ok); } .msg.bad { color:var(--bad); }
+  .done { text-align:center; padding:30px 10px; }
+  .done .big { font-size:40px; color:var(--ok); }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<header><h1>Marriott MCP Gateway</h1></header>
+<main>
+  <div id="form">
+    <section>
+      <h2>授权请求</h2>
+      <div class="client"><div><b id="clientName">…</b><small id="clientRedirect"></small></div></div>
+      <p class="hint" style="margin-top:10px">该应用请求以<b>你的身份</b>调用 Marriott 内部工具。凭证只会加密封装进发给它的 token，网关不保存。</p>
+    </section>
+    <section>
+      <h2>你的身份</h2>
+      <p class="hint">原型阶段手动填写；生产环境由 Marriott SSO 自动登录。</p>
+      <div class="row">
+        <label>用户 ID<input id="sub" type="text" placeholder="kmeng673" autocomplete="username"></label>
+        <label>公司邮箱<input id="email" type="email" placeholder="you@marriott-sp.com" autocomplete="email"></label>
+      </div>
+    </section>
+    <section>
+      <h2>工具凭证</h2>
+      <p class="hint">至少包含 Atlassian 或 Harness 之一，用来确认邮箱是你本人。</p>
+      <div id="tools"></div>
+    </section>
+    <div class="actions">
+      <button id="btnAllow">授权并返回</button>
+      <button class="ghost" id="btnDeny">取消</button>
+      <span class="msg" id="msg"></span>
+    </div>
+  </div>
+  <section id="done" class="hidden">
+    <div class="done">
+      <div class="big">✓</div>
+      <h2>授权成功</h2>
+      <p class="hint" id="doneText">正在返回应用…如果浏览器询问，请选择「打开」。</p>
+      <p><a id="doneLink" href="#">没有自动跳转？点这里</a></p>
+      <p class="hint">完成后可以关闭此页面。</p>
+    </div>
+  </section>
+</main>
+<script src="login.js"></script>
+</body>
+</html>

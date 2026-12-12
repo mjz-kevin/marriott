@@ -1,0 +1,20 @@
+fragment AndroidOrderDetails on CommerceOrder {
+    id
+    items {
+        ...AndroidOrderItem
+    }
+    redemptionDetail {
+        totalPoints
+        totalFreeNightsPoints
+    }
+    numberOfRooms
+    totalPricing {
+        grandTotal {
+            ...AndroidDttMonetaryAmount
+        }
+        taxes {
+            ...AndroidDttMonetaryAmount
+        }
+    }
+    orderRevisionNumber
+}

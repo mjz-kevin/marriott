@@ -1,0 +1,57 @@
+meta {
+  name: dragonSignInAdaptive
+  type: graphql
+  seq: 2
+}
+
+post {
+  url: https://{{host}}/v1/graph/query/{{requestName}}
+  body: graphql
+  auth: basic
+}
+
+auth:basic {
+  username: {{client_id}}
+  password: {{client_secret}}
+}
+
+body:graphql {
+  query dragonSignInAdaptive($input: SignInUserAdaptiveInput!) {
+      signInUserAdaptive(input: $input) {
+          customerId
+          alternateCustomerId
+          accessToken
+          idToken
+          refreshToken
+          tokenType
+          scope
+          expiresIn
+          status {
+  					...fragmentResponseStatus
+          }
+      }
+  }
+  
+  fragment fragmentResponseStatus on ResponseStatus {
+  	code
+  	httpStatus
+  }
+}
+
+body:graphql:vars {
+  {
+    "input": {
+      "sessionId": "{{challengeSessionId}}",
+      "grantType": "authorization_code",
+      "otpValue": "117221",
+      "responseType": "code",
+      "scope": "READ_CONSUMERS WRITE_CONSUMERS READ_LOCATIONS WRITE_TRIPS READ_TRIPS READ_STAYS WRITE_STAYS admin:READ_OTP admin:WRITE_OTP admin:AUTHENTICATE_PHONE MANAGE_ACCT_AUTH_E INVOKE_GRAPH_QRY_B",
+      "state": "currently unused by bruno client"
+    }
+  }
+  
+}
+
+vars:post-response {
+  accessToken: res.body.data.signInUserAdaptive.accessToken
+}

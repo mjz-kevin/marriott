@@ -1,0 +1,16 @@
+FROM artifactory.marriott.com/icd/icd-baseimages-node:22.22.2-bookworm-slim
+WORKDIR /app
+
+USER root
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+
+COPY scripts/upload-static-to-oss.js .
+COPY public/static ./public/static
+RUN npm config set registry https://registry.npmjs.org/ \
+  && npm init -y >/dev/null \
+  && npm install ali-oss
+
+USER node
+CMD ["node", "upload-static-to-oss.js"]

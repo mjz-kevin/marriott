@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.check_in.view_model.nested_view_model.check_in_page_one.adapter_model.CheckInBookingDetailsItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.check_in.view_model.nested_view_model.check_in_page_one.adapter_model.CheckInBookingDetailsItemActions" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/check_in_booking_details_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/space_xlarge">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/check_in_booking_details_header"
+            style="@style/Text.Body.Large"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:gravity="center"
+            android:text="@{item.headerText}"
+            app:layout_constraintBottom_toTopOf="@id/check_in_booking_details_loyalty_button"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Daniel, start check in now to help us prepare for your arrival" />
+
+        <com.marriott.components.buttons.CardLoyaltyButtonView
+            android:id="@+id/check_in_booking_details_loyalty_button"
+            style="@style/CardLoyaltyButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:onClick="@{() -> adapterAction.onPropertyBenefitsClicked()}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/check_in_booking_details_header"
+            app:rewardLevelForCardLoyaltyButtonView="@{item.rewardsLevel}" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/check_in_booking_details_hotel_logo_card_view"
+            style="@style/Card.Type7"
+            android:layout_width="@dimen/check_in_brand_logo_container_max_width"
+            android:layout_height="@dimen/check_in_brand_logo_container_max_height"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_xlarge"
+            android:backgroundTint="@color/neutral_10"
+            app:layout_constraintEnd_toStartOf="@id/check_in_booking_details_hotel_name_text_view"
+            app:layout_constraintHorizontal_chainStyle="packed"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/check_in_booking_details_loyalty_button"
+            app:strokeWidth="@dimen/border_width_thin">
+
+            <ImageView
+                android:id="@+id/check_in_booking_details_hotel_logo_image_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no"
+                android:maxWidth="@dimen/check_in_brand_logo_max_width"
+                android:maxHeight="@dimen/check_in_brand_logo_max_height"
+                android:scaleType="fitCenter"
+                app:brandLogo="@{item.propertyInfo.brandCode}"
+                app:hasUniqueLogo="@{item.propertyInfo.hasUniqueLogo}"
+                app:propertyCode="@{item.propertyInfo.brandCode}"
+                app:tint="@color/base_10"
+                tools:src="@drawable/ic_brand_marriott_10" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/check_in_booking_details_hotel_name_text_view"
+            style="@style/Text.SubTitle.Large"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_semi_large"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            android:text="@{item.propertyInfo.propertyName}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/check_in_booking_details_hotel_logo_card_view"
+            app:layout_constraintTop_toTopOf="@id/check_in_booking_details_hotel_logo_card_view"
+            tools:text="Marriott Hotel" />
+
+        <TextView
+            android:id="@+id/check_in_booking_details_stay_dates_and_nights_text_view"
+            style="@style/Text.Body.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_small"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            android:text="@{item.stayDateAndNights}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/check_in_booking_details_hotel_name_text_view"
+            app:layout_constraintTop_toBottomOf="@id/check_in_booking_details_hotel_name_text_view"
+            tools:text="Dec 1 - 2 • 1 Nights" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/check_in_booking_details_more_details_barrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="check_in_booking_details_stay_dates_and_nights_text_view, check_in_booking_details_hotel_logo_card_view" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/check_in_booking_details_more_booking_details_constraint_layout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:visibility="@{item.isMoreDetailsShown}"
+            app:layout_constraintBottom_toTopOf="@id/check_in_booking_details_more_booking_details_card_button_view"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/check_in_booking_details_more_details_barrier">
+
+            <TextView
+                android:id="@+id/check_in_booking_details_confirmation_number_text_view"
+                style="@style/Text.Overline"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_semi_large"
+                android:text="@{item.confirmationNumber}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="CONFIRMATION NO. 12345678" />
+
+            <View
+                android:id="@+id/check_in_booking_details_confirmation_number_divider"
+                style="@style/Divider.Horizontal"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/border_width_thin"
+                android:layout_marginHorizontal="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_semi_large"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/check_in_booking_details_confirmation_number_text_view" />
+
+            <TextView
+                android:id="@+id/check_in_booking_details_room_details_text_view"
+                style="@style/Text.SubTitle.Medium"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_semi_large"
+                android:text="@{item.roomDetailsText}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/check_in_booking_details_confirmation_number_divider"
+                tools:text="Diamond Head Oceanfront, Guest Room, 2 Queen, Diamond Head view, Oceanfront" />
+
+            <TextView
+                android:id="@+id/check_in_booking_details_guests_text_view"
+                style="@style/Text.Body.Small"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_small"
+                android:text="@{item.guestsText}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/check_in_booking_details_room_details_text_view"
+                tools:text="2 Guests" />
+
+            <com.marriott.components.messages.MessageInlineView
+                style="@style/MessageInline.Badge"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_semi_large"
+                android:visibility="@{item.complimentaryUpgradeEligible}"
+                app:isBadgeType="@{true}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/check_in_booking_details_guests_text_view"
+                app:message_body="@string/CHECK_IN_BOOKING_DETAILS_MORE_DETAILS_PLATINUM_REWARDS_MESSAGE"
+                app:rewardLevelForMessageInlineView="@{item.rewardsLevel}" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <com.marriott.components.buttons.CardButtonView
+            android:id="@+id/check_in_booking_details_more_booking_details_card_button_view"
+            style="@style/CardButtonView.Shadowed"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_semi_large"
+            android:layout_marginBottom="@dimen/space_xlarge"
+            android:onClick="@{() -> item.onToggleMoreBookingDetails()}"
+            app:card_show_less_label="@string/CHECK_IN_BOOKING_DETAILS_SHOW_LESS_LABEL"
+            app:card_show_more_label="@string/CHECK_IN_BOOKING_DETAILS_SHOW_MORE_LABEL"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/check_in_booking_details_more_booking_details_constraint_layout"
+            app:layout_goneMarginTop="@dimen/space_semi_large"
+            app:showMoreForCardButtonView="@{item.isMoreDetailsShown}" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

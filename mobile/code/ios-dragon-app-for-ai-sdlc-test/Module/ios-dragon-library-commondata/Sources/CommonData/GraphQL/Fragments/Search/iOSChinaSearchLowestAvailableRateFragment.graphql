@@ -1,0 +1,26 @@
+fragment iOSChinaSearchLowestAvailableRateFragment on SearchLowestAvailableRate {
+    startDate
+    endDate
+    lengthOfStay
+    rateCategory {
+        code
+        description
+        value
+    }
+    rateModes {
+        ... on SearchLowestAvailableRatesRateModesCash {
+            lowestAverageRate {
+                ...iOSChinaSearchLowestAvailableRatesRateAmountCashFragment
+            }
+        }
+        ... on SearchLowestAvailableRatesRateModesPoints {
+            pointsPerUnit {
+                points
+            }
+        }
+    }
+    status {
+        code
+        description
+    }
+}

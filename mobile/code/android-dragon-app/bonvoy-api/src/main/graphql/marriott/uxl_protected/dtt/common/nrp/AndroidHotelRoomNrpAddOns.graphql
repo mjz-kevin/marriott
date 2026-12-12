@@ -1,0 +1,39 @@
+fragment AndroidHotelRoomNrpAddOns on HotelRoomNrpAddOns {
+    id
+    descriptions
+    minimumQuantityAvailable
+    name
+    nonRoomProductType
+    termsAndConditions {
+        cancelFee {
+            amount {
+                ...AndroidDttMonetaryAmount
+            }
+        }
+        freeCancellationUntil
+    }
+    totalPricing {
+        total {
+            ...AndroidDttMonetaryAmount
+        }
+        taxes {
+            ...AndroidDttMonetaryAmount
+        }
+        taxDetails {
+            ...AndroidCommerceTaxAndFeeDetail
+        }
+        subtotal {
+            ...AndroidDttMonetaryAmount
+        }
+        fees {
+            ...AndroidDttMonetaryAmount
+        }
+        feeDetails {
+            ...AndroidCommerceTaxAndFeeDetail
+        }
+    }
+    endDate
+    startDate
+    ratePlanCode
+    inventoryTypeCode
+}

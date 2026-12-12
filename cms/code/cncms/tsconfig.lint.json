@@ -1,0 +1,8 @@
+{
+  // `next dev` generates .next/dev/types/validator.ts which imports ./routes.js,
+  // but routes.js is only created after navigating to routes or running `next build`.
+  // This breaks standalone `tsc --noEmit`. Next.js auto-adds .next/dev/types to
+  // tsconfig.json on every `next dev` startup, so we use this config to exclude it for lint.
+  "extends": "./tsconfig.json",
+  "exclude": ["node_modules", "docs", ".next", "worktrees"]
+}

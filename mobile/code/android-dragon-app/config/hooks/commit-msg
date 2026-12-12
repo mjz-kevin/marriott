@@ -1,0 +1,248 @@
+#!/bin/bash
+# .git/hooks/commit-msg
+# Enforce commit message format: [CNAPP-XXXXX] description
+# Description must meet minimum character count and contain only English characters and symbols
+# Special commits (Merge, Revert, etc.) are allowed
+
+# Get commit message
+COMMIT_MSG_FILE="$1"
+COMMIT_MSG=$(cat "$COMMIT_MSG_FILE")
+
+# Get the first line of commit message
+FIRST_LINE=$(echo "$COMMIT_MSG" | head -n1)
+
+echo "🔍 Checking commit message format..."
+echo "Commit message: '$FIRST_LINE'"
+echo ""
+
+# Define patterns for special commits that should be allowed
+# 1. Merge commits
+# 2. Revert commits
+# 3. Squash commits
+# 4. Fixup commits
+# 5. Initial commits
+# 6. Cherry-pick commits
+# 7. Amend commits
+# 8. Release/tag commits
+# 9. Merge conflict resolution
+# 10. GitHub/GitLab/Bitbucket automatic commits
+
+SPECIAL_COMMIT_PATTERNS=(
+    "^Merge"                     # Merge branch 'feature/xxx'
+    "^Merge pull request"        # Merge pull request #123
+    "^Merge remote-tracking"     # Merge remote-tracking branch
+    "^Revert"                    # Revert "[CNAPP-12345] Fix issue"
+    "^Revert \""                 # Revert "some commit"
+    "^fixup!"                    # fixup! [CNAPP-12345] Fix issue
+    "^squash!"                   # squash! [CNAPP-12345] Fix issue
+    "^Initial commit"            # Initial commit
+    "^initial commit"            # initial commit (lowercase)
+    "^cherry-pick"               # cherry-pick from abc123
+    "^Cherry-pick"               # Cherry-pick from abc123
+    "^amend!"                    # amend! Fix typo
+    "^Amend"                     # Amend previous commit
+    "^Release"                   # Release v1.0.0
+    "^release"                   # release v1.0.0
+    "^Version"                   # Version 2.0.0
+    "^version"                   # version 2.0.0
+    "^Tag"                       # Tag v1.0.0
+    "^tag"                       # tag v1.0.0
+    "^WIP"                       # Work in progress
+    "^wip"                       # work in progress
+    "^Draft"                     # Draft implementation
+    "^draft"                     # draft implementation
+    "^Merge conflict"            # Merge conflict resolution
+    "^Conflicts:"                # Conflicts: ...
+    "^Auto-merge"                # Auto-merge
+    "^Automatic merge"           # Automatic merge
+    "^Merged"                    # Merged in feature/xxx
+    "^This reverts commit"       # This reverts commit abc123
+    "^GitHub:"                   # GitHub: Auto merge
+    "^GitLab:"                   # GitLab: Auto merge
+    "^Bitbucket:"                # Bitbucket: Auto merge
+    "^CI:"                       # CI: Auto merge
+    "^build:"                    # build: Update dependencies
+    "^chore:"                    # chore: Update config
+    "^docs:"                     # docs: Update README
+    "^test:"                     # test: Add unit tests
+    "^ci:"                       # ci: Update pipeline
+    "^style:"                    # style: Format code
+    "^refactor:"                 # refactor: Cleanup code
+    "^perf:"                     # perf: Optimize performance
+    "^feat:"                     # feat: Add new feature
+    "^fix:"                      # fix: Bug fix
+    "^BREAKING CHANGE:"          # BREAKING CHANGE: API update
+    "^hotfix"                    # hotfix for production
+    "^Hotfix"                    # Hotfix for production
+    "^Emergency fix"             # Emergency fix
+    "^Reverting"                 # Reverting previous change
+    "^Merging"                   # Merging changes
+    "^Updating"                  # Updating branch
+    "^Sync"                      # Sync with upstream
+    "^sync"                      # sync with upstream
+    "^Update"                    # Update from main
+    "^update"                    # update from main
+    "^Backport"                  # Backport fix
+    "^backport"                  # backport fix
+    "^No ticket"                 # No ticket - minor fix
+    "^NO-TICKET"                 # NO-TICKET - minor fix
+    "^[0-9]+\.[0-9]+\.[0-9]+"    # 1.0.0, 2.1.3, etc.
+    "^v[0-9]+\.[0-9]+\.[0-9]+"   # v1.0.0, v2.1.3, etc.
+    "^\[skip ci\]"               # [skip ci] Bypass CI
+    "^\[CI SKIP\]"               # [CI SKIP] Bypass CI
+    "^#.*"                       # Comment line (starts with #)
+)
+
+# Check if this is a special commit that should bypass validation
+is_special_commit=false
+for pattern in "${SPECIAL_COMMIT_PATTERNS[@]}"; do
+    if echo "$FIRST_LINE" | grep -qE "$pattern"; then
+        is_special_commit=true
+        break
+    fi
+done
+
+# Also check for empty commit messages (should be allowed for --allow-empty)
+if [ -z "$FIRST_LINE" ] || [ "$FIRST_LINE" = "" ]; then
+    echo "⚠️  Warning: Empty commit message detected"
+    echo "   This is allowed for empty commits (git commit --allow-empty)"
+    exit 0
+fi
+
+# Check for comment-only commit messages (starting with #)
+if [[ "$FIRST_LINE" =~ ^# ]]; then
+    echo "📝 Comment-only commit message detected"
+    echo "   This is allowed (comments are ignored by Git)"
+    exit 0
+fi
+
+# Check for very short messages that might be automated
+if [ ${#FIRST_LINE} -lt 3 ]; then
+    echo "⚠️  Warning: Very short commit message ('$FIRST_LINE')"
+    echo "   Allowed for automated systems"
+    exit 0
+fi
+
+# If it's a special commit, skip validation
+if [ "$is_special_commit" = true ]; then
+    echo "✅ Special commit detected, skipping format validation"
+    echo "   Type: $(echo "$FIRST_LINE" | cut -d' ' -f1)"
+    exit 0
+fi
+
+# Define regex pattern for standard commits
+# Format: [CNAPP-12345] description
+# 1. Starts with [
+# 2. CNAPP- prefix
+# 3. 1-6 digits
+# 4. Ends with ]
+# 5. One space
+# 6. Description with minimum 20 characters
+PATTERN="^\[CNAPP-[0-9]{1,6}\] .+"
+
+# Check basic format
+if ! echo "$FIRST_LINE" | grep -qE "$PATTERN"; then
+    echo "❌ Error: Incorrect commit message format!"
+    echo "📋 Correct format: [CNAPP-XXXXXX] description"
+    echo "   Example: [CNAPP-123] Fix login authentication issue in mobile app"
+    echo "   Example: [CNAPP-4567] Update user profile API with new security features"
+    echo "   Example: [CNAPP-123456] Refactor database connection handling for better performance"
+    echo ""
+    echo "💡 If this is a special commit (Merge, Revert, etc.), it's allowed."
+    echo "💡 For regular commits, use the format above."
+    exit 1
+fi
+
+# Extract ticket number and description
+TICKET_NUMBER=$(echo "$FIRST_LINE" | grep -oE "^\[CNAPP-[0-9]{1,6}\]")
+# Use bash parameter expansion to safely remove ticket number
+DESCRIPTION="${FIRST_LINE#$TICKET_NUMBER }"
+
+# Verify ticket number format
+if ! echo "$TICKET_NUMBER" | grep -qE "^\[CNAPP-[0-9]{1,6}\]$"; then
+    echo "❌ Error: Invalid ticket number format!"
+    echo "   Must be: [CNAPP-] followed by 1-6 digits, enclosed in brackets"
+    echo "   Found: $TICKET_NUMBER"
+    exit 1
+fi
+
+# Check description exists
+if [ -z "$DESCRIPTION" ]; then
+    echo "❌ Error: Description cannot be empty!"
+    echo "   Format: [CNAPP-XXXXXX] description"
+    exit 1
+fi
+
+# Check minimum character count
+MIN_CHARS=20
+DESC_LENGTH=${#DESCRIPTION}
+if [ $DESC_LENGTH -lt $MIN_CHARS ]; then
+    echo "❌ Error: Description is too short!"
+    echo "   Minimum length: ${MIN_CHARS} characters"
+    echo "   Current length: ${DESC_LENGTH} characters"
+    echo "   Description: '$DESCRIPTION'"
+    exit 1
+fi
+
+# Optional: maximum character limit
+MAX_CHARS=72
+if [ $DESC_LENGTH -gt $MAX_CHARS ]; then
+    echo "⚠️  Warning: Description may be too long"
+    echo "   Recommended maximum: ${MAX_CHARS} characters"
+    echo "   Current length: ${DESC_LENGTH} characters"
+    # Warning only, does not block commit
+fi
+
+# Check for English characters and symbols only
+# Allowed characters: letters, digits, spaces, basic punctuation
+if echo "$DESCRIPTION" | grep -q '[^a-zA-Z0-9[:space:]!@#$%^&*()_+\-=\[\]{}|;:,.<>?\/]'; then
+    echo "❌ Error: Description contains non-English or invalid characters!"
+    echo "   Only allowed: English letters, spaces, punctuation symbols"
+    echo "   Please remove Chinese characters, special symbols, etc."
+    echo ""
+    echo "🔍 Detected invalid characters:"
+    echo "$DESCRIPTION" | grep -o '[^a-zA-Z0-9[:space:]!@#$%^&*()_+\-=\[\]{}|;:,.<>?\/]' | sort | uniq
+    exit 1
+fi
+
+# Check for meaningful description (not just spaces and punctuation)
+CLEAN_DESC=$(echo "$DESCRIPTION" | tr -d '[:space:]' | tr -d '[:punct:]')
+if [ -z "$CLEAN_DESC" ]; then
+    echo "❌ Error: Description must contain meaningful text!"
+    echo "   Cannot be only spaces or punctuation symbols"
+    exit 1
+fi
+
+# Check for at least one word (contains letters)
+if ! echo "$DESCRIPTION" | grep -q '[a-zA-Z]'; then
+    echo "❌ Error: Description must contain English letters!"
+    echo "   Current description: '$DESCRIPTION'"
+    exit 1
+fi
+
+# Check word count (at least 3 words recommended)
+WORD_COUNT=$(echo "$DESCRIPTION" | wc -w)
+MIN_WORDS=3
+if [ $WORD_COUNT -lt $MIN_WORDS ]; then
+    echo "⚠️  Warning: Recommended minimum ${MIN_WORDS} words"
+    echo "   Current word count: ${WORD_COUNT}"
+    echo "   Example: [CNAPP-123] Fix login authentication bug"
+    echo "   Better: [CNAPP-123] Fix user login authentication issue"
+    # Warning only, does not block commit
+fi
+
+# Verify ticket number is valid (check for all zeros)
+# Extract just the number part (remove [CNAPP- and ])
+TICKET_NUM=$(echo "$TICKET_NUMBER" | grep -oE '[0-9]{1,6}')
+if [[ "$TICKET_NUM" == "0" || "$TICKET_NUM" == "00" || "$TICKET_NUM" == "000" || "$TICKET_NUM" == "0000" || "$TICKET_NUM" == "00000" || "$TICKET_NUM" == "000000" ]]; then
+    echo "⚠️  Warning: Ticket number appears to be a placeholder (all zeros)"
+    echo "   Please confirm using correct ticket number"
+fi
+
+echo "✅ Commit message format check passed!"
+echo "   Ticket: $TICKET_NUMBER"
+echo "   Description: $DESCRIPTION"
+echo "   Length: ${DESC_LENGTH} characters"
+echo "   Words: ${WORD_COUNT}"
+
+exit 0

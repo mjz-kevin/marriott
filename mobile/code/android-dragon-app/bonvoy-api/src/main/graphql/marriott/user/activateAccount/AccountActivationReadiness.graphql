@@ -1,0 +1,168 @@
+query androidAccountActivationReadiness($input: AccountActivationReadinessInput!) {
+    accountActivationReadiness(input: $input) {
+        ... on AccountAlreadyActive {
+            code
+            httpStatus
+            messages {
+                user {
+                    type
+                    id
+                    field
+                    message
+                    details
+                }
+            }
+        }
+        ... on AccountPhoneAlreadyInUse {
+            code
+            httpStatus
+            messages {
+                user {
+                    type
+                    id
+                    field
+                    message
+                    details
+                }
+            }
+        }
+        ... on AccountEmailAlreadyInUse {
+            code
+            httpStatus
+            messages {
+                user {
+                    type
+                    id
+                    field
+                    message
+                    details
+                }
+            }
+        }
+        ... on AccountReadyForActivationAndOtpSent {
+            rewardsNumber
+            phoneNumber
+            emailAddress
+            transactionId
+        }
+        ... on AccountReadyForActivation {
+            rewardsNumber
+            phoneNumber
+            emailAddress
+        }
+        ... on InvalidAccountIdError {
+            code
+            httpStatus
+            messages {
+                user {
+                    type
+                    id
+                    field
+                    message
+                    details
+                }
+            }
+        }
+        ... on ProfileMatchError {
+            code
+            httpStatus
+            messages {
+                user {
+                    type
+                    id
+                    field
+                    message
+                    details
+                }
+            }
+        }
+        ... on UserInputError {
+            httpStatus
+            code
+            messages {
+                user {
+                    type
+                    id
+                    field
+                    message
+                    details
+                }
+            }
+        }
+        ... on InvalidCountryCodeError {
+            httpStatus
+            messages {
+                user {
+                    type
+                    id
+                    field
+                    message
+                    details
+                }
+            }
+        }
+        ... on InvalidCountryCodeError {
+            code
+        }
+        ... on ActivationSourceRequiredError {
+            httpStatus
+            messages {
+                user {
+                    type
+                    id
+                    field
+                    message
+                    details
+                }
+            }
+        }
+        ... on ActivationSourceRequiredError {
+            code
+        }
+        ... on PhoneNumberNotAssociatedError {
+            httpStatus
+            messages {
+                user {
+                    type
+                    id
+                    field
+                    message
+                    details
+                }
+            }
+        }
+        ... on PhoneNumberNotAssociatedError {
+            code
+        }
+        ... on ResponseSuccess {
+            httpStatus
+            messages {
+                user {
+                    type
+                    id
+                    field
+                    message
+                    details
+                }
+            }
+        }
+        ... on ResponseSuccess {
+            code
+        }
+        ... on ResponseError {
+            httpStatus
+            messages {
+                user {
+                    type
+                    id
+                    field
+                    message
+                    details
+                }
+            }
+        }
+        ... on ResponseError {
+            code
+        }
+    }
+}

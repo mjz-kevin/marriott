@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.reservation_details.adapter_model.ReservationDetailsModifyCancelActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.reservation_details.adapter_model.ReservationDetailsModifyCancelSectionItem" />
+
+        <variable
+            name="itemType"
+            type="com.marriott.mrt.v10.features.trips.sub_features.reservation_details.adapter_model.ReservationDetailsLinksItemTypes" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/space_large"
+        android:paddingHorizontal="@dimen/space_xlarge">
+
+        <include
+            android:id="@+id/reservation_details_modify_cancel_policy_view"
+            layout="@layout/platform_m_list_expandable_view_layout_10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/space_demi_xlarge"
+            android:visibility="@{item.showCancelModifyPolicy}"
+            app:item="@{item.modifyCancelPolicyItem}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            android:id="@+id/reservation_details_book_another_room_link_item"
+            style="@style/MListLink.Type8B"
+            brandCodeForMListLinkView="@{item.brandCode}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:clickable="true"
+            android:onClick="@{() -> adapterAction.onModifyCancelSectionItemClicked(itemType.BOOK_ANOTHER_ROOM)}"
+            app:onEndImageClickListener="@{() -> adapterAction.onModifyCancelSectionItemClicked(itemType.BOOK_ANOTHER_ROOM)}"
+            app:onStartImageClickListener="@{() -> adapterAction.onModifyCancelSectionItemClicked(itemType.BOOK_ANOTHER_ROOM)}"
+            android:paddingVertical="@dimen/space_large"
+            android:visibility="@{item.canBookAnotherRoom}"
+            app:endImageIcon="@drawable/ic_arrow_right_10"
+            app:headerOneText="@string/RESERVATION_BOOK_ANOTHER_ROOM_TITLE"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/reservation_details_modify_cancel_policy_view"
+            app:startImageIcon="@drawable/ic_add" />
+
+        <View
+            android:id="@+id/reservation_details_book_another_room_divider_view"
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/border_width_thin"
+            android:visibility="@{item.canBookAnotherRoom &amp;&amp; (item.isModifiable || item.isCancellable)}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/reservation_details_book_another_room_link_item" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            android:id="@+id/reservation_details_modify_reservation_link_item"
+            style="@style/MListLink.Type8B"
+            brandCodeForMListLinkView="@{item.brandCode}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:onClick="@{() -> adapterAction.onModifyCancelSectionItemClicked(itemType.MODIFY_RESERVATION)}"
+            app:onEndImageClickListener="@{() -> adapterAction.onModifyCancelSectionItemClicked(itemType.MODIFY_RESERVATION)}"
+            app:onStartImageClickListener="@{() -> adapterAction.onModifyCancelSectionItemClicked(itemType.MODIFY_RESERVATION)}"
+            android:paddingVertical="@dimen/space_large"
+            android:visibility="@{item.isModifiable}"
+            app:endImageIcon="@drawable/ic_arrow_right_10"
+            app:headerOneText="@string/MODIFY_RESERVATION_BUTTON_TITLE"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/reservation_details_book_another_room_divider_view"
+            app:startImageIcon="@drawable/ic_edit_10" />
+
+        <View
+            android:id="@+id/reservation_details_modify_reservation_divider_view"
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/border_width_thin"
+            android:visibility="@{item.isCancellable &amp;&amp; (item.canBookAnotherRoom || item.isModifiable)}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/reservation_details_modify_reservation_link_item" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            android:id="@+id/cancel_reservation_link_item"
+            style="@style/MListLink.Type8B"
+            brandCodeForMListLinkView="@{item.brandCode}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:onClick="@{() -> adapterAction.onModifyCancelSectionItemClicked(itemType.CANCEL_RESERVATION)}"
+            app:onEndImageClickListener="@{() -> adapterAction.onModifyCancelSectionItemClicked(itemType.CANCEL_RESERVATION)}"
+            app:onStartImageClickListener="@{() -> adapterAction.onModifyCancelSectionItemClicked(itemType.CANCEL_RESERVATION)}"
+            android:paddingVertical="@dimen/space_large"
+            android:visibility="@{item.isCancellable}"
+            app:endImageIcon="@drawable/ic_arrow_right_10"
+            app:headerOneText="@string/CANCEL_RESERVATION_BUTTON_TITLE"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/reservation_details_modify_reservation_divider_view"
+            app:startImageIcon="@drawable/ic_delete_10" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

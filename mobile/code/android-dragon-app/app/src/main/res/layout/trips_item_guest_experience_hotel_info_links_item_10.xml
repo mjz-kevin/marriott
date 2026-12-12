@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.guest_experience.view_model.nested_view_model.dining_and_activities.adapter_model.GuestExperienceHotelInfoLinksListItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.guest_experience.view_model.nested_view_model.dining_and_activities.adapter_model.GuestExperienceHotelInfoLinksAction" />
+
+        <variable
+            name="itemType"
+            type="com.marriott.mrt.v10.features.trips.sub_features.guest_experience.view_model.nested_view_model.dining_and_activities.adapter_model.GuestExperienceHotelInfoLinksItemTypes" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/guest_experience_hotel_info_links_item_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/space_xlarge"
+        android:paddingBottom="@dimen/space_large">
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            android:id="@+id/hotel_information_link_item"
+            style="@style/MListLink.Type8B"
+            brandCodeForMListLinkView="@{item.brandCode}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:onClick="@{() -> adapterAction.onHotelInfoListLinkClicked(itemType.HOTEL_DETAILS)}"
+            android:paddingVertical="@dimen/space_large"
+            app:endImageIcon="@drawable/ic_arrow_right_10"
+            app:headerOneText="@string/MOBILE_KEY_SHARED_KEY_HOTEL_DETAILS_LINK"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:onEndImageClickListener="@{() -> adapterAction.onHotelInfoListLinkClicked(itemType.HOTEL_DETAILS)}"
+            app:onStartImageClickListener="@{() -> adapterAction.onHotelInfoListLinkClicked(itemType.HOTEL_DETAILS)}"
+            app:startImageIcon="@drawable/ic_my_accounts_hotel_owner_10" />
+
+        <View
+            android:id="@+id/hotel_information_divider_view"
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/border_width_thin"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/hotel_information_link_item" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            android:id="@+id/parking_and_transit_link_item"
+            style="@style/MListLink.Type8B"
+            brandCodeForMListLinkView="@{item.brandCode}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:onClick="@{() -> adapterAction.onHotelInfoListLinkClicked(itemType.PARKING_AND_TRANSIT)}"
+            android:paddingVertical="@dimen/space_large"
+            app:endImageIcon="@drawable/ic_arrow_right_10"
+            app:headerOneText="@string/PROPERTY_DETAILS_PARKING_AND_TRANSIT_TITLE"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/hotel_information_divider_view"
+            app:onEndImageClickListener="@{() -> adapterAction.onHotelInfoListLinkClicked(itemType.PARKING_AND_TRANSIT)}"
+            app:onStartImageClickListener="@{() -> adapterAction.onHotelInfoListLinkClicked(itemType.PARKING_AND_TRANSIT)}"
+            app:startImageIcon="@drawable/ic_shuttle_10" />
+
+        <View
+            android:id="@+id/parking_and_transit_divider_view"
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/border_width_thin"
+            android:visibility="@{item.isPlanYourStayVisible}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/parking_and_transit_link_item" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            android:id="@+id/what_to_expect_link_item"
+            style="@style/MListLink.Type8B"
+            brandCodeForMListLinkView="@{item.brandCode}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:onClick="@{() -> adapterAction.onHotelInfoListLinkClicked(itemType.PLAN_YOUR_STAY)}"
+            android:paddingVertical="@dimen/space_large"
+            android:visibility="@{item.isPlanYourStayVisible}"
+            app:endImageIcon="@drawable/ic_arrow_right_10"
+            app:headerOneText="@string/PLAN_YOUR_STAY_TITLE"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/parking_and_transit_divider_view"
+            app:onEndImageClickListener="@{() -> adapterAction.onHotelInfoListLinkClicked(itemType.PLAN_YOUR_STAY)}"
+            app:onStartImageClickListener="@{() -> adapterAction.onHotelInfoListLinkClicked(itemType.PLAN_YOUR_STAY)}"
+            app:startImageIcon="@drawable/ic_info_10" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

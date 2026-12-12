@@ -1,0 +1,35 @@
+query androidDttReservationStayInfo($stayInput: HotelOpsStayInput!) {
+    hotelOperations {
+        guestServices {
+            guestStays (input: $stayInput) {
+                ...AndroidHotelOpsStay
+            }
+        }
+    }
+}
+
+query androidDttReservationMobileKeyInfo($digitalKeyInput: HotelOpsDigitalKeysInput!) {
+    hotelOperations {
+        guestServices {
+            digitalKeys (input: $digitalKeyInput)  {
+                ... on HotelOpsDigitalKeyDetail{
+                    key {
+                        additionalAccessInformation {
+                            name
+                        }
+                        isKeyLinkedToDevice
+                        issuedAt
+                        lockVendor
+                        keyShareTokenValidityPeriod
+                        isEligibleForKeyShare
+                        maxSharedDigitalRoomKeys
+                        status
+                    }
+                    sharedKeys {
+                        ...AndroidRecipientSharedMobileKey
+                    }
+                }
+            }
+        }
+    }
+}

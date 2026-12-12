@@ -1,0 +1,56 @@
+fragment AndroidHotelRoomAvailableAddOns on HotelRoomAvailableAddOns {
+    id
+    maxAllowableRequests
+    addOns {
+        category {
+            ...AndroidLookup
+        }
+        description
+        endDate
+        numberOfRequestSlots
+        requestCode
+        startDate
+        status {
+            ...AndroidLookup
+        }
+    }
+    nonRoomProductAddOns {
+        id
+        descriptions
+        minimumQuantityAvailable
+        name
+        nonRoomProductType
+        termsAndConditions {
+            cancelFee {
+                amount {
+                    ...AndroidDttMonetaryAmount
+                }
+            }
+            freeCancellationUntil
+        }
+        totalPricing {
+            total {
+                ...AndroidDttMonetaryAmount
+            }
+            taxes {
+                ...AndroidDttMonetaryAmount
+            }
+            taxDetails {
+                ...AndroidCommerceTaxAndFeeDetail
+            }
+            subtotal {
+                ...AndroidDttMonetaryAmount
+            }
+            fees {
+                ...AndroidDttMonetaryAmount
+            }
+            feeDetails {
+                ...AndroidCommerceTaxAndFeeDetail
+            }
+        }
+        endDate
+        startDate
+        ratePlanCode
+        inventoryTypeCode
+    }
+}

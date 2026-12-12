@@ -1,0 +1,168 @@
+@use '../Theme/theme.scss' as *;
+
+.card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 6%);
+}
+
+/* Same gradient as CampaignInfoBar `.navBarSurface` */
+.cardHeaderPlatinum {
+  background: $platinum-bg;
+  color: #f8fafc;
+
+  .cardTitle {
+    color: #f8fafc;
+  }
+}
+
+.cardTitleBox {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.benefitRemain {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.cardHeaderGold {
+  background: $gold-bg;
+  color: #ffffff;
+
+  .cardTitle {
+    color: #f8fafc;
+  }
+}
+
+.cardHeaderDefault {
+  background: $silver-bg;
+  border-bottom: 0px solid #f1f5f9;
+
+  .cardTitle {
+    color: #0f172a;
+  }
+}
+
+.cardMain {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.cardEyebrow {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  text-transform: none;
+  color: #ffffff;
+}
+
+.cardHeaderContent {
+  padding: 0px 20px 20px 20px;
+}
+
+.cardTitle {
+  margin-top: 8px;
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  vertical-align: middle;
+}
+
+.cardBody {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: #707070;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  padding-bottom: 16px;
+
+  li + li {
+    margin-top: 4px;
+    height: 20px;
+  }
+
+  &.cardBodyCollapsed {
+    max-height: 72px;
+    mask-image: linear-gradient(
+      to bottom,
+      black 0%,
+      black 60%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      black 0%,
+      black 60%,
+      transparent 100%
+    );
+  }
+}
+
+.pickWrap {
+  display: flex;
+  width: 100%;
+  background-color: transparent;
+  justify-content: flex-end;
+  min-height: 22px;
+
+  .pickable {
+    width: 54px;
+    height: 22px;
+    font-size: 10px;
+    padding: 4px 12px;
+    background-color: #1c1c1c33;
+    border-bottom-left-radius: 14px;
+    cursor: pointer;
+  }
+}
+
+.cardCta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(
+    0deg,
+    #ffffff 49.46%,
+    rgba(255, 255, 255, 0.5) 87.75%,
+    rgba(255, 255, 255, 0) 132.26%
+  );
+  cursor: pointer;
+
+  .cardCtaLabel {
+    display: flex;
+    align-items: center;
+    gap: 6;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 18px;
+    color: rgba(112, 112, 112, 1);
+
+    .arrowUp {
+      transform: rotate(180deg);
+      transition: transform 0.3s ease;
+    }
+  }
+}
+
+.cardCtaLink {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+}

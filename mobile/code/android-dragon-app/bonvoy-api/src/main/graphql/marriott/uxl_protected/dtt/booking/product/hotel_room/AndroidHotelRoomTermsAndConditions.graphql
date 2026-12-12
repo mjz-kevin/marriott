@@ -1,0 +1,18 @@
+fragment AndroidHotelRoomTermsAndConditionsAmountPercent on HotelRoomTermsAndConditionsAmountPercent {
+    amount {
+        ...AndroidDttMonetaryAmount
+    }
+}
+
+fragment AndroidHotelRoomTermsAndConditionsPolicyDescription on HotelRoomTermsAndConditionsPolicyDescription {
+    locale {
+        ...AndroidLocale
+    }
+    text
+    type
+}
+
+fragment AndroidHotelRoomTermsAndConditionsDeadline on HotelRoomTermsAndConditionsDeadline {
+    absoluteDateTime
+    time
+}

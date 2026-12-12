@@ -1,0 +1,15 @@
+mutation androidUpdateCustomerContactInformation($input: UpdateCustomerContactInformationInput!) {
+    updateCustomerContactInformation(input: $input) {
+        revisionToken
+        contactInformation {
+            phones {
+                country {
+                    code
+                }
+            }
+        }
+        status{
+            ...responseStatus
+        }
+    }
+}

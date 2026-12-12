@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.WishlistPropertyTileAction" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.WishlistPropertyTileItem" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/wishlist_property_card_root_view"
+        style="@style/Card.Type1"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:onClick="@{()-> adapterAction.onWishlistPropertyClicked(item.propertyCode)}"
+        app:index="@{item.itemIndex}"
+        app:loadMoreResId="@{R.string.IMAGE_GALLERY_SWIPE_TO_LOAD_MORE_ADA}"
+        app:size="@{item.totalCards}"
+        app:stringResId="@{R.string.BOOKING_HOME_CARD_ADA_FORMAT}"
+        app:tileDescription="@{item.title}"
+        tools:layout_height="156dp"
+        tools:layout_width="171dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/wishlist_property_image_view"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                app:imageUrl="@{item.imageUrl}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHeight_percent=".615"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:src="@drawable/mbop_default_01" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/wishlist_property_offer_text_view"
+                style="@style/Text.Label.Overlay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_large"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:placeholderQuantityWithVisibility="@{item.offerBannerValue}"
+                app:pluralsResourceId="@{R.plurals.HOTEL_OFFER_BANNER_TEXT}"
+                tools:text="3 Offers" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/wishlist_property_title_text_view"
+                style="@style/Text.Label.Small.Alternate"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:ellipsize="end"
+                android:gravity="center_vertical"
+                android:importantForAccessibility="no"
+                android:maxLines="2"
+                android:paddingHorizontal="@dimen/space_large"
+                android:text="@{item.title}"
+                app:autoSizeTextType="none"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/wishlist_property_image_view"
+                tools:text="W Seattle Seattle, WA" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+</layout>

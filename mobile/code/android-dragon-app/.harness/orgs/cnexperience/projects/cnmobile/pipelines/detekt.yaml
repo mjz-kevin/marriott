@@ -1,0 +1,51 @@
+pipeline:
+  name: detekt
+  identifier: detekt
+  projectIdentifier: cnmobile
+  orgIdentifier: cnexperience
+  tags:
+    android: ""
+  properties:
+    ci:
+      codebase:
+        connectorRef: gittemp
+        repoName: android-dragon-app
+        build: <+input>
+  stages:
+    - stage:
+        name: detekt
+        identifier: detekt
+        description: ""
+        type: CI
+        spec:
+          cloneCodebase: true
+          infrastructure:
+            type: KubernetesDirect
+            spec:
+              connectorRef: account.aaddevopsharness
+              namespace: aad-devops-harness
+              serviceAccountName: harness-sa
+              automountServiceAccountToken: true
+              nodeSelector: {}
+              os: Linux
+          execution:
+            steps:
+              - step:
+                  type: Run
+                  name: detekt
+                  identifier: detekt
+                  spec:
+                    connectorRef: org.artifactoryDocker
+                    image: artifactory.marriott.com/icd/icd-baseimages-java:17.0.19-al2023
+                    shell: Bash
+                    command: |-
+                      cat <<\EOF > secret_android_api_keys.json
+                      <+secrets.getValue("hashicorpvault://Vault_Android/secret_android_api_keys/cn_marriott_android")>
+                      EOF
+
+                      ./gradlew --no-daemon detekt
+                    runAsUser: "0"
+                    resources:
+                      limits:
+                        memory: 12Gi
+                        cpu: "6"

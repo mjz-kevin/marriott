@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.LayeredStandardCardItem" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/layered_standard_tile_item_card_view"
+        style="@style/Card.Type4"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:onClick="@{() -> item.itemActionCallback.onItemClicked()}"
+        android:outlineAmbientShadowColor="@android:color/transparent"
+        android:outlineSpotShadowColor="@android:color/transparent"
+        app:index="@{item.itemIndex}"
+        app:loadMoreResId="@{R.string.IMAGE_GALLERY_SWIPE_TO_LOAD_MORE_ADA}"
+        app:size="@{item.totalCards}"
+        app:stringResId="@{R.string.BOOKING_HOME_CARD_ADA_FORMAT}"
+        app:tileDescription="@{item.tileDescription}">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                android:src="@{item.imageResId}"
+                app:imageUrl="@{item.imageUrl}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:placeHolderDrawable="@{@drawable/ic_gray_loading}"
+                app:errorDrawable="@{@drawable/ic_error_promotion_landing_10}"
+                tools:src="@drawable/mbop_default_01" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@drawable/ic_promotion_background_drawable_10"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/layered_standard_tile_item_offerTag_textview"
+                style="@style/Text.Label.Overlay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_large"
+                android:layout_marginTop="@dimen/space_demi_xlarge"
+                android:drawablePadding="@dimen/space_small"
+                android:foreground="?android:attr/selectableItemBackground"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                app:drawableStart="@{item.offerTagIcon}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:textResIdWithVisibility="@{item.offerTagText}"
+                tools:drawableStart="@drawable/ic_lock_10"
+                tools:text="Member Exclusive"
+                tools:visibility="visible" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginTop="@dimen/space_large"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/layered_standard_tile_item_offerTag_textview">
+
+                <ImageView
+                    android:id="@+id/layered_standard_tile_item_logo_image_view"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_demi_xlarge"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:adjustViewBounds="true"
+                    android:importantForAccessibility="no"
+                    android:maxWidth="@dimen/brand_logo_overlay_max_width"
+                    android:maxHeight="@dimen/brand_logo_overlay_max_height"
+                    android:scaleType="fitCenter"
+                    app:layout_constraintBottom_toTopOf="@id/layered_standard_tile_item_overline_text_view"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:srcWithVisibility="@{item.hotelLogoImageRes}"
+                    app:tint="@color/action_background_inverse"
+                    tools:src="@drawable/ic_brand_marriott_10" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/layered_standard_tile_item_overline_text_view"
+                    style="@style/Text.Overline.Alternate.Inverse"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_demi_xlarge"
+                    android:layout_marginTop="@dimen/space_large"
+                    android:layout_marginBottom="@dimen/space_medium"
+                    android:ellipsize="end"
+                    android:importantForAccessibility="yes"
+                    android:maxLines="1"
+                    app:layout_constraintBottom_toTopOf="@+id/layered_standard_tile_item_title_text_view"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:textResIdWithVisibility="@{item.overLineText}"
+                    tools:text="@string/HOTEL_DEALS_LABEL"
+                    tools:visibility="visible" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/layered_standard_tile_item_title_text_view"
+                    style="@style/Text.SubTitle.XLarge.Inverse"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_demi_xlarge"
+                    android:layout_marginVertical="@dimen/space_medium"
+                    android:ellipsize="end"
+                    android:importantForAccessibility="yes"
+                    app:autoSizeTextType="@integer/auto_text_size_disabled"
+                    app:layout_constraintBottom_toTopOf="@+id/layered_standard_tile_item_subtitle_text_view"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:textWithVisibility="@{item.headlineText}"
+                    tools:maxLines="1"
+                    tools:text="Stay twice.Get 2,000 bonus points."
+                    tools:visibility="visible" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/layered_standard_tile_item_subtitle_text_view"
+                    style="@style/Text.Body.Small.Inverse"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_demi_xlarge"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:ellipsize="end"
+                    android:focusable="true"
+                    android:importantForAccessibility="yes"
+                    app:autoSizeTextType="@integer/auto_text_size_disabled"
+                    app:layout_constraintBottom_toTopOf="@+id/layered_standard_tile_item_outline_button"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:textWithVisibility="@{item.bodyText}"
+                    tools:text="Then, unlock your next offerhen, unlock your next offerhen, unlock your next offerhen, unlock your next offerhen, unlock your next offerhen, unlock your next offerhen, unlock your next offer."
+                    tools:visibility="visible" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/layered_standard_tile_item_outline_button"
+                    style="@style/Button.Secondary.Small.Inverse"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:layout_marginTop="@dimen/space_medium"
+                    android:layout_marginEnd="@dimen/space_medium"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:onClick="@{() -> item.itemActionCallback.onSecondaryButtonClicked(item)}"
+                    app:accessibilityRole="@{@string/BUTTON_ADA}"
+                    app:buttonTextResIdWithVisibility="@{item.outlineButtonTextResId}"
+                    app:layout_constraintBottom_toTopOf="@id/layered_standard_tile_item_banner_text_view"
+                    app:layout_constraintEnd_toStartOf="@id/layered_standard_tile_item_fill_button"
+                    app:layout_constraintHorizontal_chainStyle="packed"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintWidth_percent="0.41"
+                    tools:text="@string/PROMOTIONS_BUTTON_DETAILS" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/layered_standard_tile_item_fill_button"
+                    style="@style/Button.Primary.Small.Inverse"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_medium"
+                    android:layout_marginTop="@dimen/space_medium"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:minHeight="48dp"
+                    android:onClick="@{() -> item.itemActionCallback.onPrimaryButtonClicked(item)}"
+                    app:accessibilityRole="@{@string/BUTTON_ADA}"
+                    app:buttonTextResIdWithVisibility="@{item.fillButtonTextResId}"
+                    app:layout_constraintBottom_toTopOf="@id/layered_standard_tile_item_banner_text_view"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_chainStyle="packed"
+                    app:layout_constraintStart_toEndOf="@id/layered_standard_tile_item_outline_button"
+                    app:layout_constraintWidth_percent="0.41"
+                    tools:text="@string/PROMOTIONS_BUTTON_REGISTER" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/layered_standard_tile_item_banner_text_view"
+                    style="@style/Text.Body.XSmall.Inverse"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:importantForAccessibility="yes"
+                    android:maxLines="1"
+                    android:onClick="@{() -> item.itemActionCallback.onItemClicked()}"
+                    android:paddingHorizontal="@dimen/space_xlarge"
+                    android:paddingVertical="@dimen/space_large"
+                    android:maxHeight="48dp"
+                    app:backgroundDrawable="@{item.bannerBgResId}"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:textWithVisibility="@{item.bannerText}"
+                    tools:text="You earn 25% bonus as Gold Elite"
+                    tools:visibility="visible" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+</layout>

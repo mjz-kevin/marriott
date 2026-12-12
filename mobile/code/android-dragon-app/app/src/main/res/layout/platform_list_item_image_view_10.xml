@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.booking.adapter_model.ImageViewTileItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.booking.adapter_model.ImageViewTileActions" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ImageView
+            android:id="@+id/item_image_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clickable="@{adapterAction != null}"
+            android:contentDescription="@{item.contentDescription}"
+            android:importantForAccessibility="@{item.importantForAccessibility}"
+            android:onClick="@{() -> adapterAction.onImageViewTileClicked()}"
+            android:scaleType="centerCrop"
+            app:alternateDrawableRes="@{item.imageRes}"
+            app:glideImageUrl="@{item.imageURL}"
+            app:skeletonLoader="@{imageViewSkeletonLoader}"
+            tools:src="@drawable/mbop_default_01" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/image_view_skeleton_loader"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="@{item.imageURL != null}"
+            app:skeleton_background="@color/card_border_default" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

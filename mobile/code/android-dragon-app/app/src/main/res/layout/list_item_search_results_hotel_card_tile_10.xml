@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.booking.sub_features.search_results.view_model.adapter_model.SearchResultsHotelCardTileItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.booking.sub_features.search_results.view_model.adapter_model.SearchResultsHotelCardTileActions" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/search_result_hotel_card_rootview"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_marginHorizontal="@dimen/space_medium"
+        tools:layout_height="188dp">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/search_result_hotel_card_view"
+            style="@style/Card.Type1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:contentDescription="@{item.cardContentDescription}"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:cardElevation="@dimen/shadow_none"
+            app:layout_constraintDimensionRatio="1.65:1"
+            app:layout_constraintHeight_min="188dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:strokeWidth="@dimen/border_width_none">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/search_result_hotel_card_contents"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <ImageView
+                    android:id="@+id/search_result_hotel_card_image_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:foreground="@drawable/bg_property_image_overlay_gradient_10"
+                    android:importantForAccessibility="no"
+                    android:onClick="@{() -> adapterAction.onHotelInfoCardClick(item)}"
+                    android:scaleType="centerCrop"
+                    app:errorDrawable="@{@drawable/default_image_blank_10}"
+                    app:imageUrl="@{item.imageURL}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHeight_percent="0.62"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:placeHolderDrawable="@{@drawable/ic_gray_loading}"
+                    tools:src="@drawable/mbop_default_01" />
+
+                <ImageView
+                    android:id="@+id/search_result_hotel_logo_image_view"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_demi_xlarge"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:adjustViewBounds="true"
+                    android:importantForAccessibility="no"
+                    android:maxWidth="@dimen/brand_logo_overlay_max_width"
+                    android:maxHeight="@dimen/brand_logo_overlay_max_height"
+                    android:scaleType="fitCenter"
+                    app:layout_constraintBottom_toBottomOf="@+id/search_result_hotel_card_image_view"
+                    app:layout_constraintStart_toStartOf="@+id/search_result_hotel_card_image_view"
+                    app:srcWithVisibility="@{item.hotelLogoImageRes}"
+                    app:tint="@color/action_background_inverse"
+                    tools:src="@drawable/ic_brand_cy_10" />
+
+                <View
+                    android:id="@+id/search_result_hotel_card_action_view"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:foreground="?android:attr/selectableItemBackground"
+                    android:importantForAccessibility="no"
+                    android:onClick="@{() -> adapterAction.onViewRateClicked(item)}"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/search_result_hotel_card_image_view" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/card_info_start_line"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_begin="20dp" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/search_result_hotel_card_title_text_view"
+                    style="@style/Text.SubTitle.Medium"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginEnd="@dimen/space_demi_xlarge"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="@+id/card_info_start_line"
+                    app:layout_constraintTop_toBottomOf="@id/search_result_hotel_card_image_view"
+                    app:textWithVisibility="@{item.hotelName}"
+                    tools:text="The London Edition" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/search_result_hotel_card_rating_bar"
+                    style="@style/Text.Label.XSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:drawableStart="@drawable/ic_grey_star_10"
+                    android:drawablePadding="@dimen/space_small"
+                    android:drawableTint="@color/action_disabled_alternate"
+                    android:paddingEnd="@dimen/space_medium"
+                    app:layout_constraintStart_toStartOf="@id/card_info_start_line"
+                    app:layout_constraintTop_toBottomOf="@id/search_result_hotel_card_title_text_view"
+                    app:textWithVisibility="@{item.ratingText}"
+                    tools:text="4.8 (324)" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/search_result_permutation_text_view"
+                    style="@style/Text.Label.XSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:drawablePadding="@dimen/space_medium"
+                    android:drawableTint="@color/neutral_40"
+                    app:drawableStart="@{item.permutationDivider}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/search_result_hotel_card_rating_bar"
+                    app:layout_constraintTop_toBottomOf="@id/search_result_hotel_card_title_text_view"
+                    app:textWithVisibility="@{item.markerPermutation}"
+                    tools:text="Sold Out" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/search_result_hotel_card_rate_text_view"
+                    style="@style/Text.Label.Small.Alternate"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_medium"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginEnd="@dimen/space_small"
+                    android:contentDescription="@{item.primaryRateContentDescription}"
+                    android:ellipsize="end"
+                    android:gravity="end"
+                    android:maxLines="1"
+                    app:layout_constraintEnd_toStartOf="@+id/search_result_hotel_card_currency_text_view"
+                    app:layout_constraintStart_toEndOf="@+id/search_result_hotel_card_rating_bar"
+                    app:layout_constraintTop_toBottomOf="@id/search_result_hotel_card_title_text_view"
+                    app:layout_goneMarginEnd="20dp"
+                    app:textWithVisibility="@{item.dynamicPriceLD}"
+                    tools:text="159" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/search_result_hotel_card_currency_text_view"
+                    style="@style/Text.Label.Small.Alternate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="20dp"
+                    app:layout_constraintBottom_toBottomOf="@id/search_result_hotel_card_rate_text_view"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/search_result_hotel_card_rate_text_view"
+                    app:stringResIdWithVisibility="@{item.pointsLabel}"
+                    app:stringWithVisibility="@{item.currency}"
+                    tools:text="USD / Night" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/top_action_overlay_favorite_button"
+                    style="@style/Button.Primary.Square"
+                    android:layout_width="@dimen/space_xlarge"
+                    android:layout_height="@dimen/space_xlarge"
+                    android:layout_marginHorizontal="@dimen/space_large"
+                    android:layout_marginTop="@dimen/space_large"
+                    android:contentDescription="@{item.wishlistContentDescriptionResID}"
+                    android:onClick="@{() -> adapterAction.onFavoriteClick(item)}"
+                    app:accessibilityRole="@{@string/BUTTON_ADA}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:srcWithVisibility="@{item.wishlistPropertyLiveData}" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

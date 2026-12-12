@@ -1,0 +1,56 @@
+template:
+  name: sonarqube_scan
+  identifier: sonarqube_scan
+  orgIdentifier: cnexperience
+  type: Step
+  tags: {}
+  spec:
+    type: Sonarqube
+    spec:
+      mode: orchestration
+      config: branch-scan
+      target:
+        type: repository
+        workspace: <+input>
+        detection: auto
+      advanced:
+        log:
+          level: info
+        fail_on_severity: critical
+      settings:
+        SONAR_SCANNER_OPTS: "-Xmx4g -Xms4g"
+      resources:
+        limits:
+          memory: 6G
+          cpu: "2"
+      privileged: false
+      imagePullPolicy: IfNotPresent
+      connectorRef: account.harnessImage
+      imageTag: v1.79.0-1753806809
+      auth:
+        access_token: <+secrets.getValue("org.sonarqube_token")>
+        domain: https://sonarqube.tools.marriott.com
+        ssl: true
+      tool:
+        analysis_detection: auto
+        project_key: <+org.name.toLowerCase()>.<+project.name.toLowerCase()>.<+stage.variables.app.replace("/","-").toLowerCase()>
+    timeout: 10m
+    failureStrategies:
+      - onFailure:
+          errors:
+            - Timeout
+          action:
+            type: Retry
+            spec:
+              retryCount: 3
+              onRetryFailure:
+                action:
+                  type: MarkAsFailure
+              retryIntervals:
+                - 1s
+    enforce:
+      policySets:
+        - account.Sonarqube_Quality_Gate
+    when:
+      stageStatus: Success
+  versionLabel: 2.0.1-cncms

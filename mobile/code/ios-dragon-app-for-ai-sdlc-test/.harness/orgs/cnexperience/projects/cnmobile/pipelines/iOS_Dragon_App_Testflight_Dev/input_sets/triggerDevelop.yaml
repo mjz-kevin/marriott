@@ -1,0 +1,47 @@
+inputSet:
+  name: triggerDevelop
+  tags: {}
+  identifier: triggerDevelop
+  orgIdentifier: cnexperience
+  projectIdentifier: cnmobile
+  pipeline:
+    identifier: iOS_Dragon_App_Testflight_Dev
+    template:
+      templateInputs:
+        properties:
+          ci:
+            codebase:
+              build:
+                type: branch
+                spec:
+                  branch: develop
+        stages:
+          - stage:
+              identifier: Build
+              type: CI
+              spec:
+                execution:
+                  steps:
+                    - step:
+                        identifier: Apply_Appdome
+                        type: Run
+                        spec:
+                          envVariables:
+                            APPDOME_IOS_FS_ID: 46b1c597-79b1-4efd-ab59-d58462c402d5
+              variables:
+                - name: MARKETING_VERSION
+                  type: String
+                  value: ""
+        variables:
+          - name: API_BASE_URL
+            type: String
+            value: https://gatewaydsaptst1.marriott.com/v1/graph
+          - name: LOCALCMS_PREVIEWSECRET
+            type: String
+            value: ""
+          - name: applyAppdome
+            type: String
+            value: "false"
+          - name: uploadTo
+            type: String
+            value: Artifactory,TestFlight

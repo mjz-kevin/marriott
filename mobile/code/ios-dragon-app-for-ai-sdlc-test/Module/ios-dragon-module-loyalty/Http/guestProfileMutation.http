@@ -1,0 +1,180 @@
+
+
+### LOGIN
+
+run ./shared/login.http
+
+
+### QRCODE
+
+# @graphql 
+POST https://{{host}}/v1/graph/query/dragonMutateGuestProfile HTTP/1.1
+Accept-Language: en-US 
+apollographql-client-version: 10.38.0
+apollographql-client-name: {{client_id}}
+authorization: Bearer {{LOGIN.response.body.$.data.signInUser.accessToken}}
+content-type: application/json
+graphql-operation-signature: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+x-apollo-operation-id: {{$uuid}}
+x-apollo-operation-name: dragonMutateGuestProfile
+x-request-id: {{$uuid}} - {{$randomInt}}
+X-REQUEST-TYPE: GraphQL
+
+
+mutation dragonMutateGuestProfile($input: HrtUpdateCustomerContactInformationInput!) {
+  highRiskTransaction {
+    updateCustomerContactInformation(input: $input) {
+      __typename
+      ... on HrtUpdateCustomerContactInformationSuccessResponse {
+        contactInformation {
+          addresses {
+            type
+            primary
+            isMailable
+            address {
+              companyName
+              line1
+              line2
+              line3
+              city
+              stateProvince
+              country {
+                code
+                label
+                description
+                enumCode
+              }
+               postalCode
+            }
+            localizedAddress {
+              companyName
+              line1
+              line2
+              line3
+              city
+              stateProvince
+              postalCode
+            }
+            localizedAddressLanguage {
+              code
+              label
+              description
+              enumCode
+            }
+          }
+        }
+      }
+      ...responseStatus
+      ...ElevatedTokenRequiredError
+    }
+  }
+}
+
+fragment responseMessage on ResponseMessage {
+  details
+  field
+  id
+  message
+  type
+}
+
+fragment responseStatus on ResponseStatus {
+  code
+  httpStatus
+  messages {
+    dev {
+      __typename
+      ...responseMessage
+    }
+    user {
+      __typename
+      ...responseMessage
+    }
+    ops {
+      __typename
+      ...responseMessage
+    }
+  }
+}
+
+
+fragment ElevatedTokenRequiredError on ElevatedTokenRequiredError {
+  emailAddress
+  mfaOptions
+  phones {
+    number {
+      countryCode
+      original
+      international
+      national
+      display
+      areaCityCode
+      extension
+      number
+    }
+    type {
+      code
+    }
+  }
+  sessionId
+}
+
+{
+    "input": {
+      "id": "896B6B17BC863871AC7FB434B4334D5D6.U1",
+      "contactInformation": {
+        "phones": [
+          {
+            "country": {
+              "code": "US"
+            },
+            "number": "8053311803",
+            "type": {
+              "code": "MT"
+            }
+          },
+          {
+            "country": {
+              "code": "US"
+            },
+            "number": "8053763072",
+            "type": {
+              "code": "HT"
+            }
+          },
+          {
+            "country": {
+              "code": "US"
+            },
+            "number": "8053314738",
+            "type": {
+              "code": "BT"
+            }
+          }
+        ],
+        "emails": [
+          {
+            "address": "JMKEN093@MARRIOTT.COM",
+            "primary": true
+          }
+        ],
+        "addresses": [
+          {
+            "address": {
+              "stateProvince": "CA",
+              "country": {
+                "code": "US"
+              },
+              "line2": "",
+              "city": "THOUSAND OAKS",
+              "line1": "4282 VIA GABRIELLA",
+              "postalCode": "91320"
+            },
+            "type": "HOME"
+          }
+        ]
+      },
+      "revisionToken": "UlNWUEY9MTMsUFJTTkw9MixSRVZFTlVFPTAsUkFDQ1Q9MCxQSE9ORT0zMixFTElURU5JR0hUUz0wLE1SS1Q9MCxMRVZFTD0wLEVNQUlMPTIsQ1VSUj0wLE5BTUU9MixBRERSPTIsQVNTT0M9MCxSUFBHTT0xLEVYUElSPTAsRFVBTENVUlI9MCxBRkZJPTAsRUxOSUdIVD0wLE5JR0hUUz0wLFJFUVNUPTAsQ01NTk8yPTU="
+    }
+}
+

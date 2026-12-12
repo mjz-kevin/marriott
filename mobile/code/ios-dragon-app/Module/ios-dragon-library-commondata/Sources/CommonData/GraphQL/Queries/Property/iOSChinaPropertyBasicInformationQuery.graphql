@@ -1,0 +1,8 @@
+query iOSChinaPropertyBasicInformationQuery($marshaCode : ID!){
+    property(id : $marshaCode){
+        ...iOSChinaPropertyInformationFragment
+    }
+    contactlessFeatures(propertyIds: [$marshaCode]) {
+        ...iOSChinaCommonDataContactlessFeaturesFragment
+    }
+}

@@ -1,0 +1,845 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+    All Text styles are defined here to align with the UI Marriott Library
+    https://marriott.invisionapp.com/d/main#/console/18791497/403851055/preview
+    -->
+    <style name="Text">
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <!--
+    TITLE SMALL
+    -->
+    <style name="Text.Title.Small" parent="Text.Title.Small.Default" />
+
+    <style name="Text.Title.Small.Default" parent="Text">
+        <item name="android:textColor">@color/default_text_light</item>
+        <item name="android:textSize">@dimen/text_size_title_small</item>
+        <item name="fontFamily">@font/notosans_sc_medium</item>
+        <item name="lineHeight">@dimen/line_height_title_small</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_title_small</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Widget.MaterialComponents.MaterialCalendar.HeaderSelection" parent="Widget.AppCompat.TextView">
+        <item name="android:textAppearance">?attr/textAppearanceHeadline4</item>
+        <item name="android:textSize">34sp</item>
+        <item name="android:textColor">?attr/colorOnPrimary</item>
+        <item name="android:maxLines">@integer/mtrl_calendar_selection_text_lines</item>
+        <item name="android:ellipsize">end</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">34sp</item>
+        <item name="autoSizeMinTextSize">2sp</item>
+    </style>
+
+    <style name="Text.Title.Small.Inverse" parent="Text.Title.Small.Default">
+        <item name="android:textColor">@color/default_text_dark</item>
+    </style>
+    <!--
+    SUBTITLE SMALL
+    -->
+    <style name="Text.SubTitle.Small" parent="Text.SubTitle.Small.Default" />
+
+    <style name="Text.SubTitle.Small.Default" parent="Text">
+        <item name="android:textColor">@color/default_text_light</item>
+        <item name="android:textSize">@dimen/text_size_subtitle_small</item>
+        <item name="fontFamily">@font/notosans_sc_medium</item>
+        <item name="lineHeight">@dimen/line_height_subtitle_small</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_subtitle_small</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.SubTitle.Small.Inverse" parent="Text.SubTitle.Small.Default">
+        <item name="android:textColor">@color/default_text_dark</item>
+    </style>
+
+    <style name="Text.SubTitle.Small.Alternate" parent="Text.SubTitle.Small.Alternate.Default" />
+
+    <style name="Text.SubTitle.Small.Alternate.Default" parent="Text.SubTitle.Small.Default">
+        <item name="android:textColor">@color/alternate_text_light</item>
+    </style>
+
+    <style name="Text.SubTitle.Small.Alternate.Inverse" parent="Text.SubTitle.Small.Alternate.Default">
+        <item name="android:textColor">@color/alternate_text_dark</item>
+    </style>
+    <!--
+    SUBTITLE MEDIUM
+    -->
+    <style name="Text.SubTitle.Medium" parent="Text.SubTitle.Medium.Default" />
+
+    <style name="Text.SubTitle.Medium.Default" parent="Text">
+        <item name="android:textColor">@color/default_text_light</item>
+        <item name="android:textSize">@dimen/text_size_subtitle_medium</item>
+        <item name="fontFamily">@font/notosans_sc_medium</item>
+        <item name="lineHeight">@dimen/line_height_subtitle_medium</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_subtitle_medium</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.SubTitle.Medium.Inverse" parent="Text.SubTitle.Medium.Default">
+        <item name="android:textColor">@color/default_text_dark</item>
+    </style>
+
+    <style name="Text.SubTitle.Medium.Alternate" parent="Text.SubTitle.Medium.Alternate.Default" />
+
+    <style name="Text.SubTitle.Medium.Alternate.Default" parent="Text.SubTitle.Medium.Default">
+        <item name="android:textColor">@color/alternate_text_light</item>
+    </style>
+
+    <style name="Text.SubTitle.Medium.Alternate.Inverse" parent="Text.SubTitle.Medium.Alternate.Default">
+        <item name="android:textColor">@color/alternate_text_dark</item>
+    </style>
+    <!--
+    SUBTITLE LARGE
+    -->
+    <style name="Text.SubTitle.Large" parent="Text.SubTitle.Large.Default" />
+
+    <style name="Text.SubTitle.Large.Default" parent="Text">
+        <item name="android:textColor">@color/default_text_light</item>
+        <item name="android:textSize">@dimen/text_size_subtitle_large</item>
+        <item name="fontFamily">@font/notosans_sc_medium</item>
+        <item name="lineHeight">@dimen/line_height_subtitle_large</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_subtitle_large</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.SubTitle.Large.Inverse" parent="Text.SubTitle.Large.Default">
+        <item name="android:textColor">@color/default_text_dark</item>
+    </style>
+
+    <style name="Text.SubTitle.Large.Alternate" parent="Text.SubTitle.Large.Alternate.Default" />
+
+    <style name="Text.SubTitle.Large.Alternate.Default" parent="Text.SubTitle.Large.Default">
+        <item name="android:textColor">@color/alternate_text_light</item>
+    </style>
+
+    <style name="Text.SubTitle.Large.Alternate.Inverse" parent="Text.SubTitle.Large.Alternate.Default">
+        <item name="android:textColor">@color/alternate_text_dark</item>
+    </style>
+    <!--
+    SUBTITLE XLARGE
+    -->
+    <style name="Text.SubTitle.XLarge" parent="Text.SubTitle.XLarge.Default" />
+
+    <style name="Text.SubTitle.XLarge.Default" parent="Text">
+        <item name="android:textColor">@color/default_text_light</item>
+        <item name="android:textSize">@dimen/text_size_subtitle_x_large</item>
+        <item name="fontFamily">@font/notosans_sc_medium</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="lineHeight">@dimen/line_height_subtitle_x_large</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_subtitle_x_large</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.SubTitle.XLarge.Inverse" parent="Text.SubTitle.XLarge.Default">
+        <item name="android:textColor">@color/default_text_dark</item>
+    </style>
+
+    <style name="Text.SubTitle.XLarge.Alternate" parent="Text.SubTitle.XLarge.Alternate.Default" />
+
+    <style name="Text.SubTitle.XLarge.Alternate.Default" parent="Text.SubTitle.XLarge.Default">
+        <item name="android:textColor">@color/alternate_text_light</item>
+    </style>
+
+    <style name="Text.SubTitle.XLarge.Alternate.Inverse" parent="Text.SubTitle.XLarge.Default">
+        <item name="android:textColor">@color/alternate_text_dark</item>
+    </style>
+    <!--
+    BODY XSMALL
+    -->
+    <style name="Text.Body.XSmall" parent="Text.Body.XSmall.Default" />
+
+    <style name="Text.Body.XSmall.Default" parent="Text">
+        <item name="android:textColor">@color/default_text_light</item>
+        <item name="android:textSize">@dimen/text_size_body_x_small</item>
+        <item name="fontFamily">@font/notosans_sc_regular</item>
+        <item name="lineHeight">@dimen/line_height_body_x_small</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_body_x_small</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.Body.XSmall.Inverse" parent="Text.Body.XSmall.Default">
+        <item name="android:textColor">@color/default_text_dark</item>
+    </style>
+
+    <style name="Text.Body.XSmall.Alternate" parent="Text.Body.XSmall.Alternate.Default" />
+
+    <style name="Text.Body.XSmall.Alternate.Default" parent="Text.Body.XSmall.Default">
+        <item name="android:textColor">@color/alternate_text_light</item>
+    </style>
+
+    <style name="Text.Body.XSmall.Alternate.Inverse" parent="Text.Body.XSmall.Alternate.Default">
+        <item name="android:textColor">@color/alternate_text_dark</item>
+    </style>
+
+    <!-- unique for Android to support text overlays -->
+    <style name="Text.Label.Overlay" parent="Text.Body.XSmall.Inverse">
+        <item name="android:background">@drawable/bg_rounded_corner_overlay_solid_10</item>
+        <item name="android:padding">@dimen/space_medium</item>
+        <item name="drawableTint">@color/base_20</item>
+        <item name="android:drawablePadding">@dimen/space_small</item>
+    </style>
+
+    <!--
+    BODY SMALL
+    -->
+    <style name="Text.Body.Small" parent="Text.Body.Small.Default" />
+
+    <style name="Text.Body.Small.Default" parent="Text">
+        <item name="android:textColor">@color/default_text_light</item>
+        <item name="android:textSize">@dimen/text_size_body_small</item>
+        <item name="fontFamily">@font/notosans_sc_regular</item>
+        <item name="lineHeight">@dimen/line_height_body_small</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_body_small</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.Body.Small.Inverse" parent="Text.Body.Small.Default">
+        <item name="android:textColor">@color/default_text_dark</item>
+    </style>
+
+    <style name="Text.Body.Small.Alternate" parent="Text.Body.Small.Alternate.Default" />
+
+    <style name="Text.Body.Small.Alternate.Default" parent="Text.Body.Small.Default">
+        <item name="android:textColor">@color/alternate_text_light</item>
+    </style>
+
+    <style name="Text.Body.Small.Alternate.Inverse" parent="Text.Body.Small.Alternate.Default">
+        <item name="android:textColor">@color/alternate_text_dark</item>
+    </style>
+    <!--
+    BODY MEDIUM
+    -->
+    <style name="Text.Body.Medium" parent="Text.Body.Medium.Default" />
+
+    <style name="Text.Body.Medium.Default" parent="Text">
+        <item name="android:textColor">@color/default_text_light</item>
+        <item name="android:textSize">@dimen/text_size_body_medium</item>
+        <item name="fontFamily">@font/notosans_sc_regular</item>
+        <item name="lineHeight">@dimen/line_height_body_medium</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_body_medium</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.Body.Medium.Inverse" parent="Text.Body.Medium.Default">
+        <item name="android:textColor">@color/default_text_dark</item>
+    </style>
+
+    <style name="Text.Body.Medium.Alternate" parent="Text.Body.Medium.Alternate.Default" />
+
+    <style name="Text.Body.Medium.Alternate.Default" parent="Text.Body.Medium.Default">
+        <item name="android:textColor">@color/alternate_text_light</item>
+    </style>
+
+    <style name="Text.Body.Medium.Alternate.Inverse" parent="Text.Body.Medium.Alternate.Default">
+        <item name="android:textColor">@color/alternate_text_dark</item>
+    </style>
+    <!--
+    BODY LARGE
+    -->
+    <style name="Text.Body.Large" parent="Text.Body.Large.Default" />
+
+    <style name="Text.Body.Large.Default" parent="Text">
+        <item name="android:textColor">@color/default_text_light</item>
+        <item name="android:textSize">@dimen/text_size_body_large</item>
+        <item name="fontFamily">@font/notosans_sc_regular</item>
+        <item name="lineHeight">@dimen/line_height_body_large</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_body_large</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.Body.Large.Inverse" parent="Text.Body.Large.Default">
+        <item name="android:textColor">@color/default_text_dark</item>
+    </style>
+
+    <style name="Text.Body.Large.Alternate" parent="Text.Body.Large.Alternate.Default" />
+
+    <style name="Text.Body.Large.Alternate.Default" parent="Text.Body.Large.Default">
+        <item name="android:textColor">@color/alternate_text_light</item>
+    </style>
+
+    <style name="Text.Body.Large.Alternate.Inverse" parent="Text.Body.Large.Alternate.Default">
+        <item name="android:textColor">@color/alternate_text_dark</item>
+    </style>
+    <!--
+    LABEL XSMALL
+    -->
+    <style name="Text.Label.XSmall" parent="Text.Label.XSmall.Default" />
+
+    <style name="Text.Label.XSmall.Default" parent="Text">
+        <item name="android:textColor">@color/alternate_text_light</item>
+        <item name="android:textSize">@dimen/text_size_label_x_small</item>
+        <item name="fontFamily">@font/notosans_sc_medium</item>
+        <item name="lineHeight">@dimen/line_height_label_x_small</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_label_x_small</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.Label.XSmall.Inverse" parent="Text.Label.XSmall.Default">
+        <item name="android:textColor">@color/alternate_text_dark</item>
+    </style>
+
+    <style name="Text.Label.XSmall.Alternate" parent="Text.Label.XSmall.Alternate.Default" />
+
+    <style name="Text.Label.XSmall.Alternate.Default" parent="Text.Label.XSmall.Default">
+        <item name="android:textColor">@color/default_text_light</item>
+    </style>
+
+    <style name="Text.Label.XSmall.Alternate.Inverse" parent="Text.Label.XSmall.Alternate.Default">
+        <item name="android:textColor">@color/default_text_dark</item>
+    </style>
+    <!--
+    LABEL SMALL
+    -->
+    <style name="Text.Label.Small" parent="Text.Label.Small.Default" />
+
+    <style name="Text.Label.Small.Default" parent="Text">
+        <item name="android:textColor">@color/alternate_text_light</item>
+        <item name="android:textSize">@dimen/text_size_label_small</item>
+        <item name="fontFamily">@font/notosans_sc_medium</item>
+        <item name="lineHeight">@dimen/line_height_label_small</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_label_small</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.Label.Small.Inverse" parent="Text.Label.Small.Default">
+        <item name="android:textColor">@color/alternate_text_dark</item>
+    </style>
+
+    <style name="Text.Label.Small.Alternate" parent="Text.Label.Small.Alternate.Default" />
+
+    <style name="Text.Label.Small.Alternate.Default" parent="Text.Label.Small.Default">
+        <item name="android:textColor">@color/default_text_light</item>
+    </style>
+
+    <style name="Text.Label.Small.Alternate.Inverse" parent="Text.Label.Small.Alternate.Default">
+        <item name="android:textColor">@color/default_text_dark</item>
+    </style>
+    <!--
+    FORM LABEL
+    -->
+    <style name="Text.FormLabel" parent="Text.FormLabel.Default" />
+
+    <style name="Text.FormLabel.Default" parent="Text">
+        <item name="android:letterSpacing">@dimen/letter_spacing_form_label</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/alternate_text_light</item>
+        <item name="android:textSize">@dimen/text_size_form_label</item>
+        <item name="fontFamily">@font/notosans_sc_medium</item>
+        <item name="lineHeight">@dimen/line_height_form_label</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_form_label</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.FormLabel.Inverse" parent="Text.FormLabel.Default">
+        <item name="android:textColor">@color/alternate_text_dark</item>
+    </style>
+    <!--
+    FORM INPUT LARGE
+    -->
+    <style name="Text.FormInput.Large" parent="Text.FormInput.Large.Default" />
+
+    <style name="Text.FormInput.Large.Default" parent="Text">
+        <item name="android:textColor">@color/text_form_input_light_10</item>
+        <item name="android:textSize">@dimen/text_size_form_input_large</item>
+        <item name="fontFamily">@font/notosans_sc_regular</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_form_input_large</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.FormInput.Large.Inverse" parent="Text.FormInput.Large.Default">
+        <item name="android:textColor">@color/text_form_input_dark_10</item>
+    </style>
+    <!--
+    FORM INPUT XLARGE
+    -->
+    <style name="Text.FormInput.XLarge" parent="Text.FormInput.XLarge.Default" />
+
+    <style name="Text.FormInput.XLarge.Default" parent="Text">
+        <item name="android:textColor">@color/text_form_input_light_10</item>
+        <item name="android:textSize">@dimen/text_size_form_input_x_large</item>
+        <item name="fontFamily">@font/notosans_sc_regular</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_form_input_x_large</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.FormInput.XLarge.Inverse" parent="Text.FormInput.XLarge.Default">
+        <item name="android:textColor">@color/text_form_input_dark_10</item>
+    </style>
+    <!--
+    FORM HINT LARGE
+    -->
+    <style name="Text.FormHint.Large" parent="Text.FormHint.Large.Default" />
+
+    <style name="Text.FormHint.Large.Default" parent="Text">
+        <item name="android:textColor">@color/alternate_text_light</item>
+        <item name="android:textSize">@dimen/text_size_form_hint_large</item>
+        <item name="fontFamily">@font/notosans_sc_regular</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_form_hint_large</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.FormHint.Large.Inverse" parent="Text.FormHint.Large.Default">
+        <item name="android:textColor">@color/alternate_text_dark</item>
+    </style>
+    <!--
+    FORM HINT XLARGE
+    -->
+    <style name="Text.FormHint.XLarge" parent="Text.FormHint.XLarge.Default" />
+
+    <style name="Text.FormHint.XLarge.Default" parent="Text">
+        <item name="android:textColor">@color/alternate_text_light</item>
+        <item name="android:textSize">@dimen/text_size_form_hint_x_large</item>
+        <item name="fontFamily">@font/notosans_sc_regular</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_form_hint_x_large</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.FormHint.XLarge.Inverse" parent="Text.FormHint.XLarge.Default">
+        <item name="android:textColor">@color/alternate_text_dark</item>
+    </style>
+    <!--
+    ERROR XSMALL
+    -->
+    <style name="Text.Error.XSmall" parent="Text.Error.XSmall.Default" />
+
+    <style name="Text.Error.XSmall.Default" parent="Text">
+        <item name="android:drawableTint">@color/error_text_light</item>
+        <item name="android:textColor">@color/error_text_light</item>
+        <item name="android:textSize">@dimen/text_size_error_x_small</item>
+        <item name="fontFamily">@font/notosans_sc_regular</item>
+        <item name="lineHeight">@dimen/line_height_error_x_small</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_error_x_small</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.Error.XSmall.Inverse" parent="Text.Error.XSmall.Default">
+        <item name="android:drawableTint">@color/error_text_dark</item>
+        <item name="android:textColor">@color/error_text_dark</item>
+    </style>
+    <!--
+    ERROR SMALL
+    -->
+    <style name="Text.Error.Small" parent="Text.Error.Small.Default" />
+
+    <style name="Text.Error.Small.Default" parent="Text">
+        <item name="android:drawableTint">@color/error_text_light</item>
+        <item name="android:textColor">@color/error_text_light</item>
+        <item name="android:textSize">@dimen/text_size_error_small</item>
+        <item name="fontFamily">@font/notosans_sc_regular</item>
+        <item name="lineHeight">@dimen/line_height_error_small</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_error_small</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.Error.Small.Inverse" parent="Text.Error.Small.Default">
+        <item name="android:drawableTint">@color/error_text_dark</item>
+        <item name="android:textColor">@color/error_text_dark</item>
+    </style>
+    <!--
+    WARNING XSMALL
+    -->
+    <style name="Text.Warning.XSmall" parent="Text.Warning.XSmall.Default" />
+
+    <style name="Text.Warning.XSmall.Default" parent="Text">
+        <item name="android:drawableTint">@color/attention_text_light</item>
+        <item name="android:textColor">@color/attention_text_light</item>
+        <item name="android:textSize">@dimen/text_size_warning_x_small</item>
+        <item name="fontFamily">@font/notosans_sc_regular</item>
+        <item name="lineHeight">@dimen/line_height_warning_x_small</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_warning_x_small</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.Warning.XSmall.Inverse" parent="Text.Warning.XSmall.Default">
+        <item name="android:drawableTint">@color/attention_text_dark</item>
+        <item name="android:textColor">@color/attention_text_dark</item>
+    </style>
+    <!--
+    WARNING SMALL
+    -->
+    <style name="Text.Warning.Small" parent="Text.Warning.Small.Default" />
+
+    <style name="Text.Warning.Small.Default" parent="Text">
+        <item name="android:drawableTint">@color/attention_text_light</item>
+        <item name="android:textColor">@color/attention_text_light</item>
+        <item name="android:textSize">@dimen/text_size_warning_small</item>
+        <item name="fontFamily">@font/notosans_sc_regular</item>
+        <item name="lineHeight">@dimen/line_height_warning_small</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_warning_small</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.Warning.Small.Inverse" parent="Text.Warning.Small.Default">
+        <item name="android:drawableTint">@color/attention_text_dark</item>
+        <item name="android:textColor">@color/attention_text_dark</item>
+    </style>
+    <!--
+    OVERLINE
+    -->
+    <style name="Text.Overline.Alternate" parent="Text.Overline.Alternate.Default" />
+
+    <style name="Text.Overline.Alternate.Default" parent="Text">
+        <item name="android:letterSpacing">@dimen/letter_spacing_overline</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/default_text_light</item>
+        <item name="android:textSize">@dimen/text_size_overline</item>
+        <item name="fontFamily">@font/notosans_sc_medium</item>
+        <item name="lineHeight">@dimen/line_height_overline</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_overline</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.Overline.Alternate.Inverse" parent="Text.Overline.Alternate.Default">
+        <item name="android:textColor">@color/default_text_dark</item>
+    </style>
+
+    <style name="Text.Overline" parent="Text.Overline.Default" />
+
+    <style name="Text.Overline.Default" parent="Text.Overline.Alternate.Default">
+        <item name="android:textColor">@color/alternate_text_light</item>
+    </style>
+
+    <style name="Text.Overline.Inverse" parent="Text.Overline.Default">
+        <item name="android:textColor">@color/alternate_text_dark</item>
+    </style>
+    <!--
+    BUTTON X-SMALL
+    -->
+
+    <style name="Text.Button.XSmall.Default" parent="Text">
+        <item name="android:textColor">@color/default_text_light</item>
+        <item name="android:textSize">@dimen/text_size_button_x_small</item>
+        <item name="fontFamily">@font/notosans_sc_medium</item>
+        <item name="lineHeight">@dimen/line_height_button_small</item>
+    </style>
+
+    <style name="Text.Button.XSmall.Inverse" parent="Text.Button.XSmall.Default">
+        <item name="android:textColor">@color/default_text_dark</item>
+    </style>
+
+    <style name="Text.Button.XSmall.Alternate" parent="Text.Button.XSmall.Alternate.Default" />
+
+    <style name="Text.Button.XSmall.Alternate.Default" parent="Text.Button.XSmall.Default">
+        <item name="android:textColor">@color/icon_action_alt_light</item>
+    </style>
+
+    <style name="Text.Button.XSmall.Alternate.Inverse" parent="Text.Button.XSmall.Alternate.Default">
+        <item name="android:textColor">@color/icon_action_alt_dark</item>
+    </style>
+    <!--
+    BUTTON SMALL
+    -->
+    <style name="Text.Button.Small" parent="Text.Button.Small.Default" />
+
+    <style name="Text.Button.Small.Default" parent="Text">
+        <item name="android:textColor">@color/default_text_light</item>
+        <item name="android:textSize">@dimen/text_size_button_small</item>
+        <item name="fontFamily">@font/notosans_sc_medium</item>
+        <item name="lineHeight">@dimen/line_height_button_small</item>
+    </style>
+
+    <style name="Text.Button.Small.Inverse" parent="Text.Button.Small.Default">
+        <item name="android:textColor">@color/default_text_dark</item>
+    </style>
+
+    <style name="Text.Button.Small.Alternate" parent="Text.Button.Small.Alternate.Default" />
+
+    <style name="Text.Button.Small.Alternate.Default" parent="Text.Button.Small.Default">
+        <item name="android:textColor">@color/accent_20</item>
+    </style>
+
+    <style name="Text.Button.Small.Alternate.Inverse" parent="Text.Button.Small.Alternate.Default">
+        <item name="android:textColor">@color/accent_10</item>
+    </style>
+
+    <style name="Text.Button.Small.Reverse" parent="Text.Button.Small.Inverse" />
+    <!--
+    BUTTON LARGE
+    -->
+    <style name="Text.Button.Large" parent="Text.Button.Large.Default" />
+
+    <style name="Text.Button.Large.Default" parent="Text">
+        <item name="android:textColor">@color/default_text_light</item>
+        <item name="android:textSize">@dimen/text_size_button_large</item>
+        <item name="fontFamily">@font/notosans_sc_medium</item>
+        <item name="lineHeight">@dimen/line_height_button_large</item>
+    </style>
+
+    <style name="Text.Button.Large.Inverse" parent="Text.Button.Large.Default">
+        <item name="android:textColor">@color/default_text_dark</item>
+    </style>
+
+    <!--
+    NUMERIC SMALL
+    -->
+    <style name="Text.Numeric.Small" parent="Text.Numeric.Small.Default" />
+
+    <style name="Text.Numeric.Small.Default" parent="Text">
+        <item name="android:letterSpacing">@dimen/letter_spacing_numeric_small</item>
+        <item name="android:textColor">@color/default_text_light</item>
+        <item name="android:textSize">@dimen/text_size_numeric_small</item>
+        <item name="fontFamily">@font/swiss721bt_medium</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_numeric_small</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.Numeric.Small.Inverse" parent="Text.Numeric.Small.Default">
+        <item name="android:textColor">@color/default_text_dark</item>
+    </style>
+    <!--
+    NUMERIC LARGE
+    -->
+    <style name="Text.Numeric.Large" parent="Text.Numeric.Large.Default" />
+
+    <style name="Text.Numeric.Large.Default" parent="Text">
+        <item name="android:letterSpacing">@dimen/letter_spacing_numeric_large</item>
+        <item name="android:textColor">@color/default_text_light</item>
+        <item name="android:textSize">@dimen/text_size_numeric_large</item>
+        <item name="fontFamily">@font/swiss721bt_bold_condensed</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_numeric_large</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.Numeric.Large.Inverse" parent="Text.Numeric.Large.Default">
+        <item name="android:textColor">@color/default_text_dark</item>
+    </style>
+    <!--
+    PRICE ACTIVE
+    -->
+    <style name="Text.Price.Active" parent="Text.Price.Active.Default" />
+
+    <style name="Text.Price.Active.Default" parent="Text">
+        <item name="android:textColor">@color/default_text_light</item>
+        <item name="android:textSize">@dimen/text_size_price_active</item>
+        <item name="fontFamily">@font/swiss721bt_medium</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_price_active</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.Price.Active.Inverse" parent="Text.Price.Active.Default">
+        <item name="android:textColor">@color/default_text_dark</item>
+    </style>
+    <!--
+    PRICE SMALL
+    -->
+    <style name="Text.Price.Small" parent="Text.Price.Small.Default" />
+
+    <style name="Text.Price.Small.Default" parent="Text">
+        <item name="android:textColor">@color/default_text_light</item>
+        <item name="android:textSize">@dimen/text_size_price_small</item>
+        <item name="fontFamily">@font/swiss721bt_medium</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_price_small</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.Price.Small.Inverse" parent="Text.Price.Small.Default">
+        <item name="android:textColor">@color/default_text_dark</item>
+    </style>
+    <!--
+    CURRENCY ACTIVE
+    -->
+    <style name="Text.Currency.Active" parent="Text.Currency.Active.Default" />
+
+    <style name="Text.Currency.Active.Default" parent="Text">
+        <item name="android:textColor">@color/default_text_light</item>
+        <item name="android:textSize">@dimen/text_size_currency_active</item>
+        <item name="fontFamily">@font/swiss721bt_medium</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_currency_active</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.Currency.Active.Inverse" parent="Text.Currency.Active.Default">
+        <item name="android:textColor">@color/default_text_dark</item>
+    </style>
+    <!--
+    CURRENCY SMALL
+    -->
+    <style name="Text.Currency.Small" parent="Text.Currency.Small.Default" />
+
+    <style name="Text.Currency.Small.Default" parent="Text">
+        <item name="android:textColor">@color/default_text_light</item>
+        <item name="android:textSize">@dimen/text_size_currency_small</item>
+        <item name="fontFamily">@font/swiss721bt_medium</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_currency_small</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.Currency.Small.Inverse" parent="Text.Currency.Small.Default">
+        <item name="android:textColor">@color/default_text_dark</item>
+    </style>
+    <!--
+    PRICE SAVING SMALL
+    -->
+    <style name="Text.Price.Saving.Small" parent="Text.Price.Saving.Small.Default" />
+
+    <style name="Text.Price.Saving.Small.Default" parent="Text">
+        <item name="android:textColor">@color/success_text_light</item>
+        <item name="android:textSize">@dimen/text_size_price_small</item>
+        <item name="fontFamily">@font/swiss721bt_medium</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_price_small</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.Price.Saving.Small.Inverse" parent="Text.Price.Saving.Small.Default">
+        <item name="android:textColor">@color/success_text_dark</item>
+    </style>
+    <!--
+    PRICE SAVING MEDIUM
+    -->
+    <style name="Text.Price.Saving.Medium" parent="Text.Price.Saving.Medium.Default" />
+
+    <style name="Text.Price.Saving.Medium.Default" parent="Text">
+        <item name="android:textColor">@color/success_text_light</item>
+        <item name="android:textSize">@dimen/text_size_price_saving_medium</item>
+        <item name="fontFamily">@font/swiss721bt_medium</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_price_saving_medium</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.Price.Saving.Medium.Inverse" parent="Text.Price.Saving.Medium.Default">
+        <item name="android:textColor">@color/success_text_dark</item>
+    </style>
+    <!--
+    PRICE SAVING LARGE
+    -->
+    <style name="Text.Price.Saving.Large" parent="Text.Price.Saving.Large.Default" />
+
+    <style name="Text.Price.Saving.Large.Default" parent="Text">
+        <item name="android:textColor">@color/success_text_light</item>
+        <item name="android:textSize">@dimen/text_size_price_saving_large</item>
+        <item name="fontFamily">@font/swiss721bt_medium</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_price_saving_large</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Text.Price.Saving.Large.Inverse" parent="Text.Price.Saving.Large.Default">
+        <item name="android:textColor">@color/success_text_dark</item>
+    </style>
+    <!--
+    PRICE SAVING XLARGE
+    -->
+    <style name="Text.Price.Saving.XLarge" parent="Text.Price.Saving.XLarge.Default" />
+
+    <style name="Text.Price.Saving.XLarge.Default" parent="Text">
+        <item name="android:textColor">@color/success_text_light</item>
+        <item name="android:textSize">@dimen/text_size_price_saving_x_large</item>
+        <item name="fontFamily">@font/swiss721bt_regular</item>
+        <item name="lineHeight">@dimen/line_height_price_saving_x_large</item>
+        <item name="autoSizeTextType">@integer/default_auto_size_type</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_price_saving_x_large</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_auto_min_size</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:ellipsize">none</item>
+    </style>
+
+    <style name="Text.Price.Saving.XLarge.Inverse" parent="Text.Price.Saving.XLarge.Default">
+        <item name="android:textColor">@color/success_text_dark</item>
+    </style>
+    <!--
+    BADGE
+    https://marriott.invisionapp.com/d/main#/console/18791497/396403165/preview
+    -->
+    <style name="Text.Badge" parent="Text.Badge.Default" />
+
+    <style name="Text.Badge.Default" parent="Text.Button.XSmall.Inverse">
+        <item name="android:background">@drawable/bg_badge</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:gravity">center</item>
+        <item name="autoSizeTextType">none</item>
+    </style>
+
+    <style name="Text.Badge.Inverse" parent="Text.Badge.Default">
+        <item name="android:textColor">@color/default_text_light</item>
+    </style>
+
+</resources>

@@ -1,0 +1,14 @@
+mutation androidCreateDigitalKey($input: HotelOpsCreateDigitalKeyInput!) {
+    hotelOperations {
+        guestServices {
+            createDigitalKey(input: $input) {
+                ...AndroidDttResponseStatus
+                ... on HotelOpsCreateDigitalKeyErrors {
+                    digitalKeyErrors: errors {
+                        ...AndroidDttResponseStatus
+                    }
+                }
+            }
+        }
+    }
+}

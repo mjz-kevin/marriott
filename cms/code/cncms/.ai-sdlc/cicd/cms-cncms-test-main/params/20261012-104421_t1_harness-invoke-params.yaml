@@ -1,0 +1,160 @@
+# params/20261012-104421_t1_harness-invoke-params.yaml
+# Status: DISPATCHED. Written BEFORE the trigger per the pre-trigger logging rule.
+# Supersedes params/20261012-103105_t1_harness-invoke-params.yaml (dispatched: false), which is
+# retained unmodified as the audit record of the earlier blocked attempt.
+run_id: cms-cncms-test-main
+trigger: 1
+invoked_skill: harness-invoke
+prepared_at: 2026-10-12T10:44:21+0800
+dispatched: true
+invoked_by: cicd-agent
+
+profile: cms-test
+
+target_selection:
+  app: cncms
+  env_label: ci-only          # CI stage only — this run deploys to NO environment
+
+source:
+  kind: branch
+  ref: main
+  head_sha: "f5377692ccd2960c8dbb7335caffb14830a06b6c"
+
+harness_scope:
+  base_url: https://marriott.harness.io
+  org_id: cnexperience
+  project_id: cncms
+
+pipeline_match:
+  id: cncms_cicd_custom
+  name: cncms-CICD
+  selector_echo: { app: cncms }
+  match_basis: "profile mcp.harness.pipelines — unique entry with app: cncms"
+
+# --- the exact call handed downstream, recorded verbatim as passed ---
+harness_execute_call:
+  resource_type: pipeline
+  action: run
+  org_id: cnexperience
+  project_id: cncms
+  resource_id: cncms_cicd_custom
+  confirm: true
+  wait: false
+  body:
+    stagesToExecute: ["CI"]
+  inputs: |
+    pipeline:
+      identifier: cncms_cicd_custom
+      template:
+        templateInputs:
+          stages:
+            - stage:
+                identifier: CI
+                template:
+                  templateInputs:
+                    type: CI
+                    spec:
+                      execution:
+                        steps:
+                          - insert:
+                              identifier: Pre_Build_Step
+                              steps: ""
+                          - parallel:
+                              - stepGroup:
+                                  identifier: push
+                                  template:
+                                    templateInputs:
+                                      steps:
+                                        - stepGroup:
+                                            identifier: Docker_Build_and_Push
+                                            template:
+                                              templateInputs:
+                                                steps:
+                                                  - step:
+                                                      identifier: Build_and_Push
+                                                      type: BuildAndPushDockerRegistry
+                                                      timeout: 30m
+                          - insert:
+                              identifier: Post_Build_Step
+                              steps: ""
+                    variables:
+                      - name: customtag
+                        type: String
+                        value: main-f537769
+                      - name: app
+                        type: String
+                        value: cncms
+                      - name: dockerfilename
+                        type: String
+                        value: Dockerfile-marriott-fat
+          properties:
+            ci:
+              codebase:
+                build:
+                  type: branch
+                  spec:
+                    branch: main
+
+runtime_variables:
+  # Exactly as passed. No value invented; customtag is the user's literal choice, unaltered.
+  customtag: main-f537769
+  app: cncms
+  dockerfilename: Dockerfile-marriott-fat
+  "codebase.build.type": branch
+  "codebase.build.spec.branch": main
+  "Build_and_Push.timeout": 30m
+  "Pre_Build_Step.steps": ""      # empty string per the project's verified precedent
+  "Post_Build_Step.steps": ""     # empty string per the project's verified precedent
+  secrets_masked: []              # no secret-shaped variable supplied or required
+
+stage_scope:
+  stages_to_execute: ["CI"]
+  mechanism: "body.stagesToExecute — selective stage execution"
+  mechanism_basis: >-
+    Verified precedent in this very project: execution UuHYRDgXTr-Vx_kiWSZvSg on this same
+    pipeline reports allowStageExecutions: true, stagesExecution: true, and
+    stagesExecuted: ["CI","Setup_CD","Deploy_Perf"]. Not a guessed undocumented parameter.
+  stages_NOT_executed: [Setup_CD, Deploy_Dev, Deploy_Test, Deploy_Staging, Deploy_Perf, Deploy_Production]
+  environments_touched: []        # none — no deployment stage is in the execution plan
+  deploy_inputs_intentionally_omitted:
+    # Not needed and deliberately NOT passed, because no deployment stage runs.
+    - chg_number
+    - serviceRef
+    - serviceInputs
+    - environmentRef
+    - infrastructureDefinitions
+    - environments.values
+    - dynatrace_key_requests
+    - run_events
+    - Send_Deployment_Results.cc
+    - Predeployment_step.steps
+
+high_env:
+  required: false
+  reason: >-
+    stagesToExecute is ["CI"] only, so staging/prod are never compiled into the execution plan.
+    No high-risk environment is reached, therefore the high-environment gate does not apply.
+  user_authorization: "explicitly granted in this turn for a CI-only run"
+  confirmation_record: null
+
+poll:
+  as_resolved_by_skill: true
+  profile_interval_seconds: 30
+  profile_timeout_seconds: 3600
+
+idempotency_check:
+  basis: "this run's own state.md execution handle (NOT a pipeline_id-filtered execution count)"
+  state_md_execution_id: null
+  verdict: "never triggered for this run — safe to dispatch t1 once"
+  correction_noted: >-
+    The earlier use of harness_list(execution, filters={pipeline_id}) returning total: 0 was bad
+    data (time-windowed pagination hides older executions). This pipeline has in fact run 100+
+    times (runSequence 117 observed). Idempotency is judged only from this run's state.md.
+
+escalation_rule:
+  on_missing_input_for_unselected_stage: >-
+    Do NOT fill values for stg/prod or any unselected stage. Return the verbatim Harness error
+    and stop at waiting_user.
+
+notes: >-
+  Second param log for trigger t1. The prior dispatched: false log is kept, never overwritten.

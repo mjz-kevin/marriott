@@ -1,0 +1,34 @@
+{
+  "schemaNamespace" : "UXLCommonGraph",
+  "input" : {
+    "operationSearchPaths" : [
+      "**/*.graphql"
+    ],
+    "schemaSearchPaths" : [
+      "**/*.graphqls"
+    ]
+  },
+  "output" : {
+    "testMocks" : {
+      "none" : {}
+    },
+    "schemaTypes" : {
+      "path" : "./Sources/CommonData/GraphQL/Generated",
+      "moduleType" : {
+        "embeddedInTarget": {
+            "name": "CommonData",
+            "accessModifier": "public"
+        }
+      }
+    },
+    "operations" : {
+      "inSchemaModule" : {
+      }
+    },
+    
+  },
+  "options": {
+      "pruneGeneratedFiles": true,
+      "appendSchemaTypeFilenameSuffix": true
+  }
+}

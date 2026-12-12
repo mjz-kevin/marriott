@@ -1,0 +1,342 @@
+pipeline:
+  name: CN Console Single Environment Deploy
+  identifier: CNConsoleSingleEnvDeploy
+  orgIdentifier: cnexperience
+  projectIdentifier: cncms
+  description: 'Payment Console: one selected target, migration before parallel public/internal deployments.'
+  tags: {}
+  variables:
+    - name: target_env
+      type: String
+      required: true
+      value: <+input>.selectOneFrom(dev,test,perf,stg,prod)
+    - name: target_region
+      type: String
+      required: true
+      value: <+input>.selectOneFrom(sh,sz)
+    - name: deploy_services
+      type: String
+      required: true
+      value: <+input>
+    - name: image_tag
+      type: String
+      required: true
+      value: <+input>
+    - name: values_branch
+      type: String
+      required: true
+      value: <+input>
+    - name: chg_number
+      type: String
+      required: false
+      value: <+input>.default("")
+  stages:
+    - stage:
+        name: Approve stg or perf
+        identifier: Approve_Target_Env
+        description: One approval per environment for stg/perf; prod stays gated by its CHG check.
+        type: Custom
+        when:
+          pipelineStatus: Success
+          condition: <+<+pipeline.variables.target_env> == "stg" || <+pipeline.variables.target_env> == "perf">
+        spec:
+          execution:
+            steps:
+              - step:
+                  name: Approval
+                  identifier: Approval
+                  template:
+                    templateRef: org.Approval
+                    versionLabel: 1.0.2-cncms-no-autoreject
+          environment:
+            environmentRef: <+pipeline.variables.target_env>
+            deployToAll: false
+        tags: {}
+    - stage:
+        name: Deploy Migration Job
+        identifier: Migrate
+        when:
+          pipelineStatus: Success
+          condition: <+<+pipeline.variables.deploy_services>.split(",").contains("migration")>
+        template:
+          templateRef: org.CD_Full_NoApproval
+          versionLabel: 1.1.20-cnconsole-no-approval
+          templateInputs:
+            type: Deployment
+            spec:
+              service:
+                serviceRef: payment_console_migration
+                serviceInputs:
+                  serviceDefinition:
+                    type: Kubernetes
+                    spec:
+                      artifacts:
+                        primary:
+                          primaryArtifactRef: payment_console
+                          sources:
+                            - identifier: payment_console
+                              type: DockerRegistry
+                              spec:
+                                tag: <+pipeline.variables.image_tag>
+                      manifests:
+                        - manifest:
+                            identifier: helmvalues
+                            type: Values
+                            spec:
+                              store:
+                                type: Github
+                                spec:
+                                  branch: <+pipeline.variables.values_branch>
+              environments:
+                values:
+                  - environmentRef: <+pipeline.variables.target_env>
+                    deployToAll: false
+                    infrastructureDefinitions:
+                      - identifier: milzackshared<+<+pipeline.variables.target_env> == "dev" || <+pipeline.variables.target_env> == "test"?"devr":<+pipeline.variables.target_env> == "prod"?"prodb":"perfb">cn<+pipeline.variables.target_region>
+              execution:
+                steps:
+                  - parallel:
+                      - stepGroup:
+                          identifier: VerifyCR
+                          template:
+                            templateInputs:
+                              variables:
+                                - name: chg_number
+                                  type: String
+                                  value: <+pipeline.variables.chg_number>
+                  - parallel:
+                      - stepGroup:
+                          identifier: Create_Monitored_Service
+                          template:
+                            templateInputs:
+                              variables:
+                                - name: create_monitored_service_enabled
+                                  type: String
+                                  value: "false"
+                                - name: dynatrace_key_requests
+                                  type: String
+                                  value: ""
+                  - stepGroup:
+                      identifier: Tosca
+                      template:
+                        templateInputs:
+                          variables:
+                            - name: run_events
+                              type: String
+                              value: ""
+                            - name: tosca_enabled
+                              type: String
+                              value: "false"
+                  - step:
+                      identifier: Send_Deployment_Results
+                      template:
+                        templateInputs:
+                          type: Email
+                          spec:
+                            cc: ""
+            variables:
+              - name: canary_increment_list
+                type: String
+                value: "27"
+              - name: deploy_timeout
+                type: String
+                value: 10m
+    - parallel:
+        - stage:
+            name: Deploy Public Console
+            identifier: Public
+            when:
+              pipelineStatus: Success
+              condition: <+<+pipeline.variables.deploy_services>.split(",").contains("public")>
+            template:
+              templateRef: org.CD_Full_NoApproval
+              versionLabel: 1.1.20-cnconsole-no-approval
+              templateInputs:
+                type: Deployment
+                spec:
+                  service:
+                    serviceRef: payment_console
+                    serviceInputs:
+                      serviceDefinition:
+                        type: Kubernetes
+                        spec:
+                          artifacts:
+                            primary:
+                              primaryArtifactRef: payment_console
+                              sources:
+                                - identifier: payment_console
+                                  type: DockerRegistry
+                                  spec:
+                                    tag: <+pipeline.variables.image_tag>
+                          manifests:
+                            - manifest:
+                                identifier: helmvalues
+                                type: Values
+                                spec:
+                                  store:
+                                    type: Github
+                                    spec:
+                                      branch: <+pipeline.variables.values_branch>
+                  environments:
+                    values:
+                      - environmentRef: <+pipeline.variables.target_env>
+                        deployToAll: false
+                        infrastructureDefinitions:
+                          - identifier: milzackshared<+<+pipeline.variables.target_env> == "dev" || <+pipeline.variables.target_env> == "test"?"devr":<+pipeline.variables.target_env> == "prod"?"prodb":"perfb">cn<+pipeline.variables.target_region>
+                  execution:
+                    steps:
+                      - parallel:
+                          - stepGroup:
+                              identifier: VerifyCR
+                              template:
+                                templateInputs:
+                                  variables:
+                                    - name: chg_number
+                                      type: String
+                                      value: <+pipeline.variables.chg_number>
+                      - parallel:
+                          - stepGroup:
+                              identifier: Create_Monitored_Service
+                              template:
+                                templateInputs:
+                                  variables:
+                                    - name: create_monitored_service_enabled
+                                      type: String
+                                      value: "false"
+                                    - name: dynatrace_key_requests
+                                      type: String
+                                      value: ""
+                      - stepGroup:
+                          identifier: Canary_Deployment
+                          steps:
+                            - parallel:
+                                - insert:
+                                    identifier: Canary_Insert
+                                    steps: ""
+                      - insert:
+                          identifier: Post_Deployment_Insert
+                          steps: ""
+                      - stepGroup:
+                          identifier: Tosca
+                          template:
+                            templateInputs:
+                              variables:
+                                - name: run_events
+                                  type: String
+                                  value: ""
+                                - name: tosca_enabled
+                                  type: String
+                                  value: "false"
+                      - step:
+                          identifier: Send_Deployment_Results
+                          template:
+                            templateInputs:
+                              type: Email
+                              spec:
+                                cc: ""
+                variables:
+                  - name: canary_increment_list
+                    type: String
+                    value: "27"
+                  - name: deploy_timeout
+                    type: String
+                    value: 10m
+        - stage:
+            name: Deploy Internal API
+            identifier: Internal
+            when:
+              pipelineStatus: Success
+              condition: <+<+pipeline.variables.deploy_services>.split(",").contains("internal")>
+            template:
+              templateRef: org.CD_Full_NoApproval
+              versionLabel: 1.1.20-cnconsole-no-approval
+              templateInputs:
+                type: Deployment
+                spec:
+                  service:
+                    serviceRef: payment_console_internal
+                    serviceInputs:
+                      serviceDefinition:
+                        type: Kubernetes
+                        spec:
+                          artifacts:
+                            primary:
+                              primaryArtifactRef: payment_console
+                              sources:
+                                - identifier: payment_console
+                                  type: DockerRegistry
+                                  spec:
+                                    tag: <+pipeline.variables.image_tag>
+                          manifests:
+                            - manifest:
+                                identifier: helmvalues
+                                type: Values
+                                spec:
+                                  store:
+                                    type: Github
+                                    spec:
+                                      branch: <+pipeline.variables.values_branch>
+                  environments:
+                    values:
+                      - environmentRef: <+pipeline.variables.target_env>
+                        deployToAll: false
+                        infrastructureDefinitions:
+                          - identifier: milzackshared<+<+pipeline.variables.target_env> == "dev" || <+pipeline.variables.target_env> == "test"?"devr":<+pipeline.variables.target_env> == "prod"?"prodb":"perfb">cn<+pipeline.variables.target_region>
+                  execution:
+                    steps:
+                      - parallel:
+                          - stepGroup:
+                              identifier: VerifyCR
+                              template:
+                                templateInputs:
+                                  variables:
+                                    - name: chg_number
+                                      type: String
+                                      value: <+pipeline.variables.chg_number>
+                      - parallel:
+                          - stepGroup:
+                              identifier: Create_Monitored_Service
+                              template:
+                                templateInputs:
+                                  variables:
+                                    - name: create_monitored_service_enabled
+                                      type: String
+                                      value: "false"
+                                    - name: dynatrace_key_requests
+                                      type: String
+                                      value: ""
+                      - stepGroup:
+                          identifier: Canary_Deployment
+                          steps:
+                            - parallel:
+                                - insert:
+                                    identifier: Canary_Insert
+                                    steps: ""
+                      - insert:
+                          identifier: Post_Deployment_Insert
+                          steps: ""
+                      - stepGroup:
+                          identifier: Tosca
+                          template:
+                            templateInputs:
+                              variables:
+                                - name: run_events
+                                  type: String
+                                  value: ""
+                                - name: tosca_enabled
+                                  type: String
+                                  value: "false"
+                      - step:
+                          identifier: Send_Deployment_Results
+                          template:
+                            templateInputs:
+                              type: Email
+                              spec:
+                                cc: ""
+                variables:
+                  - name: canary_increment_list
+                    type: String
+                    value: "27"
+                  - name: deploy_timeout
+                    type: String
+                    value: 10m

@@ -1,0 +1,13 @@
+fragment AndroidRecipientSharedMobileKey on HotelOpsSharedDigitalKey {
+    tokenExpiresAt
+    token
+    status
+    recipient {
+        givenName
+        nickName
+        surName
+    }
+    key {
+        isKeyDownloaded
+    }
+}

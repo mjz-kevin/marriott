@@ -1,0 +1,8 @@
+mutation iOSChinaActivateCustomerMutation($activateCustomerInput: ActivateCustomerInput!) {
+	activateCustomer(input: $activateCustomerInput) {
+		rewardsNumber
+		status {
+			...iOSChinaUXLResponseStatusFragment
+		}
+	}
+}

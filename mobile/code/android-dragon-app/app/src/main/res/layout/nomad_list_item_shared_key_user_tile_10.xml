@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.mobile_key.shared_keys.adapter.SharedKeyUserItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.mobile_key.shared_keys.adapter.SharedKeyUserItemAction" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/space_large">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/shared_key_title_line"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="@dimen/space_large"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/shared_key_user_more_options_image_view"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <ImageView
+                android:id="@+id/shared_key_user_status_image_view"
+                android:layout_width="@dimen/space_large"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:src="@{item.statusIconRes}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:tint="@{item.statusIconColorRes}"
+                tools:src="@drawable/ic_check_small_10"
+                tools:tint="@color/success_text"
+                />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/shared_key_user_name_text_view"
+                style="@style/Text.SubTitle.Medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_large"
+                android:text="@{item.name}"
+                android:labelFor="@+id/shared_key_user_more_options_image_view"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintHorizontal_bias="0"
+                app:layout_constraintHorizontal_chainStyle="packed"
+                app:layout_constraintStart_toEndOf="@id/shared_key_user_status_image_view"
+                app:layout_constraintEnd_toStartOf="@id/shared_key_nick_name_text_view"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="Helen Cervantes" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/shared_key_nick_name_text_view"
+                style="@style/Text.SubTitle.Medium.Alternate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_small"
+                app:layout_constraintStart_toEndOf="@id/shared_key_user_name_text_view"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:textWithVisibility="@{item.formattedAlias}"
+                tools:text="(Helena)"
+                tools:visibility="gone" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/shared_key_user_status_text_view"
+            style="@style/Text.Body.Small.Alternate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_small"
+            android:layout_marginLeft="32dp"
+            app:layout_constraintStart_toStartOf="@id/shared_key_title_line"
+            app:layout_constraintTop_toBottomOf="@id/shared_key_title_line"
+            app:textResIdWithVisibility="@{item.statusStringRes}"
+            tools:text="Active"
+            tools:visibility="visible" />
+
+        <ImageView
+            android:id="@+id/shared_key_user_more_options_image_view"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/MOBILE_KEY_SHARING_MENU"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:onClick="@{() -> adapterAction.onMoreOptionsClicked(item)}"
+            android:padding="@dimen/space_large"
+            android:src="@drawable/ic_more_10"
+            android:visibility="@{item.isMoreOptionsVisible}"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:layout_constraintBottom_toBottomOf="@id/shared_key_title_line"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/shared_key_title_line"
+            app:layout_constraintTop_toTopOf="@id/shared_key_title_line"
+            app:tint="@color/icon_action" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/shared_key_user_review_request_text_view"
+            style="@style/Button.Text.Arrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="28dp"
+            app:applyMinTouchTarget="@{true}"
+            android:onClick="@{() -> adapterAction.onReviewRequestClicked(item.name, item.sharedKeyToken)}"
+            android:text="@string/MOBILE_KEY_SHARING_REVIEW_REQUEST_STATUS"
+            android:visibility="@{item.isReviewRequestVisible}"
+            app:layout_constraintStart_toStartOf="@id/shared_key_title_line"
+            app:layout_constraintTop_toBottomOf="@id/shared_key_title_line" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>
+

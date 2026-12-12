@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.my_accounts.adapter_model.MyAccountSNAActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.my_accounts.adapter_model.MyAccountSNATile" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/materialCardView"
+        style="@style/Card.Type2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_xlarge"
+        android:layout_marginEnd="@dimen/space_xlarge"
+        android:layout_marginBottom="@dimen/space_large"
+        android:onClick="@{()->adapterAction.onSNAClicked()}"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/my_accounts_sna_image_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="@dimen/space_large"
+                android:paddingVertical="@dimen/space_large"
+                android:gravity="center_vertical"
+                android:src="@drawable/ic_suite_night_awards_10"
+                app:layout_constraintBottom_toBottomOf="@id/my_accounts_sna_title"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/my_accounts_sna_title"
+                tools:src="@drawable/ic_suite_night_awards_10"
+                android:tint="@color/icon_default"/>
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/my_accounts_sna_title"
+                style="@style/Text.SubTitle.Large"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="@dimen/space_large"
+                android:maxLines="2"
+                android:gravity="center_vertical"
+                android:paddingVertical="@dimen/space_large"
+                android:text="@{item.title}"
+                android:paddingEnd="@dimen/space_small"
+                app:layout_constraintStart_toEndOf="@+id/my_accounts_sna_image_view"
+                app:layout_constraintEnd_toStartOf="@+id/my_accounts_sna_badge_count"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/my_accounts_sna_badge_count"
+                style="@style/Text.Body.XSmall.Inverse"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="@dimen/space_large"
+                android:layout_marginEnd="@dimen/space_large"
+                android:background="@drawable/bg_my_accounts_my_promotions_badge_10"
+                android:gravity="center"
+                android:text="@{item.badgeCount}"
+                android:textColor="@color/action_button_group"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="@id/my_accounts_sna_title"
+                app:layout_constraintTop_toTopOf="@+id/my_accounts_sna_title"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                tools:text="4" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</layout>

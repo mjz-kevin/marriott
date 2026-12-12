@@ -1,0 +1,52 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.check_in_legacy.adapter.ParkingRadioGroupOptionsItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:onClick="@{() -> item.callBack.invoke(item)}"
+        android:background="@color/content_background">
+
+        <RadioButton
+            android:id="@+id/radio_option_radio_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            style="@style/Text.SubTitle.Large"
+            android:clickable="false"
+            android:checked="@{item.buttonSelected}"
+            android:text="@{item.title}" />
+
+        <com.google.android.material.textview.MaterialTextView
+            app:layout_constraintTop_toBottomOf="@+id/radio_option_radio_button"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clickable="false"
+            android:id="@+id/radio_option_description_text"
+            style="@style/Text.Body.Small.Alternate"
+            android:text="@{item.description}"
+            android:layout_marginBottom="@dimen/space_medium" />
+
+        <com.google.android.material.textview.MaterialTextView
+            app:layout_constraintTop_toBottomOf="@+id/radio_option_description_text"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clickable="false"
+            android:layout_marginTop="@dimen/space_medium"
+            app:layout_constraintBottom_toBottomOf="parent"
+            style="@style/Text.Body.Small.Alternate"
+            app:text="@{item.descriptionPlaceHolder}"
+            android:layout_marginBottom="@dimen/space_medium" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

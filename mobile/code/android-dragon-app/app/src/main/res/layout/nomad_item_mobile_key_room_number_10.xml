@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.mobile_key.card.key_card.adapter.MobileKeyRoomNumberItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.mobile_key.card.key_card.adapter.MobileKeyRoomNumberItemActions" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/room_number_constraint_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/content_background"
+        android:paddingHorizontal="@dimen/space_xlarge"
+        android:paddingVertical="@dimen/space_medium">
+
+        <com.marriott.mrt.v10.ui.common.views.MListToggleView
+            android:id="@+id/room_number_toggle_view"
+            style="@style/MListToggle.Type1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_room_number_list_toggle"
+            android:contentDescription="@{@string/MOBILE_KEY_ROOM + item.roomNumber}"
+            android:paddingHorizontal="@dimen/space_large"
+            android:paddingVertical="12dp"
+            android:visibility="@{item.keyCardUnlocking ? View.INVISIBLE : View.VISIBLE}"
+            app:headerOneText="@string/MOBILE_KEY_ROOM"
+            app:headerTwoText="@{item.roomNumber}"
+            app:isTextHidden="@{item.isHidden}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:onToggleChangedListener="@{(isHidden) -> adapterAction.onRoomNumberToggle(isHidden)}" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

@@ -1,0 +1,44 @@
+# Purpose: single-stage production image for generic deployment and maintenance
+FROM artifactory.marriott.com/icd/icd-baseimages-node:22.22.2-bookworm-slim
+WORKDIR /app
+
+# Toolchain: enable pnpm as root, install jemalloc, then use non-root for the rest
+USER root
+RUN COREPACK_ENABLE_DOWNLOAD_PROMPT=0 corepack enable pnpm
+
+# Install jemalloc to prevent memory fragmentation with Sharp/libvips multi-threaded processing.
+# glibc's default malloc is unsuitable for long-running, multi-threaded processes with many small
+# allocations (see https://sharp.pixelplumbing.com/install/#linux-memory-allocator).
+# Create a stable symlink so LD_PRELOAD works regardless of CPU architecture.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libjemalloc2 \
+    && rm -rf /var/lib/apt/lists/* \
+    && JEMALLOC_PATH=$(find /usr/lib -name "libjemalloc.so.2" -print -quit) \
+    && ln -sf "$JEMALLOC_PATH" /usr/local/lib/libjemalloc.so.2
+
+RUN chown -R node:node /app
+USER node
+
+# Production/runtime defaults
+ENV NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV HOSTNAME=0.0.0.0
+ENV PORT=3000
+
+# Build inputs: install dependencies and compile the app
+COPY package.json pnpm-lock.yaml ./
+COPY patches/ ./patches/
+ARG npm_token
+RUN npm config set //registry.npmjs.org/:_authToken $npm_token
+# --ignore-scripts: skip prepare script (husky, docs generation) which needs .git and docs/ (excluded by .dockerignore)
+RUN pnpm i --frozen-lockfile --ignore-scripts
+COPY . .
+# rebuild only native deps skipped by --ignore-scripts (plain `pnpm rebuild` also runs root prepare, which fails without .git/docs/)
+RUN pnpm rebuild sharp esbuild
+RUN pnpm run build:compile
+
+EXPOSE 3000
+
+# Runtime: run app by default (override for maintenance commands as needed)
+CMD ["pnpm", "start"]

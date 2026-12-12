@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- This file exists to generate the 'item' and 'adapterAction' variables used by GenericItem  -->
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.components.generic_adapter.GenericItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.components.generic_adapter.GenericItemActionCallback" />
+    </data>
+
+    <FrameLayout
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:background="#000" />
+</layout>

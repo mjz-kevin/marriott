@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tool="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.one_click_join.view_model.OneClickJoinViewModel" />
+    </data>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/anchor_view"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginTop="@dimen/space_large"
+                app:layout_constraintBottom_toTopOf="@id/footer_top_divider_view"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:id="@+id/member_rate_bottom_sheet_close_button_image_view"
+                        style="@style/ImageView.Close"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/CLOSE_ADA"
+                        android:foreground="?android:attr/selectableItemBackground"
+                        android:onClick="@{() -> viewModel.onCloseClicked()}"
+                        android:paddingTop="@dimen/space_demi_xlarge"
+                        android:src="@drawable/ic_close_10"
+                        app:accessibilityRole="@{@string/BUTTON_ADA}"
+                        app:layout_constraintStart_toStartOf="@id/join_start_guideline"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:tint="@color/icon_action" />
+
+                    <TextView
+                        android:id="@+id/benefit_title_text_view"
+                        style="@style/Text.Title.Small"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:paddingTop="@dimen/space_demi_xlarge"
+                        android:text="@string/ONE_CLICK_JOIN_PAGE_TITLE_TEXT"
+                        app:layout_constraintEnd_toEndOf="@id/join_end_guideline"
+                        app:layout_constraintStart_toStartOf="@id/join_start_guideline"
+                        app:layout_constraintTop_toBottomOf="@id/member_rate_bottom_sheet_close_button_image_view" />
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/prompt_benefit_constraint_layout"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_xlarge"
+                        app:layout_constraintEnd_toEndOf="@id/join_end_guideline"
+                        app:layout_constraintStart_toStartOf="@id/join_start_guideline"
+                        app:layout_constraintTop_toBottomOf="@id/benefit_title_text_view">
+
+                        <include
+                            android:id="@+id/prompt_benefit"
+                            layout="@layout/loyalty_layout_one_click_join_benefit_10"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:visibility="@{!viewModel.viewState.displayCnCompliance}"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            tool:visibility="gone" />
+
+                        <include
+                            android:id="@+id/prompt_benefit_cn"
+                            layout="@layout/loyalty_layout_one_click_join_benefit_cn_10"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:visibility="@{viewModel.viewState.displayCnCompliance}"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:pointText="@{viewModel.viewState.pointText}" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <View
+                        android:id="@+id/divider_between_benefit_and_personal_info"
+                        android:layout_width="0dp"
+                        android:layout_height="1px"
+                        android:layout_marginTop="@dimen/space_demi_xlarge"
+                        android:background="@color/divider"
+                        app:layout_constraintEnd_toEndOf="@id/join_end_guideline"
+                        app:layout_constraintStart_toStartOf="@id/join_start_guideline"
+                        app:layout_constraintTop_toBottomOf="@id/prompt_benefit_constraint_layout" />
+
+                    <TextView
+                        android:id="@+id/personal_information_text_view"
+                        style="@style/Text.SubTitle.Large"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_demi_xlarge"
+                        android:text="@string/ONE_CLICK_JOIN_PERSONAL_INFO"
+                        app:layout_constraintEnd_toEndOf="@id/join_end_guideline"
+                        app:layout_constraintStart_toStartOf="@id/join_start_guideline"
+                        app:layout_constraintTop_toBottomOf="@id/divider_between_benefit_and_personal_info" />
+
+                    <TextView
+                        android:id="@+id/user_name_text_view"
+                        style="@style/Text.Body.Small"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_small"
+                        android:text="@{viewModel.viewState.username}"
+                        app:layout_constraintEnd_toEndOf="@id/join_end_guideline"
+                        app:layout_constraintStart_toStartOf="@id/join_start_guideline"
+                        app:layout_constraintTop_toBottomOf="@id/personal_information_text_view"
+                        tool:text="Suman Das, FR" />
+
+                    <TextView
+                        android:id="@+id/contact_information_text_view"
+                        style="@style/Text.Body.Small"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_small"
+                        android:text="@{viewModel.viewState.contactInformation}"
+                        app:layout_constraintEnd_toEndOf="@id/join_end_guideline"
+                        app:layout_constraintStart_toStartOf="@id/join_start_guideline"
+                        app:layout_constraintTop_toBottomOf="@id/user_name_text_view"
+                        tool:text="18982783727, qqqqqq@gmail.com" />
+
+                    <ImageView
+                        android:id="@+id/edit_customer_profile_image_view"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/ONE_CLICK_JOIN_EDIT_PROFILE"
+                        android:onClick="@{()-> viewModel.editProfile()}"
+                        android:paddingVertical="@dimen/space_large"
+                        android:paddingStart="@dimen/space_xlarge"
+                        android:src="@drawable/ic_one_click_join_edit_10"
+                        app:layout_constraintBottom_toBottomOf="@id/contact_information_text_view"
+                        app:layout_constraintEnd_toEndOf="@id/join_end_guideline"
+                        app:layout_constraintTop_toTopOf="@id/user_name_text_view" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/join_otp_text_input_layout"
+                        style="@style/Input.TextInputLayout.Clear"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_demi_xlarge"
+                        android:visibility="@{viewModel.viewState.displayCnCompliance}"
+                        app:layout_constraintEnd_toEndOf="@id/join_end_guideline"
+                        app:layout_constraintStart_toStartOf="@id/join_start_guideline"
+                        app:layout_constraintTop_toBottomOf="@+id/contact_information_text_view">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/join_otp_edit_text"
+                            style="@style/Input.TextInputEditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="@string/OTP_SUBMIT_TEXTFIELD_LABEL_TEXT"
+                            android:inputType="number"
+                            android:singleLine="true"
+                            android:text="@{viewModel.viewState.otpCode}"
+                            app:textWatcher="@{viewModel.otpWatcher}" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textview.MaterialTextView
+                        style="@style/Text.Body.Small"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/space_xlarge"
+                        android:layout_marginBottom="11dp"
+                        android:background="@drawable/bg_join_resend_code_10"
+                        android:gravity="center"
+                        android:minWidth="117dp"
+                        android:onClick="@{() -> viewModel.sendOtpCode()}"
+                        android:paddingHorizontal="@dimen/space_large"
+                        android:textColor="@color/base_10"
+                        android:text="@{viewModel.viewState.resendText}"
+                        android:visibility="@{viewModel.viewState.displayCnCompliance}"
+                        app:layout_constraintBottom_toBottomOf="@+id/join_otp_text_input_layout"
+                        app:layout_constraintEnd_toEndOf="@id/join_end_guideline"
+                        tool:text="Send Code" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/join_zip_code_text_input_layout"
+                        style="@style/Input.TextInputLayout.Clear"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_large"
+                        android:visibility="@{viewModel.viewState.displayZipCodeInput}"
+                        app:errorMessageResId="@{viewModel.viewState.zipCodeErrorMsg}"
+                        app:hintResIdWithVisibility="@{viewModel.viewState.zipCodeTitle}"
+                        app:layout_constraintEnd_toStartOf="@+id/join_end_guideline"
+                        app:layout_constraintStart_toEndOf="@+id/join_start_guideline"
+                        app:layout_constraintTop_toBottomOf="@+id/join_otp_text_input_layout">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/join_zip_code_edit_text"
+                            style="@style/Input.TextInputEditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="@string/JOIN_NOW_ZIPCODE_TITLE"
+                            android:imeOptions="actionNext"
+                            android:maxLines="1"
+                            android:nextFocusForward="@id/join_mobile_edit_text"
+                            android:text="@{viewModel.viewState.zipCode}"
+                            app:mrtInputType="@{viewModel.viewState.zipCodeInputType}"
+                            app:textWatcher="@{viewModel.zipCodeTextWatcher}" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/join_password_text_input_layout"
+                        style="@style/Input.TextInputLayout.Password"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_demi_xlarge"
+                        app:layout_constraintEnd_toStartOf="@+id/join_end_guideline"
+                        app:layout_constraintStart_toEndOf="@+id/join_start_guideline"
+                        app:layout_constraintTop_toBottomOf="@+id/join_zip_code_text_input_layout">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/join_password_edit_text"
+                            style="@style/Input.TextInputEditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:autofillHints="newPassword"
+                            android:hint="@string/JOIN_NOW_PASSWORD"
+                            android:imeOptions="actionNext"
+                            android:inputType="textPassword"
+                            android:maxLength="@integer/password_max_length"
+                            android:maxLines="1"
+                            android:nextFocusForward="@id/join_confirm_password_edit_text"
+                            android:singleLine="true"
+                            app:onFocusChange="@{() -> viewModel.passwordFocused()}"
+                            app:textWatcher="@{viewModel.passwordTextWatcher}" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <include
+                        android:id="@+id/join_password_rules_layout"
+                        layout="@layout/loyalty_password_rules_layout_10"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:visibility="@{viewModel.viewState.showPasswordRules}"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/join_password_text_input_layout"
+                        app:passwordRules="@{viewModel.viewState.passwordRulesWrapper}" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/join_confirm_password_text_input_layout"
+                        style="@style/Input.TextInputLayout.Password"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_demi_xlarge"
+                        app:errorMessageResId="@{viewModel.viewState.confirmPasswordErrorMsg}"
+                        app:layout_constraintEnd_toStartOf="@+id/join_end_guideline"
+                        app:layout_constraintStart_toEndOf="@+id/join_start_guideline"
+                        app:layout_constraintTop_toBottomOf="@+id/join_password_rules_layout">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/join_confirm_password_edit_text"
+                            style="@style/Input.TextInputEditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:autofillHints="password"
+                            android:hint="@string/JOIN_NOW_CONFIRM_PASSWORD"
+                            android:imeOptions="actionDone"
+                            android:inputType="textPassword"
+                            android:maxLength="@integer/password_max_length"
+                            android:maxLines="1"
+                            android:singleLine="true"
+                            app:textWatcher="@{viewModel.confirmPasswordTextWatcher}" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/join_screen_compliance_recycler_view"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_large"
+                        android:background="@color/base_background"
+                        android:minHeight="@dimen/space_large"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintLeft_toLeftOf="parent"
+                        app:layout_constraintRight_toRightOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/join_confirm_password_text_input_layout"
+                        app:setTileItems="@{viewModel.viewState.consentItemList}"
+                        tool:itemCount="5"
+                        tool:listitem="@layout/list_item_join_bonvoy_compliance_agreement_item_10" />
+
+                    <androidx.constraintlayout.widget.Guideline
+                        android:id="@+id/join_start_guideline"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        app:layout_constraintGuide_begin="@dimen/space_xlarge" />
+
+                    <androidx.constraintlayout.widget.Guideline
+                        android:id="@+id/join_end_guideline"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        app:layout_constraintGuide_end="@dimen/space_xlarge" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.core.widget.NestedScrollView>
+
+            <View
+                android:id="@+id/footer_top_divider_view"
+                style="@style/Divider.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/border_width_thin"
+                android:layout_marginBottom="@dimen/space_large"
+                android:tag="@string/tag_snackbar_anchor"
+                app:layout_constraintBottom_toTopOf="@+id/member_rate_bottom_sheet_join_button"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <com.marriott.mrt.v10.ui.common.views.MProgressButton
+                android:id="@+id/member_rate_bottom_sheet_join_button"
+                style="@style/Button.Primary.Group"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_xlarge"
+                android:layout_marginBottom="@dimen/space_large"
+                android:onClick="@{()->viewModel.onJoinMarriottClicked()}"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:buttonText="@string/LOGIN_PAGE_JOIN_MARRIOTT_BONVOY"
+                app:contentDescriptionLoading="@string/LOGIN_PAGE_JOIN_MARRIOTT_BONVOY"
+                app:isLoading="@{viewModel.viewState.isJoinButtonLoading}"
+                app:layout_constraintBottom_toTopOf="@id/member_rate_bottom_sheet_sign_in_text_view"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:loadingText="@string/LOGIN_PAGE_JOIN_MARRIOTT_BONVOY" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/member_rate_bottom_sheet_sign_in_text_view"
+                style="@style/Button.Text.Arrow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_large"
+                android:layout_marginBottom="@dimen/space_large"
+                android:foreground="?android:attr/selectableItemBackground"
+                android:onClick="@{()-> viewModel.onSignInButtonClicked()}"
+                android:paddingVertical="@dimen/space_small"
+                android:text="@string/SIGN_IN_HEADER_TEXT"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </RelativeLayout>
+
+</layout>

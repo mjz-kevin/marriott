@@ -1,0 +1,59 @@
+template:
+  name: DockerBuildPush
+  identifier: DockerBuildPush
+  orgIdentifier: cnexperience
+  type: StepGroup
+  spec:
+    steps:
+      - step:
+          type: BuildAndPushDockerRegistry
+          name: Build Image
+          identifier: Build_and_Push
+          spec:
+            connectorRef: <+variable.org.dockerconnector>
+            repo: <+input>
+            tags: <+input>
+            caching: false
+            dockerfile: <+input>
+            context: <+input>
+            labels:
+              org: <+org.name>
+              project: <+project.name>
+              executed_by: <+pipeline.triggeredBy.name>
+              pipeline_execution_url: <+pipeline.executionUrl>
+              codebase_branch: <+codebase.branch>
+              codebase_repourl: <+codebase.repoUrl>
+              release_bundle.name: <+execution.steps.prepare.steps.export.output.outputVariables.RELEASE_BUNDLE_NAME>
+              release_bundle.version: <+execution.steps.prepare.steps.export.output.outputVariables.RELEASE_BUNDLE_VERSION>
+            buildArgs:
+              artifactJar: <+execution.steps.prepare.steps.export.output.outputVariables.ARTIFACT_ID>.jar
+              appName: <+execution.steps.prepare.steps.export.output.outputVariables.APP_NAME>
+              gitBranch: <+codebase.sourceBranch>
+              gitRepo: <+codebase.repoUrl>
+              imageTag: <+execution.steps.prepare.steps.export.output.outputVariables.IMAGETAG>
+              BUILD_COMMAND: <+execution.steps.prepare.steps.export.output.outputVariables.BUILD_COMMAND>
+              MEDIA_ASSETS_BASE_URL: <+stage.variables.build_arg_media_assets_base_url>
+            envDockerSecrets:
+              ARTIFACTORY_USERNAME: <+secrets.getValue("org.svc_username")>
+              ARTIFACTORY_TOKEN: <+secrets.getValue("org.artifactory_token")>
+            optimize: false
+            remoteCacheRepo: <+input>
+            runAsUser: "0"
+            resources:
+              limits:
+                memory: 14G
+                cpu: "3"
+            envVariables:
+              PLUGIN_NO_PUSH: <+input>
+              PLUGIN_PUSH_ONLY: <+input>
+              PLUGIN_SOURCE_TAR_PATH: <+input>
+              PLUGIN_TAR_PATH: <+input>
+          when:
+            stageStatus: Success
+          timeout: <+input>.default(30m).allowedValues(30m,60m,90m,120m)
+    stageType: CI
+    when:
+      stageStatus: Success
+    variables: []
+  versionLabel: 1.3.2-camputil
+

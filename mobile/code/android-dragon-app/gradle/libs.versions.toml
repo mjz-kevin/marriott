@@ -1,0 +1,330 @@
+[versions]
+# Build Tools
+gradle = "8.9.3"
+google-services = "4.4.2"
+ossLicensesPlugin = "0.10.6"
+sonarcube_version = "3.5.0.2730"
+detekt = "1.23.8"
+
+# Kotlin
+kotlin_version = "2.1.10"
+ksp_version = "2.1.10-1.0.30"
+coroutines = "1.7.3"
+kotlinx_serialization_json = "1.8.1"
+
+# AndroidX - Core & UI
+androidx_appcompat = "1.7.1"
+androidx_cardview = "1.0.0"
+androidx_core_ktx = "1.15.0"
+androidx_core_splashscreen = "1.1.0-rc01"
+androidx_activity_ktx = "1.10.1"
+androidx_fragment_ktx = "1.8.6"
+androidx_annotation = "1.9.1"
+androidx_recycler_view = "1.4.0"
+androidx_constraint_layout_version = "2.2.1"
+androidx_swiperefreshlayout = "1.1.0"
+localbroadcastmanager = "1.1.0"
+custom_chrome_tab_version = "1.8.0"
+paletteKtx = "1.0.0"
+material = "1.12.0"
+flexbox = "3.0.0"
+
+# AndroidX - Lifecycle
+android_lifecycle_version = "2.8.7"
+
+# AndroidX - Compose
+androidx_compose_bom = "2025.06.01"
+androidx_compose_constraint = "1.1.1"
+
+# AndroidX - Navigation
+androidx_navigation_ver = "2.8.9"
+
+# AndroidX - Room & SQLite
+room_version = "2.6.1"
+androidx_sqlite = "2.6.2"
+
+# AndroidX - Work
+workRuntimeKtx = "2.10.0"
+
+# AndroidX - Camera
+camerax_version = "1.4.2"
+camerax_extension = "1.4.2"
+
+# AndroidX - Biometric
+biometric_version = "1.1.0"
+
+# Dependency Injection
+hilt_version = "2.56"
+hilt_extensions = "1.2.0"
+
+# Network
+okhttpBom = "4.12.0"
+retrofit_version = "2.9.0"
+apollo_3 = "3.8.2"
+gson = "2.11.0"
+slf4j-api = "2.0.11"
+
+# Security & Crypto
+bcprov-jdk15on = "1.70"
+security-crypto = "1.1.0-alpha06"
+zetetic_sqlcipher_version = "4.12.0"
+protobuf_javalite_version = "4.33.2"
+commons_codec_version = "1.15"
+
+# Google Play Services
+ps_ads_version = "24.1.0"
+ps_auth_version = "21.3.0"
+ps_gcm_version = "17.0.0"
+ps_location_version = "21.3.0"
+ps_map_utils_version = "3.4.0"
+ps_maps_version = "19.1.0"
+ps_vision_version = "20.1.3"
+playServicesOssLicenses = "17.1.0"
+
+# Firebase
+firebase_bom_version = "33.12.0"
+
+# UI & Media
+glide = "4.14.2"
+glide_compose = "1.0.0-beta01"
+lottie = "6.6.3"
+exoplayer_version = "1.8.0"
+
+# ML Kit
+ml_toolkit_version = "19.0.1"
+ml_toolkit_zh_version = "16.0.1"
+
+# Analytics & Marketing
+adobe_marketing_bom = "3.9.0"
+core = "3.3.1"
+mixpanel-android = "7.4.0"
+branch_io_version = "5.12.0"
+embrace = "7.9.2"
+
+# Third-party SDKs
+billing = "7.1.1"
+bv_sdk_version = "8.15.0"
+
+# CN-specific SDKs
+agcp = "1.9.1.301"
+huawei_sdk_version = "6.7.0.300"
+tpns_version = "1.4.3.5-release"
+clientattest_version = "1.3.0"
+qtPxCommon = "1.9.4.PX"
+qtSdkMonitor = "1.0.0"
+qtSdkMonitorEmpty = "1.0.0_empty"
+umCommon = "9.9.2"
+umAsms = "1.8.7.2"
+wechat_version = "6.8.34"
+
+# Testing
+junit = "4.13.2"
+junitJupiter = "5.8.2"
+assertj = "3.26.3"
+mockk = "1.13.2"
+mockito_kotlin = "5.1.0"
+truth_version = "1.1.2"
+androidx_core_test = "2.2.0"
+coreKtx = "1.6.1"
+espressoCore = "3.6.1"
+runner = "1.6.2"
+orchestrator = "1.4.2"
+uiautomator = "2.4.0-alpha01"
+wiremockJre8 = "2.35.0"
+
+# Utilities
+apache_commons_lang_version = "3.7"
+disklrucache = "2.0.2"
+json_smart_version = "1.3"
+libphonenumber = "8.13.55"
+zxing_version = "3.3.0"
+
+[libraries]
+agcp = { module = "com.huawei.agconnect:agcp", version.ref = "agcp" }
+androidx_appcompat = { module = "androidx.appcompat:appcompat", version.ref = "androidx_appcompat" }
+androidx_cardview = { module = "androidx.cardview:cardview", version.ref = "androidx_cardview" }
+androidx_core_ktx = { module = "androidx.core:core-ktx", version.ref = "androidx_core_ktx" }
+androidx_core_splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "androidx_core_splashscreen" }
+androidx_lifecycle_liveData = { module = "androidx.lifecycle:lifecycle-livedata-ktx", version.ref = "android_lifecycle_version" }
+androidx_lifecycle_runtime = { module = "androidx.lifecycle:lifecycle-runtime", version.ref = "android_lifecycle_version" }
+androidx_lifecycle_runtime_compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "android_lifecycle_version" }
+androidx_lifecycle_viewModel = { module = "androidx.lifecycle:lifecycle-viewmodel-ktx", version.ref = "android_lifecycle_version" }
+androidx_lifecycle_process = { module = "androidx.lifecycle:lifecycle-process", version.ref = "android_lifecycle_version" }
+androidx_recycler_view = { module = "androidx.recyclerview:recyclerview", version.ref = "androidx_recycler_view" }
+androidx_activity_ktx = { module = "androidx.activity:activity-ktx", version.ref = "androidx_activity_ktx" }
+androidx_fragment_ktx = { module = "androidx.fragment:fragment-ktx", version.ref = "androidx_fragment_ktx" }
+androidx_annotation = { module = "androidx.annotation:annotation", version.ref = "androidx_annotation" }
+androidx_activity_compose = { module = "androidx.activity:activity-compose" }
+androidx_compose_bom = { group = "androidx.compose", name = "compose-bom", version.ref = "androidx_compose_bom" }
+androidx_compose_runtime_android = { module = "androidx.compose.runtime:runtime-android" }
+androidx_compose_runtime_livedata = { module = "androidx.compose.runtime:runtime-livedata" }
+androidx_compose_ui_ui = { module = "androidx.compose.ui:ui" }
+androidx_compose_ui_viewbinding = { module = "androidx.compose.ui:ui-viewbinding" }
+androidx_compose_ui_tooling = { module = "androidx.compose.ui:ui-tooling" }
+androidx_compose_ui_test_manifest = { module = "androidx.compose.ui:ui-test-manifest" }
+androidx_compose_graphics = { module = "androidx.compose.ui:ui-graphics" }
+androidx_compose_tooling_preview = { module = "androidx.compose.ui:ui-tooling-preview" }
+androidx_compose_material = { module = "androidx.compose.material:material" }
+androidx_compose_material3 = { module = "androidx.compose.material3:material3" }
+androidx_compose_icons = { module = "androidx.compose.material:material-icons-core" }
+androidx_compose_icons_extended = { module = "androidx.compose.material:material-icons-extended" }
+androidx_compose_constraint_layout = { module = "androidx.constraintlayout:constraintlayout-compose", version.ref = "androidx_compose_constraint" }
+animation-graphics-android = { group = "androidx.compose.animation", name = "animation-graphics-android" }
+androidx_constraint_layout = { module = "androidx.constraintlayout:constraintlayout", version.ref = "androidx_constraint_layout_version" }
+androidx_room_runtime = { module = "androidx.room:room-runtime", version.ref = "room_version" }
+androidx_room_compiler = { module = "androidx.room:room-compiler", version.ref = "room_version" }
+androidx_room_ktx = { module = "androidx.room:room-ktx", version.ref = "room_version" }
+androidx_biometric = { module = "androidx.biometric:biometric", version.ref = "biometric_version" }
+androidx_swiperefreshlayout = { module = "androidx.swiperefreshlayout:swiperefreshlayout", version.ref = "androidx_swiperefreshlayout" }
+androidx_sqlite = { module = "androidx.sqlite:sqlite-ktx", version.ref = "androidx_sqlite" }
+bcprov-jdk15on = { module = "org.bouncycastle:bcprov-jdk15on", version.ref = "bcprov-jdk15on" }
+billing = { module = "com.android.billingclient:billing", version.ref = "billing" }
+detekt-formatting = { module = "io.gitlab.arturbosch.detekt:detekt-formatting", version.ref = "detekt" }
+detekt-api = { module = "io.gitlab.arturbosch.detekt:detekt-api", version.ref = "detekt" }
+disklrucache = { module = "com.jakewharton:disklrucache", version.ref = "disklrucache" }
+espresso-core = { module = "androidx.test.espresso:espresso-core", version.ref = "espressoCore" }
+embrace-android-sdk = { module = "io.embrace:embrace-android-sdk", version.ref = "embrace" }
+embrace-swazzler = { module = "io.embrace:embrace-swazzler", version.ref = "embrace" }
+google-services = { module = "com.google.gms:google-services", version.ref = "google-services" }
+gradle = { module = "com.android.tools.build:gradle", version.ref = "gradle" }
+gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
+kotlin = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin_version" }
+kotlin_reflect = { module = "org.jetbrains.kotlin:kotlin-reflect", version.ref = "kotlin_version" }
+kotlinx_coroutines_android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
+kotlinx_coroutines_core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx_serialization_json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx_serialization_json" }
+libphonenumber = { module = "com.googlecode.libphonenumber:libphonenumber", version.ref = "libphonenumber" }
+localbroadcastmanager = { module = "androidx.localbroadcastmanager:localbroadcastmanager", version.ref = "localbroadcastmanager" }
+material = { module = "com.google.android.material:material", version.ref = "material" }
+flexbox = { module = "com.google.android.flexbox:flexbox", version.ref = "flexbox" }
+glide_lib = { module = "com.github.bumptech.glide:glide", version.ref = "glide" }
+glide_compose_lib = { module = "com.github.bumptech.glide:compose", version.ref = "glide_compose" }
+glide_okhttp = { module = "com.github.bumptech.glide:okhttp3-integration", version.ref = "glide" }
+glide_annotations = { module = "com.github.bumptech.glide:annotations", version.ref = "glide" }
+glide_annotation_compiler = { module = "com.github.bumptech.glide:ksp", version.ref = "glide" }
+lottie = { module = "com.airbnb.android:lottie", version.ref = "lottie" }
+lottie_compose = { module = "com.airbnb.android:lottie-compose", version.ref = "lottie" }
+apollo3_client = { module = "com.apollographql.apollo3:apollo-runtime", version.ref = "apollo_3" }
+apollo3_api = { module = "com.apollographql.apollo3:apollo-api", version.ref = "apollo_3" }
+junit = { module = "junit:junit", version.ref = "junit" }
+assertj = { module = "org.assertj:assertj-core", version.ref = "assertj" }
+junit-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter", version.ref = "junitJupiter" }
+coroutine_test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+androidx_core_test = { module = "androidx.arch.core:core-testing", version.ref = "androidx_core_test" }
+mixpanel-android = { module = "com.mixpanel.android:mixpanel-android", version.ref = "mixpanel-android" }
+mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
+mockito_kotlin = { module = "org.mockito.kotlin:mockito-kotlin", version.ref = "mockito_kotlin" }
+custom_chrome_tab = { module = "androidx.browser:browser", version.ref = "custom_chrome_tab_version" }
+androidx_navigation_runtime = { module = "androidx.navigation:navigation-runtime-ktx", version.ref = "androidx_navigation_ver" }
+androidx_navigation_fragment = { module = "androidx.navigation:navigation-fragment-ktx", version.ref = "androidx_navigation_ver" }
+androidx_navigation_ui = { module = "androidx.navigation:navigation-ui-ktx", version.ref = "androidx_navigation_ver" }
+navigation-safe-args-gradle-plugin = { module = "androidx.navigation:navigation-safe-args-gradle-plugin", version.ref = "androidx_navigation_ver" }
+okhttp_bom = { module = "com.squareup.okhttp3:okhttp-bom", version.ref = "okhttpBom" }
+okhttp3_okhttp = { module = "com.squareup.okhttp3:okhttp" }
+okhttp3_logginginterceptor = { module = "com.squareup.okhttp3:logging-interceptor" }
+okhttp3_mockwebserver = { module = "com.squareup.okhttp3:mockwebserver" }
+okhttp3_brotli = { module = "com.squareup.okhttp3:okhttp-brotli" }
+orchestrator = { module = "androidx.test:orchestrator", version.ref = "orchestrator" }
+oss-licenses-plugin = { module = "com.google.android.gms:oss-licenses-plugin", version.ref = "ossLicensesPlugin" }
+palette-ktx = { module = "androidx.palette:palette-ktx", version.ref = "paletteKtx" }
+play-services-oss-licenses = { module = "com.google.android.gms:play-services-oss-licenses", version.ref = "playServicesOssLicenses" }
+push_tpns = { module = "com.tencent.tpns:tpns", version.ref = "tpns_version" }
+runner = { group = "androidx.test", name = "runner", version.ref = "runner" }
+security-crypto = { module = "androidx.security:security-crypto", version.ref = "security-crypto" }
+slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j-api" }
+tpns_huawei_sdk = { module = "com.tencent.tpns:huawei", version.ref = "tpns_version" }
+tpns_xiaomi_sdk = { module = "com.tencent.tpns:xiaomi", version.ref = "tpns_version" }
+tpns_vivo_sdk = { module = "com.tencent.tpns:vivo", version.ref = "tpns_version" }
+tpns_oppo_sdk = { module = "com.tencent.tpns:oppo", version.ref = "tpns_version" }
+commons_codec = { module = "commons-codec:commons-codec", version.ref = "commons_codec_version" }
+huawei_sdk = { module = "com.huawei.hms:push", version.ref = "huawei_sdk_version" }
+play_services_location = { module = "com.google.android.gms:play-services-location", version.ref = "ps_location_version" }
+play_services_maps = { module = "com.google.android.gms:play-services-maps", version.ref = "ps_maps_version" }
+google_map_utils = { module = "com.google.maps.android:android-maps-utils", version.ref = "ps_map_utils_version" }
+play_services_gcm = { module = "com.google.android.gms:play-services-gcm", version.ref = "ps_gcm_version" }
+play_services_auth = { module = "com.google.android.gms:play-services-auth", version.ref = "ps_auth_version" }
+play_services_ads = { module = "com.google.android.gms:play-services-ads", version.ref = "ps_ads_version" }
+play_services_vision = { module = "com.google.android.gms:play-services-vision", version.ref = "ps_vision_version" }
+camera_core = { module = "androidx.camera:camera-core", version.ref = "camerax_version" }
+camera_camera2 = { module = "androidx.camera:camera-camera2", version.ref = "camerax_version" }
+camera_lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = "camerax_version" }
+camera_extension = { module = "androidx.camera:camera-extensions", version.ref = "camerax_extension" }
+camera_view = { module = "androidx.camera:camera-view", version.ref = "camerax_extension" }
+retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit_version" }
+retrofit_converter_gson = { module = "com.squareup.retrofit2:converter-gson", version.ref = "retrofit_version" }
+apache_utils = { module = "org.apache.commons:commons-lang3", version.ref = "apache_commons_lang_version" }
+bazaarvoice_conversation_sdk = { module = "com.bazaarvoice.bvandroidsdk:conversations", version.ref = "bv_sdk_version" }
+bazaarvoice_sdk = { module = "com.bazaarvoice.bvandroidsdk:common", version.ref = "bv_sdk_version" }
+google_zxing = { module = "com.google.zxing:core", version.ref = "zxing_version" }
+branch_sdk = { module = "io.branch.sdk.android:library", version.ref = "branch_io_version" }
+ml_toolkit_default = { module = "com.google.android.gms:play-services-mlkit-text-recognition", version.ref = "ml_toolkit_version" }
+ml_toolkit_zh = { module = "com.google.mlkit:text-recognition", version.ref = "ml_toolkit_zh_version" }
+google_truth = { module = "com.google.truth:truth", version.ref = "truth_version" }
+json_smart = { module = "net.minidev:json-smart", version.ref = "json_smart_version" }
+hilt_android = { module = "com.google.dagger:hilt-android", version.ref = "hilt_version" }
+hilt_compiler_google = { module = "com.google.dagger:hilt-android-compiler", version.ref = "hilt_version" }
+hilt_compiler_default = { module = "androidx.hilt:hilt-compiler", version.ref = "hilt_extensions" }
+hilt_navigation = { module = "androidx.hilt:hilt-navigation-fragment", version.ref = "hilt_extensions" }
+hilt_work_manager = { module = "androidx.hilt:hilt-work", version.ref = "hilt_extensions" }
+uiautomator = { module = "androidx.test.uiautomator:uiautomator", version.ref = "uiautomator" }
+wiremock-jre8 = { module = "com.github.tomakehurst:wiremock-jre8", version.ref = "wiremockJre8" }
+zetetic_android_sqlcipher = { module = "net.zetetic:sqlcipher-android", version.ref = "zetetic_sqlcipher_version" }
+protobuf_javalite = { module = "com.google.protobuf:protobuf-javalite", version.ref = "protobuf_javalite_version" }
+exoplayer_core = { module = "androidx.media3:media3-exoplayer", version.ref = "exoplayer_version" }
+exoplayer_ui = { module = "androidx.media3:media3-ui", version.ref = "exoplayer_version" }
+exoplayer_stream = { module = "androidx.media3:media3-exoplayer-dash", version.ref = "exoplayer_version" }
+exoplayer-media3-common = { group = "androidx.media3", name = "media3-common", version.ref = "exoplayer_version" }
+# Tencent EdgeOne SDK
+tencent-clientattest-ie = { module = "com.tencent.cloud:clientattest-ie", version.ref = "clientattest_version" }
+
+# Tencent Wechat SDK
+tencent-wechat-sdk = { group = "com.tencent.mm.opensdk", name = "wechat-sdk-android", version.ref = "wechat_version" }
+
+#FIREBASE
+firebase_bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebase_bom_version" }
+firebase_messaging = { group = "com.google.firebase", name = "firebase-messaging-ktx" }
+
+
+#ADOBE
+adobe_marketing_bom = { group = "com.adobe.marketing.mobile", name = "sdk-bom", version.ref = "adobe_marketing_bom" }
+adobe_marketing_messaging = { group = "com.adobe.marketing.mobile", name = "messaging" }
+adobe_marketing_optimize = { group = "com.adobe.marketing.mobile", name = "optimize" }
+adobe_marketing_edge_identity = { group = "com.adobe.marketing.mobile", name = "edgeidentity" }
+adobe_marketing_edge_default = { group = "com.adobe.marketing.mobile", name = "edge" }
+adobe_marketing_campaignclassic = { group = "com.adobe.marketing.mobile", name = "campaignclassic" }
+adobe_marketing_target = { group = "com.adobe.marketing.mobile", name = "target" }
+adobe_marketing_core = { group = "com.adobe.marketing.mobile", name = "core" }
+adobe_marketing_identity = { group = "com.adobe.marketing.mobile", name = "identity" }
+adobe_marketing_signal = { group = "com.adobe.marketing.mobile", name = "signal" }
+adobe_marketing_lifecycle = { group = "com.adobe.marketing.mobile", name = "lifecycle" }
+adobe_marketing_userprofile = { group = "com.adobe.marketing.mobile", name = "userprofile" }
+adobe_marketing_assurance = { group = "com.adobe.marketing.mobile", name = "assurance" }
+adobe_marketing_bridge = { group = "com.adobe.marketing.mobile", name = "edgebridge" }
+adobe_marketing_analytics = { group = "com.adobe.marketing.mobile", name = "analytics" }
+core-ktx = { group = "androidx.test", name = "core-ktx", version.ref = "coreKtx" }
+work-runtime-ktx = { group = "androidx.work", name = "work-runtime-ktx", version.ref = "workRuntimeKtx" }
+core = { group = "com.adobe.marketing.mobile", name = "core", version.ref = "core" }
+# This dependency is exclusively used by network monitoring tool. Please dont remove it.
+network-monitoring-core = { group = "com.adobe.marketing.mobile", name = "core", version.ref = "core" }
+
+# Quick Tracking
+qt-px-common = { module = "com.lydaas.qtsdk:qt-px-common", version.ref = "qtPxCommon" }
+qt-sdk-monitor = { module = "com.lydaas.qtsdk:qt-sdk-monitor", version.ref = "qtSdkMonitor" }
+qt-sdk-monitor-empty = { module = "com.lydaas.qtsdk:qt-sdk-monitor", version.ref = "qtSdkMonitorEmpty" }
+
+# Umeng
+um-common = { module = "com.umeng.umsdk:common", version.ref = "umCommon" }
+um-asms = { module = "com.umeng.umsdk:asms", version.ref = "umAsms" }
+
+[plugins]
+kotlin-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp_version" }
+sonarcube = { id = "org.sonarqube", version.ref = "sonarcube_version" }
+detekt = { id = 'io.gitlab.arturbosch.detekt', version.ref = "detekt" }
+compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin_version" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin_version" }
+kotlin-kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin_version" }
+kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlin_version" }
+hilt-android = { id = "com.google.dagger.hilt.android", version.ref = "hilt_version" }
+
+
+

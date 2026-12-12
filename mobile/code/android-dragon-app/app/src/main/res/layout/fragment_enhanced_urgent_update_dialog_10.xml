@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.common.config.EnhancedUrgentUpdateViewModel" />
+    </data>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/content_background">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/app_margin">
+
+            <ImageView
+                android:id="@+id/icon_image_view"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:layout_gravity="center_horizontal"
+                android:paddingBottom="@dimen/space_large"
+                app:imageUrlWithVisibility="@{viewModel.viewState.iconImageUrl}"
+                tools:src="@drawable/ic_marriott_bonvoy_logo_10"
+                tools:visibility="visible" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/title_text_view"
+                style="@style/Text.SubTitle.Large"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:paddingBottom="@dimen/space_medium"
+                app:textWithVisibility="@{viewModel.viewState.title}"
+                tools:text="Title"
+                tools:visibility="visible" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/message_text_view"
+                style="@style/Text.Body.Small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:textAlignment="center"
+                app:textWithVisibility="@{viewModel.viewState.message}"
+                tools:text="Message"
+                tools:visibility="visible" />
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:clickable="true"
+                android:contentDescription="@string/CONFIG_DOWNLOAD_NOW"
+                android:onClick="@{() -> viewModel.onDownloadNowClicked()}"
+                android:paddingTop="@dimen/space_demi_xlarge"
+                android:src="@drawable/ic_google_play_badge_10"
+                android:visibility="@{viewModel.viewState.showGooglePlayButton}" />
+
+            <com.google.android.material.button.MaterialButton
+                style="@style/Button.Primary.Medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/space_demi_xlarge"
+                android:contentDescription="@string/CONFIG_DOWNLOAD_NOW"
+                android:onClick="@{() -> viewModel.onDownloadNowClicked()}"
+                android:text="@string/CONFIG_DOWNLOAD_NOW"
+                android:visibility="@{viewModel.viewState.showChinaButton}" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/learn_more_text_view"
+                style="@style/Text.Body.XSmall"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:onClick="@{() -> viewModel.onLearnMoreClicked()}"
+                android:paddingStart="@dimen/space_large"
+                android:paddingTop="@dimen/space_large"
+                android:paddingEnd="@dimen/space_large"
+                android:text="@string/CONFIG_LEARN_MORE"
+                android:visibility="@{viewModel.viewState.learnMoreUrl}"
+                app:underline="@{true}" />
+
+        </LinearLayout>
+    </ScrollView>
+</layout>

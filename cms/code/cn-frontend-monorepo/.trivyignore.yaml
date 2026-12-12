@@ -1,0 +1,9 @@
+vulnerabilities:
+  - id: GHSA-r28c-9q8g-f849
+    paths:
+      - apps/campaigns/legal-page-app/package.json
+    statement: >-
+      False positive: next@16.2.11 declares postcss@8.4.31, but the pnpm
+      override resolves the fixed postcss@8.5.18. Remove this exception when
+      stable Next.js declares postcss@8.5.18 or newer.
+    expired_at: 2026-10-31

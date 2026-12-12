@@ -1,0 +1,51 @@
+.promoContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.carouselItem {
+  flex: 0 0 min(85vw, 253px);
+  scroll-snap-align: start;
+  border: 0px solid;
+}
+
+.promoImage {
+  margin-top: 20px;
+  padding: 0 40px;
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+.slideBanner {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  color: #1e293b;
+}
+
+.slideBox {
+  margin-top: 20px;
+
+  .slideItem {
+    flex: 0 0 min(85vw, 253px);
+    scroll-snap-align: start;
+    border: 0px solid;
+
+    .imageContainer {
+      cursor: pointer;
+    }
+
+    .slideImage {
+      display: block;
+      max-width: 311px;
+      max-height: 160px;
+      width: 100%;
+      height: auto;
+      border-radius: 0.5rem;
+      object-fit: cover;
+    }
+  }
+}

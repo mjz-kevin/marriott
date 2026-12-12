@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.guest_experience.view_model.nested_view_model.dining_and_activities.adapter_model.GuestExperienceWhileYourHereListItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/guest_exp_while_here_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/ge_while_here_header_title_text_view"
+            style="@style/Text.SubTitle.Large"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:layout_marginTop="@dimen/space_xlarge"
+            android:paddingBottom="@dimen/space_small"
+            android:text="@string/GUEST_EXPERIENCE_WHILE_YOUR_HERE_TITLE"
+            app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:visibility="visible" />
+
+        <include
+            android:id="@+id/ge_while_here_grid_view"
+            layout="@layout/list_item_grid_tile_10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:item="@{item.gridItem}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ge_while_here_header_title_text_view" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

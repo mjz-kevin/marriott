@@ -1,0 +1,100 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+plugins {
+    id 'com.android.library'
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.ksp)
+    alias(libs.plugins.kotlin.parcelize)
+}
+
+android {
+    namespace 'com.marriott.lockframework'
+    compileSdk rootProject.ext.config.compileSdkVersion
+
+    defaultConfig {
+        minSdk rootProject.ext.config.minSdkVersion
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_17)
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), "proguard.cfg"
+        }
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+        unitTests.includeAndroidResources = true
+    }
+}
+
+repositories { //note that repositories are prioritized in the order they appear
+    flatDir {
+        dirs 'libs'
+    }
+}
+
+dependencies {
+    // Marriott (Logging)
+    implementation project(':core')
+    implementation project(':bonvoy-api')
+    // Google support libraries
+    implementation libs.androidx.appcompat
+    implementation libs.material
+    implementation libs.androidx.cardview
+    // Coroutines
+    implementation libs.kotlinx.coroutines.android
+    implementation libs.kotlinx.coroutines.core
+    // Room
+    implementation libs.androidx.room.runtime
+    implementation libs.androidx.room.ktx
+    ksp libs.androidx.room.compiler
+    // Lifecycle Process
+    implementation libs.androidx.lifecycle.process
+
+    //========== Vendor Specific Dependencies ==========\\
+    // Assa Abloy Seos (Ving)
+    debugImplementation(group: 'com.assaabloy.mobilekeys.api', name: 'ving_assa_abloy_seo_8.0.7/mobilekeys-android-sdk-debug', version: '8.0.+', ext: 'aar')
+    releaseImplementation(group: 'com.assaabloy.mobilekeys.api', name: 'ving_assa_abloy_seo_8.0.7/mobilekeys-android-sdk-release', version: '8.0.+', ext: 'aar')
+    // Seos Mobile SDK transitive dependencies
+    implementation libs.bcprov.jdk15on
+    implementation libs.gson
+    implementation libs.slf4j.api
+    implementation libs.mixpanel.android
+    implementation libs.security.crypto
+    // LEGIC Mobile SDK (Saflok)
+    implementation files('libs/legic_3.2.0.0/LEGIC-Mobile-SDK-for-Android-V3.2.0.0.jar')
+    // Onity
+    implementation(name: 'TRFramework-V4.6.0.685', ext: 'aar')
+    implementation libs.localbroadcastmanager
+    implementation libs.androidx.sqlite
+    implementation libs.androidx.biometric
+    implementation libs.zetetic.android.sqlcipher
+    implementation libs.protobuf.javalite
+    implementation libs.commons.codec
+
+    // For testing only
+    testImplementation libs.junit
+    testImplementation libs.google.truth
+    testImplementation libs.coroutine.test
+    testImplementation libs.androidx.core.test
+    testImplementation libs.mockk
+    testImplementation libs.mockito.kotlin
+    testImplementation libs.kotlin.reflect
+    testImplementation project(':core-test')
+}
+
+configurations {
+    testImplementation.exclude group: 'org.bouncycastle'
+}

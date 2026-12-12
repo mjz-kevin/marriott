@@ -1,0 +1,34 @@
+fragment iOSChinaTripsAccountActivityFragment on LoyaltyAccountActivity {
+  startDate
+  endDate
+  properties {
+    id
+  }
+  type {
+    code
+  }
+  totalEarning
+  baseEarning
+  eliteEarning
+  extraEarning
+}
+
+fragment iOSChinaTripsLoyaltyInformationFragment on LoyaltyInformation {
+  accountActivity(sort: $sort, numberOfMonths: $numberOfMonths) {
+    edges {
+      node {
+        ... on LoyaltyAccountActivity {
+          ...iOSChinaTripsAccountActivityFragment
+        }
+      }
+    }
+  }
+}
+
+query iOSChinaTripsAccountActivityQuery($customerId: ID!, $sort: String!, $numberOfMonths: Int!) {
+  customer(id: $customerId) {
+    loyaltyInformation {
+      ...iOSChinaTripsLoyaltyInformationFragment
+    }
+  }
+}

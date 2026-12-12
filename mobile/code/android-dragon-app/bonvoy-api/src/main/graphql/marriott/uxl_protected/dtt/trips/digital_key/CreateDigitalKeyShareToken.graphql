@@ -1,0 +1,17 @@
+mutation androidCreateDigitalKeyShareToken($input: HotelOpsCreateDigitalKeyShareTokenInput!) {
+    hotelOperations {
+        guestServices {
+            createDigitalKeyShareToken(input: $input) {
+                ... on HotelOpsCreateDigitalKeyShareToken {
+                    expiresAt
+                    token
+                }
+                ... on HotelOpsCreateDigitalKeyShareTokenErrors {
+                    errors {
+                        ...AndroidDttResponseStatus
+                    }
+                }
+            }
+        }
+    }
+}

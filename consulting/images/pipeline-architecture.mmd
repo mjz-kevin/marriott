@@ -1,0 +1,69 @@
+%%{init: {"themeVariables": {"edgeLabelBackground": "#FFFFFF"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 40, "padding": 14, "wrappingWidth": 260}}}%%
+flowchart TB
+    subgraph U["使用层"]
+        direction LR
+        U1["DevOps 工程师 · Cursor<br/>提交需求 · 人工确认 · 代码评审"]
+    end
+
+    subgraph AG["编排层 · pipeline-agent"]
+        direction LR
+        A1["需求解析"]
+        A2["模板匹配"]
+        A3["配置生成"]
+        A4["发布"]
+        A5["运行验证"]
+        A1 -->|"参数确认"| A2
+        A2 -->|"模板确认"| A3
+        A3 -->|"配置确认"| A4
+        A4 -->|"运行确认"| A5
+    end
+
+    subgraph SK["规则层 · Skill"]
+        direction LR
+        S1["资源盘点<br/>harness-inventory"]
+        S2["需求解析 · 模板映射 · 配置生成<br/>harness-pipeline-authoring"]
+        S3["配置提交 · 流水线创建<br/>harness-pipeline-publish"]
+        S4["低环境运行<br/>harness-invoke"]
+        S1 ~~~ S2
+        S2 ~~~ S3
+        S3 ~~~ S4
+    end
+
+    subgraph MC["连接层 · MCP"]
+        direction LR
+        M1["GitHub MCP<br/>读 · 受限写"]
+        M2["Harness MCP<br/>读 · 受限写"]
+        M3["Jira / Confluence MCP<br/>只读"]
+        M1 ~~~ M2
+        M2 ~~~ M3
+    end
+
+    subgraph EX["外部系统"]
+        direction LR
+        E1["GitHub<br/>业务代码仓库 · 配置仓库"]
+        E2["Harness<br/>模板 · 资源 · 流水线 · 执行"]
+        E3["Jira / Confluence<br/>需求来源"]
+        E1 ~~~ E2
+        E2 ~~~ E3
+    end
+
+    U --> AG
+    AG --> SK
+    SK --> MC
+    MC --> EX
+
+    classDef user fill:#EEF2FF,stroke:#6366F1,color:#1E1B4B
+    classDef agent fill:#ECFDF5,stroke:#10B981,color:#064E3B
+    classDef skill fill:#FFF7ED,stroke:#F97316,color:#7C2D12
+    classDef mcp fill:#F0F9FF,stroke:#0EA5E9,color:#0C4A6E
+    classDef ext fill:#F8FAFC,stroke:#64748B,color:#0F172A
+    class U1 user
+    class A1,A2,A3,A4,A5 agent
+    class S1,S2,S3,S4 skill
+    class M1,M2,M3 mcp
+    class E1,E2,E3 ext
+    style U fill:#FFFFFF,stroke:#6366F1
+    style AG fill:#FFFFFF,stroke:#10B981
+    style SK fill:#FFFFFF,stroke:#F97316
+    style MC fill:#FFFFFF,stroke:#0EA5E9
+    style EX fill:#FFFFFF,stroke:#64748B

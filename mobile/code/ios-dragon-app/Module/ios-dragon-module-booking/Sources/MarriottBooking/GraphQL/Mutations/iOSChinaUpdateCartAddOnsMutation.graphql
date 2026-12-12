@@ -1,0 +1,14 @@
+mutation iOSChinaUpdateCartAddOns($input: CommerceUpdateCartAddOnsInput!) {
+    commerce {
+        cart {
+            updateCartAddOns(input: $input) {
+                ... on CommerceUpdateCartAddOns {
+                    cart {
+                        ...iOSChinaCommerceCartFragment
+                    }
+                }
+                ...iOSChinaDttResponseStatusFragment
+            }
+        }
+    }
+}

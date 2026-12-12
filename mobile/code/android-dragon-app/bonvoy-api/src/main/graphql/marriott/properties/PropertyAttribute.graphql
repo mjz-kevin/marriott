@@ -1,0 +1,23 @@
+query androidPropertyAttribute($marshaCode : ID!){
+    propertyAttributes(propertyId: $marshaCode){
+        attribute,
+        attributeCategory,
+        description,
+        fee,
+        feeDetails {
+            amount {
+                currency,
+                value,
+                valueDecimalPoint
+            },
+            description
+        }
+        groupId,
+        groupName,
+        name,
+        type {
+            code,
+            description
+        }
+    }
+}

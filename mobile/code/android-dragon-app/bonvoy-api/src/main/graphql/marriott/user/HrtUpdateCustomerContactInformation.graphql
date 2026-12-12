@@ -1,0 +1,47 @@
+mutation androidHrtUpdateCustomerContactInformation($input: HrtUpdateCustomerContactInformationInput!) {
+  highRiskTransaction {
+    updateCustomerContactInformation(input: $input) {
+      ... on HrtUpdateCustomerContactInformationSuccessResponse {
+        contactInformation {
+          addresses {
+            type
+            primary
+            isMailable
+            address {
+              companyName
+              line1
+              line2
+              line3
+              city
+              stateProvince
+              country {
+                code
+                label
+                description
+                enumCode
+              }
+              postalCode
+            }
+            localizedAddress {
+              companyName
+              line1
+              line2
+              line3
+              city
+              stateProvince
+              postalCode
+            }
+            localizedAddressLanguage {
+              code
+              label
+              description
+              enumCode
+            }
+          }
+        }
+      }
+      ... responseStatus
+      ...ElevatedTokenRequiredError
+    }
+  }
+}

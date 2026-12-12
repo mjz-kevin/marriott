@@ -1,0 +1,7 @@
+mutation androidSaveCustomerPersonalInfoPreferences($input: SaveCustomerPreferencePersonalInfoInput!) {
+    saveCustomerPersonalInfoPreferences(input: $input) {
+        status {
+            ...responseStatus
+        }
+    }
+}

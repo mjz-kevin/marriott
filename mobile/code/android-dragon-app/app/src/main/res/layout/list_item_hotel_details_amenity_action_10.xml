@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="brandCode"
+            type="String" />
+
+        <variable
+            name="iconDrawable"
+            type="android.graphics.drawable.Drawable" />
+
+        <variable
+            name="titleRes"
+            type="int" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/content_background"
+        android:foreground="?android:attr/selectableItemBackground">
+
+        <ImageView
+            android:id="@+id/hotel_details_amenity_image_view"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_centerInParent="true"
+            android:layout_marginVertical="19dp"
+            android:layout_marginStart="@dimen/space_demi_xlarge"
+            android:layout_marginEnd="@dimen/space_large"
+            android:layout_marginBottom="@dimen/space_medium"
+            android:src="@{iconDrawable}"
+            app:brandCodeForIcon="@{brandCode}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/hotel_details_feature_title_text_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/ic_call_10"
+            tools:visibility="visible" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/hotel_details_feature_title_text_view"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/space_medium"
+            android:text="@{titleRes}"
+            app:layout_constraintBottom_toBottomOf="@id/hotel_details_amenity_image_view"
+            app:layout_constraintEnd_toStartOf="@id/hotel_details_caret_image_view"
+            app:layout_constraintStart_toEndOf="@id/hotel_details_amenity_image_view"
+            app:layout_constraintTop_toTopOf="@id/hotel_details_amenity_image_view"
+            app:layout_goneMarginBottom="@dimen/space_demi_xlarge"
+            app:layout_goneMarginLeft="@dimen/space_xlarge"
+            tools:text="Call Restaurant" />
+
+        <ImageView
+            android:id="@+id/hotel_details_caret_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:layout_marginEnd="@dimen/space_demi_xlarge"
+            android:src="@drawable/ic_arrow_right_10"
+            app:layout_constraintBottom_toBottomOf="@id/hotel_details_feature_title_text_view"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/hotel_details_feature_title_text_view"
+            app:tint="@color/icon_action"
+            tools:visibility="visible" />
+
+        <View
+            android:id="@+id/hotel_details_bottom_divider"
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/border_width_thin"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

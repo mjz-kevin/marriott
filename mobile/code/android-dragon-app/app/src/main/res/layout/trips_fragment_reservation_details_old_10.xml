@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.trips.sub_features.reservation_details_legacy.view_model.ReservationDetailsViewModel" />
+    </data>
+
+    <com.marriott.components.motion.MRTMotionLayout
+        android:id="@+id/collapsableLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/content_background"
+        android:orientation="vertical"
+        app:applyStatusInsetPadding="@{true}"
+        app:layoutDescription="@xml/collapsable_header_scene_10">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/anchor_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:background="@color/content_background"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/reservation_details_add_or_view_trips_button_layout"
+            app:layout_constraintTop_toBottomOf="@+id/header_bottom_barrier"
+            app:setTileItems="@{viewModel.viewState.reservationDetailsItemList}"
+            tools:listitem="@layout/trips_item_reservation_details_header_10" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/reservation_details_add_or_view_trips_button_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/content_background"
+            android:tag="@string/tag_snackbar_anchor"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/anchor_view">
+
+            <View
+                style="@style/Divider.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/border_width_thin"
+                android:layout_marginTop="@dimen/space_small"
+                android:layout_marginBottom="@dimen/space_large"
+                android:visibility="@{viewModel.viewState.primaryButtonVisibility}"
+                app:layout_constraintBottom_toTopOf="@+id/reservation_details_add_or_view_trips_button"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/reservation_details_add_or_view_trips_button"
+                style="@style/Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_xlarge"
+                android:layout_marginEnd="@dimen/space_xlarge"
+                android:layout_marginBottom="@dimen/space_large"
+                android:onClick="@{() ->  viewModel.addOrViewTripsClicked()}"
+                android:text="@{viewModel.viewState.primaryButtonText}"
+                android:visibility="@{viewModel.viewState.primaryButtonVisibility}"
+                app:layout_constraintBottom_toBottomOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <include
+            android:id="@+id/included_header_layout"
+            layout="@layout/collapsable_header_layout_10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_medium"
+            app:altBackground="@{false}"
+            app:hideRightButton="@{true}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:onLeftAction="@{() -> viewModel.onBackClicked()}"
+            app:title="@{@string/RESERVATION_DETAILS_TITLE}" />
+
+    </com.marriott.components.motion.MRTMotionLayout>
+</layout>

@@ -1,0 +1,15 @@
+query androidSignInUserAdaptive($input: SignInUserAdaptiveInput!) {
+    signInUserAdaptive(input: $input) {
+        customerId
+        alternateCustomerId
+        accessToken
+        idToken
+        refreshToken
+        tokenType
+        scope
+        expiresIn
+        status {
+            ...responseStatus
+        }
+    }
+}

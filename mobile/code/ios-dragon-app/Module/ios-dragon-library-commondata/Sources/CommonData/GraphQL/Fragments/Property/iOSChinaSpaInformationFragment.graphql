@@ -1,0 +1,42 @@
+fragment iOSChinaSpaInformationFragment on Property {
+    spa {
+        edges {
+            node {
+                id
+                appointmentRequired
+                bookNowURL
+                contactInformation {
+                    address {
+                        city
+                        country {
+                            code
+                            description
+                        }
+                        line1
+                        postalCode
+                        stateProvince
+                    }
+                    emails
+                    phones
+                }
+                description
+                distanceDetails {
+                    description
+                    direction
+                    unit {
+                        code
+                        description
+                    }
+                    value
+                }
+                featured
+                name
+                onProperty
+                operationHours
+                spaServices
+                url
+            }
+        }
+        total
+    }
+}

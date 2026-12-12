@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.StandardCardItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.DEMTileAction" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/standard_card_view"
+        style="@style/Card.Type4"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:onClick="@{()-> adapterAction.onItemClicked()}"
+        app:index="@{item.itemIndex}"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:loadMoreResId="@{R.string.IMAGE_GALLERY_SWIPE_TO_LOAD_MORE_ADA}"
+        app:size="@{item.totalCards}"
+        app:stringResId="@{R.string.BOOKING_HOME_CARD_ADA_FORMAT}"
+        app:tileDescription="@{item.tileDescription}"
+        tools:layout_height="300dp"
+        tools:layout_width="300dp">
+
+        <include
+            android:id="@+id/standard_card_view_include"
+            layout="@layout/layout_include_two_text_image_card_content_10"
+            app:item="@{item}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </com.google.android.material.card.MaterialCardView>
+</layout>

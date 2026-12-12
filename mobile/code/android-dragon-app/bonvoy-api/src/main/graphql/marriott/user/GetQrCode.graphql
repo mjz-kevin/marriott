@@ -1,0 +1,16 @@
+query androidGetQrCodeQuery($customerId : ID!, $deviceId: String) {
+    customer(id: $customerId) {
+        qrCode(deviceId: $deviceId) {
+            encryptedPayLoad
+            expireDateTime
+            frstn
+            lstn
+            lvlTypeId
+            refId
+            eliteLvl
+            acctStat
+            accountId
+            dateDTM
+        }
+    }
+}

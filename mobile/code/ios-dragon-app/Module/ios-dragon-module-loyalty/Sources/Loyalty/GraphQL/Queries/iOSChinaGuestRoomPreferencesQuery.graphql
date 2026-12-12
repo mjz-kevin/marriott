@@ -1,0 +1,25 @@
+query iOSChinaGuestRoomPreferencesQuery($customerId: ID!) {
+	customer(id: $customerId) {
+		revisionToken
+		preferences {
+			roomPreferencePriority {
+				code
+				label
+			}
+			preferences {
+				category {
+					code
+				}
+				description
+				id
+				scope {
+					type {
+						code
+						description
+					}
+					value
+				}
+			}
+		}
+	}
+}

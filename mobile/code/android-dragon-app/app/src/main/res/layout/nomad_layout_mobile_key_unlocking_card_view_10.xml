@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <merge tools:parentTag="androidx.constraintlayout.widget.ConstraintLayout">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/mobile_key_card"
+            style="@style/Card.Type4"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:clipChildren="true"
+            android:focusable="true"
+            android:importantForAccessibility="yes"
+            android:contentDescription="@string/MOBILE_KEY_UNLOCK_ACTION"
+            android:foreground="?android:attr/selectableItemBackground"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintDimensionRatio="311:196"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:cardBackgroundColor="@color/brand_aloft_background">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/card_content_view"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center_vertical">
+
+                <ImageView
+                    android:id="@+id/unlocking_icon"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_mobile_key_10"
+                    android:layout_marginTop="48dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_chainStyle="packed"
+                    app:tint="@color/base_20" />
+
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/unlocking_progress_indicator"
+                    style="@style/ProgressIndicator.CircularProgressIndicator.Large.Inverse"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="@id/unlocking_icon"
+                    app:layout_constraintEnd_toEndOf="@id/unlocking_icon"
+                    app:layout_constraintStart_toStartOf="@id/unlocking_icon"
+                    app:layout_constraintTop_toTopOf="@id/unlocking_icon" />
+
+                <com.airbnb.lottie.LottieAnimationView
+                    android:id="@+id/unlock_success_animation_view"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="@id/unlocking_icon"
+                    app:layout_constraintEnd_toEndOf="@id/unlocking_icon"
+                    app:layout_constraintStart_toStartOf="@id/unlocking_icon"
+                    app:layout_constraintTop_toTopOf="@id/unlocking_icon"
+                    app:lottie_rawRes="@raw/mobile_key_unlock_success" />
+
+                <androidx.constraintlayout.widget.Barrier
+                    android:id="@+id/unlocking_icon_barrier"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:barrierDirection="bottom"
+                    app:constraint_referenced_ids="unlocking_progress_indicator,unlocking_icon" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/unlocking_title"
+                    style="@style/Text.SubTitle.XLarge.Inverse"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:gravity="center"
+                    android:paddingHorizontal="@dimen/space_xlarge"
+                    android:text="Touch the back of your phone to the lock"
+                    android:importantForAccessibility="no"
+                    app:layout_constraintEnd_toEndOf="@id/unlocking_icon"
+                    app:layout_constraintStart_toStartOf="@id/unlocking_icon"
+                    app:layout_constraintTop_toBottomOf="@id/unlocking_icon"
+                    tools:ignore="HardcodedText"
+                    tools:visibility="visible" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/unlocking_subtitle"
+                    style="@style/Text.SubTitle.Small.Inverse"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_medium"
+                    android:gravity="center"
+                    android:paddingHorizontal="@dimen/space_xlarge"
+                    android:text="We couldn't connect to the lock."
+                    android:importantForAccessibility="no"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/unlocking_title"
+                    tools:ignore="HardcodedText"
+                    tools:visibility="invisible" />
+
+                <ImageView
+                    android:id="@+id/mobile_key_brand_logo_image_view"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:adjustViewBounds="true"
+                    android:importantForAccessibility="no"
+                    android:scaleType="centerInside"
+                    app:layout_constraintBottom_toTopOf="@+id/mobile_key_subtitle_image_view"
+                    app:layout_constraintDimensionRatio="3:2"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.5"
+                    app:layout_constraintWidth_percent="0.5"
+                    app:tint="@color/base_20"
+                    tools:visibility="invisible" />
+
+                <ImageView
+                    android:id="@+id/mobile_key_subtitle_image_view"
+                    android:layout_width="18dp"
+                    android:layout_height="17dp"
+                    android:layout_marginEnd="@dimen/space_medium"
+                    android:importantForAccessibility="no"
+                    android:transitionName="mobile_key_image"
+                    app:layout_constraintBottom_toBottomOf="@+id/mobile_key_subtitle_text_view"
+                    app:layout_constraintEnd_toStartOf="@+id/mobile_key_subtitle_text_view"
+                    app:layout_constraintHorizontal_chainStyle="packed"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/mobile_key_subtitle_text_view"
+                    app:tint="@color/base_20"
+                    tools:src="@drawable/ic_mobile_key_10"
+                    tools:visibility="invisible" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/mobile_key_subtitle_text_view"
+                    style="@style/Text.Button.Small.Inverse"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal|bottom"
+                    android:layout_marginBottom="@dimen/space_demi_xlarge"
+                    android:text="@string/MOBILE_KEY_UNLOCK_ACTION"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/mobile_key_subtitle_image_view"
+                    app:layout_constraintTop_toBottomOf="@+id/mobile_key_brand_logo_image_view"
+                    app:layout_constraintVertical_bias="1"
+                    tools:text="@string/MOBILE_KEY_UNLOCK_ACTION"
+                    tools:visibility="invisible" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:background="@drawable/bg_mobile_key_card_shine_10"
+                    android:elevation="15dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.78"
+                    tools:visibility="visible" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:background="@drawable/bg_mobile_key_card_gradient_10"
+                    android:elevation="15dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:visibility="visible" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </merge>
+</layout>

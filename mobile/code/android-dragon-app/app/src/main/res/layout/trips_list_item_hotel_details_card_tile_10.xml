@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.booking.sub_features.hotel_details.view_model.adapter_model.HotelDetailsFeatureCardTileItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.booking.sub_features.hotel_details.view_model.adapter_model.HotelDetailsFeatureCardTileActions" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:paddingHorizontal="@dimen/space_medium"
+        android:paddingTop="@dimen/space_small"
+        android:paddingBottom="@dimen/space_large">
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Card.Type1"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:onClick="@{() -> adapterAction.onFeatureTileClicked(item.titleRes,item.brandCode)}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintDimensionRatio="4:3"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHeight_min="104dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no">
+
+                <ImageView
+                    android:id="@+id/hotel_details_card_image_view"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_demi_xlarge"
+                    android:layout_marginTop="@dimen/space_large"
+                    android:importantForAccessibility="no"
+                    android:src="@{item.featureImageRes}"
+                    app:brandCodeForIcon="@{item.brandCode}"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:src="@drawable/ic_dining_10" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/hotel_details_card_title_text_view"
+                    style="@style/Text.SubTitle.Large"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_large"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="12dp"
+                    android:ellipsize="end"
+                    android:gravity="bottom"
+                    app:accessibilityRole="@{@string/BUTTON_ADA}"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/hotel_details_card_image_view"
+                    app:layout_constraintVertical_bias="1"
+                    app:lines="@{2}"
+                    app:textDynamicMaxLine="@{item.titleRes}"
+                    tools:text="Fitness &amp; Recreation" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

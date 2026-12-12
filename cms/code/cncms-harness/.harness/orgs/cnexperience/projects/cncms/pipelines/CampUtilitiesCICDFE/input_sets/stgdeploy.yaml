@@ -1,0 +1,441 @@
+inputSet:
+  name: stg-deploy
+  tags: {}
+  identifier: stgdeploy
+  orgIdentifier: cnexperience
+  projectIdentifier: cncms
+  pipeline:
+    identifier: CampUtilitiesCICDFE
+    template:
+      templateInputs:
+        stages:
+          - stage:
+              identifier: CI
+              template:
+                templateInputs:
+                  type: CI
+                  spec:
+                    execution:
+                      steps:
+                        - insert:
+                            identifier: Pre_Build_Step
+                            steps: <+input>
+                        - parallel:
+                            - stepGroup:
+                                identifier: push
+                                template:
+                                  templateInputs:
+                                    steps:
+                                      - stepGroup:
+                                          identifier: Docker_Build_and_Push
+                                          template:
+                                            templateInputs:
+                                              steps:
+                                                - step:
+                                                    identifier: Build_and_Push
+                                                    type: BuildAndPushDockerRegistry
+                                                    timeout: 30m
+                        - insert:
+                            identifier: Post_Build_Step
+                            steps: <+input>
+                  variables:
+                    - name: customtag
+                      type: String
+                      value: change-me
+                    - name: dockerfilename
+                      type: String
+                      value: Dockerfile.camp-utilities
+                    - name: build_arg_media_assets_base_url
+                      type: String
+                      value: https://dxp-assets-dev.marriott.com.cn
+          - stage:
+              identifier: Setup_CD
+              template:
+                templateInputs:
+                  type: Deployment
+                  spec:
+                    environment:
+                      environmentRef: stg
+                      infrastructureDefinitions:
+                        - identifier: milzacksharedperfrcnsh
+                    service:
+                      serviceRef: camp_utilities
+                      serviceInputs:
+                        serviceDefinition:
+                          type: Kubernetes
+                          spec:
+                            artifacts:
+                              primary:
+                                primaryArtifactRef: camp_utilities
+                                sources:
+                                  - identifier: camp_utilities
+                                    type: DockerRegistry
+                                    spec:
+                                      tag: change-me
+                            manifests:
+                              - manifest:
+                                  identifier: helmvalues
+                                  type: Values
+                                  spec:
+                                    store:
+                                      type: Github
+                                      spec:
+                                        branch: main
+                    execution:
+                      steps:
+                        - insert:
+                            identifier: Predeployment_step
+                            steps: <+input>
+          - stage:
+              identifier: Deploy_Dev
+              template:
+                templateInputs:
+                  type: Deployment
+                  spec:
+                    execution:
+                      steps:
+                        - parallel:
+                            - stepGroup:
+                                identifier: VerifyCR
+                                template:
+                                  templateInputs:
+                                    variables:
+                                      - name: chg_number
+                                        type: String
+                                        value: <+input>
+                        - parallel:
+                            - stepGroup:
+                                identifier: Create_Monitored_Service
+                                template:
+                                  templateInputs:
+                                    variables:
+                                      - name: create_monitored_service_enabled
+                                        type: String
+                                        value: "false"
+                                      - name: dynatrace_key_requests
+                                        type: String
+                                        value: <+input>
+                        - stepGroup:
+                            identifier: Canary_Deployment
+                            steps:
+                              - parallel:
+                                  - insert:
+                                      identifier: Canary_Insert
+                                      steps: <+input>
+                        - insert:
+                            identifier: Post_Deployment_Insert
+                            steps: <+input>
+                        - stepGroup:
+                            identifier: Tosca
+                            template:
+                              templateInputs:
+                                variables:
+                                  - name: run_events
+                                    type: String
+                                    value: <+input>
+                                  - name: tosca_enabled
+                                    type: String
+                                    value: "false"
+                        - step:
+                            identifier: Send_Deployment_Results
+                            template:
+                              templateInputs:
+                                type: Email
+                                spec:
+                                  cc: <+input>
+                    environments:
+                      values: dev
+                  variables:
+                    - name: canary_increment_list
+                      type: String
+                      default: "27"
+                      value: "27"
+                    - name: deploy_timeout
+                      type: String
+                      default: 10m
+                      value: 10m
+          - stage:
+              identifier: Deploy_Test
+              template:
+                templateInputs:
+                  type: Deployment
+                  spec:
+                    execution:
+                      steps:
+                        - parallel:
+                            - stepGroup:
+                                identifier: VerifyCR
+                                template:
+                                  templateInputs:
+                                    variables:
+                                      - name: chg_number
+                                        type: String
+                                        value: <+input>
+                        - parallel:
+                            - stepGroup:
+                                identifier: Create_Monitored_Service
+                                template:
+                                  templateInputs:
+                                    variables:
+                                      - name: create_monitored_service_enabled
+                                        type: String
+                                        value: "false"
+                                      - name: dynatrace_key_requests
+                                        type: String
+                                        value: <+input>
+                        - stepGroup:
+                            identifier: Canary_Deployment
+                            steps:
+                              - parallel:
+                                  - insert:
+                                      identifier: Canary_Insert
+                                      steps: <+input>
+                        - insert:
+                            identifier: Post_Deployment_Insert
+                            steps: <+input>
+                        - stepGroup:
+                            identifier: Tosca
+                            template:
+                              templateInputs:
+                                variables:
+                                  - name: run_events
+                                    type: String
+                                    value: <+input>
+                                  - name: tosca_enabled
+                                    type: String
+                                    value: "false"
+                        - step:
+                            identifier: Send_Deployment_Results
+                            template:
+                              templateInputs:
+                                type: Email
+                                spec:
+                                  cc: <+input>
+                    environments:
+                      values: test
+                  variables:
+                    - name: canary_increment_list
+                      type: String
+                      default: "27"
+                      value: "27"
+                    - name: deploy_timeout
+                      type: String
+                      default: 10m
+                      value: 10m
+          - parallel:
+              - stage:
+                  identifier: Deploy_Staging
+                  template:
+                    templateInputs:
+                      type: Deployment
+                      spec:
+                        execution:
+                          steps:
+                            - parallel:
+                                - stepGroup:
+                                    identifier: VerifyCR
+                                    template:
+                                      templateInputs:
+                                        variables:
+                                          - name: chg_number
+                                            type: String
+                                            value: <+input>
+                            - parallel:
+                                - stepGroup:
+                                    identifier: Create_Monitored_Service
+                                    template:
+                                      templateInputs:
+                                        variables:
+                                          - name: create_monitored_service_enabled
+                                            type: String
+                                            value: "false"
+                                          - name: dynatrace_key_requests
+                                            type: String
+                                            value: <+input>
+                            - stepGroup:
+                                identifier: Canary_Deployment
+                                steps:
+                                  - parallel:
+                                      - insert:
+                                          identifier: Canary_Insert
+                                          steps: <+input>
+                            - insert:
+                                identifier: Post_Deployment_Insert
+                                steps: <+input>
+                            - stepGroup:
+                                identifier: Tosca
+                                template:
+                                  templateInputs:
+                                    variables:
+                                      - name: run_events
+                                        type: String
+                                        value: <+input>
+                                      - name: tosca_enabled
+                                        type: String
+                                        value: "false"
+                            - step:
+                                identifier: Send_Deployment_Results
+                                template:
+                                  templateInputs:
+                                    type: Email
+                                    spec:
+                                      cc: <+input>
+                        environments:
+                          values:
+                            - environmentRef: stg
+                              deployToAll: false
+                              infrastructureDefinitions:
+                                - identifier: milzacksharedperfrcnsh
+                                - identifier: milzacksharedperfrcnsz
+                      variables:
+                        - name: canary_increment_list
+                          type: String
+                          default: "27"
+                          value: "27"
+                        - name: deploy_timeout
+                          type: String
+                          default: 10m
+                          value: 10m
+              - stage:
+                  identifier: Deploy_Perf
+                  template:
+                    templateInputs:
+                      type: Deployment
+                      spec:
+                        execution:
+                          steps:
+                            - parallel:
+                                - stepGroup:
+                                    identifier: VerifyCR
+                                    template:
+                                      templateInputs:
+                                        variables:
+                                          - name: chg_number
+                                            type: String
+                                            value: <+input>
+                            - parallel:
+                                - stepGroup:
+                                    identifier: Create_Monitored_Service
+                                    template:
+                                      templateInputs:
+                                        variables:
+                                          - name: create_monitored_service_enabled
+                                            type: String
+                                            value: "false"
+                                          - name: dynatrace_key_requests
+                                            type: String
+                                            value: <+input>
+                            - stepGroup:
+                                identifier: Canary_Deployment
+                                steps:
+                                  - parallel:
+                                      - insert:
+                                          identifier: Canary_Insert
+                                          steps: <+input>
+                            - insert:
+                                identifier: Post_Deployment_Insert
+                                steps: <+input>
+                            - stepGroup:
+                                identifier: Tosca
+                                template:
+                                  templateInputs:
+                                    variables:
+                                      - name: run_events
+                                        type: String
+                                        value: <+input>
+                                      - name: tosca_enabled
+                                        type: String
+                                        value: "false"
+                            - step:
+                                identifier: Send_Deployment_Results
+                                template:
+                                  templateInputs:
+                                    type: Email
+                                    spec:
+                                      cc: <+input>
+                        environments:
+                          values: <+input>
+                      variables:
+                        - name: canary_increment_list
+                          type: String
+                          default: "27"
+                          value: "27"
+                        - name: deploy_timeout
+                          type: String
+                          default: 10m
+                          value: 10m
+          - stage:
+              identifier: Deploy_Production
+              template:
+                templateInputs:
+                  type: Deployment
+                  spec:
+                    execution:
+                      steps:
+                        - parallel:
+                            - stepGroup:
+                                identifier: VerifyCR
+                                template:
+                                  templateInputs:
+                                    variables:
+                                      - name: chg_number
+                                        type: String
+                                        value: <+input>
+                        - parallel:
+                            - stepGroup:
+                                identifier: Create_Monitored_Service
+                                template:
+                                  templateInputs:
+                                    variables:
+                                      - name: create_monitored_service_enabled
+                                        type: String
+                                        value: "false"
+                                      - name: dynatrace_key_requests
+                                        type: String
+                                        value: <+input>
+                        - stepGroup:
+                            identifier: Canary_Deployment
+                            steps:
+                              - parallel:
+                                  - insert:
+                                      identifier: Canary_Insert
+                                      steps: <+input>
+                        - insert:
+                            identifier: Post_Deployment_Insert
+                            steps: <+input>
+                        - stepGroup:
+                            identifier: Tosca
+                            template:
+                              templateInputs:
+                                variables:
+                                  - name: run_events
+                                    type: String
+                                    value: <+input>
+                                  - name: tosca_enabled
+                                    type: String
+                                    value: "false"
+                        - step:
+                            identifier: Send_Deployment_Results
+                            template:
+                              templateInputs:
+                                type: Email
+                                spec:
+                                  cc: <+input>
+                    environments:
+                      values: <+input>
+                  variables:
+                    - name: canary_increment_list
+                      type: String
+                      default: "27"
+                      value: "27"
+                    - name: deploy_timeout
+                      type: String
+                      default: 10m
+                      value: 10m
+        properties:
+          ci:
+            codebase:
+              build:
+                type: branch
+                spec:
+                  branch: main

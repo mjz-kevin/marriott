@@ -1,0 +1,13 @@
+mutation iOSChinaMutateGuestAuthPreferencesMutation(
+  $input: HrtUpdateCustomerAuthPreferenceInput!
+) {
+  highRiskTransaction {
+	updateCustomerAuthPreference(input: $input) {
+	  ... on HrtUpdateCustomerAuthPreferenceSuccessResponse {
+		mfaOptIn
+	  }
+	  ...iOSChinaUXLResponseStatusFragment
+	  ...iOSChinaUXLElevatedTokenRequiredErrorFragment
+	}
+  }
+}

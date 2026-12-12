@@ -1,0 +1,121 @@
+query iOSChinaGuestAccountActivityQuery($customerId: ID!, $sort: String!, $numberOfMonths: Int!) {
+	customer(id: $customerId) {
+		id
+		loyaltyInformation {
+            rewards {
+                currentPointBalance
+             }
+			 accountActivity(sort: $sort, numberOfMonths: $numberOfMonths) {
+				 pageInfo {
+					hasNextPage
+					hasPreviousPage
+					previousOffset
+					currentOffset
+				}
+				edges {
+					node {
+						postDate
+						startDate
+						endDate
+						description
+						type {
+							code
+							description
+						}
+						properties {
+							id
+                            basicInformation {
+                                name
+                                brand {
+                                    code
+                                }
+                            }
+                            contactInformation {
+                                address {
+                                    city
+                                    country {
+                                        code
+                                        description
+                                    }
+                                    line1
+                                    postalCode
+                                    stateProvince {
+                                        code
+                                        description
+                                    }
+                                }
+                                contactNumbers {
+                                    phoneNumber {
+                                        original
+                                    }
+                                    type {
+                                        code
+                                        description
+                                    }
+                                }
+                            }
+						}
+						... on LoyaltyAccountAwardActivity {
+							type { code description }
+							postDate
+							endDate
+							startDate
+							description
+							properties { id }
+							count
+							awardType { code description }
+							actions {
+								status { code description }
+							}
+						}
+						... on LoyaltyAccountActivity {
+							type { code description }
+							postDate
+							endDate
+							startDate
+							description
+							properties { id }
+							actions {
+								type {
+									code
+									description
+								}
+								actionDate
+								totalEarning
+							}
+							partner {
+								account
+								type {
+									code
+									description
+								}
+							}
+							baseEarning
+							eliteEarning
+							extraEarning
+							totalEarning
+							isQualifyingActivity
+							currency { code description }
+						}
+					}
+				}
+				total
+			}
+			rewardsSummary {
+				monthly(numberOfMonths: $numberOfMonths) {
+					startDate
+					endDate
+					pointsEarned
+					previousPointsBalance
+					endingPointsBalance
+				}
+				yearly {
+                    totalNights
+                }
+			}
+		}
+	}
+}
+
+
+

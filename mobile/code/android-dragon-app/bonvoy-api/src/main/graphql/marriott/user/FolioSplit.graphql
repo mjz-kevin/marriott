@@ -1,0 +1,14 @@
+fragment FolioSplit on FolioSplit {
+    amount {
+        ...MonetaryAmountValues
+    }
+    charges {
+        ...MonetaryAmountValues
+    }
+    credits {
+        ...MonetaryAmountValues
+    }
+    items {
+        ...FolioSplitItem
+    }
+}

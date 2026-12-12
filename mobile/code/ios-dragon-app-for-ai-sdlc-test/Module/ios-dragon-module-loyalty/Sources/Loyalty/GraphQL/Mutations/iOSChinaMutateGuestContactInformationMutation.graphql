@@ -1,0 +1,39 @@
+mutation iOSChinaMutateGuestContactInformationMutation($input: HrtUpdateCustomerContactInformationInput!){
+    highRiskTransaction {
+	  updateCustomerContactInformation(input: $input) {
+        ... on HrtUpdateCustomerContactInformationSuccessResponse {
+          contactInformation {
+              phones {
+                  country {
+                      code
+                  }
+                  number
+                  type {
+                      code
+                  }
+              }
+              emails {
+                  address
+                  primary
+              }
+              addresses {
+                  type
+                  address {
+                      line1
+                      line2
+                      city
+                      stateProvince
+                      country {
+                          code
+                      }
+                      postalCode
+                  }
+              }
+          }
+        }
+		...iOSChinaStatusFragment
+        ...iOSChinaElevatedTokenRequiredErrorFragment
+	  }
+    }
+}
+

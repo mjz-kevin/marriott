@@ -1,0 +1,7 @@
+mutation androidConfirmCancelOrder($input: ConfirmCancelOrderLineItemInput!) {
+    confirmCancelOrderLineItem(input: $input) {
+        status {
+            ... responseStatus
+        }
+    }
+}

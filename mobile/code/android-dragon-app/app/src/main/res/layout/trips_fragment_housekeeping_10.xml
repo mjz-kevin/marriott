@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.trips.sub_features.housekeeping.HousekeepingViewModel" />
+    </data>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:applyStatusInsetMargin="@{true}">
+
+            <com.google.android.material.textview.MaterialTextView
+                style="@style/Text.Body.Medium"
+                android:id="@+id/housekeeping_every_day_text"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="32dp"
+                android:text="@{viewModel.viewState.housekeepingText}"
+                android:layout_marginTop="@dimen/space_large"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/header_bottom_barrier" />
+
+            <com.google.android.material.textview.MaterialTextView
+                style="@style/Text.Body.Medium"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="32dp"
+                android:text="@string/HOUSEKEEPING_UPDATE_YOUR_PREFERENCES_TEXT"
+                android:layout_marginTop="@dimen/space_large"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/housekeeping_every_day_text" />
+
+            <include
+                android:id="@+id/included_header_layout"
+                layout="@layout/collapsable_header_layout_10"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_medium"
+                app:hideLeftButton="@{false}"
+                app:hideRightButton="@{true}"
+                app:isDialog="@{true}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:leftIcon="@{@drawable/ic_arrow_back_10}"
+                app:leftIconContentDescription="@{@string/CLOSE_ADA}"
+                app:onLeftAction="@{() -> viewModel.navigateBack()}"
+                app:title="@{@string/HOUSEKEEPING_TITLE}" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </RelativeLayout>
+</layout>

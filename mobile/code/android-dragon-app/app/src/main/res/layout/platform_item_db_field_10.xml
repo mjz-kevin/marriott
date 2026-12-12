@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="HardcodedText,RtlSymmetry">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.common.debug.sub_features.clear_room_db.sub_features.table.view.adapter_items.DBFieldItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:paddingHorizontal="@dimen/app_margin"
+        android:paddingVertical="@dimen/space_large">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/db_field_name_text_view"
+            style="@style/Text.Label.Small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="@dimen/space_medium"
+            android:text="@{item.field}"
+            app:autoSizeTextType="none"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Property Id" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/db_field_value_text_input_layout"
+            style="@style/Input.TextInputLayout.Clear"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:hint="Value"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/db_field_name_text_view">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/db_field_value_text_input_text"
+                style="@style/Input.TextInputEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:singleLine="true"
+                android:text="@{item.value}" />
+        </com.google.android.material.textfield.TextInputLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

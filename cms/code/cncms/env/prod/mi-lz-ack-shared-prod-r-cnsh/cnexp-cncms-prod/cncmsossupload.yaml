@@ -1,0 +1,47 @@
+appEnv:
+- name: NODE_ENV
+  value: production
+- name: LOG_LEVEL
+  value: info
+- name: OSS_BUCKET
+  value: mi-cms-prod
+- name: OSS_REGION
+  value: cn-shanghai
+- name: OSS_ENDPOINT
+  value: https://oss-cn-shanghai.aliyuncs.com
+- name: ALIBABA_CLOUD_STS_ENDPOINT
+  value: sts-vpc.cn-shanghai.aliyuncs.com
+
+appReadinessProbe:
+  enabled: false
+appLivenessProbe:
+  enabled: false
+
+job:
+  enabled: true
+  name: cncms-static-upload
+  ttlSecondsAfterFinished: 600
+  command: ['/bin/sh', '-c']
+  args:
+    - |
+      node /app/upload-static-to-oss.js
+
+vault:
+  enabled: false
+
+certManager:
+  enabled: false
+
+appProxy:
+  enabled: false
+
+servicemesh:
+  enabled: false
+  ambient:
+    enabled: false
+
+ingress:
+  enabled: false
+
+customServiceAccount:
+  name: cnexp-cncms-prod-rrsa

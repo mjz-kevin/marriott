@@ -1,0 +1,17 @@
+fragment iOSChinaAttractionInformationFragment on Property {
+    attractions {
+        edges {
+            node {
+                id
+                name
+                category {
+                    description
+                }
+                url
+                contactInformation {
+                    phones
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- CONFIG VALUES -->
+    <string-array name="config_locale_codes" tools:ignore="InconsistentArrays">
+        <item>"_en"</item>
+        <item>""</item>
+    </string-array>
+    <string name="config_platform_code" translatable="false">_android</string>
+    <string name="config_app_code" translatable="false">_mi</string>
+    <string name="base_url_mi_prod">https://www.marriott.com%1$s</string>
+    <string name="base_url_mi_test">https://www.swi-bpv.marriott.com%1$s</string>
+
+    <!-- GENERAL -->
+    <string name="text_empty_string" translatable="false">""</string>
+    <string name="GENERAL_SYMBOL_BULLET" translatable="false">•</string>
+    <string name="decimal_format_for_big_numbers" translatable="false">"#,###,###"</string>
+    <string name="EMPTY_STRING" translatable="false"></string>
+
+    <!-- MaterialDatePicker overridden values -->
+    <string name="mtrl_picker_confirm">@string/OKAY_BUTTON_TITLE</string>
+    <string name="mtrl_picker_text_input_year_abbr">Y</string>
+    <string name="mtrl_picker_text_input_month_abbr">MM</string>
+    <string name="mtrl_picker_text_input_day_abbr">DD</string>
+    <string name="mtrl_picker_text_input_date_hint">@string/CHECK_IN_DATE_TITLE</string>
+    <string name="mtrl_picker_out_of_range">@string/CALENDAR_YEAR_VALIDATION_ERROR</string>
+
+    <!-- RegEx validation-->
+    <string name="REWARDS_NUMBER_REGEX" translatable="false">[0-9]+</string> <!-- alpha-numeric -->
+    <string name="FIRST_NAME_LAST_NAME_REGEX" translatable="false">^[a-zA-Z][a-zA-Z ]+(([\\\'\\,\\.\\-][a-zA-Z])?[a-zA-Z]*)*$</string> <!-- alpha-numeric and spaces, some special characters -->
+    <string name="EMAIL_REGEX" translatable="false">(?:[a-z0-9!#$%&amp;\'*+/=?^_`{|}~-]+(?:\\.[a-z0-9!#$%&amp;\'*+/=?^_`{|}~-]+)*|\"(?:[\\x01-\\x08\\x0b\\x0c\\x0e-\\x1f\\x21\\x23-\\x5b\\x5d-\\x7f]|\\\\[\\x01-\\x09\\x0b\\x0c\\x0e-\\x7f])*\")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\\[(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?|[a-z0-9-]*[a-z0-9]:(?:[\\x01-\\x08\\x0b\\x0c\\x0e-\\x1f\\x21-\\x5a\\x53-\\x7f]|\\\\[\\x01-\\x09\\x0b\\x0c\\x0e-\\x7f])+)\\])</string>
+
+    <!--Ambassador Support mail-->
+    <string name="ambassador_support_email" translatable="false">ambassador.service@marriott.com</string>
+
+    <!-- Ritz-Carlton -->
+    <string name="HOTEL_INFO_RC_LOCALE">en</string>
+    <string name="HOTEL_INFO_RC_BASE_URL">https://www.ritzcarlton.com/en/hotels/</string>
+
+    <!--Search Results-->
+    <string name="CURRENCY_FORMAT" translatable="false">, %s</string>
+    <string name="DATE_RANGE_FORMAT" translatable="false">%s-%s</string>
+    <string name="RATING_FORMAT_SHORT" translatable="false">%.1f</string>
+
+    <!-- Hotel Details -->
+    <string name="HERO_IMAGE_COUNT_FORMAT" translatable="false">%d/%d</string>
+    <string name="GEO_INTENT_FORMAT" translatable="false">geo:%f,%f?q=%s</string>
+
+    <!--Hotel Details - Photos-->
+    <string name="PHOTO_IMAGE_COUNT_FORMAT" translatable="false">%d / %d</string>
+
+    <!-- Review Reservation -->
+    <string name="DECIMAL_FORMAT_TWO_DECIMALS" translatable="false">"#,###,##0.00"</string>
+    <string name="DECIMAL_FORMAT_BIG_NUMBERS" translatable="false">"#,###,##0"</string>
+    <string name="RESERVATION_REVIEW_GERMAN_CONSENT" translatable="false">Ich bestätige, dass ich die Globale Datenschutzerklärung gelesen habe und stimme der Speicherung und Nutzung meiner persönlichen Daten und meiner Präferenzen sowie deren Übermittlung an Marriott, ihre verbundenen Unternehmen, autorisierten Lizenznehmer und Hotels zu, und zwar auch in die USA und sonstige Drittstaaten mit möglicherweise nicht angemessenem Datenschutzniveau.</string>
+    <string name="TERMS_AND_CONDITIONS_URL_SEE_ALL_REWARDS" translatable="false">https://www.marriott.com/rewards/terms/default.mi</string>
+
+    <!-- Reservation Confirmation -->
+    <string name="SHARE_RESERVATION_MARRIOTT_BASE_URL" translatable="false">https://www.marriott.com/%s</string>
+    <!-- NOTE: DECIMAL_FORMAT_TWO_DECIMALS_NO_COMMAS will still format with commas instead of periods based on device locale
+     ex. FR will format "######0,00"-->
+    <string name="DECIMAL_FORMAT_TWO_DECIMALS_NO_COMMAS" translatable="false">"######0.00"</string>
+
+    <!-- Trip Details -->
+    <string name="MOBILE_KEY_DEBUG_TITLE" translatable="false">Mobile Key Debug</string>
+
+    <!-- Request Services -->
+    <string name="STAY_SERVICES_MY_REQUESTS_TITLE" translatable="false">%s: %d</string>
+
+    <!-- Password Validation -->
+    <string name="ASCII_CHARACTER_SUPPORT" translatable="false"><![CDATA[abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890%\'.*+-/=\?^`{|}~$!#&_@(),:;[]]]></string>
+
+    <!-- Give Us Feedback -->
+    <string name="CONTACT_EMAIL_BODY_ANDROID_VERSION" translatable="false">OS: Android %s</string>
+    <string name="CONTACT_EMAIL_BODY_DEVICE_TYPE" translatable="false">Device: %s</string>
+    <string name="CONTACT_EMAIL_BODY_PROVIDER" translatable="false">Carrier: %s</string>
+    <string name="CONTACT_EMAIL_BODY_LOCALE" translatable="false">Locale: %s</string>
+
+    <!-- Rooms And Guests -->
+    <string name="ROOM_AND_GUEST_FORMAT" translatable="false">%s, %s</string>
+
+    <!-- Tag used by MRTSnackbar to identify an anchor for all snackbars on a screen -->
+    <string name="tag_snackbar_anchor">tag_snackbar_anchor_no_spacing</string>
+
+    <!-- Theme Demo -->
+    <string name="DEMO_BRAND_ACTION" translatable="false">Brand Action: %s</string>
+    <string name="DEMO_BRAND_ACTION_REVERSE" translatable="false">Brand Action Reverse: %s</string>
+    <string name="DEMO_BRAND_TEXT_LINK" translatable="false">Brand Text Link: %s</string>
+    <string name="DEMO_BRAND_ICON" translatable="false">Brand Icon: %s</string>
+    <string name="DEMO_BRAND_BACKGROUND" translatable="false">Brand Background: %s</string>
+</resources>

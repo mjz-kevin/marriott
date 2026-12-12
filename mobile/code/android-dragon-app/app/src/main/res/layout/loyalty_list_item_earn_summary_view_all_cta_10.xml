@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+    <data>
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.loyalty.account_hub.earn_summary.adapter_model.EarningSummaryViewAllCtaAction" />
+    </data>
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <Button
+            style="@style/Button.Primary.Small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/space_large"
+            android:layout_marginHorizontal="@dimen/space_large"
+            android:layout_marginTop="@dimen/space_large"
+            android:contentDescription="@string/EARN_SUMMARY_VIEW_ALL_ACTIVITY"
+            android:text="@string/EARN_SUMMARY_VIEW_ALL_ACTIVITY"
+            android:onClick="@{() -> adapterAction.onAccountActivityClicked()}"/>
+    </LinearLayout>
+</layout>

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <import type="android.view.View"/>
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.trips.common.timepicker.view_model.TimePickerViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/base_10"
+        android:padding="@dimen/space_demi_xlarge">
+
+        <ImageView
+            android:id="@+id/icon_arrival_time"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:src="@{viewModel.viewState.isWakeUpCallTimePicker? @drawable/ic_wake_up_call_10 : @drawable/ic_clock_10}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/icon_action_alt_inverse"
+            tools:src="@drawable/ic_clock_10" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/text_view_header"
+            style="@style/Text.Overline.Inverse"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:text="@{viewModel.viewState.title}"
+            app:layout_constraintBottom_toBottomOf="@+id/icon_arrival_time"
+            app:layout_constraintStart_toEndOf="@+id/icon_arrival_time"
+            app:layout_constraintTop_toTopOf="@+id/icon_arrival_time"
+            tools:text="Arrival Time" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/icon_header_barrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:barrierMargin="25dp"
+            app:constraint_referenced_ids="icon_arrival_time,text_view_header" />
+
+        <ImageView
+            android:id="@+id/layout_start_date_start_arrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_arrow_left_10"
+            android:foregroundGravity="center_vertical"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginStart="-8dp"
+            android:visibility="@{viewModel.getFirstDayToggleButtons ? View.VISIBLE : View.GONE}"
+            android:foreground="?android:attr/selectableItemBackground"
+            app:tint="@color/neutral_35"
+            app:layout_constraintTop_toTopOf="@+id/layout_daytime_arrival_selected"
+            app:layout_constraintBottom_toBottomOf="@+id/layout_daytime_arrival_selected" />
+
+        <ImageView
+            android:id="@+id/layout_next_date_start_arrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_arrow_left_10"
+            android:foregroundGravity="center_vertical"
+            android:layout_marginStart="-8dp"
+            android:visibility="@{viewModel.getSecondDayToggleButtons ? View.VISIBLE : View.GONE}"
+            android:onClick="@{() -> viewModel.toggleArrivalDate()}"
+            android:foreground="?android:attr/selectableItemBackground"
+            app:layout_constraintStart_toStartOf="parent"
+            app:tint="@color/base_20"
+            app:layout_constraintTop_toTopOf="@+id/layout_next_day_arrival_selected"
+            app:layout_constraintBottom_toBottomOf="@+id/layout_next_day_arrival_selected" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/layout_daytime_arrival_selected"
+            style="@style/Text.Title.Small.Inverse"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/line_height_title_small"
+            android:gravity="center_vertical"
+            android:maxLines="1"
+            android:text="@{viewModel.viewState.formattedStartDate}"
+            android:visibility="@{viewModel.isStartDateSelected}"
+            app:layoutMarginStart="@{viewModel.getFirstDayToggleButtons ? @dimen/space_small : @dimen/space_none}"
+            app:autoSizeTextType="@integer/auto_text_size_enabled"
+            app:layout_constraintHorizontal_bias="0"
+            app:layout_constraintHorizontal_chainStyle="packed"
+            app:layout_constraintStart_toEndOf="@+id/layout_start_date_start_arrow"
+            app:layout_constraintTop_toBottomOf="@+id/icon_header_barrier"
+            app:layout_constraintWidth_max="wrap"
+            tools:text="Mon, Oct 25" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/layout_next_day_arrival_selected"
+            style="@style/Text.Title.Small.Inverse"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/line_height_title_small"
+            app:layoutMarginStart="@{viewModel.getSecondDayToggleButtons ? @dimen/space_small : @dimen/space_none}"
+            android:gravity="center_vertical"
+            android:maxLines="1"
+            android:text="@{viewModel.viewState.formattedNextDay}"
+            android:visibility="@{!viewModel.viewState.showSingleDatePicker &amp;&amp; !viewModel.isStartDateSelected}"
+            app:autoSizeTextType="@integer/auto_text_size_enabled"
+            app:layout_constraintStart_toEndOf="@+id/layout_next_date_start_arrow"
+            app:layout_constraintTop_toBottomOf="@+id/icon_header_barrier"
+            app:layout_constraintWidth_max="wrap"
+            tools:text="Tues, Oct 26"
+            tools:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/layout_start_date_end_arrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_arrow_right_10"
+            android:foregroundGravity="center_vertical"
+            android:layout_marginStart="@dimen/space_small"
+            android:visibility="@{viewModel.getFirstDayToggleButtons}"
+            android:onClick="@{() -> viewModel.toggleArrivalDate()}"
+            android:foreground="?android:attr/selectableItemBackground"
+            app:layout_constraintStart_toEndOf="@+id/layout_daytime_arrival_selected"
+            app:layout_constraintTop_toTopOf="@+id/layout_daytime_arrival_selected"
+            app:layout_constraintBottom_toBottomOf="@+id/layout_daytime_arrival_selected"
+            app:tint="@color/base_20" />
+
+        <ImageView
+            android:id="@+id/layout_next_date_end_arrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_arrow_right_10"
+            android:foregroundGravity="center_vertical"
+            android:layout_marginStart="@dimen/space_small"
+            android:visibility="@{viewModel.getSecondDayToggleButtons}"
+            android:foreground="?android:attr/selectableItemBackground"
+            app:layout_constraintStart_toEndOf="@+id/layout_next_day_arrival_selected"
+            app:layout_constraintTop_toTopOf="@+id/layout_next_day_arrival_selected"
+            app:layout_constraintBottom_toBottomOf="@+id/layout_next_day_arrival_selected"
+            app:tint="@color/neutral_35" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

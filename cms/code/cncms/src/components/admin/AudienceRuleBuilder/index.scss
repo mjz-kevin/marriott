@@ -1,0 +1,158 @@
+/**
+ * Baseline import of react-querybuilder via SCSS so we can drive its
+ * `$rqb-*` variables at compile time per the docs:
+ * https://react-querybuilder.js.org/docs/styling/overview#scss-variables
+ *
+ *   @use 'react-querybuilder/dist/query-builder' with (
+ *     $rqb-spacing: 0.8rem,
+ *     ...
+ *   );
+ *
+ * No customizations applied yet — verifying the baseline (default decorative
+ * styles + branch lines) renders correctly before layering Payload theming
+ * via further $rqb-* overrides and/or :root CSS variable overrides.
+ */
+/**
+ * Drive react-querybuilder's $rqb-* defaults from Payload's design tokens.
+ * SCSS treats `var(--...)` as opaque strings, so the emitted CSS still uses
+ * CSS variables at runtime — light/dark mode and Marriott theming cascade
+ * through automatically.
+ */
+@use 'react-querybuilder/dist/query-builder' with (
+  $rqb-spacing: calc(var(--base) * 0.5),
+  $rqb-border-width: 1px,
+  $rqb-border-style: solid,
+  $rqb-border-radius: var(--style-radius-s),
+  $rqb-base-color: var(--theme-elevation-1000),
+  $rqb-background-color: var(--theme-elevation-50),
+  $rqb-border-color: var(--theme-elevation-150)
+);
+
+.audience-rule-builder-field {
+  display: block;
+  width: 100%;
+}
+
+/**
+ * Payload's `.btn` ships with `margin-bottom: 1.538...rem` by default —
+ * sensible when buttons stack at the bottom of a form, harmful when they
+ * sit inline inside a flex row. Zero margins on any Payload button we
+ * render inside the rule builder.
+ */
+.audience-rule-builder .btn {
+  margin: 0;
+}
+
+/**
+ * Vertically align the native checkbox with its "Not" label inside the
+ * group header. RQB renders this as `<label><input type="checkbox" />Not`,
+ * which leaves the box and the text on different baselines unless the
+ * label itself is a flex container.
+ */
+.audience-rule-builder .ruleGroup-notToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--base) * 0.05);
+}
+
+/**
+ * Widen the gap between header elements (combinator, Not, remove-group)
+ * so the controls breathe instead of jamming up against each other.
+ */
+.audience-rule-builder .ruleGroup-header {
+  gap: calc(var(--rqb-spacing) * 2);
+}
+
+/**
+ * Let the operator/field/combinator menus expand horizontally to fit the
+ * widest option label. By default react-select clamps the menu to the
+ * control's width — that's fine for the field selector (already wide) but
+ * makes operator labels like "does not equal (case sensitive)" wrap inside
+ * a narrow column. `rs` is Payload's classNamePrefix on its ReactSelect.
+ */
+.audience-rule-builder .rs__menu {
+  width: max-content;
+  min-width: 100%;
+}
+
+/**
+ * dateTime value editor: place the date/time input and TZ ReactSelect side-by-
+ * side so the row keeps the same horizontal rhythm as text / number /
+ * select value editors.
+ */
+.audience-rule-builder .audience-rule-value--datetime {
+  display: flex;
+  gap: calc(var(--rqb-spacing) * 0.5);
+  align-items: center;
+}
+
+/**
+ * `between` / `notBetween` value editor: two number inputs separated by an
+ * "and" label, so the row reads `[min] and [max]` and keeps the same
+ * horizontal rhythm as other value editors.
+ */
+.audience-rule-builder .audience-rule-value--range {
+  display: flex;
+  gap: calc(var(--rqb-spacing) * 0.5);
+  align-items: center;
+}
+.audience-rule-builder .audience-rule-value--range-sep {
+  color: var(--theme-elevation-500);
+}
+
+/**
+ * Custom `PayloadRuleGroup` renders the `+ Rule` / `+ Group` buttons inside
+ * a `.ruleGroup-footer` at the bottom of each group's body. The header
+ * slots for those actions are nulled out via `controlElements`.
+ */
+.audience-rule-builder .ruleGroup-footer {
+  display: flex;
+  gap: calc(var(--base) * 0.25);
+  position: relative;
+}
+
+/**
+ * Highlight the value editor of the leaf flagged by the server-side
+ * validator (path parsed out of the `ValidationError` message and shared
+ * via `InvalidLeafPathContext`). Matches Payload's standard input-error
+ * look: red border around the editor, applied to any wrapper variant
+ * (text input, ReactSelect, default editor).
+ */
+.audience-rule-builder .audience-rule-value--error :is(input, .rs__control) {
+  border-color: var(--theme-error-500);
+  background-color: var(--theme-error-50);
+}
+.audience-rule-builder .audience-rule-value--error input:focus,
+.audience-rule-builder .audience-rule-value--error .rs__control--is-focused {
+  border-color: var(--theme-error-500);
+  background-color: var(--theme-error-50);
+  box-shadow: 0 0 0 2px var(--theme-error-100, rgba(239, 68, 68, 0.15));
+}
+
+/**
+ * Branch-line connection for the footer — mirrors RQB's `.rule::before`
+ * geometry so the L-shaped line continues down to the buttons.
+ */
+.audience-rule-builder .queryBuilder-branches:dir(ltr) .ruleGroup-footer::before {
+  content: '';
+  position: absolute;
+  width: var(--rqb-branch-indent);
+  left: calc(-1 * (var(--rqb-branch-indent) + var(--rqb-branch-width)));
+  top: calc(-1 * var(--rqb-spacing));
+  height: calc(50% + var(--rqb-spacing));
+  border-width: 0 0 var(--rqb-branch-width) var(--rqb-branch-width);
+  border-color: var(--rqb-branch-color);
+  border-style: var(--rqb-branch-style);
+  border-radius: 0 0 0 var(--rqb-branch-radius);
+}
+
+.audience-rule-builder--error {
+  color: var(--theme-error-500);
+  padding: var(--base);
+}
+
+.audience-rule-builder--empty {
+  color: var(--theme-elevation-500);
+  padding: var(--base);
+  font-style: italic;
+}

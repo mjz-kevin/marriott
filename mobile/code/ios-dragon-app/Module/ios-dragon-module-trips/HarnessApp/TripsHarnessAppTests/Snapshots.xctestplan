@@ -1,0 +1,39 @@
+{
+  "configurations" : [
+    {
+      "id" : "4799386E-6294-43AB-8C6F-293739098BCA",
+      "name" : "Configuration 1",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "skippedTests" : {
+        "suites" : [
+          {
+            "name" : "TripsHarnessAppTests"
+          }
+        ],
+        "xctestClasses" : [
+          {
+            "name" : "LoggedOutSnapshotTest"
+          },
+          {
+            "name" : "TripDetailsSnapshotTest"
+          }
+        ]
+      },
+      "target" : {
+        "containerPath" : "container:TripsHarnessApp.xcodeproj",
+        "identifier" : "D034BB962D13183E001E809E",
+        "name" : "TripsHarnessAppTests"
+      }
+    }
+  ],
+  "version" : 2
+}

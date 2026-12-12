@@ -1,0 +1,18 @@
+{
+  "name": "@marriott/shared-cms-utils",
+  "version": "0.0.1",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./getPageByPath": {
+      "types": "./src/getPageByPath.ts",
+      "default": "./src/getPageByPath.ts"
+    }
+  },
+  "scripts": {
+    "dev": "tsc --build tsconfig.json --watch",
+    "build": "tsc --build tsconfig.json"
+  }
+}

@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+    All Card styles are defined here to align with the UI Marriott Library
+    https://marriott.invisionapp.com/d/main#/console/18791497/395036944/preview
+    -->
+    <!--
+    TYPE 1
+    -->
+    <style name="Card.Type1" parent="Card.Type1.Light" />
+
+    <style name="Card.Type1.Light" parent="Widget.Material3.CardView.Elevated">
+        <item name="android:outlineAmbientShadowColor">@color/shadow_02_light</item>
+        <item name="android:outlineSpotShadowColor">@color/shadow_02_light</item>
+        <item name="cardBackgroundColor">@color/card_background_light</item>
+        <item name="cardCornerRadius">@dimen/border_radius_card_default</item>
+        <item name="cardElevation">@dimen/shadow_02</item>
+        <item name="strokeColor">@color/card_border_default_light</item>
+        <item name="strokeWidth">@dimen/border_width_thin</item>
+    </style>
+
+    <style name="Card.Type1.Dark" parent="Card.Type1.Light">
+        <item name="android:outlineAmbientShadowColor">@color/shadow_02_dark</item>
+        <item name="android:outlineSpotShadowColor">@color/shadow_02_dark</item>
+        <item name="cardBackgroundColor">@color/card_background_dark</item>
+        <item name="strokeColor">@color/card_border_default_dark</item>
+    </style>
+    <!--
+    TYPE 2
+    -->
+    <style name="Card.Type2" parent="Card.Type2.Light" />
+
+    <style name="Card.Type2.Light" parent="Widget.Material3.CardView.Elevated">
+        <item name="android:outlineAmbientShadowColor">@color/shadow_04_light</item>
+        <item name="android:outlineSpotShadowColor">@color/shadow_04_light</item>
+        <item name="cardBackgroundColor">@color/card_background_light</item>
+        <item name="cardCornerRadius">@dimen/border_radius_card_default</item>
+        <item name="cardElevation">@dimen/shadow_04</item>
+        <item name="strokeColor">@color/card_border_default_light</item>
+        <item name="strokeWidth">@dimen/border_width_thin</item>
+    </style>
+
+    <style name="Card.Type2.Dark" parent="Card.Type2.Light">
+        <item name="android:outlineAmbientShadowColor">@color/shadow_04_dark</item>
+        <item name="android:outlineSpotShadowColor">@color/shadow_04_dark</item>
+        <item name="cardBackgroundColor">@color/card_background_dark</item>
+        <item name="strokeColor">@color/card_border_default_dark</item>
+    </style>
+    <!--
+    TYPE 3
+    -->
+    <style name="Card.Type3" parent="Card.Type3.Light" />
+
+    <style name="Card.Type3.Light" parent="Widget.Material3.CardView.Elevated">
+        <item name="android:outlineAmbientShadowColor">@color/shadow_02_light</item>
+        <item name="android:outlineSpotShadowColor">@color/shadow_02_light</item>
+        <item name="cardBackgroundColor">@color/card_background_light</item>
+        <item name="cardCornerRadius">@dimen/border_radius_card_sharp</item>
+        <item name="cardElevation">@dimen/shadow_02</item>
+        <item name="strokeColor">@color/card_border_default_light</item>
+        <item name="strokeWidth">@dimen/border_width_thin</item>
+    </style>
+
+    <style name="Card.Type3.Dark" parent="Card.Type3.Light">
+        <item name="android:outlineAmbientShadowColor">@color/shadow_02_dark</item>
+        <item name="android:outlineSpotShadowColor">@color/shadow_02_dark</item>
+        <item name="cardBackgroundColor">@color/card_background_dark</item>
+        <item name="strokeColor">@color/card_border_default_dark</item>
+    </style>
+    <!--
+    TYPE 4
+    -->
+    <style name="Card.Type4" parent="Card.Type4.Light" />
+
+    <style name="Card.Type4.Light" parent="Widget.Material3.CardView.Elevated">
+        <item name="android:outlineAmbientShadowColor">@color/shadow_02_light</item>
+        <item name="android:outlineSpotShadowColor">@color/shadow_02_light</item>
+        <item name="cardBackgroundColor">@color/card_background_light</item>
+        <item name="cardCornerRadius">@dimen/border_radius_card_default</item>
+        <item name="cardElevation">@dimen/shadow_02</item>
+        <item name="strokeColor">@color/card_border_default_light</item>
+        <item name="strokeWidth">@dimen/border_width_none</item>
+    </style>
+
+    <style name="Card.Type4.Dark" parent="Card.Type4.Light">
+        <item name="android:outlineAmbientShadowColor">@color/shadow_02_dark</item>
+        <item name="android:outlineSpotShadowColor">@color/shadow_02_dark</item>
+        <item name="cardBackgroundColor">@color/card_background_dark</item>
+        <item name="strokeColor">@color/card_border_default_dark</item>
+    </style>
+    <!--
+    TYPE 5
+    -->
+    <style name="Card.Type5" parent="Card.Type5.Light" />
+
+    <style name="Card.Type5.Light" parent="Widget.Material3.CardView.Elevated">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.Card.Round</item>
+        <item name="android:outlineAmbientShadowColor">@color/shadow_02_light</item>
+        <item name="android:outlineSpotShadowColor">@color/shadow_02_light</item>
+        <item name="cardBackgroundColor">@color/card_background_light</item>
+        <item name="cardElevation">@dimen/shadow_04</item>
+        <item name="strokeColor">@color/card_border_default_light</item>
+        <item name="strokeWidth">@dimen/border_width_thin</item>
+    </style>
+
+    <style name="Card.Type5.Dark" parent="Card.Type5.Light">
+        <item name="android:outlineAmbientShadowColor">@color/shadow_02_dark</item>
+        <item name="android:outlineSpotShadowColor">@color/shadow_02_dark</item>
+        <item name="cardBackgroundColor">@color/card_background_dark</item>
+        <item name="strokeColor">@color/card_border_default_dark</item>
+    </style>
+    <!--
+    TYPE 6
+    -->
+    <style name="Card.Type6" parent="Card.Type6.Light" />
+
+    <style name="Card.Type6.Light" parent="Widget.Material3.CardView.Elevated">
+        <item name="android:outlineAmbientShadowColor">@color/shadow_02_light</item>
+        <item name="android:outlineSpotShadowColor">@color/shadow_02_light</item>
+        <item name="cardBackgroundColor">@color/card_background_light</item>
+        <item name="cardCornerRadius">@dimen/border_radius_card_sm</item>
+        <item name="cardElevation">@dimen/shadow_02</item>
+        <item name="strokeColor">@color/card_border_default_light</item>
+        <item name="strokeWidth">@dimen/border_width_thin</item>
+    </style>
+
+    <style name="Card.Type6.Dark" parent="Card.Type6.Light">
+        <item name="android:outlineAmbientShadowColor">@color/shadow_02_dark</item>
+        <item name="android:outlineSpotShadowColor">@color/shadow_02_dark</item>
+        <item name="cardBackgroundColor">@color/card_background_dark</item>
+        <item name="strokeColor">@color/card_border_default_dark</item>
+    </style>
+    <!--
+    TYPE 7
+    -->
+    <style name="Card.Type7" parent="Card.Type7.Light" />
+
+    <style name="Card.Type7.Light" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/card_background_light</item>
+        <item name="cardCornerRadius">@dimen/border_radius_card_sm</item>
+        <item name="cardElevation">@dimen/shadow_none</item>
+        <item name="strokeColor">@color/card_border_default_light</item>
+        <item name="strokeWidth">@dimen/border_width_none</item>
+    </style>
+
+    <style name="Card.Type7.Dark" parent="Card.Type7.Light">
+        <item name="cardBackgroundColor">@color/card_background_dark</item>
+        <item name="strokeColor">@color/card_border_default_dark</item>
+    </style>
+    <!--
+    TYPE 8
+    -->
+    <style name="Card.Type8" parent="Card.Type8.Light" />
+
+    <style name="Card.Type8.Light" parent="">
+        <item name="android:background">@drawable/bg_card_type_8_default_10</item>
+    </style>
+
+    <style name="Card.Type8.Dark" parent="Card.Type8.Light">
+        <item name="android:background">@drawable/bg_card_type_8_inverse_10</item>
+    </style>
+    <!--
+    TYPE 9
+    -->
+    <style name="Card.Type9" parent="Card.Type9.Light" />
+
+    <style name="Card.Type9.Light" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">@color/card_background_light</item>
+        <item name="cardCornerRadius">@dimen/border_radius_card_default</item>
+        <item name="cardElevation">@dimen/shadow_none</item>
+        <item name="strokeColor">@color/border_default_light</item>
+        <item name="strokeWidth">@dimen/border_width_thin</item>
+    </style>
+
+    <style name="Card.Type9.Dark" parent="Card.Type9.Light">
+        <item name="cardBackgroundColor">@color/card_background_dark</item>
+        <item name="strokeColor">@color/border_default_dark</item>
+    </style>
+    <!--
+    TYPE 10
+    -->
+    <style name="Card.Type10" parent="Card.Type10.Light" />
+
+    <style name="Card.Type10.Light" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">@color/card_background_light</item>
+        <item name="cardCornerRadius">@dimen/border_radius_card_default</item>
+        <item name="cardElevation">@dimen/shadow_none</item>
+        <item name="strokeColor">@color/card_border_default_light</item>
+        <item name="strokeWidth">@dimen/border_width_thin</item>
+    </style>
+
+    <style name="Card.Type10.Dark" parent="Card.Type10.Light">
+        <item name="cardBackgroundColor">@color/card_background_dark</item>
+        <item name="strokeColor">@color/card_border_default_dark</item>
+    </style>
+    <!--
+    SNACKBAR - unique for Android - used for our custom Snackbar layout
+    -->
+    <style name="Card.Snackbar" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/base_10</item>
+        <item name="cardCornerRadius">8dp</item>
+        <item name="cardElevation">@dimen/shadow_none</item>
+        <item name="cardPreventCornerOverlap">false</item>
+        <item name="contentPadding">0dp</item>
+    </style>
+
+    <!--
+    DEFAULT - unique for Android - used to set the theme-level default CardView style to remove
+    some Material3 styles that conflict with our UI library
+    -->
+    <style name="Card.Default" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@null</item>
+    </style>
+
+    <style name="ShapeAppearanceOverlay.Card.Round" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- card view Account hub refresh -->
+
+    <!--https://www.figma.com/design/wQUNIgA7DzRZjMqJDV3hkW/Sonder-Trips-Experience?node-id=148-58694&t=IwoXcDDR167rdUy0-0-->
+    <style name="Card.Centered.Standard" parent="Card.Centered.Standard.Light" />
+
+    <style name="Card.Centered.Standard.Light" parent="Widget.Material3.CardView.Elevated">>
+        <item name="cardBackgroundColor">@color/card_background_light</item>
+        <item name="cardCornerRadius">@dimen/border_radius_card_default</item>
+        <item name="cardElevation">@dimen/shadow_02</item>
+        <item name="strokeWidth">@dimen/border_width_thin</item>
+        <item name="strokeColor">@color/card_border_default_light</item>
+        <item name="cardCenteredSubtitleBodyStyle">@style/Text.Label.XSmall</item>
+        <item name="cardCenteredHeaderStyle">@style/Text.SubTitle.Medium</item>
+    </style>
+
+    <style name="Card.Centered.Standard.Dark" parent="Card.Centered.Standard.Light">
+        <item name="cardBackgroundColor">@color/card_background_dark</item>
+        <item name="strokeColor">@color/card_border_default_dark</item>
+    </style>
+
+</resources>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.account_hub.earn_redeem_pages.adapter.EarnRedeemStaysTileItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_medium"
+        android:layout_marginBottom="@dimen/space_demi_xlarge"
+        android:background="@color/content_background">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/transfer_points_recyclerview"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginBottom="@dimen/space_large"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toTopOf="@+id/earn_stays_message_inline_view"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:setTileItems="@{item.earnRedeemStaysTiles}"
+            app:spaceDecoration="@{@dimen/space_large}"
+            tools:listitem="@layout/list_item_circular_horizontal_item_10"
+            tools:itemCount="3"/>
+
+        <com.marriott.components.messages.MessageInlineView
+            android:id="@+id/earn_stays_message_inline_view"
+            style="@style/MessageInline.Branded"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:visibility="@{item.showMessageInlineView}"
+            app:strokeColorResId="@{item.messageInlineViewBgColorRes}"
+            app:borderAlpha="@{item.messageInlineViewAlpha}"
+            app:cardBackgroundColorRes="@{item.messageInlineViewBgColorRes}"
+            app:cardBackgroundAlpha="@{item.messageInlineViewAlpha}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/transfer_points_recyclerview"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:message_header="@string/EARN_STAYS_EARN_WITHOUT_STAY_TITLE"
+            app:message_body="@string/EARN_STAYS_EARN_WITHOUT_STAY_BODY"
+            app:message_icon="@drawable/ic_light_bulb_10"
+            app:message_button_text="@string/EARN_STAYS_EARN_WITHOUT_STAY_ACTION"
+            app:message_button_icon="@drawable/ic_forward_arrow_10"
+            app:messageButtonClick="@{() -> item.onMessageInlineViewBtnClick()}"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

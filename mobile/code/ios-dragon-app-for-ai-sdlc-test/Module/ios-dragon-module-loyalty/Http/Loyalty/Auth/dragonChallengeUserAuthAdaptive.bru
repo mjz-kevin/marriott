@@ -1,0 +1,50 @@
+meta {
+  name: dragonChallengeUserAuthAdaptive
+  type: graphql
+  seq: 1
+}
+
+post {
+  url: https://{{host}}/v1/graph/query/{{requestName}}
+  body: graphql
+  auth: basic
+}
+
+auth:basic {
+  username: {{client_id}}
+  password: {{client_secret}}
+}
+
+body:graphql {
+  query dragonChallengeUserAuthAdaptive($input: ChallengeUserAdaptiveInput!) {
+  	challengeUserAdaptive(input: $input) {
+  		sessionId
+  		status {
+  			...fragmentResponseStatus
+  		}
+  	}
+  }
+  				
+  fragment fragmentResponseStatus on ResponseStatus {
+  	code
+  	httpStatus
+  }
+}
+
+body:graphql:vars {
+  {
+    "input": {
+      "locale": "en-US",
+      "sessionId": "{{mfaSessionId}}",
+      "alternateCustomerId": "{{alternateCustomerId}}",
+      "phoneNumber": "{{mfaPhoneNumber}}",
+      "mfaOption": "OOB_SMS",
+      "isResendOtp": false,
+      "isElevateToken": true
+    }
+  }
+}
+
+vars:post-response {
+  challengeSessionId: res.body.data.challengeUserAdaptive.sessionId
+}

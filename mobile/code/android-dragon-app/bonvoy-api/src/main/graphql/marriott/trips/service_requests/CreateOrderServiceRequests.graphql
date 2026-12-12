@@ -1,0 +1,9 @@
+mutation androidCreateOrderServiceRequests($payload : OrderServiceRequestsInput!){
+    createOrderServiceRequests(input :$payload){
+        requestedItems {
+            status {
+                ...responseStatus
+            }
+        }
+    }
+}

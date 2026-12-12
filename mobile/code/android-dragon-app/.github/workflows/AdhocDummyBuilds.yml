@@ -1,0 +1,222 @@
+name: Build Branch & Upload
+# Runs build and uploads to Dummy Channel on App Center for the provided Build Flavor and Variant
+# Build is ran based on branch, flavor, and variant provided.
+on:
+  workflow_dispatch:
+    inputs:
+      variant:
+        type: choice
+        description: Build Type
+        options:
+          - Debug
+          - Release
+      flavor:
+        type: choice
+        description: Build Flavor
+        options:
+          - Tst
+          - TstZh
+          - Tst2
+          - Tst2Zh
+          - Perf
+          - Perf2
+          - Uat2
+          - Uat2Zh
+          - Stg1
+          - Prod
+          - ProdZh
+      appdomeinput:
+        type: boolean
+        description: AppDome Build
+        default: false
+      appdomeforbrowserstack:
+        type: boolean
+        description: AppDome Build for BrowserStack
+        default: false
+
+env:
+  changeLog: changes.txt
+  secretKeyFile: secret_android_api_keys.json
+  vaultSecretGroup: bonvoy-android
+  vaultNameSpace : 'bonvoy-app-prod'
+  build_output: app/build/outputs/apk/one${{inputs.flavor}}/${{inputs.variant}}
+  debugSymbolOutput: ${{github.workspace}}/debugSymbols.zip
+  appCenterChannel: 'Marriott-International-1/Android-Dummy'
+  distGroup: 'Collaborators, Devs_Android, ProgramTeamExtended, QANew'
+  appCenterToken: ${{secrets.APPCENTER_TOKEN}}
+  appCircleToken: ${{secrets.APP_CIRCLE_TOKEN}}
+  appCircleAppId: 'c5fd00b7-970b-442c-915e-570b5896aa29'
+  appCircleGroups: ''
+  buildNumberBase: 1250
+  runAppDome: ${{ inputs.appdomeinput && 'true' || inputs.appdomeforbrowserstack }}
+  buildForBrowserStack : ${{inputs.appdomeforbrowserstack}}
+  NODE_EXTRA_CA_CERTS: '${{github.workspace}}/.github/scripts/marriott_cacerts.pem'
+jobs:
+  build:
+    runs-on: [ self-hosted, AWS-Mac-Android ]
+    steps:
+      - name: Set Branch Name
+        run: |
+          echo "branchName=${GITHUB_REF#refs/heads/}" >> $GITHUB_ENV
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 10
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 16
+      - name: set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - name: Local Setup JDK
+        run: |
+          .github/scripts/add-jdk-certs.sh
+      - name: Setup Android SDK
+        uses: mobile/setup-android@main
+
+      - name: Decode Keystore
+        env:
+          ENCODED_STRING: ${{ secrets.LOWER_ENV_KEYSTORE }}
+        run: |
+          echo $ENCODED_STRING | base64 -d > app/signing.keystore
+
+      - name: Decode Confg Keys
+        env:
+          ENCODED_STRING: ${{ secrets.CONFIG_KEYS }}
+        run: |
+          echo $ENCODED_STRING | base64 -d > app/config.properties
+
+      - name: Calculate New Build Number
+        run: |
+          newBuildNumber=$(echo $((${{env.buildNumberBase}}+${{github.run_number}})))
+          echo "New Build Number: $newBuildNumber"
+          echo "newBuildNumber=$newBuildNumber" >> $GITHUB_ENV
+          echo "Run AppDome : ${{env.runAppDome}}"
+      - name: Define Build Names
+        run: |
+          buildName="${{inputs.flavor}}_${{inputs.variant}}.apk"
+          echo "Build Name: $buildName"
+          echo "buildName=$buildName" >> $GITHUB_ENV
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Install PIP Upgrades
+        run: |
+          pip3 install requests
+
+      - name: Validate Figma Design Colors
+        if: success() || failure()
+        working-directory: ${{ github.workspace }}/tools/figma-cli
+        run: |
+          python3 validate_figma_kt.py
+          python3 validate_figma_xml.py
+
+      - name: Call Vault to fetch API Secrets
+        run: |
+          ${{github.workspace}}/.github/scripts/VaultSecret.sh -r ${{ secrets.VAULT_ROLE_ID }} -s ${{ secrets.VAULT_SECRET_ID }} -n ${{env.vaultNameSpace}} -S ${{env.vaultSecretGroup}} -o ${{env.secretKeyFile}}
+      - name: Build Dummy with Gradle
+        run: ./gradlew clean assembleOne${{inputs.flavor}}${{inputs.variant}} --no-daemon --stacktrace --no-build-cache
+        env:
+          SIGNING_KEY_ALIAS: ${{ secrets.LE_KEYSTORE_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.LE_KEYSTORE_PASSWORD }}
+          SIGNING_STORE_PASSWORD: ${{ secrets.LE_ALIAS_PASSWORD }}
+          KEYSTORE_NAME: ${{secrets.LOWER_ENV_KEYSTORE_NAME}}
+          BUILD_NUMBER: ${{env.newBuildNumber}}
+          IS_ACTION_RUNNER: true
+      - name: Rename Dummy APK Files
+        run: |
+          mv ${{env.build_output}}/app-one${{inputs.flavor}}-${{inputs.variant}}.apk ${{env.build_output}}/${{env.buildName}}
+
+      - name: Upload Dummy Build To Artifacts
+        uses: actions/upload-artifact@v2
+        with:
+          name: ${{env.buildName}} Build
+          path: ${{env.build_output}}/${{env.buildName}}
+
+      - name: Perform Package Size Checks
+        run: |
+          echo "Perform Size Checks..."
+          python3 .github/scripts/check-asset-size.py --cpath ${{env.build_output}}/${{env.buildName}} ${{vars.APP_SIZE_RESTRICTIONS}}
+      - name: AppDome Dummy Build
+        # run only if we are requesting for app dome builds
+        if: ${{env.runAppDome == 'true'}}
+        uses: mobile/appdome@v1
+        with:
+          originFileDirectory: ${{env.build_output}}
+          originFileName: ${{env.buildName}}
+          destinationFileDirectory: ${{env.build_output}}
+          destinationFileName: appdome_${{env.buildName}}
+          buildType: 'tst'
+          certificatePath: ${{env.build_output}}/app-certificate.json
+          isBuildForBrowserStack: ${{env.buildForBrowserStack}}
+          diagnosticLogEnabled: 'true'
+          keystorePath: app/signing.keystore
+          keyStorePassword: ${{secrets.LE_KEYSTORE_PASSWORD}}
+          keyStoreAlias: ${{secrets.LE_KEYSTORE_ALIAS}}
+          keyStoreAliasPassword: ${{secrets.LE_ALIAS_PASSWORD}}
+          appdomeToken: ${{secrets.APPDOME_TOKEN}}
+      - name: Read AppDome Certificate
+        if: ${{env.runAppDome == 'true'}}
+        id: read_certificate
+        run: |
+          content=`cat ${{env.build_output}}/app-certificate.json`
+          echo "Content : $content"
+          echo "::set-output name=appDomeCertificateJson::$content"
+      - name: Extract AppDome Build Information
+        if: ${{env.runAppDome == 'true'}}
+        id: appdome-info
+        run: |
+          build_id=${{fromJson(steps.read_certificate.outputs.appDomeCertificateJson).certificate.build_id}}       
+          fusionset_id=${{fromJson(steps.read_certificate.outputs.appDomeCertificateJson).certificate.fusion_set_id}}
+          fusionset_name="${{fromJson(steps.read_certificate.outputs.appDomeCertificateJson).certificate.fusion_set_name}}"
+          appdome_team_name="${{fromJson(steps.read_certificate.outputs.appDomeCertificateJson).certificate.added_to_team}}"
+          appdome_team_id=${{fromJson(steps.read_certificate.outputs.appDomeCertificateJson).certificate.team_id}}
+          echo "AppdomeBuildId='$build_id'" >> $GITHUB_ENV
+          echo "AppdomeFusionSetId=$fusionset_id" >> $GITHUB_ENV
+          echo "AppdomeFusionSetName=$fusionset_name" >> $GITHUB_ENV
+          echo "AppdomeTeamName=$appdome_team_name" >> $GITHUB_ENV
+          echo "AppdomeTeamId=$appdome_team_id" >> $GITHUB_ENV
+      - name: Create Change Log
+        run: |
+          if [ "${{env.runAppDome}}" == "true" ]; then
+              if ["${{env.buildForBrowserStack}}" == "true"]; then
+                  buildForBrowserStack=`echo "BrowserStack Build`
+              else
+                  buildForBrowserStack=""
+              fi
+              fusionSetName=`echo -e "Appome Fusion Set Name:${{env.AppdomeFusionSetName}}(${{env.AppdomeFusionSetId}})"` 
+              teamName=`echo -e "Appdome Team Name:${{env.AppdomeTeamName}}(${{env.AppdomeTeamId}})"`
+              appdomeBuildId=`echo -e "Appdome Build Id:${{env.AppdomeBuildId}}"`
+              echo "${fusionSetName}"
+              echo "${teamName}"
+              echo "${appdomeBuildId}"
+            "${{github.workspace}}/.github/scripts/generate_recent_changes.sh" -c "" -C "$buildForBrowserStack" -C "Adhoc Build ran by ${{ github.actor }}" -C "${fusionSetName}" -C "${teamName}" -C "${appdomeBuildId}" -o "${changeLog}"
+            echo "finalBuildName=${{env.build_output}}/appdome_${{env.buildName}}" >> $GITHUB_ENV
+          else
+            "${{github.workspace}}/.github/scripts/generate_recent_changes.sh" -c "" -C "Adhoc Build ran by ${{ github.actor }}" -o "${changeLog}"
+            echo "finalBuildName=${{env.build_output}}/${{env.buildName}}" >> $GITHUB_ENV
+          fi
+      - name: Checkout Trusted AppDome Certificate
+        # run only if we are requesting for app dome builds
+        if: ${{env.runAppDome == 'true' && env.buildForBrowserStack == 'false'}}
+        uses: actions/checkout@v3
+        with:
+          repository: enterprisesecurity/mobile_appdome_validation
+          fetch-depth: 0
+          path: appdome-fusionset
+
+      - name: Validate AppDome Applied Features
+        id: appdome-validation
+        if: ${{env.runAppDome == 'true' && env.buildForBrowserStack == 'false'}}
+        run: |
+          python3 ${{github.workspace}}/.github/scripts/validate_fusion_set_features.py --app ${{env.finalBuildName}} -f ${{env.AppdomeFusionSetId}} -t ${{env.AppdomeTeamId}} --task_id ${{env.AppdomeBuildId}} -key ${{secrets.APPDOME_TOKEN}} --trusted_certificate 'appdome-fusionset/android_dev_trusted_certificate_2-3.json'
+      - name: Upload to App Circle
+        uses: mobile/appcircle-upload@main
+        with:
+          app: "${appCircleAppId}"
+          token: "${appCircleToken}"
+          file: "${{env.finalBuildName}}"
+          release-notes: "${changeLog}"

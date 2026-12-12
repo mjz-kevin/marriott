@@ -1,0 +1,11 @@
+mutation iOSChinaMutateCustomerFeaturesMutation($input: AddCustomerFeaturesInput!) {
+	addCustomerFeatures(input: $input) {
+		customer {
+			...iOSChinaCustomerSummaryForFeaturesFragment
+		}
+		status {
+			...iOSChinaStatusFragment
+		}
+	}
+}
+

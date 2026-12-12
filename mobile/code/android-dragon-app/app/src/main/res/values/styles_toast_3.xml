@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Toast" />
+    <!--
+    TYPE 1
+    -->
+    <style name="Toast.Type1" parent="Toast.Type1.Default" />
+
+    <style name="Toast.Type1.Default">
+        <item name="android:paddingStart">@dimen/space_large</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">@dimen/space_medium</item>
+        <item name="android:paddingEnd">@dimen/space_medium</item>
+    </style>
+</resources>

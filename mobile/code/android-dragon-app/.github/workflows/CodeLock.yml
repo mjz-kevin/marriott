@@ -1,0 +1,115 @@
+name: Code Lock
+on:
+  workflow_dispatch:
+    inputs:
+      release_version:
+        description: Next Dev Version - ex. 10.11.0
+        required: true
+env:
+  nextVersion: ${{inputs.release_version}}
+  vaultSecretGroup: bonvoy-android
+  vaultNameSpace: 'bonvoy-app-prod'
+  secretKeyFile: secret_android_api_keys.json
+jobs:
+  cut-code:
+    runs-on: [ self-hosted, AWS-Mac-Android ]
+    outputs:
+      releaseOutput: ${{ steps.releaseOutput.outputs.releaseOutput }}
+    steps:
+      - name: Check out Branch
+        uses: actions/checkout@v3
+        with:
+            ref: dev
+
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 16
+      - name: set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - name: Local Setup JDK
+        run: |
+          .github/scripts/add-jdk-certs.sh
+      - name: Setup Android SDK
+        uses: mobile/setup-android@main
+
+      - name: Decode Keystore
+        env:
+          ENCODED_STRING: ${{ secrets.LOWER_ENV_KEYSTORE }}
+        run: |
+          echo $ENCODED_STRING | base64 -d > app/signing.keystore
+
+      - name: Decode Confg Keys
+        env:
+          ENCODED_STRING: ${{ secrets.CONFIG_KEYS }}
+        run: |
+          echo $ENCODED_STRING | base64 -d > app/config.properties
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Install PIP Upgrades
+        run: |
+          pip3 install requests
+
+      - name: Extract current versions
+        run: |
+          currentVersion=$(grep "def AppVersionName = " app/build.gradle | awk '{print $4}' | tr -d '\n' | tr -d '"'q;)
+          echo "Current Version Name : currentVersion"
+          echo "currentVersion=$currentVersion" >> $GITHUB_ENV
+          modelVersion=$(($(grep "version" app/src/main/java/com/marriott/mrt/v10/core/persistence/ModelDatabase.kt | awk '{print $3}' | tr -d '\n' | tr -d ','q;) + 1))
+          echo "Model Version : modelVersion"
+          echo "modelVersion=$modelVersion" >> $GITHUB_ENV
+      - shell: bash
+        name: Set Up Branch Name
+        run: |
+            echo "branchName=$(echo release_v${{env.currentVersion}})" >> $GITHUB_ENV
+      - name: Check Branch To Origin
+        id: check-branch
+        run: |
+            echo "ISExist=$(git ls-remote --heads origin ${{env.branchName}})" >> $GITHUB_ENV
+      - name: Exit if Branch Already Exists
+        if: env.ISExist != ''
+        run: |
+            echo "::error Branch Exists::${{env.branchName}} already exists at origin"
+            exit 1
+      - if:  env.ISExist == ''
+        name : Create Branch
+        run: |
+            git branch ${{env.branchName}}
+            git push -u origin ${{env.branchName}}
+            git branch --delete ${{env.branchName}}
+            echo "branch Name:${{env.branchName}}"
+      - if:  env.ISExist == ''
+        name: Saving Branch name
+        run: |
+            expr ${{env.currentVersion}} > release_version.txt
+      - if:  env.ISExist == ''
+        name: Saving in Artifact
+        uses: actions/upload-artifact@v3
+        with:
+            name: ReleaseVersion
+            path: release_version.txt
+      - if:  env.ISExist == ''
+        name: Increment Dev Branch Versions
+        run: |
+          sed -i '' 's/def AppVersionName = "[^\"]*"/def AppVersionName = "${{env.nextVersion}}"/g' app/build.gradle
+          sed -i '' 's/version = \([0-9]*\)/version = ${{env.modelVersion}}/g' app/src/main/java/com/marriott/mrt/v10/core/persistence/ModelDatabase.kt
+      - if:  env.ISExist == ''
+        name: Call Vault to fetch API Secrets
+        run: |
+          ${{github.workspace}}/.github/scripts/VaultSecret.sh -r ${{ secrets.VAULT_ROLE_ID }} -s ${{ secrets.VAULT_SECRET_ID }} -n ${{env.vaultNameSpace}} -S ${{env.vaultSecretGroup}} -o ${{env.secretKeyFile}}
+      - if:  env.ISExist == ''
+        name: Generate New Schema
+        run: |
+          ./gradlew assembleOneUat2Debug --no-build-cache
+      - if:  env.ISExist == ''
+        name: Create Version Increment PR
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: ${{github.workspace}}/.github/scripts/create_pr.sh -p app/ -b "${{env.nextVersion}}_increment" -t "${{env.nextVersion}} Increment" -m "${{env.nextVersion}} Increment"
+

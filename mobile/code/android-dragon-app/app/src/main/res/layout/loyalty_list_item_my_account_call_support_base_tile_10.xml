@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.view.adapter.model.base.MyAccountCallSupportActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.view.adapter.model.base.MyAccountCallSupportTileItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/space_xlarge"
+        android:paddingEnd="@dimen/space_xlarge"
+        android:paddingTop="@dimen/space_medium"
+        android:paddingBottom="@dimen/space_medium">
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            style="@style/MListLink.Type6"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:headerOneText="@string/REWARDS_VISTANA_RESERVATION_PHONE_LABEL"
+            android:onClick="@{()-> adapterAction.onCallSupportClicked(item.phoneNumber)}"
+            app:endImageIcon="@drawable/ic_call_10"
+            app:textLabelText="@{item.subHeader}" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

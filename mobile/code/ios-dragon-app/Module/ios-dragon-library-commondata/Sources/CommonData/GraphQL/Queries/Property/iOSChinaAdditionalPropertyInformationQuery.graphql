@@ -1,0 +1,26 @@
+query iOSChinaAdditionalPropertyInformationQuery(
+        $propertyId: ID!,
+        $includeFacilities: Boolean! = false,
+        $includeFitness: Boolean! = false,
+        $includePolicies: Boolean! = false,
+        $includeMessages: Boolean! = false,
+        $includeSpa: Boolean! = false,
+        $includeSwimming: Boolean! = false,
+        $includeTransportation: Boolean! = false,
+        $includeAirport: Boolean! = false,
+        $includeAttraction: Boolean! = false
+) {
+    property(id: $propertyId) {
+        ...iOSChinaFacilitiesInformationFragment @include(if: $includeFacilities)
+        ...iOSChinaFitnessInformationFragment @include(if: $includeFitness)
+        ...iOSChinaPolicyInformationFragment @include(if: $includePolicies)
+        ...iOSChinaSpaInformationFragment @include(if: $includeSpa)
+        ...iOSChinaSwimmingInformationFragment @include(if: $includeSwimming)
+        ...iOSChinaTransportationInformationFragment @include(if: $includeTransportation)
+        ...iOSChinaAirportInformationFragment @include(if: $includeAirport)
+        ...iOSChinaAttractionInformationFragment @include(if: $includeAttraction)
+        messages {
+            ...iOSChinaMessagesInformationFragment  @include(if: $includeMessages)
+        }
+    }
+}

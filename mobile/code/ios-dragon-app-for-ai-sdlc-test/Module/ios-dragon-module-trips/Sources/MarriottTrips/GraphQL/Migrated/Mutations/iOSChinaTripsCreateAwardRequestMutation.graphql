@@ -1,0 +1,13 @@
+mutation iOSChinaTripsCreateAwardRequestMutation(
+  $commerceInput: CommerceCreateOrderLineItemAwardRequestInput!
+) {
+  commerce {
+    order {
+      createOrderLineItemAwardRequest(input: $commerceInput) {
+        ... on ResponseStatus {
+          ...iOSChinaTripsResponseStatusFragment
+        }
+      }
+    }
+  }
+}

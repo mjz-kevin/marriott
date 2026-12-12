@@ -1,0 +1,14 @@
+mutation androidUpdateSharedKeyStatus($input: HotelOpsUpdateDigitalKeyStatusInput!) {
+    hotelOperations {
+        guestServices {
+            updateDigitalKeyStatus(input: $input) {
+                ...AndroidDttResponseStatus
+                ... on HotelOpsUpdateDigitalKeyStatusErrors {
+                    responseErrors: errors {
+                        ...AndroidDttResponseStatus
+                    }
+                }
+            }
+        }
+    }
+}

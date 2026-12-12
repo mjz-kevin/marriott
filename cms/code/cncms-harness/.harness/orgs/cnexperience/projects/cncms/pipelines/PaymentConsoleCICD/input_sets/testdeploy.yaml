@@ -1,0 +1,267 @@
+inputSet:
+  pipeline:
+    identifier: PaymentConsoleCICD
+    template:
+      templateInputs:
+        stages:
+          - stage:
+              identifier: CI
+              template:
+                templateInputs:
+                  type: CI
+                  spec:
+                    execution:
+                      steps:
+                        - insert:
+                            identifier: Pre_Build_Step
+                            steps: <+input>
+                        - parallel:
+                            - stepGroup:
+                                identifier: push
+                                template:
+                                  templateInputs:
+                                    steps:
+                                      - stepGroup:
+                                          identifier: Docker_Build_and_Push
+                                          template:
+                                            templateInputs:
+                                              steps:
+                                                - step:
+                                                    identifier: Build_and_Push
+                                                    type: BuildAndPushDockerRegistry
+                                                    timeout: 30m
+                        - insert:
+                            identifier: Post_Build_Step
+                            steps: <+input>
+                  variables:
+                    - name: customtag
+                      type: String
+                      value: changeme
+                    - name: app
+                      type: String
+                      value: payment-console
+                    - name: dockerfilename
+                      type: String
+                      value: Dockerfile
+          - parallel:
+              - stage:
+                  identifier: Setup_CD
+                  template:
+                    templateInputs:
+                      type: Deployment
+                      spec:
+                        environment:
+                          environmentRef: test
+                          infrastructureDefinitions:
+                            - identifier: milzackshareddevrcnsh
+                        service:
+                          serviceRef: payment_console
+                          serviceInputs:
+                            serviceDefinition:
+                              type: Kubernetes
+                              spec:
+                                artifacts:
+                                  primary:
+                                    primaryArtifactRef: payment_console
+                                    sources:
+                                      - identifier: payment_console
+                                        type: DockerRegistry
+                                        spec:
+                                          tag: changeme
+                                manifests:
+                                  - manifest:
+                                      identifier: helmvalues
+                                      type: Values
+                                      spec:
+                                        store:
+                                          type: Github
+                                          spec:
+                                            branch: main
+                        execution:
+                          steps:
+                            - insert:
+                                identifier: Predeployment_step
+                                steps: <+input>
+              - stage:
+                  identifier: Setup_CD_Migration
+                  template:
+                    templateInputs:
+                      type: Deployment
+                      spec:
+                        environment:
+                          environmentRef: test
+                          infrastructureDefinitions:
+                            - identifier: milzackshareddevrcnsh
+                        service:
+                          serviceRef: payment_console_migration
+                          serviceInputs:
+                            serviceDefinition:
+                              type: Kubernetes
+                              spec:
+                                artifacts:
+                                  primary:
+                                    primaryArtifactRef: payment_console
+                                    sources:
+                                      - identifier: payment_console
+                                        type: DockerRegistry
+                                        spec:
+                                          tag: changeme
+                                manifests:
+                                  - manifest:
+                                      identifier: helmvalues
+                                      type: Values
+                                      spec:
+                                        store:
+                                          type: Github
+                                          spec:
+                                            branch: main
+                        execution:
+                          steps:
+                            - insert:
+                                identifier: Predeployment_step
+                                steps: <+input>
+          - stage:
+              identifier: Deploy_Test_Migration
+              template:
+                templateInputs:
+                  type: Deployment
+                  spec:
+                    execution:
+                      steps:
+                        - parallel:
+                            - stepGroup:
+                                identifier: VerifyCR
+                                template:
+                                  templateInputs:
+                                    variables:
+                                      - name: chg_number
+                                        type: String
+                                        value: <+input>
+                        - parallel:
+                            - stepGroup:
+                                identifier: Create_Monitored_Service
+                                template:
+                                  templateInputs:
+                                    variables:
+                                      - name: create_monitored_service_enabled
+                                        type: String
+                                        value: "false"
+                                      - name: dynatrace_key_requests
+                                        type: String
+                                        value: <+input>
+                        - stepGroup:
+                            identifier: Tosca
+                            template:
+                              templateInputs:
+                                variables:
+                                  - name: run_events
+                                    type: String
+                                    value: <+input>
+                                  - name: tosca_enabled
+                                    type: String
+                                    value: "false"
+                        - step:
+                            identifier: Send_Deployment_Results
+                            template:
+                              templateInputs:
+                                type: Email
+                                spec:
+                                  cc: <+input>
+                    environments:
+                      values:
+                        - environmentRef: test
+                          deployToAll: true
+                          infrastructureDefinitions:
+                            - identifier: milzackshareddevrcnsh
+                  variables:
+                    - name: canary_increment_list
+                      type: String
+                      default: "27"
+                      value: "27"
+                    - name: deploy_timeout
+                      type: String
+                      default: 10m
+                      value: 10m
+          - stage:
+              identifier: Deploy_Test
+              template:
+                templateInputs:
+                  type: Deployment
+                  spec:
+                    execution:
+                      steps:
+                        - parallel:
+                            - stepGroup:
+                                identifier: VerifyCR
+                                template:
+                                  templateInputs:
+                                    variables:
+                                      - name: chg_number
+                                        type: String
+                                        value: <+input>
+                        - parallel:
+                            - stepGroup:
+                                identifier: Create_Monitored_Service
+                                template:
+                                  templateInputs:
+                                    variables:
+                                      - name: create_monitored_service_enabled
+                                        type: String
+                                        value: "false"
+                                      - name: dynatrace_key_requests
+                                        type: String
+                                        value: <+input>
+                        - stepGroup:
+                            identifier: Canary_Deployment
+                            steps:
+                              - parallel:
+                                  - insert:
+                                      identifier: Canary_Insert
+                                      steps: <+input>
+                        - insert:
+                            identifier: Post_Deployment_Insert
+                            steps: <+input>
+                        - stepGroup:
+                            identifier: Tosca
+                            template:
+                              templateInputs:
+                                variables:
+                                  - name: run_events
+                                    type: String
+                                    value: <+input>
+                                  - name: tosca_enabled
+                                    type: String
+                                    value: "false"
+                        - step:
+                            identifier: Send_Deployment_Results
+                            template:
+                              templateInputs:
+                                type: Email
+                                spec:
+                                  cc: <+input>
+                    environments:
+                      values:
+                        - environmentRef: test
+                          deployToAll: true
+                          infrastructureDefinitions:
+                            - identifier: milzackshareddevrcnsh
+                  variables:
+                    - name: canary_increment_list
+                      type: String
+                      default: "27"
+                      value: "27"
+                    - name: deploy_timeout
+                      type: String
+                      default: 10m
+                      value: 10m
+        properties:
+          ci:
+            codebase:
+              build:
+                type: branch
+                spec:
+                  branch: main
+  name: testdeploy
+  identifier: testdeploy
+  orgIdentifier: cnexperience
+  projectIdentifier: cncms

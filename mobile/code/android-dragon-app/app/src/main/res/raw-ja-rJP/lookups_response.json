@@ -1,0 +1,5020 @@
+{
+  "id": "lookups",
+  "lookups.address-types": {
+    "label": "住所のタイプ",
+    "data": [
+      {
+        "code": "H",
+        "label": "ホーム",
+        "description": "住所"
+      },
+      {
+        "code": "B",
+        "label": "ビジネス",
+        "description": "勤務先住所"
+      }
+    ]
+  },
+  "lookups.communication-option-type-types": {
+    "label": "連絡オプションの種類タイプ",
+    "data": [
+      {
+        "code": "TRNS",
+        "label": "ご滞在に関する通知",
+        "description": "旅行に役立つ情報を受け取る。"
+      },
+      {
+        "code": "MRKT",
+        "label": "最新情報、プログラム情報＆トラベルスペシャル",
+        "description": "アカウントの詳細とパーソナライズされたオファーを受け取る。"
+      },
+      {
+        "code": "GNRL",
+        "label": "特別配送",
+        "description": "時折ご自宅に直接送られる特別オファー情報をお見逃しなく。"
+      },
+      {
+        "code": "PRTNR",
+        "label": "パートナー企業のオファー",
+        "description": "提携会社からの素敵なオファーのお知らせを受け取る。"
+      },
+      {
+        "code": "RSRCH",
+        "label": "アンケート、フォーカスグループなどへの参加を希望する。",
+        "description": "将来を形作るのに協力し、エキサイティングな新しい取り組みについて意見をシェアする。（ホテルでの滞在やイベントに関する満足度調査を除く。）"
+      },
+      {
+        "code": "SRVY",
+        "label": "お客様満足度調査",
+        "description": "お客様満足度調査"
+      },
+      {
+        "code": "HTLDS",
+        "label": "ホテルオファーやパッケージ情報",
+        "description": "パーソナライズされたホテルオファーやパッケージ情報を受け取る。"
+      },
+      {
+        "code": "PRGRM",
+        "label": "最新情報およびプログラム情報",
+        "description": "特典、アカウント明細*、会員プロモーションについての詳細を受け取る。"
+      }
+    ]
+  },
+  "lookups.purpose-types": {
+    "label": "クレジットカードの用途",
+    "data": [
+      {
+        "code": "B",
+        "label": "勤務先",
+        "description": "勤務先"
+      },
+      {
+        "code": "P",
+        "label": "レジャー",
+        "description": "レジャー"
+      },
+      {
+        "code": "O",
+        "label": "その他",
+        "description": "その他"
+      }
+    ]
+  },
+  "lookups.creditcard-types": {
+    "label": "クレジットカードのタイプ",
+    "data": [
+      {
+        "code": "CH",
+        "label": "マリオット リワード カード (US)",
+        "description": "マリオット リワード カード (US)",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": false
+      },
+      {
+        "code": "CC",
+        "label": "マリオット リワード カード (カナダ)",
+        "description": "マリオット リワード カード (カナダ)",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": false
+      },
+      {
+        "code": "CR",
+        "label": "ザ・リッツ・カールトン カード",
+        "description": "ザ・リッツ・カールトン カード",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": false
+      },
+      {
+        "code": "LS",
+        "label": "マリオット リワード カード (UK)",
+        "description": "マリオット リワード カード (UK)",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": false
+      },
+      {
+        "code": "A",
+        "label": "アメリカン・エキスプレス",
+        "description": "アメリカン・エキスプレス",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      },
+      {
+        "code": "C",
+        "label": "Carte Blanche",
+        "description": "Carte Blanche",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      },
+      {
+        "code": "D",
+        "label": "ダイナースクラブ",
+        "description": "ダイナースクラブ",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      },
+      {
+        "code": "E",
+        "label": "Enroute",
+        "description": "Enroute",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      },
+      {
+        "code": "J",
+        "label": "JCB",
+        "description": "JCB",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      },
+      {
+        "code": "M",
+        "label": "Mastercard",
+        "description": "Mastercard",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      },
+      {
+        "code": "P",
+        "label": "AirPlus",
+        "description": "AirPlus",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      },
+      {
+        "code": "R",
+        "label": "Discover",
+        "description": "Discover",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      },
+      {
+        "code": "V",
+        "label": "Visa",
+        "description": "Visa",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      },
+      {
+        "code": "UP",
+        "label": "銀聯",
+        "description": "銀聯",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      }
+    ]
+  },
+  "lookups.rewards-level-type-types": {
+    "label": "リワードレベルタイプのタイプ",
+    "data": [
+      {
+        "code": "PFR",
+        "label": "アンバサダー紹介",
+        "description": "アンバサダーエリート",
+        "level": "P"
+      },
+      {
+        "code": "PL7",
+        "label": "チタンライフタイムエリート",
+        "description": "ライフタイムチタンエリート",
+        "level": "P"
+      },
+      {
+        "code": "PPC",
+        "label": "チタン資格達成者",
+        "description": "チタンエリート",
+        "level": "P",
+        "nightsRequired": "75"
+      },
+      {
+        "code": "SLR",
+        "label": "シルバーライフタイムエリート",
+        "description": "シルバー・ライフタイム",
+        "level": "S",
+        "nightsRequired": "250"
+      },
+      {
+        "code": "SAR",
+        "label": "シルバー紹介",
+        "description": "シルバーエリート",
+        "level": "S"
+      },
+      {
+        "code": "SAC",
+        "label": "シルバー達成者",
+        "description": "シルバーエリート",
+        "level": "S",
+        "nightsRequired": "10"
+      },
+      {
+        "code": "PPR",
+        "label": "チタン紹介",
+        "description": "チタンエリート",
+        "level": "P"
+      },
+      {
+        "code": "PLR",
+        "label": "プラチナライフタイムエリート",
+        "description": "プラチナ・ライフタイム",
+        "level": "P",
+        "nightsRequired": "600"
+      },
+      {
+        "code": "PFS",
+        "label": "アンバサダー資格達成者",
+        "description": "アンバサダーエリート",
+        "level": "P",
+        "nightsRequired": "100"
+      },
+      {
+        "code": "PAR",
+        "label": "プラチナ紹介",
+        "description": "プラチナエリート",
+        "level": "P"
+      },
+      {
+        "code": "PAC",
+        "label": "プラチナ達成者",
+        "description": "プラチナエリート",
+        "level": "P",
+        "nightsRequired": "50"
+      },
+      {
+        "code": "MRD",
+        "label": "一般",
+        "description": "会員",
+        "level": "R",
+        "nightsRequired": "0"
+      },
+      {
+        "code": "MGD",
+        "label": "一般",
+        "description": "会員",
+        "level": "R",
+        "nightsRequired": "0"
+      },
+      {
+        "code": "GLR",
+        "label": "ゴールドライフタイムエリート",
+        "description": "ゴールド・ライフタイム",
+        "level": "G",
+        "nightsRequired": "400"
+      },
+      {
+        "code": "GAR",
+        "label": "ゴールド紹介",
+        "description": "ゴールドエリート",
+        "level": "G"
+      },
+      {
+        "code": "GAC",
+        "label": "ゴールド達成者",
+        "description": "ゴールドエリート",
+        "level": "G",
+        "nightsRequired": "25"
+      }
+    ]
+  },
+  "lookups.countryregion-types": {
+    "label": "国内の地域",
+    "data": [
+      {
+        "code": "﻿AT",
+        "label": "Acht",
+        "description": "Acht",
+        "country": "TJ"
+      },
+      {
+        "code": "AC",
+        "label": "アクレ",
+        "description": "アクレ",
+        "country": "BR"
+      },
+      {
+        "code": "AG",
+        "label": "アグリジェント",
+        "description": "アグリジェント",
+        "country": "IT"
+      },
+      {
+        "code": "AGS",
+        "label": "アグアス・カリエンテス",
+        "description": "アグアス・カリエンテス",
+        "country": "MX"
+      },
+      {
+        "code": "AN",
+        "label": "Aini",
+        "description": "Aini",
+        "country": "TJ"
+      },
+      {
+        "code": "AL",
+        "label": "アラバマ",
+        "description": "アラバマ",
+        "country": "US"
+      },
+      {
+        "code": "AK",
+        "label": "アラスカ",
+        "description": "アラスカ",
+        "country": "US"
+      },
+      {
+        "code": "AB",
+        "label": "アルバータ",
+        "description": "アルバータ",
+        "country": "CA"
+      },
+      {
+        "code": "AP",
+        "label": "アマパー",
+        "description": "アマパー",
+        "country": "BR"
+      },
+      {
+        "code": "AM",
+        "label": "アマゾナス",
+        "description": "アマゾナス",
+        "country": "BR"
+      },
+      {
+        "code": "AS",
+        "label": "米領サモア",
+        "description": "米領サモア",
+        "country": "US"
+      },
+      {
+        "code": "AN",
+        "label": "アンコーナ",
+        "description": "アンコーナ",
+        "country": "IT"
+      },
+      {
+        "code": "AO",
+        "label": "アオスタ",
+        "description": "アオスタ",
+        "country": "IT"
+      },
+      {
+        "code": "AA",
+        "label": "APO／FPO（軍用アドレス）アメリカ大陸",
+        "description": "APO／FPO（軍用アドレス）アメリカ大陸",
+        "country": "US"
+      },
+      {
+        "code": "AE",
+        "label": "APO／FPO（軍用アドレス）ヨーロッパ",
+        "description": "APO／FPO（軍用アドレス）ヨーロッパ",
+        "country": "US"
+      },
+      {
+        "code": "AP",
+        "label": "APO／FPO（軍用アドレス）太平洋",
+        "description": "APO／FPO（軍用アドレス）太平洋",
+        "country": "US"
+      },
+      {
+        "code": "AR",
+        "label": "アスコリ・ピチェーノ",
+        "description": "アスコリ・ピチェーノ",
+        "country": "IT"
+      },
+      {
+        "code": "AR",
+        "label": "アレッツォ",
+        "description": "アレッツォ",
+        "country": "IT"
+      },
+      {
+        "code": "AZ",
+        "label": "アリゾナ",
+        "description": "アリゾナ",
+        "country": "US"
+      },
+      {
+        "code": "AR",
+        "label": "アーカンソー",
+        "description": "アーカンソー",
+        "country": "US"
+      },
+      {
+        "code": "AT",
+        "label": "アスティ",
+        "description": "アスティ",
+        "country": "IT"
+      },
+      {
+        "code": "ACT",
+        "label": "オーストラリア首都特別地域",
+        "description": "オーストラリア首都特別地域",
+        "country": "AU"
+      },
+      {
+        "code": "AV",
+        "label": "アヴェッリーノ",
+        "description": "アヴェッリーノ",
+        "country": "IT"
+      },
+      {
+        "code": "BA",
+        "label": "バイーア",
+        "description": "バイーア",
+        "country": "BR"
+      },
+      {
+        "code": "BC",
+        "label": "バハ・カリフォルニア",
+        "description": "バハ・カリフォルニア",
+        "country": "MX"
+      },
+      {
+        "code": "BCS",
+        "label": "バハ・カリフォルニア・スル",
+        "description": "バハ・カリフォルニア・スル",
+        "country": "MX"
+      },
+      {
+        "code": "BA",
+        "label": "バーリ",
+        "description": "バーリ",
+        "country": "IT"
+      },
+      {
+        "code": "BL",
+        "label": "ベッルーノ",
+        "description": "ベッルーノ",
+        "country": "IT"
+      },
+      {
+        "code": "BN",
+        "label": "ベネヴェント",
+        "description": "ベネヴェント",
+        "country": "IT"
+      },
+      {
+        "code": "BG",
+        "label": "ベルガモ",
+        "description": "ベルガモ",
+        "country": "IT"
+      },
+      {
+        "code": "BI",
+        "label": "ビエッラ",
+        "description": "ビエッラ",
+        "country": "IT"
+      },
+      {
+        "code": "BH",
+        "label": "Bokhtarskii",
+        "description": "Bokhtarskii",
+        "country": "TJ"
+      },
+      {
+        "code": "BO",
+        "label": "ボローニャ",
+        "description": "ボローニャ",
+        "country": "IT"
+      },
+      {
+        "code": "BZ",
+        "label": "ボルツァーノ",
+        "description": "ボルツァーノ",
+        "country": "IT"
+      },
+      {
+        "code": "BS",
+        "label": "ブレシア",
+        "description": "ブレシア",
+        "country": "IT"
+      },
+      {
+        "code": "BR",
+        "label": "ブリンディジ",
+        "description": "ブリンディジ",
+        "country": "IT"
+      },
+      {
+        "code": "BC",
+        "label": "ブリティッシュコロンビア",
+        "description": "ブリティッシュコロンビア",
+        "country": "CA"
+      },
+      {
+        "code": "CA",
+        "label": "カリアリ",
+        "description": "カリアリ",
+        "country": "IT"
+      },
+      {
+        "code": "CA",
+        "label": "カリフォルニア",
+        "description": "カリフォルニア",
+        "country": "US"
+      },
+      {
+        "code": "CL",
+        "label": "カルタニッセッタ",
+        "description": "カルタニッセッタ",
+        "country": "IT"
+      },
+      {
+        "code": "CAM",
+        "label": "カンペチェ",
+        "description": "カンペチェ",
+        "country": "MX"
+      },
+      {
+        "code": "CB",
+        "label": "カンポバッソ",
+        "description": "カンポバッソ",
+        "country": "IT"
+      },
+      {
+        "code": "CE",
+        "label": "カゼルタ",
+        "description": "カゼルタ",
+        "country": "IT"
+      },
+      {
+        "code": "CTN",
+        "label": "カタニア",
+        "description": "カタニア",
+        "country": "IT"
+      },
+      {
+        "code": "CZ",
+        "label": "カタンザーロ",
+        "description": "カタンザーロ",
+        "country": "IT"
+      },
+      {
+        "code": "CE",
+        "label": "セアラー",
+        "description": "セアラー",
+        "country": "BR"
+      },
+      {
+        "code": "SZ",
+        "label": "Chaartouz",
+        "description": "Chaartouz",
+        "country": "TJ"
+      },
+      {
+        "code": "SN",
+        "label": "Chakhrina",
+        "description": "Chakhrina",
+        "country": "TJ"
+      },
+      {
+        "code": "ST",
+        "label": "チャクリスタン",
+        "description": "チャクリスタン",
+        "country": "TJ"
+      },
+      {
+        "code": "CH",
+        "label": "チカロフスク",
+        "description": "チカロフスク",
+        "country": "TJ"
+      },
+      {
+        "code": "CHIS",
+        "label": "チアパス",
+        "description": "チアパス",
+        "country": "MX"
+      },
+      {
+        "code": "CH",
+        "label": "キエーティ",
+        "description": "キエーティ",
+        "country": "IT"
+      },
+      {
+        "code": "CHIH",
+        "label": "チワワ",
+        "description": "チワワ",
+        "country": "MX"
+      },
+      {
+        "code": "COAH",
+        "label": "コアウイラ",
+        "description": "コアウイラ",
+        "country": "MX"
+      },
+      {
+        "code": "COL",
+        "label": "コリマ",
+        "description": "コリマ",
+        "country": "MX"
+      },
+      {
+        "code": "CO",
+        "label": "コロラド",
+        "description": "コロラド",
+        "country": "US"
+      },
+      {
+        "code": "CT",
+        "label": "コネティカット",
+        "description": "コネティカット",
+        "country": "US"
+      },
+      {
+        "code": "CS",
+        "label": "コゼンツァ",
+        "description": "コゼンツァ",
+        "country": "IT"
+      },
+      {
+        "code": "CR",
+        "label": "クレモナ",
+        "description": "クレモナ",
+        "country": "IT"
+      },
+      {
+        "code": "KR",
+        "label": "クロトーネ",
+        "description": "クロトーネ",
+        "country": "IT"
+      },
+      {
+        "code": "CN",
+        "label": "クーネオ",
+        "description": "クーネオ",
+        "country": "IT"
+      },
+      {
+        "code": "DG",
+        "label": "Dangera-Djirgatal",
+        "description": "Dangera-Djirgatal",
+        "country": "TJ"
+      },
+      {
+        "code": "DZ",
+        "label": "Darvoz",
+        "description": "Darvoz",
+        "country": "TJ"
+      },
+      {
+        "code": "DE",
+        "label": "デラウェア",
+        "description": "デラウェア",
+        "country": "US"
+      },
+      {
+        "code": "DC",
+        "label": "コロンビア特別区",
+        "description": "コロンビア特別区",
+        "country": "US"
+      },
+      {
+        "code": "DF",
+        "label": "連邦直轄区",
+        "description": "連邦直轄区",
+        "country": "BR"
+      },
+      {
+        "code": "DF",
+        "label": "連邦直轄区",
+        "description": "連邦直轄区",
+        "country": "MX"
+      },
+      {
+        "code": "JL",
+        "label": "Djilihoul",
+        "description": "Djilihoul",
+        "country": "TJ"
+      },
+      {
+        "code": "DGO",
+        "label": "デュランゴ",
+        "description": "デュランゴ",
+        "country": "MX"
+      },
+      {
+        "code": "DB",
+        "label": "ドゥシャンベ",
+        "description": "ドゥシャンベ",
+        "country": "TJ"
+      },
+      {
+        "code": "EN",
+        "label": "エンナ",
+        "description": "エンナ",
+        "country": "IT"
+      },
+      {
+        "code": "ES",
+        "label": "エスピリトサント",
+        "description": "エスピリトサント",
+        "country": "BR"
+      },
+      {
+        "code": "FZ",
+        "label": "ファイザーバード",
+        "description": "ファイザーバード",
+        "country": "TJ"
+      },
+      {
+        "code": "FM",
+        "label": "ミクロネシア連邦",
+        "description": "ミクロネシア連邦",
+        "country": "US"
+      },
+      {
+        "code": "FE",
+        "label": "フェラーラ",
+        "description": "フェラーラ",
+        "country": "IT"
+      },
+      {
+        "code": "FI",
+        "label": "フィレンツェ",
+        "description": "フィレンツェ",
+        "country": "IT"
+      },
+      {
+        "code": "FL",
+        "label": "フロリダ",
+        "description": "フロリダ",
+        "country": "US"
+      },
+      {
+        "code": "FG",
+        "label": "フォッジャ",
+        "description": "フォッジャ",
+        "country": "IT"
+      },
+      {
+        "code": "FC",
+        "label": "フォルリ - チェゼーナ",
+        "description": "フォルリ - チェゼーナ",
+        "country": "IT"
+      },
+      {
+        "code": "FR",
+        "label": "フロジノーネ",
+        "description": "フロジノーネ",
+        "country": "IT"
+      },
+      {
+        "code": "GM",
+        "label": "ガルム",
+        "description": "ガルム",
+        "country": "TJ"
+      },
+      {
+        "code": "GE",
+        "label": "ジェノヴァ",
+        "description": "ジェノヴァ",
+        "country": "IT"
+      },
+      {
+        "code": "GA",
+        "label": "ジョージア",
+        "description": "ジョージア",
+        "country": "US"
+      },
+      {
+        "code": "GN",
+        "label": "Ghantchi",
+        "description": "Ghantchi",
+        "country": "TJ"
+      },
+      {
+        "code": "GS",
+        "label": "ギッサール - ゴジマリク",
+        "description": "ギッサール - ゴジマリク",
+        "country": "TJ"
+      },
+      {
+        "code": "GO",
+        "label": "ゴイアス",
+        "description": "ゴイアス",
+        "country": "BR"
+      },
+      {
+        "code": "GO",
+        "label": "ゴリツィア",
+        "description": "ゴリツィア",
+        "country": "IT"
+      },
+      {
+        "code": "GR",
+        "label": "グロッセート",
+        "description": "グロッセート",
+        "country": "IT"
+      },
+      {
+        "code": "GU",
+        "label": "グアム",
+        "description": "グアム",
+        "country": "US"
+      },
+      {
+        "code": "GTO",
+        "label": "グアナフアト",
+        "description": "グアナフアト",
+        "country": "MX"
+      },
+      {
+        "code": "GRO",
+        "label": "ゲレーロ",
+        "description": "ゲレーロ",
+        "country": "MX"
+      },
+      {
+        "code": "HI",
+        "label": "ハワイ",
+        "description": "ハワイ",
+        "country": "US"
+      },
+      {
+        "code": "HGO",
+        "label": "ヒダルゴ",
+        "description": "ヒダルゴ",
+        "country": "MX"
+      },
+      {
+        "code": "IK",
+        "label": "Ichkamim",
+        "description": "Ichkamim",
+        "country": "TJ"
+      },
+      {
+        "code": "ID",
+        "label": "アイダホ",
+        "description": "アイダホ",
+        "country": "US"
+      },
+      {
+        "code": "IL",
+        "label": "イリノイ",
+        "description": "イリノイ",
+        "country": "US"
+      },
+      {
+        "code": "IM",
+        "label": "インペリア",
+        "description": "インペリア",
+        "country": "IT"
+      },
+      {
+        "code": "IN",
+        "label": "インディアナ",
+        "description": "インディアナ",
+        "country": "US"
+      },
+      {
+        "code": "IA",
+        "label": "アイオワ",
+        "description": "アイオワ",
+        "country": "US"
+      },
+      {
+        "code": "IS",
+        "label": "イゼルニア",
+        "description": "イゼルニア",
+        "country": "IT"
+      },
+      {
+        "code": "IS",
+        "label": "イスファラ",
+        "description": "イスファラ",
+        "country": "TJ"
+      },
+      {
+        "code": "JAL",
+        "label": "ハリスコ",
+        "description": "ハリスコ",
+        "country": "MX"
+      },
+      {
+        "code": "KD",
+        "label": "コバディアン",
+        "description": "コバディアン",
+        "country": "TJ"
+      },
+      {
+        "code": "KR",
+        "label": "Kairakkoum",
+        "description": "Kairakkoum",
+        "country": "TJ"
+      },
+      {
+        "code": "KN",
+        "label": "カニバダム",
+        "description": "カニバダム",
+        "country": "TJ"
+      },
+      {
+        "code": "KS",
+        "label": "カンザス",
+        "description": "カンザス",
+        "country": "US"
+      },
+      {
+        "code": "KY",
+        "label": "ケンタッキー",
+        "description": "ケンタッキー",
+        "country": "US"
+      },
+      {
+        "code": "NJ",
+        "label": "Khodjent",
+        "description": "Khodjent",
+        "country": "TJ"
+      },
+      {
+        "code": "HU",
+        "label": "Khovaling",
+        "description": "Khovaling",
+        "country": "TJ"
+      },
+      {
+        "code": "KF",
+        "label": "ヴァフダト",
+        "description": "ヴァフダト",
+        "country": "TJ"
+      },
+      {
+        "code": "KZ",
+        "label": "コルコザバード",
+        "description": "コルコザバード",
+        "country": "TJ"
+      },
+      {
+        "code": "KJ",
+        "label": "ホジェンド",
+        "description": "ホジェンド",
+        "country": "TJ"
+      },
+      {
+        "code": "KH",
+        "label": "Kouibychevsk",
+        "description": "Kouibychevsk",
+        "country": "TJ"
+      },
+      {
+        "code": "KL",
+        "label": "クリャーブ",
+        "description": "クリャーブ",
+        "country": "TJ"
+      },
+      {
+        "code": "KT",
+        "label": "クルガン・テッパ",
+        "description": "クルガン・テッパ",
+        "country": "TJ"
+      },
+      {
+        "code": "SP",
+        "label": "ラ・スペツィア",
+        "description": "ラ・スペツィア",
+        "country": "IT"
+      },
+      {
+        "code": "AQ",
+        "label": "ラクイラ",
+        "description": "ラクイラ",
+        "country": "IT"
+      },
+      {
+        "code": "LT",
+        "label": "ラティーナ",
+        "description": "ラティーナ",
+        "country": "IT"
+      },
+      {
+        "code": "LE",
+        "label": "レッチェ",
+        "description": "レッチェ",
+        "country": "IT"
+      },
+      {
+        "code": "LC",
+        "label": "レッコ",
+        "description": "レッコ",
+        "country": "IT"
+      },
+      {
+        "code": "LN",
+        "label": "Leninskii",
+        "description": "Leninskii",
+        "country": "TJ"
+      },
+      {
+        "code": "LI",
+        "label": "リヴォルノ",
+        "description": "リヴォルノ",
+        "country": "IT"
+      },
+      {
+        "code": "LO",
+        "label": "ローディ",
+        "description": "ローディ",
+        "country": "IT"
+      },
+      {
+        "code": "LA",
+        "label": "ルイジアナ",
+        "description": "ルイジアナ",
+        "country": "US"
+      },
+      {
+        "code": "LU",
+        "label": "ルッカ",
+        "description": "ルッカ",
+        "country": "IT"
+      },
+      {
+        "code": "MC",
+        "label": "マチェラータ",
+        "description": "マチェラータ",
+        "country": "IT"
+      },
+      {
+        "code": "ME",
+        "label": "メイン",
+        "description": "メイン",
+        "country": "US"
+      },
+      {
+        "code": "MB",
+        "label": "マニトバ",
+        "description": "マニトバ",
+        "country": "CA"
+      },
+      {
+        "code": "MA",
+        "label": "マラニョン",
+        "description": "マラニョン",
+        "country": "BR"
+      },
+      {
+        "code": "MH",
+        "label": "マーシャル諸島",
+        "description": "マーシャル諸島",
+        "country": "US"
+      },
+      {
+        "code": "MD",
+        "label": "メリーランド",
+        "description": "メリーランド",
+        "country": "US"
+      },
+      {
+        "code": "MA",
+        "label": "マサチューセッツ",
+        "description": "マサチューセッツ",
+        "country": "US"
+      },
+      {
+        "code": "MT",
+        "label": "Matcha",
+        "description": "Matcha",
+        "country": "TJ"
+      },
+      {
+        "code": "MT",
+        "label": "マテーラ",
+        "description": "マテーラ",
+        "country": "IT"
+      },
+      {
+        "code": "MS",
+        "label": "マットグロッソ・ド・スル",
+        "description": "マットグロッソ・ド・スル",
+        "country": "BR"
+      },
+      {
+        "code": "MT",
+        "label": "マットグロッソ",
+        "description": "マットグロッソ",
+        "country": "BR"
+      },
+      {
+        "code": "MEX",
+        "label": "メキシコ",
+        "description": "メキシコ",
+        "country": "MX"
+      },
+      {
+        "code": "MI",
+        "label": "ミシガン",
+        "description": "ミシガン",
+        "country": "US"
+      },
+      {
+        "code": "MICH",
+        "label": "ミチョアカン",
+        "description": "ミチョアカン",
+        "country": "MX"
+      },
+      {
+        "code": "MG",
+        "label": "ミナスジェライス",
+        "description": "ミナスジェライス",
+        "country": "BR"
+      },
+      {
+        "code": "MN",
+        "label": "ミネソタ",
+        "description": "ミネソタ",
+        "country": "US"
+      },
+      {
+        "code": "MS",
+        "label": "ミシシッピ",
+        "description": "ミシシッピ",
+        "country": "US"
+      },
+      {
+        "code": "MO",
+        "label": "ミズーリ",
+        "description": "ミズーリ",
+        "country": "US"
+      },
+      {
+        "code": "MT",
+        "label": "モンタナ",
+        "description": "モンタナ",
+        "country": "US"
+      },
+      {
+        "code": "MOR",
+        "label": "モレロス",
+        "description": "モレロス",
+        "country": "MX"
+      },
+      {
+        "code": "MG",
+        "label": "ムルガブ",
+        "description": "ムルガブ",
+        "country": "TJ"
+      },
+      {
+        "code": "NU",
+        "label": "Naou",
+        "description": "Naou",
+        "country": "TJ"
+      },
+      {
+        "code": "NA",
+        "label": "ナポリ",
+        "description": "ナポリ",
+        "country": "IT"
+      },
+      {
+        "code": "NAY",
+        "label": "ナヤリット",
+        "description": "ナヤリット",
+        "country": "MX"
+      },
+      {
+        "code": "NE",
+        "label": "ネブラスカ",
+        "description": "ネブラスカ",
+        "country": "US"
+      },
+      {
+        "code": "NV",
+        "label": "ネバダ",
+        "description": "ネバダ",
+        "country": "US"
+      },
+      {
+        "code": "NB",
+        "label": "ニューブランズウィック",
+        "description": "ニューブランズウィック",
+        "country": "CA"
+      },
+      {
+        "code": "NH",
+        "label": "ニューハンプシャー",
+        "description": "ニューハンプシャー",
+        "country": "US"
+      },
+      {
+        "code": "NJ",
+        "label": "ニュージャージー",
+        "description": "ニュージャージー",
+        "country": "US"
+      },
+      {
+        "code": "NM",
+        "label": "ニューメキシコ",
+        "description": "ニューメキシコ",
+        "country": "US"
+      },
+      {
+        "code": "NSW",
+        "label": "ニューサウスウェールズ",
+        "description": "ニューサウスウェールズ",
+        "country": "AU"
+      },
+      {
+        "code": "NY",
+        "label": "ニューヨーク",
+        "description": "ニューヨーク",
+        "country": "US"
+      },
+      {
+        "code": "NL",
+        "label": "ニューファンドランド",
+        "description": "ニューファンドランド",
+        "country": "CA"
+      },
+      {
+        "code": "NC",
+        "label": "ノースカロライナ",
+        "description": "ノースカロライナ",
+        "country": "US"
+      },
+      {
+        "code": "ND",
+        "label": "ノースダコタ",
+        "description": "ノースダコタ",
+        "country": "US"
+      },
+      {
+        "code": "MP",
+        "label": "北マリアナ諸島",
+        "description": "北マリアナ諸島",
+        "country": "US"
+      },
+      {
+        "code": "NT",
+        "label": "ノーザンテリトリー",
+        "description": "ノーザンテリトリー",
+        "country": "AU"
+      },
+      {
+        "code": "NT",
+        "label": "ノースウエスト準州",
+        "description": "ノースウエスト準州",
+        "country": "CA"
+      },
+      {
+        "code": "NK",
+        "label": "ヌレク",
+        "description": "ヌレク",
+        "country": "TJ"
+      },
+      {
+        "code": "NS",
+        "label": "ノバスコシア",
+        "description": "ノバスコシア",
+        "country": "CA"
+      },
+      {
+        "code": "NO",
+        "label": "ノヴァーラ",
+        "description": "ノヴァーラ",
+        "country": "IT"
+      },
+      {
+        "code": "NL",
+        "label": "ヌエボ・レオン",
+        "description": "ヌエボ・レオン",
+        "country": "MX"
+      },
+      {
+        "code": "NU",
+        "label": "ヌナブト準州",
+        "description": "ヌナブト準州",
+        "country": "CA"
+      },
+      {
+        "code": "NU",
+        "label": "ヌーオロ",
+        "description": "ヌーオロ",
+        "country": "IT"
+      },
+      {
+        "code": "OAX",
+        "label": "オアハカ",
+        "description": "オアハカ",
+        "country": "MX"
+      },
+      {
+        "code": "OH",
+        "label": "オハイオ",
+        "description": "オハイオ",
+        "country": "US"
+      },
+      {
+        "code": "OK",
+        "label": "オクラホマ",
+        "description": "オクラホマ",
+        "country": "US"
+      },
+      {
+        "code": "ON",
+        "label": "オンタリオ",
+        "description": "オンタリオ",
+        "country": "CA"
+      },
+      {
+        "code": "OR",
+        "label": "オレゴン",
+        "description": "オレゴン",
+        "country": "US"
+      },
+      {
+        "code": "OR",
+        "label": "オリスターノ",
+        "description": "オリスターノ",
+        "country": "IT"
+      },
+      {
+        "code": "UT",
+        "label": "ウラ・チューベ",
+        "description": "ウラ・チューベ",
+        "country": "TJ"
+      },
+      {
+        "code": "PD",
+        "label": "パドヴァ",
+        "description": "パドヴァ",
+        "country": "IT"
+      },
+      {
+        "code": "PA",
+        "label": "パレルモ",
+        "description": "パレルモ",
+        "country": "IT"
+      },
+      {
+        "code": "PA",
+        "label": "パラー",
+        "description": "パラー",
+        "country": "BR"
+      },
+      {
+        "code": "PB",
+        "label": "パライバ",
+        "description": "パライバ",
+        "country": "BR"
+      },
+      {
+        "code": "PR",
+        "label": "パラナ",
+        "description": "パラナ",
+        "country": "BR"
+      },
+      {
+        "code": "PH",
+        "label": "Parkhar",
+        "description": "Parkhar",
+        "country": "TJ"
+      },
+      {
+        "code": "PR",
+        "label": "パルマ",
+        "description": "パルマ",
+        "country": "IT"
+      },
+      {
+        "code": "PV",
+        "label": "パヴィーア",
+        "description": "パヴィーア",
+        "country": "IT"
+      },
+      {
+        "code": "PK",
+        "label": "パンジケット",
+        "description": "パンジケット",
+        "country": "TJ"
+      },
+      {
+        "code": "PA",
+        "label": "ペンシルバニア",
+        "description": "ペンシルバニア",
+        "country": "US"
+      },
+      {
+        "code": "PE",
+        "label": "ペルナンブーコ",
+        "description": "ペルナンブーコ",
+        "country": "BR"
+      },
+      {
+        "code": "PG",
+        "label": "ペルージャ",
+        "description": "ペルージャ",
+        "country": "IT"
+      },
+      {
+        "code": "PU",
+        "label": "ペーザロ - ウルビーノ",
+        "description": "ペーザロ - ウルビーノ",
+        "country": "IT"
+      },
+      {
+        "code": "PE",
+        "label": "ペスカーラ",
+        "description": "ペスカーラ",
+        "country": "IT"
+      },
+      {
+        "code": "PC",
+        "label": "ピアチェンツァ",
+        "description": "ピアチェンツァ",
+        "country": "IT"
+      },
+      {
+        "code": "PJ",
+        "label": "Piandj",
+        "description": "Piandj",
+        "country": "TJ"
+      },
+      {
+        "code": "PI",
+        "label": "ピアウイ",
+        "description": "ピアウイ",
+        "country": "BR"
+      },
+      {
+        "code": "PI",
+        "label": "ピサ",
+        "description": "ピサ",
+        "country": "IT"
+      },
+      {
+        "code": "PT",
+        "label": "ピストイア",
+        "description": "ピストイア",
+        "country": "IT"
+      },
+      {
+        "code": "PN",
+        "label": "ポルデノーネ",
+        "description": "ポルデノーネ",
+        "country": "IT"
+      },
+      {
+        "code": "PZ",
+        "label": "ポテンツァ",
+        "description": "ポテンツァ",
+        "country": "IT"
+      },
+      {
+        "code": "PO",
+        "label": "プラート",
+        "description": "プラート",
+        "country": "IT"
+      },
+      {
+        "code": "PE",
+        "label": "プリンス・エドワード島",
+        "description": "プリンス・エドワード島",
+        "country": "CA"
+      },
+      {
+        "code": "PL",
+        "label": "プロレタルスク",
+        "description": "プロレタルスク",
+        "country": "TJ"
+      },
+      {
+        "code": "PUE",
+        "label": "プエブラ",
+        "description": "プエブラ",
+        "country": "MX"
+      },
+      {
+        "code": "PR",
+        "label": "プエルトリコ",
+        "description": "プエルトリコ",
+        "country": "US"
+      },
+      {
+        "code": "QC",
+        "label": "ケベック",
+        "description": "ケベック",
+        "country": "CA"
+      },
+      {
+        "code": "QLD",
+        "label": "クイーンズランド",
+        "description": "クイーンズランド",
+        "country": "AU"
+      },
+      {
+        "code": "RO",
+        "label": "ケレタロ",
+        "description": "ケレタロ",
+        "country": "MX"
+      },
+      {
+        "code": "QROO",
+        "label": "キンターナ・ロー",
+        "description": "キンターナ・ロー",
+        "country": "MX"
+      },
+      {
+        "code": "RG",
+        "label": "ラグーザ",
+        "description": "ラグーザ",
+        "country": "IT"
+      },
+      {
+        "code": "RA",
+        "label": "ラヴェンナ",
+        "description": "ラヴェンナ",
+        "country": "IT"
+      },
+      {
+        "code": "RC",
+        "label": "レッジョ・カラブリア",
+        "description": "レッジョ・カラブリア",
+        "country": "IT"
+      },
+      {
+        "code": "RE",
+        "label": "レッジョ・エミリア",
+        "description": "レッジョ・エミリア",
+        "country": "IT"
+      },
+      {
+        "code": "PW",
+        "label": "パラオ共和国",
+        "description": "パラオ共和国",
+        "country": "US"
+      },
+      {
+        "code": "RI",
+        "label": "ロードアイランド",
+        "description": "ロードアイランド",
+        "country": "US"
+      },
+      {
+        "code": "RI",
+        "label": "リエーティ",
+        "description": "リエーティ",
+        "country": "IT"
+      },
+      {
+        "code": "RN",
+        "label": "リミニ",
+        "description": "リミニ",
+        "country": "IT"
+      },
+      {
+        "code": "RJ",
+        "label": "リオデジャネイロ",
+        "description": "リオデジャネイロ",
+        "country": "BR"
+      },
+      {
+        "code": "RN",
+        "label": "リオグランデ・ド・ノルテ",
+        "description": "リオグランデ・ド・ノルテ",
+        "country": "BR"
+      },
+      {
+        "code": "RS",
+        "label": "リオグランデ・ド・スル",
+        "description": "リオグランデ・ド・スル",
+        "country": "BR"
+      },
+      {
+        "code": "RK",
+        "label": "Rochtkala",
+        "description": "Rochtkala",
+        "country": "TJ"
+      },
+      {
+        "code": "RG",
+        "label": "Rogoun",
+        "description": "Rogoun",
+        "country": "TJ"
+      },
+      {
+        "code": "RM",
+        "label": "ローマ",
+        "description": "ローマ",
+        "country": "IT"
+      },
+      {
+        "code": "RO",
+        "label": "ロンドニア",
+        "description": "ロンドニア",
+        "country": "BR"
+      },
+      {
+        "code": "RR",
+        "label": "ロライマ",
+        "description": "ロライマ",
+        "country": "BR"
+      },
+      {
+        "code": "TN",
+        "label": "Rouman",
+        "description": "Rouman",
+        "country": "TJ"
+      },
+      {
+        "code": "RO",
+        "label": "ロヴィーゴ",
+        "description": "ロヴィーゴ",
+        "country": "IT"
+      },
+      {
+        "code": "SA",
+        "label": "サレルノ",
+        "description": "サレルノ",
+        "country": "IT"
+      },
+      {
+        "code": "SLP",
+        "label": "サン ルイス ポトシ",
+        "description": "サン ルイス ポトシ",
+        "country": "MX"
+      },
+      {
+        "code": "SC",
+        "label": "サンタ・カタリーナ",
+        "description": "サンタ・カタリーナ",
+        "country": "BR"
+      },
+      {
+        "code": "SP",
+        "label": "サンパウロ",
+        "description": "サンパウロ",
+        "country": "BR"
+      },
+      {
+        "code": "SK",
+        "label": "サスカチュワン",
+        "description": "サスカチュワン",
+        "country": "CA"
+      },
+      {
+        "code": "SS",
+        "label": "サッサリ",
+        "description": "サッサリ",
+        "country": "IT"
+      },
+      {
+        "code": "SV",
+        "label": "サヴォーナ",
+        "description": "サヴォーナ",
+        "country": "IT"
+      },
+      {
+        "code": "SE",
+        "label": "セルジッペ",
+        "description": "セルジッペ",
+        "country": "BR"
+      },
+      {
+        "code": "SI",
+        "label": "シエーナ",
+        "description": "シエーナ",
+        "country": "IT"
+      },
+      {
+        "code": "SIN",
+        "label": "シナロア",
+        "description": "シナロア",
+        "country": "MX"
+      },
+      {
+        "code": "SR",
+        "label": "シラクサ",
+        "description": "シラクサ",
+        "country": "IT"
+      },
+      {
+        "code": "SO",
+        "label": "ソンドリオ",
+        "description": "ソンドリオ",
+        "country": "IT"
+      },
+      {
+        "code": "SON",
+        "label": "ソノラ",
+        "description": "ソノラ",
+        "country": "MX"
+      },
+      {
+        "code": "SA",
+        "label": "南オーストラリア",
+        "description": "南オーストラリア",
+        "country": "AU"
+      },
+      {
+        "code": "SC",
+        "label": "サウスカロライナ",
+        "description": "サウスカロライナ",
+        "country": "US"
+      },
+      {
+        "code": "SD",
+        "label": "サウスダコタ",
+        "description": "サウスダコタ",
+        "country": "US"
+      },
+      {
+        "code": "SU",
+        "label": "ソヴェツキー",
+        "description": "ソヴェツキー",
+        "country": "TJ"
+      },
+      {
+        "code": "TAB",
+        "label": "タバスコ",
+        "description": "タバスコ",
+        "country": "MX"
+      },
+      {
+        "code": "TB",
+        "label": "Tabomar-Tadjikabad",
+        "description": "Tabomar-Tadjikabad",
+        "country": "TJ"
+      },
+      {
+        "code": "TAM",
+        "label": "タマウリパス",
+        "description": "タマウリパス",
+        "country": "MX"
+      },
+      {
+        "code": "TA",
+        "label": "ターラント",
+        "description": "ターラント",
+        "country": "IT"
+      },
+      {
+        "code": "TAS",
+        "label": "タスマニア",
+        "description": "タスマニア",
+        "country": "AU"
+      },
+      {
+        "code": "TD",
+        "label": "Tavildara",
+        "description": "Tavildara",
+        "country": "TJ"
+      },
+      {
+        "code": "TN",
+        "label": "テネシー",
+        "description": "テネシー",
+        "country": "US"
+      },
+      {
+        "code": "TE",
+        "label": "テーラモ",
+        "description": "テーラモ",
+        "country": "IT"
+      },
+      {
+        "code": "TR",
+        "label": "テルニ",
+        "description": "テルニ",
+        "country": "IT"
+      },
+      {
+        "code": "TX",
+        "label": "テキサス",
+        "description": "テキサス",
+        "country": "US"
+      },
+      {
+        "code": "TLAX",
+        "label": "トラスカラ",
+        "description": "トラスカラ",
+        "country": "MX"
+      },
+      {
+        "code": "TO",
+        "label": "トカンティンス",
+        "description": "トカンティンス",
+        "country": "BR"
+      },
+      {
+        "code": "TO",
+        "label": "トリノ",
+        "description": "トリノ",
+        "country": "IT"
+      },
+      {
+        "code": "TZ",
+        "label": "ツルスンゾダ",
+        "description": "ツルスンゾダ",
+        "country": "TJ"
+      },
+      {
+        "code": "TP",
+        "label": "トラーパニ",
+        "description": "トラーパニ",
+        "country": "IT"
+      },
+      {
+        "code": "TV",
+        "label": "トレヴィーゾ",
+        "description": "トレヴィーゾ",
+        "country": "IT"
+      },
+      {
+        "code": "TS",
+        "label": "トリエステ",
+        "description": "トリエステ",
+        "country": "IT"
+      },
+      {
+        "code": "UD",
+        "label": "ウーディネ",
+        "description": "ウーディネ",
+        "country": "IT"
+      },
+      {
+        "code": "UT",
+        "label": "ユタ",
+        "description": "ユタ",
+        "country": "US"
+      },
+      {
+        "code": "VH",
+        "label": "Vakhm",
+        "description": "Vakhm",
+        "country": "TJ"
+      },
+      {
+        "code": "VC",
+        "label": "ヴァンチ",
+        "description": "ヴァンチ",
+        "country": "TJ"
+      },
+      {
+        "code": "VA",
+        "label": "ヴァレーゼ",
+        "description": "ヴァレーゼ",
+        "country": "IT"
+      },
+      {
+        "code": "VZ",
+        "label": "Varzob",
+        "description": "Varzob",
+        "country": "TJ"
+      },
+      {
+        "code": "VE",
+        "label": "ヴェネツィア",
+        "description": "ヴェネツィア",
+        "country": "IT"
+      },
+      {
+        "code": "VER",
+        "label": "ベラクルス",
+        "description": "ベラクルス",
+        "country": "MX"
+      },
+      {
+        "code": "VB",
+        "label": "ヴェルバーニア",
+        "description": "ヴェルバーニア",
+        "country": "IT"
+      },
+      {
+        "code": "VC",
+        "label": "ヴェルチェッリ",
+        "description": "ヴェルチェッリ",
+        "country": "IT"
+      },
+      {
+        "code": "VT",
+        "label": "バーモント",
+        "description": "バーモント",
+        "country": "US"
+      },
+      {
+        "code": "VR",
+        "label": "ベローナ",
+        "description": "ベローナ",
+        "country": "IT"
+      },
+      {
+        "code": "VV",
+        "label": "ヴィボ・ヴァレンツィア",
+        "description": "ヴィボ・ヴァレンツィア",
+        "country": "IT"
+      },
+      {
+        "code": "VI",
+        "label": "ヴィチェンツァ",
+        "description": "ヴィチェンツァ",
+        "country": "IT"
+      },
+      {
+        "code": "VIC",
+        "label": "ビクトリア",
+        "description": "ビクトリア",
+        "country": "AU"
+      },
+      {
+        "code": "VI",
+        "label": "ヴァージン諸島",
+        "description": "ヴァージン諸島",
+        "country": "US"
+      },
+      {
+        "code": "VA",
+        "label": "バージニア",
+        "description": "バージニア",
+        "country": "US"
+      },
+      {
+        "code": "VS",
+        "label": "Vosse",
+        "description": "Vosse",
+        "country": "TJ"
+      },
+      {
+        "code": "WA",
+        "label": "ワシントン",
+        "description": "ワシントン",
+        "country": "US"
+      },
+      {
+        "code": "WV",
+        "label": "ウエストバージニア",
+        "description": "ウエストバージニア",
+        "country": "US"
+      },
+      {
+        "code": "WI",
+        "label": "ウィスコンシン",
+        "description": "ウィスコンシン",
+        "country": "US"
+      },
+      {
+        "code": "WY",
+        "label": "ワイオミング",
+        "description": "ワイオミング",
+        "country": "US"
+      },
+      {
+        "code": "ZAC",
+        "label": "サカテカス",
+        "description": "サカテカス",
+        "country": "MX"
+      },
+      {
+        "code": "VU",
+        "label": "ヤバン",
+        "description": "ヤバン",
+        "country": "TJ"
+      },
+      {
+        "code": "YUC",
+        "label": "ユカタン",
+        "description": "ユカタン",
+        "country": "MX"
+      },
+      {
+        "code": "YT",
+        "label": "ユーコン",
+        "description": "ユーコン",
+        "country": "CA"
+      },
+      {
+        "code": "ZF",
+        "label": "ザファラバード",
+        "description": "ザファラバード",
+        "country": "TJ"
+      }
+    ]
+  },
+  "lookups.rewards-currency-types": {
+    "label": "リワード通貨タイプ",
+    "data": [
+      {
+        "code": "HP",
+        "label": "ポイント",
+        "description": "ポイント"
+      },
+      {
+        "code": "MI",
+        "label": "マイル",
+        "description": "マイル"
+      }
+    ]
+  },
+  "lookups.language-types": {
+    "label": "希望言語",
+    "data": [
+      {
+        "code": "pl",
+        "label": "ポーランド語",
+        "description": "ポーランド語"
+      },
+      {
+        "code": "gb",
+        "label": "英国英語",
+        "description": "英国英語"
+      },
+      {
+        "code": "ru",
+        "label": "ロシア語",
+        "description": "ロシア語"
+      },
+      {
+        "code": "pt",
+        "label": "ポルトガル語",
+        "description": "ポルトガル語"
+      },
+      {
+        "code": "tw",
+        "label": "(繁体字) 中国語",
+        "description": "中国語 (繁体字)"
+      },
+      {
+        "code": "ko",
+        "label": "韓国語",
+        "description": "韓国語"
+      },
+      {
+        "code": "it",
+        "label": "イタリア語",
+        "description": "イタリア語"
+      },
+      {
+        "code": "ar",
+        "label": "アラビア語",
+        "description": "アラビア語"
+      },
+      {
+        "code": "en",
+        "label": "英語",
+        "description": "英語"
+      },
+      {
+        "code": "zh",
+        "label": "簡体中国語",
+        "description": "中国語 (簡体)"
+      },
+      {
+        "code": "fr",
+        "label": "フランス語",
+        "description": "フランス語"
+      },
+      {
+        "code": "de",
+        "label": "ドイツ語",
+        "description": "ドイツ語"
+      },
+      {
+        "code": "ja",
+        "label": "日本語",
+        "description": "日本語"
+      },
+      {
+        "code": "es",
+        "label": "スペイン語",
+        "description": "スペイン語"
+      }
+    ]
+  },
+  "lookups.country-dialing-code-types": {
+    "label": "国際電話国番号タイプ",
+    "data": [
+      {
+        "code": "263",
+        "label": "ZW",
+        "description": "ジンバブエ"
+      },
+      {
+        "code": "260",
+        "label": "ZM",
+        "description": "ザンビア"
+      },
+      {
+        "code": "27",
+        "label": "ZA",
+        "description": "南アフリカ"
+      },
+      {
+        "code": "33",
+        "label": "YT",
+        "description": "メイヨット"
+      },
+      {
+        "code": "967",
+        "label": "YE",
+        "description": "イエメン共和国"
+      },
+      {
+        "code": "967",
+        "label": "YE",
+        "description": "イエメン人民民主共和国"
+      },
+      {
+        "code": "967",
+        "label": "YE",
+        "description": "アデン"
+      },
+      {
+        "code": "61",
+        "label": "XI",
+        "description": "インド洋諸島"
+      },
+      {
+        "code": "970",
+        "label": "XA",
+        "description": "ガザ"
+      },
+      {
+        "code": "685",
+        "label": "WS",
+        "description": "サモア 独立国"
+      },
+      {
+        "code": "681",
+        "label": "WF",
+        "description": "ウォリス・フツナ"
+      },
+      {
+        "code": "678",
+        "label": "VU",
+        "description": "バヌアツ"
+      },
+      {
+        "code": "84",
+        "label": "VN",
+        "description": "ベトナム"
+      },
+      {
+        "code": "1",
+        "label": "VG",
+        "description": "イギリス領ヴァージン諸島"
+      },
+      {
+        "code": "1",
+        "label": "VG",
+        "description": "イギリス領西インド諸島"
+      },
+      {
+        "code": "58",
+        "label": "VE",
+        "description": "ベネズエラ"
+      },
+      {
+        "code": "1",
+        "label": "VC",
+        "description": "セントビンセント・グレナディーン"
+      },
+      {
+        "code": "379",
+        "label": "VA",
+        "description": "バチカン市国"
+      },
+      {
+        "code": "998",
+        "label": "UZ",
+        "description": "ウズベキスタン"
+      },
+      {
+        "code": "598",
+        "label": "UY",
+        "description": "ウルグアイ"
+      },
+      {
+        "code": "226",
+        "label": "UV",
+        "description": "オートボルタ"
+      },
+      {
+        "code": "1",
+        "label": "US",
+        "description": "アメリカ合衆国"
+      },
+      {
+        "code": "256",
+        "label": "UG",
+        "description": "ウガンダ"
+      },
+      {
+        "code": "380",
+        "label": "UA",
+        "description": "ウクライナ"
+      },
+      {
+        "code": "255",
+        "label": "TZ",
+        "description": "タンザニア"
+      },
+      {
+        "code": "886",
+        "label": "TW",
+        "description": "台湾"
+      },
+      {
+        "code": "688",
+        "label": "TV",
+        "description": "ツバル"
+      },
+      {
+        "code": "1",
+        "label": "TT",
+        "description": "トリニダード・トバゴ"
+      },
+      {
+        "code": "90",
+        "label": "TR",
+        "description": "トルコ"
+      },
+      {
+        "code": "676",
+        "label": "TO",
+        "description": "トンガ"
+      },
+      {
+        "code": "216",
+        "label": "TN",
+        "description": "チュニジア"
+      },
+      {
+        "code": "993",
+        "label": "TM",
+        "description": "トルクメニスタン"
+      },
+      {
+        "code": "670",
+        "label": "TL",
+        "description": "東ティモール民主共和国"
+      },
+      {
+        "code": "690",
+        "label": "TK",
+        "description": "トケラウ諸島"
+      },
+      {
+        "code": "992",
+        "label": "TJ",
+        "description": "タジキスタン"
+      },
+      {
+        "code": "66",
+        "label": "TH",
+        "description": "タイ"
+      },
+      {
+        "code": "228",
+        "label": "TG",
+        "description": "トーゴ"
+      },
+      {
+        "code": "262",
+        "label": "TF",
+        "description": "フランス領南方地域"
+      },
+      {
+        "code": "235",
+        "label": "TD",
+        "description": "チャド"
+      },
+      {
+        "code": "1",
+        "label": "TC",
+        "description": "タークス カイコス諸島"
+      },
+      {
+        "code": "268",
+        "label": "SZ",
+        "description": "スワジランド"
+      },
+      {
+        "code": "963",
+        "label": "SY",
+        "description": "シリアアラブ共和国"
+      },
+      {
+        "code": "599",
+        "label": "SX",
+        "description": "セントマーチン島"
+      },
+      {
+        "code": "503",
+        "label": "SV",
+        "description": "エルサルバドル"
+      },
+      {
+        "code": "239",
+        "label": "ST",
+        "description": "サントメプリンシペ"
+      },
+      {
+        "code": "211",
+        "label": "SS",
+        "description": "南スーダン"
+      },
+      {
+        "code": "597",
+        "label": "SR",
+        "description": "スリナム"
+      },
+      {
+        "code": "252",
+        "label": "SO",
+        "description": "ソマリア"
+      },
+      {
+        "code": "221",
+        "label": "SN",
+        "description": "セネガル"
+      },
+      {
+        "code": "378",
+        "label": "SM",
+        "description": "サンマリノ"
+      },
+      {
+        "code": "232",
+        "label": "SL",
+        "description": "シエラレオネ"
+      },
+      {
+        "code": "421",
+        "label": "SK",
+        "description": "スロバキア"
+      },
+      {
+        "code": "47",
+        "label": "SJ",
+        "description": "スヴァールバル諸島・ヤンマイエン島"
+      },
+      {
+        "code": "386",
+        "label": "SI",
+        "description": "スロベニア"
+      },
+      {
+        "code": "247",
+        "label": "SH",
+        "description": "セントヘレナ"
+      },
+      {
+        "code": "65",
+        "label": "SG",
+        "description": "シンガポール"
+      },
+      {
+        "code": "46",
+        "label": "SE",
+        "description": "スウェーデン"
+      },
+      {
+        "code": "249",
+        "label": "SD",
+        "description": "スーダン"
+      },
+      {
+        "code": "248",
+        "label": "SC",
+        "description": "セーシェル"
+      },
+      {
+        "code": "677",
+        "label": "SB",
+        "description": "ソロモン諸島"
+      },
+      {
+        "code": "966",
+        "label": "SA",
+        "description": "サウジアラビア"
+      },
+      {
+        "code": "250",
+        "label": "RW",
+        "description": "ルワンダ"
+      },
+      {
+        "code": "7",
+        "label": "RU",
+        "description": "ロシア連邦"
+      },
+      {
+        "code": "7",
+        "label": "RU",
+        "description": "ロシア"
+      },
+      {
+        "code": "381",
+        "label": "RS",
+        "description": "セルビア・モンテネグロ"
+      },
+      {
+        "code": "381",
+        "label": "RS",
+        "description": "セルビア"
+      },
+      {
+        "code": "40",
+        "label": "RO",
+        "description": "ルーマニア"
+      },
+      {
+        "code": "262",
+        "label": "RE",
+        "description": "レユニオン"
+      },
+      {
+        "code": "974",
+        "label": "QA",
+        "description": "カタール"
+      },
+      {
+        "code": "595",
+        "label": "PY",
+        "description": "パラグアイ"
+      },
+      {
+        "code": "351",
+        "label": "PT",
+        "description": "ポルトガル領ティモール"
+      },
+      {
+        "code": "351",
+        "label": "PT",
+        "description": "ポルトガル"
+      },
+      {
+        "code": "970",
+        "label": "PS",
+        "description": "ヨルダン川西岸地区"
+      },
+      {
+        "code": "64",
+        "label": "PN",
+        "description": "ピトケアン諸島"
+      },
+      {
+        "code": "508",
+        "label": "PM",
+        "description": "サンピエール島・ミクロン島"
+      },
+      {
+        "code": "508",
+        "label": "PM",
+        "description": "ミクロン島"
+      },
+      {
+        "code": "48",
+        "label": "PL",
+        "description": "ポーランド"
+      },
+      {
+        "code": "92",
+        "label": "PK",
+        "description": "パキスタン"
+      },
+      {
+        "code": "63",
+        "label": "PH",
+        "description": "フィリピン"
+      },
+      {
+        "code": "675",
+        "label": "PG",
+        "description": "パプアニューギニア"
+      },
+      {
+        "code": "689",
+        "label": "PF",
+        "description": "タヒチ"
+      },
+      {
+        "code": "689",
+        "label": "PF",
+        "description": "フランス領ポリネシア"
+      },
+      {
+        "code": "51",
+        "label": "PE",
+        "description": "ペルー"
+      },
+      {
+        "code": "507",
+        "label": "PA",
+        "description": "パナマ運河地帯"
+      },
+      {
+        "code": "507",
+        "label": "PA",
+        "description": "パナマ"
+      },
+      {
+        "code": "968",
+        "label": "OM",
+        "description": "オマーン"
+      },
+      {
+        "code": "64",
+        "label": "NZ",
+        "description": "ニュージーランド"
+      },
+      {
+        "code": "683",
+        "label": "NU",
+        "description": "ニウエ"
+      },
+      {
+        "code": "674",
+        "label": "NR",
+        "description": "ナウル"
+      },
+      {
+        "code": "977",
+        "label": "NP",
+        "description": "ネパール"
+      },
+      {
+        "code": "47",
+        "label": "NO",
+        "description": "ノルウェー"
+      },
+      {
+        "code": "31",
+        "label": "NL",
+        "description": "オランダ"
+      },
+      {
+        "code": "505",
+        "label": "NI",
+        "description": "ニカラグア"
+      },
+      {
+        "code": "234",
+        "label": "NG",
+        "description": "ナイジェリア"
+      },
+      {
+        "code": "672",
+        "label": "NF",
+        "description": "ノーフォーク島"
+      },
+      {
+        "code": "227",
+        "label": "NE",
+        "description": "ニジェール"
+      },
+      {
+        "code": "687",
+        "label": "NC",
+        "description": "ニューカレドニア"
+      },
+      {
+        "code": "264",
+        "label": "NA",
+        "description": "ナミビア"
+      },
+      {
+        "code": "258",
+        "label": "MZ",
+        "description": "モザンビーク"
+      },
+      {
+        "code": "60",
+        "label": "MY",
+        "description": "マレーシア"
+      },
+      {
+        "code": "52",
+        "label": "MX",
+        "description": "メキシコ"
+      },
+      {
+        "code": "265",
+        "label": "MW",
+        "description": "マラウイ"
+      },
+      {
+        "code": "960",
+        "label": "MV",
+        "description": "モルディブ"
+      },
+      {
+        "code": "230",
+        "label": "MU",
+        "description": "モーリシャス"
+      },
+      {
+        "code": "356",
+        "label": "MT",
+        "description": "マルタ"
+      },
+      {
+        "code": "1",
+        "label": "MS",
+        "description": "モントセラト"
+      },
+      {
+        "code": "222",
+        "label": "MR",
+        "description": "モーリタニア"
+      },
+      {
+        "code": "596",
+        "label": "MQ",
+        "description": "マルティニーク"
+      },
+      {
+        "code": "853",
+        "label": "MO",
+        "description": "マカオ"
+      },
+      {
+        "code": "976",
+        "label": "MN",
+        "description": "モンゴル"
+      },
+      {
+        "code": "95",
+        "label": "MM",
+        "description": "ミャンマー"
+      },
+      {
+        "code": "223",
+        "label": "ML",
+        "description": "マリ"
+      },
+      {
+        "code": "389",
+        "label": "MK",
+        "description": "マケドニア"
+      },
+      {
+        "code": "261",
+        "label": "MG",
+        "description": "マダガスカル"
+      },
+      {
+        "code": "590",
+        "label": "MF",
+        "description": "セントマーティン"
+      },
+      {
+        "code": "382",
+        "label": "ME",
+        "description": "モンテネグロ"
+      },
+      {
+        "code": "373",
+        "label": "MD",
+        "description": "モルドバ共和国"
+      },
+      {
+        "code": "377",
+        "label": "MC",
+        "description": "モナコ"
+      },
+      {
+        "code": "212",
+        "label": "MA",
+        "description": "モロッコ"
+      },
+      {
+        "code": "218",
+        "label": "LY",
+        "description": "リビア"
+      },
+      {
+        "code": "1",
+        "label": "LW",
+        "description": "リーワード諸島"
+      },
+      {
+        "code": "371",
+        "label": "LV",
+        "description": "ラトビア"
+      },
+      {
+        "code": "352",
+        "label": "LU",
+        "description": "ルクセンブルク"
+      },
+      {
+        "code": "370",
+        "label": "LT",
+        "description": "リトアニア"
+      },
+      {
+        "code": "266",
+        "label": "LS",
+        "description": "レソト"
+      },
+      {
+        "code": "231",
+        "label": "LR",
+        "description": "リベリア"
+      },
+      {
+        "code": "856",
+        "label": "LP",
+        "description": "ラオス人民民主共和国"
+      },
+      {
+        "code": "94",
+        "label": "LK",
+        "description": "スリランカ"
+      },
+      {
+        "code": "423",
+        "label": "LI",
+        "description": "リヒテンシュタイン"
+      },
+      {
+        "code": "1",
+        "label": "LC",
+        "description": "セントルシア"
+      },
+      {
+        "code": "961",
+        "label": "LB",
+        "description": "レバノン"
+      },
+      {
+        "code": "856",
+        "label": "LA",
+        "description": "ラオス"
+      },
+      {
+        "code": "7",
+        "label": "KZ",
+        "description": "カザフスタン"
+      },
+      {
+        "code": "1",
+        "label": "KY",
+        "description": "ケイマン諸島"
+      },
+      {
+        "code": "965",
+        "label": "KW",
+        "description": "クウェート"
+      },
+      {
+        "code": "82",
+        "label": "KR",
+        "description": "韓国"
+      },
+      {
+        "code": "82",
+        "label": "KR",
+        "description": "大韓民国"
+      },
+      {
+        "code": "850",
+        "label": "KP",
+        "description": "北朝鮮"
+      },
+      {
+        "code": "850",
+        "label": "KP",
+        "description": "朝鮮民主主義 人民共和国"
+      },
+      {
+        "code": "1",
+        "label": "KN",
+        "description": "セントクリストファー ネーヴィス"
+      },
+      {
+        "code": "269",
+        "label": "KM",
+        "description": "コモロ諸島"
+      },
+      {
+        "code": "855",
+        "label": "KK",
+        "description": "カンボジア"
+      },
+      {
+        "code": "686",
+        "label": "KI",
+        "description": "キリバス"
+      },
+      {
+        "code": "996",
+        "label": "KG",
+        "description": "キルギス"
+      },
+      {
+        "code": "254",
+        "label": "KE",
+        "description": "ケニア"
+      },
+      {
+        "code": "81",
+        "label": "JP",
+        "description": "日本"
+      },
+      {
+        "code": "962",
+        "label": "JO",
+        "description": "ヨルダン"
+      },
+      {
+        "code": "1",
+        "label": "JM",
+        "description": "ジャマイカ"
+      },
+      {
+        "code": "44",
+        "label": "JE",
+        "description": "ジャージー"
+      },
+      {
+        "code": "39",
+        "label": "IT",
+        "description": "バチカン市国"
+      },
+      {
+        "code": "39",
+        "label": "IT",
+        "description": "イタリア"
+      },
+      {
+        "code": "354",
+        "label": "IS",
+        "description": "アイスランド"
+      },
+      {
+        "code": "98",
+        "label": "IR",
+        "description": "イラン"
+      },
+      {
+        "code": "964",
+        "label": "IQ",
+        "description": "イラク"
+      },
+      {
+        "code": "246",
+        "label": "IO",
+        "description": "イギリス領インド洋地域"
+      },
+      {
+        "code": "91",
+        "label": "IN",
+        "description": "インド"
+      },
+      {
+        "code": "44",
+        "label": "IM",
+        "description": "マン島"
+      },
+      {
+        "code": "972",
+        "label": "IL",
+        "description": "イスラエル"
+      },
+      {
+        "code": "353",
+        "label": "IE",
+        "description": "アイルランド"
+      },
+      {
+        "code": "62",
+        "label": "ID",
+        "description": "インドネシア"
+      },
+      {
+        "code": "36",
+        "label": "HU",
+        "description": "ハンガリー"
+      },
+      {
+        "code": "509",
+        "label": "HT",
+        "description": "ハイチ"
+      },
+      {
+        "code": "385",
+        "label": "HR",
+        "description": "クロアチア"
+      },
+      {
+        "code": "504",
+        "label": "HN",
+        "description": "ホンジュラス"
+      },
+      {
+        "code": "0",
+        "label": "HM",
+        "description": "ハード島とマクドナルド諸島"
+      },
+      {
+        "code": "852",
+        "label": "HK",
+        "description": "香港"
+      },
+      {
+        "code": "592",
+        "label": "GY",
+        "description": "ガイアナ"
+      },
+      {
+        "code": "245",
+        "label": "GW",
+        "description": "ギニアビサウ"
+      },
+      {
+        "code": "502",
+        "label": "GT",
+        "description": "グアテマラ"
+      },
+      {
+        "code": "500",
+        "label": "GS",
+        "description": "サウスジョージア サウスサンドウィッチ諸島"
+      },
+      {
+        "code": "30",
+        "label": "GR",
+        "description": "ギリシャ"
+      },
+      {
+        "code": "240",
+        "label": "GQ",
+        "description": "赤道ギニア"
+      },
+      {
+        "code": "33",
+        "label": "GP",
+        "description": "グアドループ"
+      },
+      {
+        "code": "224",
+        "label": "GN",
+        "description": "ギニア"
+      },
+      {
+        "code": "220",
+        "label": "GM",
+        "description": "ガンビア"
+      },
+      {
+        "code": "299",
+        "label": "GL",
+        "description": "グリーンランド"
+      },
+      {
+        "code": "350",
+        "label": "GI",
+        "description": "ジブラルタル"
+      },
+      {
+        "code": "233",
+        "label": "GH",
+        "description": "ガーナ"
+      },
+      {
+        "code": "44",
+        "label": "GG",
+        "description": "ガーンジー島"
+      },
+      {
+        "code": "594",
+        "label": "GF",
+        "description": "フランス領ギアナ"
+      },
+      {
+        "code": "995",
+        "label": "GE",
+        "description": "ジョージア"
+      },
+      {
+        "code": "1",
+        "label": "GD",
+        "description": "グレナダ"
+      },
+      {
+        "code": "44",
+        "label": "GB",
+        "description": "イギリス"
+      },
+      {
+        "code": "44",
+        "label": "GB",
+        "description": "ギルバート諸島"
+      },
+      {
+        "code": "241",
+        "label": "GA",
+        "description": "ガボン"
+      },
+      {
+        "code": "33",
+        "label": "FR",
+        "description": "フランス"
+      },
+      {
+        "code": "298",
+        "label": "FO",
+        "description": "フェロー諸島"
+      },
+      {
+        "code": "500",
+        "label": "FK",
+        "description": "フォークランド諸島"
+      },
+      {
+        "code": "679",
+        "label": "FJ",
+        "description": "フィジー"
+      },
+      {
+        "code": "358",
+        "label": "FI",
+        "description": "フィンランド"
+      },
+      {
+        "code": "251",
+        "label": "ET",
+        "description": "エチオピア"
+      },
+      {
+        "code": "34",
+        "label": "ES",
+        "description": "スペイン"
+      },
+      {
+        "code": "34",
+        "label": "ES",
+        "description": "カナリア諸島"
+      },
+      {
+        "code": "291",
+        "label": "ER",
+        "description": "エリトリア"
+      },
+      {
+        "code": "212",
+        "label": "EH",
+        "description": "西サハラ"
+      },
+      {
+        "code": "20",
+        "label": "EG",
+        "description": "エジプト"
+      },
+      {
+        "code": "372",
+        "label": "EE",
+        "description": "エストニア"
+      },
+      {
+        "code": "593",
+        "label": "EC",
+        "description": "エクアドル"
+      },
+      {
+        "code": "213",
+        "label": "DZ",
+        "description": "アルジェリア"
+      },
+      {
+        "code": "1",
+        "label": "DO",
+        "description": "ドミニカ共和国"
+      },
+      {
+        "code": "1",
+        "label": "DM",
+        "description": "ドミニカ"
+      },
+      {
+        "code": "45",
+        "label": "DK",
+        "description": "デンマーク"
+      },
+      {
+        "code": "253",
+        "label": "DJ",
+        "description": "ジブチ"
+      },
+      {
+        "code": "49",
+        "label": "DE",
+        "description": "ドイツ"
+      },
+      {
+        "code": "420",
+        "label": "CZ",
+        "description": "チェコ共和国"
+      },
+      {
+        "code": "357",
+        "label": "CY",
+        "description": "キプロス"
+      },
+      {
+        "code": "61",
+        "label": "CX",
+        "description": "クリスマス島"
+      },
+      {
+        "code": "599",
+        "label": "CW",
+        "description": "キュラソー島"
+      },
+      {
+        "code": "238",
+        "label": "CV",
+        "description": "カーボヴェルデ"
+      },
+      {
+        "code": "53",
+        "label": "CU",
+        "description": "キューバ"
+      },
+      {
+        "code": "383",
+        "label": "CS",
+        "description": "コソボ"
+      },
+      {
+        "code": "506",
+        "label": "CR",
+        "description": "コスタリカ"
+      },
+      {
+        "code": "57",
+        "label": "CO",
+        "description": "コロンビア"
+      },
+      {
+        "code": "86",
+        "label": "CN",
+        "description": "中国"
+      },
+      {
+        "code": "237",
+        "label": "CM",
+        "description": "カメルーン"
+      },
+      {
+        "code": "56",
+        "label": "CL",
+        "description": "チリ"
+      },
+      {
+        "code": "682",
+        "label": "CK",
+        "description": "クック諸島"
+      },
+      {
+        "code": "225",
+        "label": "CI",
+        "description": "コートジボワール"
+      },
+      {
+        "code": "41",
+        "label": "CH",
+        "description": "スイス"
+      },
+      {
+        "code": "242",
+        "label": "CG",
+        "description": "コンゴ"
+      },
+      {
+        "code": "236",
+        "label": "CF",
+        "description": "中央アフリカ共和国"
+      },
+      {
+        "code": "243",
+        "label": "CD",
+        "description": "コンゴ民主 共和国"
+      },
+      {
+        "code": "891",
+        "label": "CC",
+        "description": "ココス諸島"
+      },
+      {
+        "code": "1",
+        "label": "CA",
+        "description": "カナダ"
+      },
+      {
+        "code": "501",
+        "label": "BZ",
+        "description": "ベリーズ"
+      },
+      {
+        "code": "375",
+        "label": "BY",
+        "description": "ベラルーシ"
+      },
+      {
+        "code": "267",
+        "label": "BW",
+        "description": "ボツワナ"
+      },
+      {
+        "code": "55",
+        "label": "BV",
+        "description": "ブーベ島"
+      },
+      {
+        "code": "975",
+        "label": "BT",
+        "description": "ブータン"
+      },
+      {
+        "code": "1",
+        "label": "BS",
+        "description": "バハマ"
+      },
+      {
+        "code": "55",
+        "label": "BR",
+        "description": "ブラジル"
+      },
+      {
+        "code": "599",
+        "label": "BQ",
+        "description": "ボネール島"
+      },
+      {
+        "code": "591",
+        "label": "BO",
+        "description": "ボリビア"
+      },
+      {
+        "code": "673",
+        "label": "BN",
+        "description": "ブルネイ ダルサラーム"
+      },
+      {
+        "code": "1",
+        "label": "BM",
+        "description": "バミューダ"
+      },
+      {
+        "code": "590",
+        "label": "BL",
+        "description": "サンバルテルミ島"
+      },
+      {
+        "code": "229",
+        "label": "BJ",
+        "description": "ベニン"
+      },
+      {
+        "code": "257",
+        "label": "BI",
+        "description": "ブルンジ"
+      },
+      {
+        "code": "973",
+        "label": "BH",
+        "description": "バーレーン"
+      },
+      {
+        "code": "359",
+        "label": "BG",
+        "description": "ブルガリア"
+      },
+      {
+        "code": "226",
+        "label": "BF",
+        "description": "ブルキナファソ"
+      },
+      {
+        "code": "32",
+        "label": "BE",
+        "description": "ベルギー"
+      },
+      {
+        "code": "880",
+        "label": "BD",
+        "description": "バングラデシュ"
+      },
+      {
+        "code": "1",
+        "label": "BB",
+        "description": "バルバドス"
+      },
+      {
+        "code": "387",
+        "label": "BA",
+        "description": "ボスニア ヘルツェゴビナ"
+      },
+      {
+        "code": "994",
+        "label": "AZ",
+        "description": "アゼルバイジャン"
+      },
+      {
+        "code": "358",
+        "label": "AX",
+        "description": "オーランド諸島"
+      },
+      {
+        "code": "297",
+        "label": "AW",
+        "description": "アルバ"
+      },
+      {
+        "code": "61",
+        "label": "AU",
+        "description": "オーストラリア"
+      },
+      {
+        "code": "43",
+        "label": "AT",
+        "description": "オーストリア"
+      },
+      {
+        "code": "54",
+        "label": "AR",
+        "description": "アルゼンチン"
+      },
+      {
+        "code": "672",
+        "label": "AQ",
+        "description": "南極"
+      },
+      {
+        "code": "244",
+        "label": "AO",
+        "description": "アンゴラ"
+      },
+      {
+        "code": "599",
+        "label": "AN",
+        "description": "ランダ領アンティル諸島"
+      },
+      {
+        "code": "374",
+        "label": "AM",
+        "description": "アルメニア"
+      },
+      {
+        "code": "355",
+        "label": "AL",
+        "description": "アルバニア"
+      },
+      {
+        "code": "1",
+        "label": "AI",
+        "description": "アンギラ"
+      },
+      {
+        "code": "1",
+        "label": "AG",
+        "description": "アンティグア"
+      },
+      {
+        "code": "93",
+        "label": "AF",
+        "description": "アフガニスタン"
+      },
+      {
+        "code": "971",
+        "label": "AE",
+        "description": "アラブ首長国連邦"
+      },
+      {
+        "code": "376",
+        "label": "AD",
+        "description": "アンドラ"
+      }
+    ]
+  },
+  "lookups.country-types": {
+    "label": "国",
+    "data": [
+      {
+        "code": "PR",
+        "label": "プエルトリコ",
+        "description": "プエルトリコ"
+      },
+      {
+        "code": "GU",
+        "label": "グアム",
+        "description": "グアム"
+      },
+      {
+        "code": "TZ",
+        "label": "タンザニア",
+        "description": "タンザニア"
+      },
+      {
+        "code": "VI",
+        "label": "ヴァージン諸島 (米国)",
+        "description": "ヴァージン諸島 (米国)"
+      },
+      {
+        "code": "HZ",
+        "label": "ボスニア ヘルツェゴビナ",
+        "description": "ボスニア ヘルツェゴビナ"
+      },
+      {
+        "code": "KN",
+        "label": "セントクリストファー ネイビス",
+        "description": "セントクリストファー ネイビス"
+      },
+      {
+        "code": "KR",
+        "label": "韓国",
+        "description": "韓国"
+      },
+      {
+        "code": "BQ",
+        "label": "ボネール、シントユースタティウスおよびサバ",
+        "description": "ボネール、シントユースタティウスおよびサバ"
+      },
+      {
+        "code": "CW",
+        "label": "キュラソー島",
+        "description": "キュラソー島"
+      },
+      {
+        "code": "AD",
+        "label": "アンドラ",
+        "description": "アンドラ"
+      },
+      {
+        "code": "AE",
+        "label": "アラブ首長国連邦",
+        "description": "アラブ首長国連邦"
+      },
+      {
+        "code": "AF",
+        "label": "アフガニスタン",
+        "description": "アフガニスタン"
+      },
+      {
+        "code": "AG",
+        "label": "アンティグア・バーブーダ",
+        "description": "アンティグア・バーブーダ"
+      },
+      {
+        "code": "AI",
+        "label": "アングィラ",
+        "description": "アングィラ"
+      },
+      {
+        "code": "AL",
+        "label": "アルバニア",
+        "description": "アルバニア"
+      },
+      {
+        "code": "AM",
+        "label": "アルメニア",
+        "description": "アルメニア"
+      },
+      {
+        "code": "AO",
+        "label": "アンゴラ",
+        "description": "アンゴラ"
+      },
+      {
+        "code": "AQ",
+        "label": "南極大陸",
+        "description": "南極大陸"
+      },
+      {
+        "code": "AR",
+        "label": "アルゼンチン",
+        "description": "アルゼンチン"
+      },
+      {
+        "code": "AT",
+        "label": "オーストリア",
+        "description": "オーストリア"
+      },
+      {
+        "code": "AU",
+        "label": "オーストラリア",
+        "description": "オーストラリア"
+      },
+      {
+        "code": "AW",
+        "label": "アルバ",
+        "description": "アルバ"
+      },
+      {
+        "code": "AZ",
+        "label": "アゼルバイジャン",
+        "description": "アゼルバイジャン"
+      },
+      {
+        "code": "BA",
+        "label": "ボスニア ヘルツェゴビナ",
+        "description": "ボスニア ヘルツェゴビナ"
+      },
+      {
+        "code": "BB",
+        "label": "バルバドス",
+        "description": "バルバドス"
+      },
+      {
+        "code": "BD",
+        "label": "バングラデシュ",
+        "description": "バングラデシュ"
+      },
+      {
+        "code": "BE",
+        "label": "ベルギー",
+        "description": "ベルギー"
+      },
+      {
+        "code": "BF",
+        "label": "ブルキナファソ",
+        "description": "ブルキナファソ"
+      },
+      {
+        "code": "BG",
+        "label": "ブルガリア",
+        "description": "ブルガリア"
+      },
+      {
+        "code": "BH",
+        "label": "バーレーン",
+        "description": "バーレーン"
+      },
+      {
+        "code": "BI",
+        "label": "ブルンジ",
+        "description": "ブルンジ"
+      },
+      {
+        "code": "BJ",
+        "label": "ベニン",
+        "description": "ベニン"
+      },
+      {
+        "code": "BM",
+        "label": "バミューダ",
+        "description": "バミューダ"
+      },
+      {
+        "code": "BN",
+        "label": "ブルネイ ダルサラーム",
+        "description": "ブルネイ ダルサラーム"
+      },
+      {
+        "code": "BO",
+        "label": "ボリビア",
+        "description": "ボリビア"
+      },
+      {
+        "code": "BR",
+        "label": "ブラジル",
+        "description": "ブラジル"
+      },
+      {
+        "code": "BS",
+        "label": "バハマ",
+        "description": "バハマ"
+      },
+      {
+        "code": "BT",
+        "label": "ブータン",
+        "description": "ブータン"
+      },
+      {
+        "code": "BV",
+        "label": "ブーベ島",
+        "description": "ブーベ島"
+      },
+      {
+        "code": "BW",
+        "label": "ボツワナ",
+        "description": "ボツワナ"
+      },
+      {
+        "code": "BY",
+        "label": "ベラルーシ",
+        "description": "ベラルーシ"
+      },
+      {
+        "code": "BZ",
+        "label": "ベリーズ",
+        "description": "ベリーズ"
+      },
+      {
+        "code": "CA",
+        "label": "カナダ",
+        "description": "カナダ"
+      },
+      {
+        "code": "CC",
+        "label": "ココス諸島",
+        "description": "ココス諸島"
+      },
+      {
+        "code": "CD",
+        "label": "コンゴ民主 共和国",
+        "description": "コンゴ民主 共和国"
+      },
+      {
+        "code": "CF",
+        "label": "中央アフリカ共和国",
+        "description": "中央アフリカ共和国"
+      },
+      {
+        "code": "CG",
+        "label": "コンゴ",
+        "description": "コンゴ"
+      },
+      {
+        "code": "CH",
+        "label": "スイス",
+        "description": "スイス"
+      },
+      {
+        "code": "CI",
+        "label": "コートジボワール",
+        "description": "コートジボワール"
+      },
+      {
+        "code": "CK",
+        "label": "クック諸島",
+        "description": "クック諸島"
+      },
+      {
+        "code": "CL",
+        "label": "チリ",
+        "description": "チリ"
+      },
+      {
+        "code": "CM",
+        "label": "カメルーン",
+        "description": "カメルーン"
+      },
+      {
+        "code": "CN",
+        "label": "中国",
+        "description": "中国"
+      },
+      {
+        "code": "CO",
+        "label": "コロンビア",
+        "description": "コロンビア"
+      },
+      {
+        "code": "CR",
+        "label": "コスタリカ",
+        "description": "コスタリカ"
+      },
+      {
+        "code": "XK",
+        "label": "コソボ",
+        "description": "コソボ"
+      },
+      {
+        "code": "CU",
+        "label": "キューバ",
+        "description": "キューバ"
+      },
+      {
+        "code": "CV",
+        "label": "カーボベルデ",
+        "description": "カーボベルデ"
+      },
+      {
+        "code": "CX",
+        "label": "クリスマス島",
+        "description": "クリスマス島"
+      },
+      {
+        "code": "CY",
+        "label": "キプロス",
+        "description": "キプロス"
+      },
+      {
+        "code": "CZ",
+        "label": "チェコ共和国",
+        "description": "チェコ共和国"
+      },
+      {
+        "code": "DE",
+        "label": "ドイツ",
+        "description": "ドイツ"
+      },
+      {
+        "code": "DJ",
+        "label": "ジブチ",
+        "description": "ジブチ"
+      },
+      {
+        "code": "DK",
+        "label": "デンマーク",
+        "description": "デンマーク"
+      },
+      {
+        "code": "DM",
+        "label": "ドミニカ",
+        "description": "ドミニカ"
+      },
+      {
+        "code": "DO",
+        "label": "ドミニカ共和国",
+        "description": "ドミニカ共和国"
+      },
+      {
+        "code": "DZ",
+        "label": "アルジェリア",
+        "description": "アルジェリア"
+      },
+      {
+        "code": "EC",
+        "label": "エクアドル",
+        "description": "エクアドル"
+      },
+      {
+        "code": "EE",
+        "label": "エストニア",
+        "description": "エストニア"
+      },
+      {
+        "code": "EG",
+        "label": "エジプト",
+        "description": "エジプト"
+      },
+      {
+        "code": "EH",
+        "label": "西サハラ",
+        "description": "西サハラ"
+      },
+      {
+        "code": "ER",
+        "label": "エリトリア",
+        "description": "エリトリア"
+      },
+      {
+        "code": "ES",
+        "label": "スペイン",
+        "description": "スペイン"
+      },
+      {
+        "code": "ET",
+        "label": "エチオピア",
+        "description": "エチオピア"
+      },
+      {
+        "code": "FI",
+        "label": "フィンランド",
+        "description": "フィンランド"
+      },
+      {
+        "code": "FJ",
+        "label": "フィジー",
+        "description": "フィジー"
+      },
+      {
+        "code": "FK",
+        "label": "フォークランド諸島",
+        "description": "フォークランド諸島"
+      },
+      {
+        "code": "FO",
+        "label": "フェロー諸島",
+        "description": "フェロー諸島"
+      },
+      {
+        "code": "FR",
+        "label": "フランス",
+        "description": "フランス"
+      },
+      {
+        "code": "GA",
+        "label": "ガボン",
+        "description": "ガボン"
+      },
+      {
+        "code": "GB",
+        "label": "英国",
+        "description": "英国"
+      },
+      {
+        "code": "GD",
+        "label": "グレナダ",
+        "description": "グレナダ"
+      },
+      {
+        "code": "GE",
+        "label": "ジョージア",
+        "description": "ジョージア"
+      },
+      {
+        "code": "GF",
+        "label": "フランス領ギアナ",
+        "description": "フランス領ギアナ"
+      },
+      {
+        "code": "GH",
+        "label": "ガーナ",
+        "description": "ガーナ"
+      },
+      {
+        "code": "GI",
+        "label": "ジブラルタル",
+        "description": "ジブラルタル"
+      },
+      {
+        "code": "GL",
+        "label": "グリーンランド",
+        "description": "グリーンランド"
+      },
+      {
+        "code": "GM",
+        "label": "ガンビア",
+        "description": "ガンビア"
+      },
+      {
+        "code": "GN",
+        "label": "ギニア",
+        "description": "ギニア"
+      },
+      {
+        "code": "GP",
+        "label": "グアドループ",
+        "description": "グアドループ"
+      },
+      {
+        "code": "GQ",
+        "label": "赤道ギニア",
+        "description": "赤道ギニア"
+      },
+      {
+        "code": "GR",
+        "label": "ギリシャ",
+        "description": "ギリシャ"
+      },
+      {
+        "code": "GS",
+        "label": "サウスジョージア サウスサンドウィッチ諸島",
+        "description": "サウスジョージア サウスサンドウィッチ諸島"
+      },
+      {
+        "code": "GT",
+        "label": "グアテマラ",
+        "description": "グアテマラ"
+      },
+      {
+        "code": "GW",
+        "label": "ギニアビサウ",
+        "description": "ギニアビサウ"
+      },
+      {
+        "code": "GY",
+        "label": "ガイアナ",
+        "description": "ガイアナ"
+      },
+      {
+        "code": "HK",
+        "label": "香港特別行政区",
+        "description": "香港特別行政区"
+      },
+      {
+        "code": "HM",
+        "label": "ハード島とマクドナルド諸島",
+        "description": "ハード島とマクドナルド諸島"
+      },
+      {
+        "code": "HN",
+        "label": "ホンジュラス",
+        "description": "ホンジュラス"
+      },
+      {
+        "code": "HR",
+        "label": "クロアチア",
+        "description": "クロアチア"
+      },
+      {
+        "code": "HT",
+        "label": "ハイチ",
+        "description": "ハイチ"
+      },
+      {
+        "code": "HU",
+        "label": "ハンガリー",
+        "description": "ハンガリー"
+      },
+      {
+        "code": "ID",
+        "label": "インドネシア",
+        "description": "インドネシア"
+      },
+      {
+        "code": "IE",
+        "label": "アイルランド",
+        "description": "アイルランド"
+      },
+      {
+        "code": "IL",
+        "label": "イスラエル",
+        "description": "イスラエル"
+      },
+      {
+        "code": "IN",
+        "label": "インド",
+        "description": "インド"
+      },
+      {
+        "code": "IO",
+        "label": "イギリス領インド洋地域",
+        "description": "イギリス領インド洋地域"
+      },
+      {
+        "code": "IQ",
+        "label": "イラク",
+        "description": "イラク"
+      },
+      {
+        "code": "IR",
+        "label": "イラン",
+        "description": "イラン"
+      },
+      {
+        "code": "IS",
+        "label": "アイスランド",
+        "description": "アイスランド"
+      },
+      {
+        "code": "IT",
+        "label": "イタリア",
+        "description": "イタリア"
+      },
+      {
+        "code": "JM",
+        "label": "ジャマイカ",
+        "description": "ジャマイカ"
+      },
+      {
+        "code": "JO",
+        "label": "ヨルダン",
+        "description": "ヨルダン"
+      },
+      {
+        "code": "JP",
+        "label": "日本",
+        "description": "日本"
+      },
+      {
+        "code": "KE",
+        "label": "ケニア",
+        "description": "ケニア"
+      },
+      {
+        "code": "KG",
+        "label": "キルギス",
+        "description": "キルギス"
+      },
+      {
+        "code": "KH",
+        "label": "カンボジア",
+        "description": "カンボジア"
+      },
+      {
+        "code": "KI",
+        "label": "キリバス",
+        "description": "キリバス"
+      },
+      {
+        "code": "KM",
+        "label": "コモロ諸島",
+        "description": "コモロ諸島"
+      },
+      {
+        "code": "KN",
+        "label": "セントクリストファー ネーヴィス",
+        "description": "セントクリストファー ネーヴィス"
+      },
+      {
+        "code": "KP",
+        "label": "朝鮮民主主義 人民共和国",
+        "description": "朝鮮民主主義 人民共和国"
+      },
+      {
+        "code": "KR",
+        "label": "大韓民国",
+        "description": "大韓民国"
+      },
+      {
+        "code": "KW",
+        "label": "クウェート",
+        "description": "クウェート"
+      },
+      {
+        "code": "KY",
+        "label": "ケイマン諸島",
+        "description": "ケイマン諸島"
+      },
+      {
+        "code": "KZ",
+        "label": "カザフスタン",
+        "description": "カザフスタン"
+      },
+      {
+        "code": "LA",
+        "label": "ラオス",
+        "description": "ラオス"
+      },
+      {
+        "code": "LB",
+        "label": "レバノン",
+        "description": "レバノン"
+      },
+      {
+        "code": "LC",
+        "label": "セントルシア",
+        "description": "セントルシア"
+      },
+      {
+        "code": "LI",
+        "label": "リヒテンシュタイン",
+        "description": "リヒテンシュタイン"
+      },
+      {
+        "code": "LK",
+        "label": "スリランカ",
+        "description": "スリランカ"
+      },
+      {
+        "code": "LP",
+        "label": "ラオス人民民主共和国",
+        "description": "ラオス人民民主共和国"
+      },
+      {
+        "code": "LR",
+        "label": "リベリア",
+        "description": "リベリア"
+      },
+      {
+        "code": "LS",
+        "label": "レソト",
+        "description": "レソト"
+      },
+      {
+        "code": "LT",
+        "label": "リトアニア",
+        "description": "リトアニア"
+      },
+      {
+        "code": "LU",
+        "label": "ルクセンブルク",
+        "description": "ルクセンブルク"
+      },
+      {
+        "code": "LV",
+        "label": "ラトビア",
+        "description": "ラトビア"
+      },
+      {
+        "code": "LW",
+        "label": "リーワード諸島",
+        "description": "リーワード諸島"
+      },
+      {
+        "code": "LY",
+        "label": "リビア",
+        "description": "リビア"
+      },
+      {
+        "code": "MA",
+        "label": "モロッコ",
+        "description": "モロッコ"
+      },
+      {
+        "code": "MC",
+        "label": "モナコ",
+        "description": "モナコ"
+      },
+      {
+        "code": "MD",
+        "label": "モルドバ共和国",
+        "description": "モルドバ共和国"
+      },
+      {
+        "code": "ME",
+        "label": "モンテネグロ",
+        "description": "モンテネグロ"
+      },
+      {
+        "code": "MG",
+        "label": "マダガスカル",
+        "description": "マダガスカル"
+      },
+      {
+        "code": "MK",
+        "label": "マケドニア",
+        "description": "マケドニア"
+      },
+      {
+        "code": "ML",
+        "label": "マリ",
+        "description": "マリ"
+      },
+      {
+        "code": "MM",
+        "label": "ミャンマー",
+        "description": "ミャンマー"
+      },
+      {
+        "code": "MN",
+        "label": "モンゴル",
+        "description": "モンゴル"
+      },
+      {
+        "code": "MO",
+        "label": "マカオ",
+        "description": "マカオ"
+      },
+      {
+        "code": "MQ",
+        "label": "マルティニーク",
+        "description": "マルティニーク"
+      },
+      {
+        "code": "MR",
+        "label": "モーリタニア",
+        "description": "モーリタニア"
+      },
+      {
+        "code": "MS",
+        "label": "モンセラト",
+        "description": "モンセラト"
+      },
+      {
+        "code": "MT",
+        "label": "マルタ",
+        "description": "マルタ"
+      },
+      {
+        "code": "MU",
+        "label": "モーリシャス",
+        "description": "モーリシャス"
+      },
+      {
+        "code": "MV",
+        "label": "モルディブ",
+        "description": "モルディブ"
+      },
+      {
+        "code": "MW",
+        "label": "マラウイ",
+        "description": "マラウイ"
+      },
+      {
+        "code": "MX",
+        "label": "メキシコ",
+        "description": "メキシコ"
+      },
+      {
+        "code": "MY",
+        "label": "マレーシア",
+        "description": "マレーシア"
+      },
+      {
+        "code": "MZ",
+        "label": "モザンビーク",
+        "description": "モザンビーク"
+      },
+      {
+        "code": "NA",
+        "label": "ナミビア",
+        "description": "ナミビア"
+      },
+      {
+        "code": "NC",
+        "label": "ニューカレドニア",
+        "description": "ニューカレドニア"
+      },
+      {
+        "code": "NE",
+        "label": "ニジェール",
+        "description": "ニジェール"
+      },
+      {
+        "code": "NF",
+        "label": "ノーフォーク島",
+        "description": "ノーフォーク島"
+      },
+      {
+        "code": "NG",
+        "label": "ナイジェリア",
+        "description": "ナイジェリア"
+      },
+      {
+        "code": "NI",
+        "label": "ニカラグア",
+        "description": "ニカラグア"
+      },
+      {
+        "code": "NL",
+        "label": "オランダ",
+        "description": "オランダ"
+      },
+      {
+        "code": "NO",
+        "label": "ノルウェー",
+        "description": "ノルウェー"
+      },
+      {
+        "code": "NP",
+        "label": "ネパール",
+        "description": "ネパール"
+      },
+      {
+        "code": "NR",
+        "label": "ナウル",
+        "description": "ナウル"
+      },
+      {
+        "code": "NU",
+        "label": "ニウエ",
+        "description": "ニウエ"
+      },
+      {
+        "code": "NZ",
+        "label": "ニュージーランド",
+        "description": "ニュージーランド"
+      },
+      {
+        "code": "OM",
+        "label": "オマーン",
+        "description": "オマーン"
+      },
+      {
+        "code": "PA",
+        "label": "パナマ",
+        "description": "パナマ"
+      },
+      {
+        "code": "PE",
+        "label": "ペルー",
+        "description": "ペルー"
+      },
+      {
+        "code": "PF",
+        "label": "フランス領ポリネシア",
+        "description": "フランス領ポリネシア"
+      },
+      {
+        "code": "PG",
+        "label": "パプアニューギニア",
+        "description": "パプアニューギニア"
+      },
+      {
+        "code": "PH",
+        "label": "フィリピン",
+        "description": "フィリピン"
+      },
+      {
+        "code": "PK",
+        "label": "パキスタン",
+        "description": "パキスタン"
+      },
+      {
+        "code": "PL",
+        "label": "ポーランド",
+        "description": "ポーランド"
+      },
+      {
+        "code": "PM",
+        "label": "サンピエール島およびミクロン島",
+        "description": "サンピエール島およびミクロン島"
+      },
+      {
+        "code": "PN",
+        "label": "ピトケアン諸島",
+        "description": "ピトケアン諸島"
+      },
+      {
+        "code": "PS",
+        "label": "ヨルダン川西岸地区",
+        "description": "ヨルダン川西岸地区"
+      },
+      {
+        "code": "PT",
+        "label": "ポルトガル",
+        "description": "ポルトガル"
+      },
+      {
+        "code": "PY",
+        "label": "パラグアイ",
+        "description": "パラグアイ"
+      },
+      {
+        "code": "QA",
+        "label": "カタール",
+        "description": "カタール"
+      },
+      {
+        "code": "RE",
+        "label": "レユニオン",
+        "description": "レユニオン"
+      },
+      {
+        "code": "RO",
+        "label": "ルーマニア",
+        "description": "ルーマニア"
+      },
+      {
+        "code": "RS",
+        "label": "セルビア",
+        "description": "セルビア"
+      },
+      {
+        "code": "RU",
+        "label": "ロシア",
+        "description": "ロシア連邦"
+      },
+      {
+        "code": "RW",
+        "label": "ルワンダ",
+        "description": "ルワンダ"
+      },
+      {
+        "code": "SA",
+        "label": "サウジアラビア",
+        "description": "サウジアラビア"
+      },
+      {
+        "code": "SB",
+        "label": "ソロモン諸島",
+        "description": "ソロモン諸島"
+      },
+      {
+        "code": "SC",
+        "label": "セイシェル",
+        "description": "セイシェル"
+      },
+      {
+        "code": "SD",
+        "label": "スーダン",
+        "description": "スーダン"
+      },
+      {
+        "code": "SE",
+        "label": "スウェーデン",
+        "description": "スウェーデン"
+      },
+      {
+        "code": "SG",
+        "label": "シンガポール",
+        "description": "シンガポール"
+      },
+      {
+        "code": "SH",
+        "label": "セントヘレナ",
+        "description": "セントヘレナ"
+      },
+      {
+        "code": "SI",
+        "label": "スロベニア",
+        "description": "スロベニア"
+      },
+      {
+        "code": "SJ",
+        "label": "スヴァールバル諸島およびヤンマイエン島",
+        "description": "スヴァールバル諸島およびヤンマイエン島"
+      },
+      {
+        "code": "SK",
+        "label": "スロバキア共和国",
+        "description": "スロバキア共和国"
+      },
+      {
+        "code": "SL",
+        "label": "シエラレオネ",
+        "description": "シエラレオネ"
+      },
+      {
+        "code": "SM",
+        "label": "サンマリノ",
+        "description": "サンマリノ"
+      },
+      {
+        "code": "SN",
+        "label": "セネガル",
+        "description": "セネガル"
+      },
+      {
+        "code": "SO",
+        "label": "ソマリア",
+        "description": "ソマリア"
+      },
+      {
+        "code": "SR",
+        "label": "スリナム",
+        "description": "スリナム"
+      },
+      {
+        "code": "ST",
+        "label": "サントメプリンシペ",
+        "description": "サントメプリンシペ"
+      },
+      {
+        "code": "SV",
+        "label": "エルサルバドル",
+        "description": "エルサルバドル"
+      },
+      {
+        "code": "SX",
+        "label": "シントマールテン",
+        "description": "シントマールテン"
+      },
+      {
+        "code": "SY",
+        "label": "シリアアラブ共和国",
+        "description": "シリアアラブ共和国"
+      },
+      {
+        "code": "SZ",
+        "label": "スワジランド",
+        "description": "スワジランド"
+      },
+      {
+        "code": "TC",
+        "label": "タークス カイコス諸島",
+        "description": "タークス カイコス諸島"
+      },
+      {
+        "code": "TD",
+        "label": "チャド",
+        "description": "チャド"
+      },
+      {
+        "code": "TF",
+        "label": "フランス領南方地域",
+        "description": "フランス領南方地域"
+      },
+      {
+        "code": "TG",
+        "label": "トーゴ",
+        "description": "トーゴ"
+      },
+      {
+        "code": "TH",
+        "label": "タイ",
+        "description": "タイ"
+      },
+      {
+        "code": "TJ",
+        "label": "タジキスタン",
+        "description": "タジキスタン"
+      },
+      {
+        "code": "TK",
+        "label": "トケラウ",
+        "description": "トケラウ"
+      },
+      {
+        "code": "TL",
+        "label": "東ティモール",
+        "description": "東ティモール"
+      },
+      {
+        "code": "TM",
+        "label": "トルクメニスタン",
+        "description": "トルクメニスタン"
+      },
+      {
+        "code": "TN",
+        "label": "チュニジア",
+        "description": "チュニジア"
+      },
+      {
+        "code": "TO",
+        "label": "トンガ",
+        "description": "トンガ"
+      },
+      {
+        "code": "TR",
+        "label": "トルコ",
+        "description": "トルコ"
+      },
+      {
+        "code": "TT",
+        "label": "トリニダードトバゴ",
+        "description": "トリニダードトバゴ"
+      },
+      {
+        "code": "TV",
+        "label": "ツバル",
+        "description": "ツバル"
+      },
+      {
+        "code": "TW",
+        "label": "台湾",
+        "description": "台湾"
+      },
+      {
+        "code": "UA",
+        "label": "ウクライナ",
+        "description": "ウクライナ"
+      },
+      {
+        "code": "UG",
+        "label": "ウガンダ",
+        "description": "ウガンダ"
+      },
+      {
+        "code": "US",
+        "label": "アメリカ合衆国",
+        "description": "アメリカ合衆国"
+      },
+      {
+        "code": "UV",
+        "label": "オートボルタ",
+        "description": "オートボルタ"
+      },
+      {
+        "code": "UY",
+        "label": "ウルグアイ",
+        "description": "ウルグアイ"
+      },
+      {
+        "code": "UZ",
+        "label": "ウズベキスタン",
+        "description": "ウズベキスタン"
+      },
+      {
+        "code": "VA",
+        "label": "バチカン市国",
+        "description": "バチカン市国"
+      },
+      {
+        "code": "VC",
+        "label": "セントビンセントおよびグレナディーン諸島",
+        "description": "セントビンセントおよびグレナディーン諸島"
+      },
+      {
+        "code": "VE",
+        "label": "ベネズエラ",
+        "description": "ベネズエラ"
+      },
+      {
+        "code": "VG",
+        "label": "ヴァージン諸島 (英国)",
+        "description": "ヴァージン諸島 (英国)"
+      },
+      {
+        "code": "VN",
+        "label": "ベトナム",
+        "description": "ベトナム"
+      },
+      {
+        "code": "VU",
+        "label": "バヌアツ",
+        "description": "バヌアツ"
+      },
+      {
+        "code": "WF",
+        "label": "ウォリス フツナ",
+        "description": "ウォリス フツナ"
+      },
+      {
+        "code": "WS",
+        "label": "サモア",
+        "description": "サモア"
+      },
+      {
+        "code": "XA",
+        "label": "ガザ",
+        "description": "ガザ"
+      },
+      {
+        "code": "XB",
+        "label": "北アイルランド",
+        "description": "北アイルランド"
+      },
+      {
+        "code": "XI",
+        "label": "インド洋諸島",
+        "description": "インド洋諸島"
+      },
+      {
+        "code": "YE",
+        "label": "イエメン共和国",
+        "description": "イエメン共和国"
+      },
+      {
+        "code": "YT",
+        "label": "マヨット",
+        "description": "マヨット"
+      },
+      {
+        "code": "ZA",
+        "label": "南アフリカ",
+        "description": "南アフリカ"
+      },
+      {
+        "code": "ZM",
+        "label": "ザンビア",
+        "description": "ザンビア"
+      },
+      {
+        "code": "ZW",
+        "label": "ジンバブエ",
+        "description": "ジンバブエ"
+      }
+    ]
+  },
+  "lookups.room-preference-priority-types": {
+    "label": "お部屋のご希望と優先タイプ",
+    "data": [
+      {
+        "code": "SM",
+        "label": "部屋タイプ",
+        "description": "部屋タイプ"
+      },
+      {
+        "code": "BT",
+        "label": "ベッドタイプ",
+        "description": "ベッドタイプ"
+      },
+      {
+        "code": "NP",
+        "label": "ご希望なし",
+        "description": "ご希望なし"
+      }
+    ]
+  },
+  "lookups.room-amenity-types": {
+    "label": "客室アメニティタイプ",
+    "data": [
+      {
+        "code": "C2",
+        "label": "折り畳み式ベッド",
+        "description": "折り畳み式ベッド"
+      },
+      {
+        "code": "R1",
+        "label": "ベビーべッド",
+        "description": "ベビーべッド"
+      },
+      {
+        "code": "B5",
+        "label": "羽毛不使用",
+        "description": "羽毛不使用の客室"
+      },
+      {
+        "code": "R4",
+        "label": "冷蔵庫",
+        "description": "冷蔵庫"
+      },
+      {
+        "code": "E6",
+        "label": "エクストラ・タオル",
+        "description": "エクストラ・タオル"
+      }
+    ]
+  },
+  "lookups.room-attribute-accessibility-types": {
+    "label": "バリアフリータイプ",
+    "data": [
+      {
+        "code": "A5",
+        "label": "バリアフリールーム",
+        "description": "バリアフリールーム、バスタブ"
+      }
+    ]
+  },
+  "lookups.partner-types": {
+    "label": "エアラインパートナー",
+    "data": [
+      {
+        "code": "A3",
+        "label": "AEGEAN Miles+Bonus",
+        "description": "AEGEAN Miles+Bonus"
+      },
+      {
+        "code": "EI",
+        "label": "Aer Lingus AerClub",
+        "description": "Aer Lingus AerClub"
+      },
+      {
+        "code": "AM",
+        "label": "Aeromexico Rewards",
+        "description": "Aeromexico Rewards"
+      },
+      {
+        "code": "AC",
+        "label": "Air Canada Aeroplan",
+        "description": "Air Canada Aeroplan"
+      },
+      {
+        "code": "AF",
+        "label": "Air France-KLM Flying Blue",
+        "description": "Air France-KLM Flying Blue"
+      },
+      {
+        "code": "NZ"
+      },
+      {
+        "code": "AS",
+        "label": "Alaska Airlines Mileage Plan™",
+        "description": "Alaska Airlines Mileage Plan™"
+      },
+      {
+        "code": "AZ",
+        "label": "Alitalia MilleMiglia",
+        "description": "Alitalia MilleMiglia"
+      },
+      {
+        "code": "AA",
+        "label": "American Airlines AAdvantage®",
+        "description": "American Airlines AAdvantage®"
+      },
+      {
+        "code": "AN",
+        "label": "ANA Mileage Club",
+        "description": "ANA Mileage Club"
+      },
+      {
+        "code": "OZ",
+        "label": "Asiana Airlines Asiana Club",
+        "description": "Asiana Airlines Asiana Club"
+      },
+      {
+        "code": "AV",
+        "label": "Avianca LifeMiles",
+        "description": "Avianca LifeMiles"
+      },
+      {
+        "code": "BA",
+        "label": "British Airways Executive Club",
+        "description": "British Airways Executive Club"
+      },
+      {
+        "code": "CX",
+        "label": "Cathay Pacific Asia Miles",
+        "description": "Cathay Pacific Asia Miles"
+      },
+      {
+        "code": "CM",
+        "label": "Copa Airlines ConnectMiles",
+        "description": "Copa Airlines ConnectMiles"
+      },
+      {
+        "code": "DE",
+        "label": "Delta SkyMiles®",
+        "description": "Delta SkyMiles®"
+      },
+      {
+        "code": "EK",
+        "label": "Emirates Skywards®",
+        "description": "Emirates Skywards®"
+      },
+      {
+        "code": "EY",
+        "label": "Etihad Guest",
+        "description": "Etihad Guest"
+      },
+      {
+        "code": "F9",
+        "label": "FRONTIER Miles",
+        "description": "FRONTIER Miles"
+      },
+      {
+        "code": "HU",
+        "label": "Hainan Airlines Fortune Wings Club",
+        "description": "Hainan Airlines Fortune Wings Club"
+      },
+      {
+        "code": "HA",
+        "label": "Hawaiian Airlines HawaiianMiles®",
+        "description": "Hawaiian Airlines HawaiianMiles®"
+      },
+      {
+        "code": "IB",
+        "label": "Iberia Plus",
+        "description": "Iberia Plus"
+      },
+      {
+        "code": "9W",
+        "label": "InterMiles",
+        "description": "InterMiles"
+      },
+      {
+        "code": "JL",
+        "label": "Japan Airlines JAL Mileage Bank",
+        "description": "Japan Airlines JAL Mileage Bank"
+      },
+      {
+        "code": "B6",
+        "label": "JetBlue TrueBlue",
+        "description": "JetBlue TrueBlue"
+      },
+      {
+        "code": "KE",
+        "label": "Korean Air SKYPASS",
+        "description": "Korean Air SKYPASS"
+      },
+      {
+        "code": "LA",
+        "label": "LATAM Airlines LATAM Pass",
+        "description": "LATAM Airlines LATAM Pass"
+      },
+      {
+        "code": "LH",
+        "label": "Lufthansa Miles & More",
+        "description": "Lufthansa Miles & More"
+      },
+      {
+        "code": "J1",
+        "label": "Multiplus Fidelidade",
+        "description": "Multiplus Fidelidade"
+      },
+      {
+        "code": "QA",
+        "label": "Qantas Frequent Flyer",
+        "description": "Qantas Frequent Flyer"
+      },
+      {
+        "code": "QR",
+        "label": "Qatar Airways Privilege Club",
+        "description": "Qatar Airways Privilege Club"
+      },
+      {
+        "code": "SV",
+        "label": "Saudia Alfursan",
+        "description": "Saudia Alfursan"
+      },
+      {
+        "code": "SQ",
+        "label": "Singapore Airlines KrisFlyer®",
+        "description": "Singapore Airlines KrisFlyer®"
+      },
+      {
+        "code": "WN",
+        "label": "Southwest Rapid Rewards®",
+        "description": "Southwest Rapid Rewards®"
+      },
+      {
+        "code": "TP",
+        "label": "TAP Air Portugal Miles&Go",
+        "description": "TAP Air Portugal Miles&Go"
+      },
+      {
+        "code": "TG",
+        "label": "Thai Airways Royal Orchid Plus",
+        "description": "Thai Airways Royal Orchid Plus"
+      },
+      {
+        "code": "TK",
+        "label": "Turkish Airlines Miles&Smiles",
+        "description": "Turkish Airlines Miles&Smiles"
+      },
+      {
+        "code": "UA",
+        "label": "United MileagePlus®",
+        "description": "United MileagePlus®"
+      },
+      {
+        "code": "VS",
+        "label": "Virgin Atlantic Flying Club",
+        "description": "Virgin Atlantic Flying Club"
+      },
+      {
+        "code": "DJ",
+        "label": "Virgin Australia Velocity Frequent Flyer",
+        "description": "Virgin Australia Velocity Frequent Flyer"
+      },
+      {
+        "code": "VY",
+        "label": "Vueling Club",
+        "description": "Vueling Club"
+      }
+    ]
+  },
+  "lookups.pillow-types": {
+    "label": "枕タイプ",
+    "data": [
+      {
+        "code": "F2",
+        "label": "フォーム枕",
+        "description": "フォーム枕"
+      },
+      {
+        "code": "Y2",
+        "label": "追加のフォーム枕",
+        "description": "追加のフォーム枕"
+      },
+      {
+        "code": "V9",
+        "label": "追加の羽毛枕",
+        "description": "追加の羽毛枕"
+      },
+      {
+        "code": "NP",
+        "label": "ご希望なし（羽毛枕スタンダード）",
+        "description": "ご希望なし"
+      }
+    ]
+  },
+  "lookups.room-attribute-bedtype-types": {
+    "label": "ベッドタイプ",
+    "data": [
+      {
+        "code": "D4",
+        "label": "ダブルベッド2台",
+        "description": "ダブルベッド2台"
+      },
+      {
+        "code": "NP",
+        "label": "ご希望なし",
+        "description": "ご希望なし"
+      },
+      {
+        "code": "K1",
+        "label": "キング／クイーン",
+        "description": "キングベッド"
+      }
+    ]
+  },
+  "lookups.room-attribute-smoking-types": {
+    "label": "喫煙タイプ",
+    "data": [
+      {
+        "code": "N3",
+        "label": "禁煙",
+        "description": "禁煙"
+      },
+      {
+        "code": "S7",
+        "label": "喫煙",
+        "description": "喫煙"
+      },
+      {
+        "code": "NP",
+        "label": "ご希望なし",
+        "description": "ご希望なし"
+      }
+    ]
+  },
+  "lookups.room-attribute-location-types": {
+    "label": "ロケーションタイプ",
+    "data": [
+      {
+        "code": "H1",
+        "label": "高層階",
+        "description": "高層階"
+      },
+      {
+        "code": "L2",
+        "label": "低層階",
+        "description": "低層階"
+      },
+      {
+        "code": "N1",
+        "label": "エレベーターの近く",
+        "description": "エレベーターの近く"
+      },
+      {
+        "code": "NP",
+        "label": "ご希望なし",
+        "description": "ご希望なし"
+      }
+    ]
+  },
+  "lookups.gender-types": {
+    "label": "性別タイプ",
+    "data": [
+      {
+        "code": "F",
+        "label": "女性",
+        "description": "女性"
+      },
+      {
+        "code": "M",
+        "label": "男性",
+        "description": "男性"
+      }
+    ]
+  }
+}

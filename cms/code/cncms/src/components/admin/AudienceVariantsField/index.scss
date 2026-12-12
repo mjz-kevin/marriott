@@ -1,0 +1,18 @@
+.audience-variants-field {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  // The pill sits inside `.render-fields` between two `.field-type` rows.
+  // Payload reserves `var(--spacing-field)` of margin-bottom on every
+  // `.field-type`, which is the gap we want to keep _after_ the pill. To
+  // remove the gap _above_ the pill (so it visually attaches to the field
+  // it overrides) we shift the pill up by that same amount with `transform`
+  // — using `margin-top` here doesn't work because `inline-flex` margins
+  // don't collapse with the preceding block's margin-bottom, and switching
+  // the element to block-level would change how it participates in the
+  // parent's layout.
+  transform: translateY(calc(var(--spacing-field) * -0.9));
+
+  // No `&__toggler` reset — the toggler is styled by Payload's `.btn` +
+  // `.btn--style-pill` classes so it matches the "Create New" upload button.
+}

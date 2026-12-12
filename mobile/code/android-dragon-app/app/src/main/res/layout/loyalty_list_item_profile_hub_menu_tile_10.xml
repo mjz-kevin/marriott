@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.account_hub.profile_hub.viewModel.adapter_model.ProfileHubMenuTileItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.loyalty.account_hub.profile_hub.viewModel.adapter_model.ProfileHubMenuActions" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/profile_hub_menu_category_text_view"
+            style="@style/Text.Overline.Inverse"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@{item.topMargin}"
+            android:focusable="true"
+            android:gravity="center_vertical|start"
+            android:paddingBottom="@dimen/space_medium"
+            app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:textResIdWithVisibility="@{item.categoryTitle}"
+            tools:layout_marginTop="@dimen/space_xlarge"
+            tools:text="My Profile"
+            tools:visibility="visible" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:onClick="@{() -> adapterAction.onMenuClicked(item.profileHubMenu)}"
+            android:paddingVertical="@dimen/space_large"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/profile_hub_menu_category_text_view">
+
+            <ImageView
+                android:id="@+id/profile_hub_menu_start_image_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:paddingEnd="@dimen/space_large"
+                app:layout_constraintBottom_toBottomOf="@id/profile_hub_menu_name_text_view"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:srcWithVisibility="@{item.menuStartIcon}"
+                app:tint="@color/icon_default"
+                tools:src="@drawable/ic_person_10"
+                tools:visibility="visible" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/profile_hub_menu_name_text_view"
+                style="@style/Text.SubTitle.Large"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical|start"
+                android:paddingEnd="@dimen/space_large"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/profile_hub_menu_end_image_view"
+                app:layout_constraintStart_toEndOf="@id/profile_hub_menu_start_image_view"
+                app:layout_constraintTop_toTopOf="parent"
+                app:textResIdWithVisibility="@{item.menuTitle}"
+                tools:text="@string/HOTEL_OWNER_TITLE"
+                tools:visibility="visible" />
+
+            <ImageView
+                android:id="@+id/profile_hub_menu_end_image_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_right_arrow_10"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/icon_default"
+                tools:src="@drawable/ic_arrow_right_10"
+                tools:visibility="visible" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <com.google.android.material.divider.MaterialDivider
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/border_width_thin"
+            android:alpha="0.25"
+            android:visibility="@{item.isDividerVisible}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:visibility="visible" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

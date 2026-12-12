@@ -1,0 +1,37 @@
+fragment iOSChinaTransportationInformationFragment on Property {
+    transportation {
+        id
+        attribute
+        contactInformation {
+            address {
+                city
+                country {
+                    code
+                    description
+                }
+                line1
+                postalCode
+                stateProvince
+            }
+            emails
+            phones
+        }
+        description
+        distance
+        fees{
+            fee
+            type {
+                code
+                description
+            }
+        }
+        name
+        primaryAirport
+        type {
+            code
+            description
+        }
+        url
+        vacationsByMarriottAirport
+    }
+}

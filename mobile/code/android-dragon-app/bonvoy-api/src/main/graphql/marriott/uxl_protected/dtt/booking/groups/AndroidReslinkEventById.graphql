@@ -1,0 +1,74 @@
+query androidReslinkEventById(
+    $input: GroupsGetReslinkEventByIdInput!
+    $groupReslink: Boolean!
+) {
+    sales {
+        groupSales {
+            reslinkEventById(input: $input) {
+                ... on GroupsReslinkGuestEventRecord {
+                    id
+                    isActive
+                    startDate
+                    reslinkType
+                    eventCustomLinks {
+                        link
+                        name
+                    }
+                    eventDescription
+                    eventName
+                    endDate
+                    customImageURLs {
+                        link
+                        name
+                    }
+                    hotelGroupEventDetails {
+                        groupBlockCode @include(if: $groupReslink)
+                        inventoryTypeCodes
+                        corporateCode
+                        overriddenEventStartDate
+                        overriddenMaxOccupancy
+                        overriddenEventEndDate
+                        groupEventDetails {
+                            groupBlock {
+                                propertyId
+                                sourceCRS
+                                groupContract {
+                                    pricePlans {
+                                        priceGridDetails {
+                                            amountRules {
+                                                inventoryTypes {
+                                                    amountValue {
+                                                        currencyCode
+                                                        numberOfDecimals
+                                                        value
+                                                    }
+                                                    code
+                                                    ratePlanCode
+                                                    rateModeCode
+                                                    computationTypeEnum
+                                                }
+                                            }
+                                        }
+                                    }
+                                    derivedFields {
+                                        isHousingProtected
+                                    }
+                                    releaseInventory {
+                                        releaseInfo {
+                                            date
+                                        }
+                                    }
+                                    timespans {
+                                        end
+                                        start
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                ... AndroidDttResponseStatus
+            }
+        }
+    }
+}

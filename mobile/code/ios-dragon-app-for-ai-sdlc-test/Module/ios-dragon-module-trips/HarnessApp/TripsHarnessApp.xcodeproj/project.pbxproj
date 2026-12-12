@@ -1,0 +1,678 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		294CD37A2DB7FB6E00C4FAC3 /* MarriottTrips in Frameworks */ = {isa = PBXBuildFile; productRef = 294CD3792DB7FB6E00C4FAC3 /* MarriottTrips */; };
+		4B376C042DA8645B00EE5639 /* SnapshotTesting in Frameworks */ = {isa = PBXBuildFile; productRef = 4B19EAEB2DA5BA1C0057D496 /* SnapshotTesting */; };
+		AA40A6B32EF7AE6E000D3C7D /* CoreTestUtilities in Frameworks */ = {isa = PBXBuildFile; productRef = AA40A6B22EF7AE6E000D3C7D /* CoreTestUtilities */; };
+		AA40A6B52EF7AE75000D3C7D /* UITestUtilities in Frameworks */ = {isa = PBXBuildFile; productRef = AA40A6B42EF7AE75000D3C7D /* UITestUtilities */; };
+		AA40A6B82EF7B049000D3C7D /* Loyalty in Frameworks */ = {isa = PBXBuildFile; productRef = AA40A6B72EF7B049000D3C7D /* Loyalty */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D034BB982D13183E001E809E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D034BB7F2D13183C001E809E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D034BB862D13183C001E809E;
+			remoteInfo = TripsHarnessApp;
+		};
+		D034BBA22D13183E001E809E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D034BB7F2D13183C001E809E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D034BB862D13183C001E809E;
+			remoteInfo = TripsHarnessApp;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		4B19EA4B2DA5ACC40057D496 /* Acceptance.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; name = Acceptance.xctestplan; path = TripsHarnessAppUITests/Acceptance.xctestplan; sourceTree = "<group>"; };
+		D034BB872D13183C001E809E /* TripsHarnessApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TripsHarnessApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D034BB972D13183E001E809E /* TripsHarnessAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TripsHarnessAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D034BBA12D13183E001E809E /* TripsHarnessAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TripsHarnessAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		DA79B7482DFA012F0052D9A1 /* Exceptions for "TripsHarnessApp" folder in "TripsHarnessApp" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = D034BB862D13183C001E809E /* TripsHarnessApp */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		D034BB892D13183C001E809E /* TripsHarnessApp */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				DA79B7482DFA012F0052D9A1 /* Exceptions for "TripsHarnessApp" folder in "TripsHarnessApp" target */,
+			);
+			path = TripsHarnessApp;
+			sourceTree = "<group>";
+		};
+		D034BB9A2D13183E001E809E /* TripsHarnessAppTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TripsHarnessAppTests;
+			sourceTree = "<group>";
+		};
+		D034BBA42D13183E001E809E /* TripsHarnessAppUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TripsHarnessAppUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D034BB842D13183C001E809E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				294CD37A2DB7FB6E00C4FAC3 /* MarriottTrips in Frameworks */,
+				AA40A6B82EF7B049000D3C7D /* Loyalty in Frameworks */,
+				AA40A6B32EF7AE6E000D3C7D /* CoreTestUtilities in Frameworks */,
+				4B9511092E148EDA007444E3 /* MarriottTrips in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D034BB942D13183E001E809E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4B376C042DA8645B00EE5639 /* SnapshotTesting in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D034BB9E2D13183E001E809E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA40A6B52EF7AE75000D3C7D /* UITestUtilities in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		4B45ED0A2D9225F7008DE9CC /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		D034BB7E2D13183C001E809E = {
+			isa = PBXGroup;
+			children = (
+				4B19EA4B2DA5ACC40057D496 /* Acceptance.xctestplan */,
+				D034BB892D13183C001E809E /* TripsHarnessApp */,
+				D034BB9A2D13183E001E809E /* TripsHarnessAppTests */,
+				D034BBA42D13183E001E809E /* TripsHarnessAppUITests */,
+				4B45ED0A2D9225F7008DE9CC /* Frameworks */,
+				D034BB882D13183C001E809E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D034BB882D13183C001E809E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D034BB872D13183C001E809E /* TripsHarnessApp.app */,
+				D034BB972D13183E001E809E /* TripsHarnessAppTests.xctest */,
+				D034BBA12D13183E001E809E /* TripsHarnessAppUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D034BB862D13183C001E809E /* TripsHarnessApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D034BBAB2D13183E001E809E /* Build configuration list for PBXNativeTarget "TripsHarnessApp" */;
+			buildPhases = (
+				D034BB832D13183C001E809E /* Sources */,
+				D034BB842D13183C001E809E /* Frameworks */,
+				D034BB852D13183C001E809E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				D034BB892D13183C001E809E /* TripsHarnessApp */,
+			);
+			name = TripsHarnessApp;
+			packageProductDependencies = (
+				294CD3792DB7FB6E00C4FAC3 /* MarriottTrips */,
+				AA40A6B22EF7AE6E000D3C7D /* CoreTestUtilities */,
+				AA40A6B72EF7B049000D3C7D /* Loyalty */,
+			);
+			productName = TripsHarnessApp;
+			productReference = D034BB872D13183C001E809E /* TripsHarnessApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D034BB962D13183E001E809E /* TripsHarnessAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D034BBAE2D13183E001E809E /* Build configuration list for PBXNativeTarget "TripsHarnessAppTests" */;
+			buildPhases = (
+				D034BB932D13183E001E809E /* Sources */,
+				D034BB942D13183E001E809E /* Frameworks */,
+				D034BB952D13183E001E809E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D034BB992D13183E001E809E /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				D034BB9A2D13183E001E809E /* TripsHarnessAppTests */,
+			);
+			name = TripsHarnessAppTests;
+			packageProductDependencies = (
+				4B19EAEB2DA5BA1C0057D496 /* SnapshotTesting */,
+			);
+			productName = TripsHarnessAppTests;
+			productReference = D034BB972D13183E001E809E /* TripsHarnessAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		D034BBA02D13183E001E809E /* TripsHarnessAppUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D034BBB12D13183E001E809E /* Build configuration list for PBXNativeTarget "TripsHarnessAppUITests" */;
+			buildPhases = (
+				D034BB9D2D13183E001E809E /* Sources */,
+				D034BB9E2D13183E001E809E /* Frameworks */,
+				D034BB9F2D13183E001E809E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D034BBA32D13183E001E809E /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				D034BBA42D13183E001E809E /* TripsHarnessAppUITests */,
+			);
+			name = TripsHarnessAppUITests;
+			packageProductDependencies = (
+				AA40A6B42EF7AE75000D3C7D /* UITestUtilities */,
+			);
+			productName = TripsHarnessAppUITests;
+			productReference = D034BBA12D13183E001E809E /* TripsHarnessAppUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D034BB7F2D13183C001E809E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1610;
+				LastUpgradeCheck = 1610;
+				TargetAttributes = {
+					D034BB862D13183C001E809E = {
+						CreatedOnToolsVersion = 16.1;
+					};
+					D034BB962D13183E001E809E = {
+						CreatedOnToolsVersion = 16.1;
+						TestTargetID = D034BB862D13183C001E809E;
+					};
+					D034BBA02D13183E001E809E = {
+						CreatedOnToolsVersion = 16.1;
+						TestTargetID = D034BB862D13183C001E809E;
+					};
+				};
+			};
+			buildConfigurationList = D034BB822D13183C001E809E /* Build configuration list for PBXProject "TripsHarnessApp" */;
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"zh-Hans",
+			);
+			mainGroup = D034BB7E2D13183C001E809E;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				4B19EAEA2DA5BA1C0057D496 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */,
+				4B9511072E148EDA007444E3 /* XCLocalSwiftPackageReference "../../ios-dragon-module-trips" */,
+				AA40A6B12EF7AE5B000D3C7D /* XCLocalSwiftPackageReference "../../ios-dragon-library-uitest" */,
+				AA40A6B62EF7B039000D3C7D /* XCLocalSwiftPackageReference "../../ios-dragon-module-loyalty" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D034BB882D13183C001E809E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D034BB862D13183C001E809E /* TripsHarnessApp */,
+				D034BB962D13183E001E809E /* TripsHarnessAppTests */,
+				D034BBA02D13183E001E809E /* TripsHarnessAppUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D034BB852D13183C001E809E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D034BB952D13183E001E809E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D034BB9F2D13183E001E809E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D034BB832D13183C001E809E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D034BB932D13183E001E809E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D034BB9D2D13183E001E809E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D034BB992D13183E001E809E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D034BB862D13183C001E809E /* TripsHarnessApp */;
+			targetProxy = D034BB982D13183E001E809E /* PBXContainerItemProxy */;
+		};
+		D034BBA32D13183E001E809E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D034BB862D13183C001E809E /* TripsHarnessApp */;
+			targetProxy = D034BBA22D13183E001E809E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		D034BBA92D13183E001E809E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_TESTING_SEARCH_PATHS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.1;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		D034BBAA2D13183E001E809E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.1;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		D034BBAC2D13183E001E809E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"TripsHarnessApp/Preview Content\"";
+				DEVELOPMENT_TEAM = Q2QZWKB95H;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TripsHarnessApp/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Trips;
+				INFOPLIST_KEY_NSCalendarsUsageDescription = "We'll add your reservations directly to your Calendar.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.marriott.china.ios.trips;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D034BBAD2D13183E001E809E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"TripsHarnessApp/Preview Content\"";
+				DEVELOPMENT_TEAM = Q2QZWKB95H;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TripsHarnessApp/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Trips;
+				INFOPLIST_KEY_NSCalendarsUsageDescription = "We'll add your reservations directly to your Calendar.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.marriott.china.ios.trips;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		D034BBAF2D13183E001E809E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = JTJ7BB989W;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.marriott.china.ios.TripsHarnessAppTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TripsHarnessApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TripsHarnessApp";
+			};
+			name = Debug;
+		};
+		D034BBB02D13183E001E809E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = JTJ7BB989W;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.marriott.china.ios.TripsHarnessAppTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TripsHarnessApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TripsHarnessApp";
+			};
+			name = Release;
+		};
+		D034BBB22D13183E001E809E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_TESTING_SEARCH_PATHS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.marriott.china.ios.TripsHarnessAppUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = TripsHarnessApp;
+			};
+			name = Debug;
+		};
+		D034BBB32D13183E001E809E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_TESTING_SEARCH_PATHS = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.marriott.china.ios.TripsHarnessAppUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = TripsHarnessApp;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		D034BB822D13183C001E809E /* Build configuration list for PBXProject "TripsHarnessApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D034BBA92D13183E001E809E /* Debug */,
+				D034BBAA2D13183E001E809E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D034BBAB2D13183E001E809E /* Build configuration list for PBXNativeTarget "TripsHarnessApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D034BBAC2D13183E001E809E /* Debug */,
+				D034BBAD2D13183E001E809E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D034BBAE2D13183E001E809E /* Build configuration list for PBXNativeTarget "TripsHarnessAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D034BBAF2D13183E001E809E /* Debug */,
+				D034BBB02D13183E001E809E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D034BBB12D13183E001E809E /* Build configuration list for PBXNativeTarget "TripsHarnessAppUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D034BBB22D13183E001E809E /* Debug */,
+				D034BBB32D13183E001E809E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		4B9511072E148EDA007444E3 /* XCLocalSwiftPackageReference "../../ios-dragon-module-trips" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "../../ios-dragon-module-trips";
+		};
+		AA40A6B12EF7AE5B000D3C7D /* XCLocalSwiftPackageReference "../../ios-dragon-library-uitest" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "../../ios-dragon-library-uitest";
+		};
+		AA40A6B62EF7B039000D3C7D /* XCLocalSwiftPackageReference "../../ios-dragon-module-loyalty" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "../../ios-dragon-module-loyalty";
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		4B19EAEA2DA5BA1C0057D496 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pointfreeco/swift-snapshot-testing";
+			requirement = {
+				kind = exactVersion;
+				version = 1.18.3;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		294CD3792DB7FB6E00C4FAC3 /* MarriottTrips */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MarriottTrips;
+		};
+		4B19EAEB2DA5BA1C0057D496 /* SnapshotTesting */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4B19EAEA2DA5BA1C0057D496 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */;
+			productName = SnapshotTesting;
+		};
+		AA40A6B22EF7AE6E000D3C7D /* CoreTestUtilities */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA40A6B12EF7AE5B000D3C7D /* XCLocalSwiftPackageReference "../../ios-dragon-library-uitest" */;
+			productName = CoreTestUtilities;
+		};
+		AA40A6B42EF7AE75000D3C7D /* UITestUtilities */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA40A6B12EF7AE5B000D3C7D /* XCLocalSwiftPackageReference "../../ios-dragon-library-uitest" */;
+			productName = UITestUtilities;
+		};
+		AA40A6B72EF7B049000D3C7D /* Loyalty */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA40A6B62EF7B039000D3C7D /* XCLocalSwiftPackageReference "../../ios-dragon-module-loyalty" */;
+			productName = Loyalty;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = D034BB7F2D13183C001E809E /* Project object */;
+}

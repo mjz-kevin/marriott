@@ -1,0 +1,18 @@
+query androidPropertyMessages($marshaCode : ID!){
+    propertyMessages(propertyId: $marshaCode){
+        edges {
+            node {
+                alternateImageText,
+                categoryTypes {
+                    code,
+                    description
+                },
+                image,
+                text,
+                title,
+                url
+            }
+        },
+        total
+    }
+}

@@ -1,0 +1,80 @@
+query androidDttTripDetails($input: CommerceOrderByConfirmationNumberInput!, $guestDeviceId: String, $includeAvailableNRPs: Boolean = false) {
+    commerce {
+        order {
+            orderByConfirmationNumber(input: $input) {
+                ...AndroidOrderInfo
+                ...AndroidDttResponseStatus
+            }
+        }
+    }
+}
+
+query androidDttOrderDetails($input: CommerceOrderByConfirmationNumberInput!, $includeAvailableNRPs: Boolean = false) {
+    commerce {
+        order {
+            orderByConfirmationNumber(input: $input) {
+                ...AndroidOrderDetails
+                ...AndroidDttResponseStatus
+            }
+        }
+    }
+}
+
+query androidDttReservationDetails($input: CommerceOrderByConfirmationNumberInput!, $includeAvailableNRPs: Boolean = false) {
+    commerce {
+        order {
+            orderByConfirmationNumber(input: $input) {
+                ... on CommerceOrder {
+                    id
+                    items {
+                        ...AndroidOrderItem
+                    }
+                }
+                ...AndroidDttResponseStatus
+            }
+        }
+    }
+}
+
+query androidDttGetNUAStatus($input: CommerceOrderByConfirmationNumberInput!) {
+    commerce {
+        order {
+            orderByConfirmationNumber(input: $input) {
+                ... on CommerceOrder {
+                    items {
+                        nuaInformation {
+                            nuaEligibilityStatus {
+                                eligibleForNuaUpgrade
+                                nuaTokensRequired
+                                edges {
+                                    node {
+                                        id
+                                    }
+                                }
+                            }
+                            nuaRequestStatus {
+                                nuaTokensAttached
+                                status
+                                roomTypes {
+                                    id
+                                }
+                            }
+                        }
+                    }
+                }
+                ...AndroidDttResponseStatus
+            }
+        }
+    }
+}
+
+query androidDttFindMyReservation($orderByFactorInput2: CommerceOrderByFactorInput!, $guestDeviceId: String, $includeAvailableNRPs: Boolean = false) {
+    commerce {
+        order {
+            orderByFactor(input: $orderByFactorInput2) {
+                ...AndroidOrderInfo
+                ...AndroidDttResponseStatus
+            }
+        }
+    }
+}

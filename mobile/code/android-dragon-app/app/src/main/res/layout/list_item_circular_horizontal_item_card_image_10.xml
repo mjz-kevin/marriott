@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.CircularHorizontalActionItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/circular_horizontal_constraint_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:onClick="@{() -> item.onItemClicked()}"
+        app:layout_constraintVertical_chainStyle="packed">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/circular_horizontal_card_view_outer"
+            style="@style/Card.Type5"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:importantForAccessibility="no"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/circular_horizontal_card_view"
+                style="@style/Card.Type5"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <ImageView
+                    android:id="@+id/circular_horizontal_icon"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/IMAGE_ROLE_ADA"
+                    app:errorDrawableRes="@{item.itemIconResId}"
+                    app:imageUrl="@{item.imageUrl}"
+                    app:placeHolderDrawableRes="@{R.drawable.ic_gray_loading}"
+                    app:tint="@{item.itemIconTint}"
+                    tools:src="@drawable/ic_check_in_10" />
+            </com.google.android.material.card.MaterialCardView>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/circular_horizontal_card_title_text_view"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:ellipsize="end"
+            android:paddingStart="@dimen/space_medium"
+            app:layout_constraintBottom_toTopOf="@id/circular_horizontal_card_body_text_view"
+            app:layout_constraintHorizontal_chainStyle="packed"
+            app:layout_constraintStart_toEndOf="@id/circular_horizontal_card_view_outer"
+            app:layout_constraintTop_toTopOf="@id/circular_horizontal_card_view_outer"
+            app:textWithVisibility="@{item.headlineText}"
+            tools:text="Headline Text" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/circular_horizontal_card_body_text_view"
+            style="@style/Text.Body.XSmall.Alternate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:paddingStart="@dimen/space_medium"
+            android:paddingEnd="@dimen/space_medium"
+            app:layout_constraintBottom_toBottomOf="@id/circular_horizontal_card_view_outer"
+            app:layout_constraintHorizontal_chainStyle="packed"
+            app:layout_constraintStart_toEndOf="@id/circular_horizontal_card_view_outer"
+            app:layout_constraintTop_toBottomOf="@id/circular_horizontal_card_title_text_view"
+            app:textWithVisibility="@{item.bodyText}"
+            tools:text="Body Text" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

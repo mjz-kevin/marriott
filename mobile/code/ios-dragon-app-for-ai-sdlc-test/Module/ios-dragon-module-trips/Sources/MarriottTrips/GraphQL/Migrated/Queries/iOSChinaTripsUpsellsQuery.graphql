@@ -1,0 +1,169 @@
+query iOSChinaTripsUpsellsQuery(
+  $orderId: ID!
+  $itemId: ID!
+  $membersOnly: Boolean
+  $sort: OrderLineItemUpsellSort
+  $limit: Int
+  $offset: Int
+) {
+  orderLineItem(orderId: $orderId, itemId: $itemId) {
+    id
+    upsellConnection(
+      membersOnly: $membersOnly
+      sort: $sort
+      limit: $limit
+      offset: $offset
+    ) {
+      ...iOSChinaTripsOrderItemUpsellConnectionFragment
+    }
+  }
+}
+
+fragment iOSChinaTripsOrderItemUpsellConnectionFragment on OrderLineItemUpsellConnection {
+  total
+  pageInfo {
+    ...iOSChinaTripsPageInfoFragment
+  }
+  edges {
+    node {
+      ...iOSChinaTripsOrderLineItemUpsellFragment
+    }
+  }
+}
+
+fragment iOSChinaTripsOrderLineItemUpsellFragment on OrderLineItemUpsell {
+  productId
+  basicInformation {
+    # category {
+    #   ...iOSChinaTripsLookupFragment
+    # }
+    type {
+      id
+    }
+    # status {
+    #   ...iOSChinaTripsLookupFragment
+    # }
+    name
+    description
+    # longDescription
+    # membersOnly
+  }
+  # totalPricing {
+  #   quantity
+  #   numberInParty
+  #   isGuestViewable
+  #   rateAmountsByMode {
+  #     cancelFee {
+  #       ...RateAmountFragment
+  #     }
+  #     grandTotal {
+  #       ...RateAmountFragment
+  #     }
+  #     pointsPerQuantity {
+  #       ...RateAmountFragment
+  #     }
+  #     pointsPurchaseOptional {
+  #       ...RateAmountFragment
+  #     }
+  #     pointsPurchaseRequired {
+  #       ...RateAmountFragment
+  #     }
+  #     subTotalPlusFeesPerQuantity {
+  #       ...RateAmountFragment
+  #     }
+  #     subTotalPerQuantity {
+  #       ...RateAmountFragment
+  #     }
+  #     totalTaxesPerQuantity {
+  #       ...RateAmountFragment
+  #     }
+  #   }
+  #   additionalContent
+  # }
+  rates {
+    rateName
+    # rateDescription
+    # rateLongDescription
+    # isGuestViewable
+    rateAmountsByMode {
+      # firstNightPerUnit {
+      #   ...iOSChinaTripsRateAmountFragment
+      # }
+      averageNightlyRatePerUnit {
+        ...iOSChinaTripsRateAmountFragment
+      }
+      # subtotalPerUnit {
+      #   ...iOSChinaTripsRateAmountFragment
+      # }
+      # nonMemberRatePerUnit {
+      #   ...iOSChinaTripsRateAmountFragment
+      # }
+    }
+  }
+  roomType {
+    id
+    roomTypeCode
+    # name
+    # description
+    # longDescription
+    # bedCounts
+    # details {
+    #   descriptions
+    #   type {
+    #     ...iOSChinaTripsLookupFragment
+    #   }
+    # }
+    # maxOccupancy
+    photoGallery(limit: 5) {
+      ... on HotelRoomProductImageConnection {
+        edges {
+          node {
+            ...iOSChinaTripsProductImageFragment
+          }
+        }
+        total
+      }
+    }
+    # categoryCode
+    # rateDetails {
+    #   id
+    #   ratePlanType {
+    #     ...iOSChinaTripsLookupFragment
+    #   }
+    #   startDate
+    #   lengthOfStay
+    #   segment
+    #   name
+    #   marketCode
+    #   isCommissionable
+    #   isFreeNight
+    #   isGuestViewable
+    #   isMembersOnly
+    #   isRedemption
+    #   housingRestricted
+    #   awardQuantity
+    #   awardPointTotal
+    #   fnaTopOffPoints
+    # }
+    # availabilityAttributes {
+    #   rateCategory {
+    #     ...iOSChinaTripsLookupFragment
+    #   }
+    #   availableQuantity
+    #   isPlatinumPrivilige
+    #   isNearSellout
+    # }
+    # availableAddOns {
+    #   id
+    #   description
+    #   category {
+    #     ...iOSChinaTripsLookupFragment
+    #   }
+    #   startDate
+    #   endDate
+    #   addOnStatus {
+    #     ...iOSChinaTripsLookupFragment
+    #   }
+    # }
+  }
+}

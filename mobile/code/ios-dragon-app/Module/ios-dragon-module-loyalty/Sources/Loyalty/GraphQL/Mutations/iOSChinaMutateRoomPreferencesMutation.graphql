@@ -1,0 +1,8 @@
+mutation iOSChinaMutateRoomPreferencesMutation($input: UpdateCustomerPreferencesInput!) {
+	updateCustomerPreferences(input: $input) {
+		revisionToken
+		status {
+            ...iOSChinaStatusFragment
+		}
+	}
+}

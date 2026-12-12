@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.mobile_key.shared_keys.adapter.SharedKeysIssuedItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingVertical="@dimen/space_large">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/shared_key_keys_issued_text_view"
+            style="@style/Text.Body.XSmall.Alternate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:text="@{@string/MOBILE_KEY_SHARING_KEYS_ISSUED_FORMAT(item.keysIssued, item.totalKeys)}"
+            tools:text="1 of 3 Keys Shared" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

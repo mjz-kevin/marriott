@@ -1,0 +1,7 @@
+query androidTransliterate($input: TransliterateInput) {
+    transliterate(input: $input) {
+        sourceLanguage
+        targetLanguage
+        transliteratedText
+    }
+}

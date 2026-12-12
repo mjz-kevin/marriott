@@ -1,0 +1,6 @@
+query iOSChinaLookupCustomerQuery($input: LookupCustomerProfilesInput!) {
+  lookupCustomerProfiles(input: $input) {
+	...iOSChinaUXLResponseStatusFragment
+  }
+}
+

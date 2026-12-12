@@ -1,0 +1,22 @@
+query androidYearly($customerId: ID!, $startYear: Int, $endYear: Int) {
+ customer(id: $customerId) {
+    loyaltyInformation {
+      rewardsSummary {
+        yearly(startYear: $startYear, endYear: $endYear) {
+          year
+          nonStayNights
+          nonStayNightsDetails{
+              code
+              description
+              subtotal
+          }
+          paidNights
+          redemptionNights
+          stayNights
+          totalNights
+          totalRevenue
+        }
+      }
+    }
+  }
+}

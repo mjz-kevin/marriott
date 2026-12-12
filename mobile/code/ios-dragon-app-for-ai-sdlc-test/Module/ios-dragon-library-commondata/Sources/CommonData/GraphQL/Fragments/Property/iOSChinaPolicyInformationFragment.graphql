@@ -1,0 +1,15 @@
+fragment iOSChinaPolicyInformationFragment on Property {
+    policies {
+        checkInTime
+        checkOutTime
+        petsAllowed
+        petsPolicyDescription
+        petsPolicyDetails{
+            refundableFee
+            nonRefundableFee
+            numberAllowed
+            additionalPetFee
+            maxWeight
+        }
+    }
+}

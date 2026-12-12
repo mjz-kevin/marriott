@@ -1,0 +1,42 @@
+{
+	"id": "0edae1eb-b4fb-4240-b3e3-e826d9db0199",
+	"href": "https://gatewaydsaptst1.marriott.com/v2/carts/0edae1eb-b4fb-4240-b3e3-e826d9db0199",
+	"rateAmounts": [{
+		"rateMode": {
+			"code": "cart-grand-total",
+			"description": "订单费用总计，含所有项目、所有数量、所有附加费用、所有税项和费用以及所有积分",
+			"lookup": "https://gatewaydsaptst1.marriott.com/v2/lookups/rate-mode-types"
+		},
+		"rateUnit": {
+			"code": "per-stay",
+			"description": "全部房费按套餐价格收取",
+			"lookup": "https://gatewaydsaptst1.marriott.com/v2/lookups/rate-unit-types"
+		},
+		"amount": {
+			"originCurrency": "USD",
+			"originValue": 138756,
+			"originValueDecimalPoint": 2,
+			"localeCurrency": "CNY",
+			"localeValue": 138756,
+			"localeValueDecimalPoint": 2
+		}
+	}],
+	"items": [{
+		"lineItem": 1,
+		"links": [{
+			"rel": "products",
+			"href": "https://gatewaydsaptst1.marriott.com/v2/products/TEFYQld8TFRBQXxLSU5HfDIwMjUtMDctMjR8MjAyNS0wNy0zMXw2YzI3ZGMwNS1kNDY3LTRlZmItYWRjMy0wYjEzYWZkYWU0YTA"
+		}, {
+			"id": "LAXBW",
+			"rel": "properties",
+			"href": "https://gatewaydsaptst1.marriott.com/v2/properties/LAXBW"
+		}, {
+			"rel": "carts.total-pricing",
+			"href": "https://gatewaydsaptst1.marriott.com/v2/carts/0edae1eb-b4fb-4240-b3e3-e826d9db0199/items/1/total-pricing"
+		}, {
+			"rel": "carts.items.total-pricing",
+			"href": "https://gatewaydsaptst1.marriott.com/v2/carts/0edae1eb-b4fb-4240-b3e3-e826d9db0199/items/1/total-pricing"
+		}],
+		"quantity": 1
+	}]
+}

@@ -1,0 +1,8 @@
+mutation androidDeleteCustomerPaymentMethod($input: DeleteCustomerPaymentMethodInput!) {
+    deleteCustomerPaymentMethod(input: $input) {
+        success
+        status {
+            ...responseStatus
+        }
+    }
+}

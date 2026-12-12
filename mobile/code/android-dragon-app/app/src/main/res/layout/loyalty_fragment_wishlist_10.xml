@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.wishlist.view_model.WishListViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/content_background"
+        app:applyStatusInsetPadding="@{true}">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/anchor_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:orientation="vertical"
+            android:visibility="@{!viewModel.viewState.wishListItems.empty}"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/collapsable_header_large_text_view"
+            app:setTileItems="@{viewModel.viewState.wishListItems}"
+            tools:listitem="@layout/loyalty_list_item_wishlist_landing_10" />
+
+        <include
+            android:id="@+id/included_header_layout"
+            layout="@layout/collapsable_header_layout_10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_medium"
+            android:layout_marginEnd="@dimen/space_medium"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:onLeftAction="@{viewModel::onClickBack}"
+            app:onRightAction="@{viewModel::onClickAddToWishlist}"
+            app:rightIcon="@{@drawable/ic_button_plus_10}"
+            app:rightIconContentDescription="@{@string/WISHLIST_PAGE_TAB_BAR_ITEM_TITLE}" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

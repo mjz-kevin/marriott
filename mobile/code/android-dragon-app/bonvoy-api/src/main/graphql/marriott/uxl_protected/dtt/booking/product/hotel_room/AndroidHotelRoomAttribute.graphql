@@ -1,0 +1,17 @@
+fragment AndroidHotelRoomAttribute on HotelRoomAttribute {
+    id
+    attributes {
+        id
+        accommodationCategory {
+            ...AndroidLookup
+        }
+        category {
+            ...AndroidLookup
+        }
+        description
+        isInInventoryTypeName
+        isRoomAttribute
+        positionInCategory
+        preferenceCode
+    }
+}

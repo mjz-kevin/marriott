@@ -1,0 +1,7 @@
+fragment AndroidCommerceTaxAndFeeDetail on CommerceTaxAndFeeDetail {
+    code
+    description
+    amount {
+        ...AndroidDttMonetaryAmount
+    }
+}

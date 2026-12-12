@@ -1,0 +1,13 @@
+fragment AndroidDttResponseStatus on ResponseStatus {
+    __typename
+    code
+    httpStatus
+    errors {
+        code
+        message
+    }
+    warnings {
+        code
+        message
+    }
+}

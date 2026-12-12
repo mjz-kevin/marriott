@@ -1,0 +1,125 @@
+{
+  "data": {
+    "folio": {
+      "id": "100353101",
+      "basicInformation": [
+        {
+          "__typename": "FolioBasicInformation",
+          "confirmationNumber": "80169010",
+          "groupNumber": "1003531",
+          "startDate": "2025-03-21",
+          "endDate": "2025-03-22",
+          "creationDate": "2025-05-03"
+        }
+      ],
+      "accomodations": [
+        {
+          "__typename": "FolioAccommodations",
+          "startDate": "2025-03-21",
+          "endDate": "2025-03-22",
+          "roomNumber": null,
+          "amount": {
+            "__typename": "MonetaryAmountValues",
+            "locale": {
+              "currency": "USD",
+              "value": 39791,
+              "valueDecimalPoint": 2
+            },
+            "origin": {
+              "currency": "CAD",
+              "value": 57100,
+              "valueDecimalPoint": 2
+            }
+          }
+        }
+      ],
+      "total": {
+        "__typename": "MonetaryAmountValues",
+        "locale": {
+          "currency": "USD",
+          "value": 119373,
+          "valueDecimalPoint": 2
+        },
+        "origin": {
+          "currency": "CAD",
+          "value": 171300,
+          "valueDecimalPoint": 2
+        }
+      },
+      "splits": [
+        {
+          "__typename": "FolioSplit",
+          "amount": {
+            "__typename": "MonetaryAmountValues",
+            "locale": null,
+            "origin": {
+              "currency": "CAD",
+              "value": 114200,
+              "valueDecimalPoint": 2
+            }
+          },
+          "charges": {
+            "__typename": "MonetaryAmountValues",
+            "locale": null,
+            "origin": {
+              "currency": "CAD",
+              "value": 57100,
+              "valueDecimalPoint": 2
+            }
+          },
+          "credits": {
+            "__typename": "MonetaryAmountValues",
+            "locale": null,
+            "origin": {
+              "currency": "CAD",
+              "value": 57100,
+              "valueDecimalPoint": 2
+            }
+          },
+          "items": [
+            {
+              "__typename": "FolioSplitItem",
+              "transactionDate": "2025-03-21",
+              "type": "CHARGE",
+              "description": "Fix Me",
+              "reference": null,
+              "amount": {
+                "__typename": "MonetaryAmountValues",
+                "locale": {
+                  "currency": "USD",
+                  "value": 39791,
+                  "valueDecimalPoint": 2
+                },
+                "origin": {
+                  "currency": "CAD",
+                  "value": 57100,
+                  "valueDecimalPoint": 2
+                }
+              }
+            },
+            {
+              "__typename": "FolioSplitItem",
+              "transactionDate": "2025-03-21",
+              "type": "CREDIT",
+              "description": "Visa 1111",
+              "reference": null,
+              "amount": {
+                "__typename": "MonetaryAmountValues",
+                "locale": {
+                  "currency": "USD",
+                  "value": 39791,
+                  "valueDecimalPoint": 2
+                },
+                "origin": {
+                  "currency": "CAD",
+                  "value": 57100,
+                  "valueDecimalPoint": 2
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

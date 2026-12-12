@@ -1,0 +1,79 @@
+fragment iOSChinaMediaGalleryFragment on PhotoGalleryImageConnection {
+    activities {
+        ...iOSChinaProductImageFragment
+    }
+    dining {
+        ...iOSChinaProductImageFragment
+    }
+    guestRoomFloorPlan {
+        ...iOSChinaProductImageFragment
+    }
+    guestRooms {
+        ...iOSChinaProductImageFragment
+    }
+    hotelView {
+        ...iOSChinaProductImageFragment
+    }
+    eventsAndMeetings {
+        ...iOSChinaProductImageFragment
+    }
+    features {
+        ...iOSChinaProductImageFragment
+    }
+    golf {
+        ...iOSChinaProductImageFragment
+    }
+    nearbyAttractions {
+        ...iOSChinaProductImageFragment
+    }
+    recreationAndFitness {
+        ...iOSChinaProductImageFragment
+    }
+    services {
+        ...iOSChinaProductImageFragment
+    }
+    spa {
+        ...iOSChinaProductImageFragment
+    }
+    suites {
+        ...iOSChinaProductImageFragment
+    }
+    villas {
+        ...iOSChinaProductImageFragment
+    }
+    weddings {
+        ...iOSChinaProductImageFragment
+    }
+}
+
+fragment iOSChinaProductImageFragment on ProductImageConnection {
+    edges {
+        node {
+            ...iOSChinaDacImageFragment
+        }
+    }
+    description
+}
+
+fragment iOSChinaDacImageFragment on ProductImage {
+    imageUrls {
+        classicHorizontal
+    }
+    imageSrc
+    alternateDescription
+    caption
+    marketingCaption
+    isPrimary
+    isPrimaryArchitectural
+    isPrimaryServices
+    isSecondaryArchitectural
+    isSecondaryServices
+    roomPoolCodes
+    roomTypeCodes
+}
+
+fragment iOSChinaDacMediaFragment on ProductMedia {
+    imageConnection {
+        ...iOSChinaProductImageFragment
+    }
+}

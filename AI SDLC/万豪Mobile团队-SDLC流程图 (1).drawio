@@ -1,0 +1,1005 @@
+<mxfile host="Electron" agent="opencode-sisyphus" pages="4">
+  <diagram name="Mobile团队SDLC流程" id="marriott-mobile-sdlc">
+    <mxGraphModel dx="2548" dy="1344" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2560" pageHeight="1500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#333333;letterSpacing=2;" value="Marriott AI SDLC Process for APP" vertex="1">
+          <mxGeometry height="48" width="2000" x="280" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" parent="1" style="swimlane;startSize=36;rounded=1;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;swimlaneFillColor=#f5f8ff;fontSize=15;fontStyle=1;letterSpacing=1;" value="1. 需求收集（Business · PO）" vertex="1">
+          <mxGeometry height="304" width="575" x="40" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="s1a" parent="s1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="业务方提出需求 → PO 与业务讨论、对齐优先级与范围" vertex="1">
+          <mxGeometry height="48" width="551" x="12" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="s1b" parent="s1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;" value="需求规模?" vertex="1">
+          <mxGeometry height="42" width="155" x="210" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="s1cL" parent="s1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;" value="&lt;b&gt;大需求&lt;/b&gt;（Project 级）&lt;br&gt;写 Confluence BRD（跨部门 / 跨团队沟通）" vertex="1">
+          <mxGeometry height="64" width="270" x="12" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="s1cR" parent="s1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;" value="&lt;b&gt;小需求&lt;/b&gt;（UI 微调 / 小功能）&lt;br&gt;跳过文档直接建票" vertex="1">
+          <mxGeometry height="64" width="270" x="293" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="s1d" parent="s1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="Jira 中创建 Epic + Story（BRD 页面以 link 关联至 Jira）" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="238" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" parent="1" style="swimlane;startSize=36;rounded=1;html=1;fillColor=#d5e8d4;strokeColor=#82b366;swimlaneFillColor=#f7fcf6;fontSize=15;fontStyle=1;letterSpacing=1;" value="2. UI/UX 设计（UI/UX · PO）" vertex="1">
+          <mxGeometry height="304" width="575" x="675" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="s2a" parent="s2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="UI/UX 在 PRD / 需求 brief 阶段即介入（不到 Story 级）" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="s2b" parent="s2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="Figma 设计：页面组件 · 整页设计 · 各页面状态" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="s2c" parent="s2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="设计稿交 PO Review（需求变更时同步更新设计）" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="172" as="geometry" />
+        </mxCell>
+        <mxCell id="s2d" parent="s2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="Review 通过 → &lt;b&gt;Ready for Dev&lt;/b&gt;，PO 撰写 Story" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="236" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="1" style="swimlane;startSize=36;rounded=1;html=1;fillColor=#fff2cc;strokeColor=#d6b656;swimlaneFillColor=#fffdf5;fontSize=15;fontStyle=1;letterSpacing=1;" value="3. Grooming / Refinement（PO · 全 Scrum 团队参与）" vertex="1">
+          <mxGeometry height="304" width="575" x="1310" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="s3a" parent="s3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="Refinement / Grooming（迭代前 1~2 次，全团队与 PO 共同参加）&lt;div&gt;这个阶段包含下面所有事&lt;/div&gt;" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="s3b" parent="s3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="Story 确认 Acceptance Criteria 理解一致（align）" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="s3c" parent="s3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="Planning Poker 估点：&lt;b&gt;Story Point = max(&lt;/b&gt;&lt;b&gt;投票&lt;/b&gt;&lt;b&gt;Dev Point ，&lt;/b&gt;&lt;b&gt;投票&lt;/b&gt;&lt;b&gt;QA Point)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="172" as="geometry" />
+        </mxCell>
+        <mxCell id="s3d" parent="s3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="符合AC→ 达成「隐形 sign-off」，具备进入 Planning 条件" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="236" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" parent="1" style="swimlane;startSize=36;rounded=1;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;swimlaneFillColor=#fffaf4;fontSize=15;fontStyle=1;letterSpacing=1;" value="4. Sprint Planning / Calibration（PO · Tech Lead · SM · QA Lead）" vertex="1">
+          <mxGeometry height="304" width="575" x="1945" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="s4a" parent="s4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="每周二 Calibration（Planning）→ 周三开启双周 Sprint" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="71" as="geometry" />
+        </mxCell>
+        <mxCell id="s4b" parent="s4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="PO / Tech Lead / SM / QA Lead 依 Roadmap 与容量圈定 Story" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="s4c" parent="s4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="划定 &lt;b&gt;Commit&lt;/b&gt;（必须完成）与 &lt;b&gt;Non-commit&lt;/b&gt;（cross-sprint / unplanned）scope" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="199" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" parent="1" style="swimlane;startSize=36;rounded=1;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;swimlaneFillColor=#f5f8ff;fontSize=15;fontStyle=1;letterSpacing=1;" value="5. 开发（Sprint 双周 · Dev）" vertex="1">
+          <mxGeometry height="304" width="575" x="1945" y="548" as="geometry" />
+        </mxCell>
+        <mxCell id="s5a" parent="s5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="Jira 状态：To Do → In Progress（Dev 维护状态）" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="s5b" parent="s5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="基于 develop 拉个人 feature 分支开发（类 Git Flow）" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="s5c" parent="s5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="&lt;b&gt;Cursor AI&lt;/b&gt;：导入 Jira 需求分析 → AI 编码 → 自动提交并生成 GitHub PR（已推广、大部分在用）" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="172" as="geometry" />
+        </mxCell>
+        <mxCell id="s5d" parent="s5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="本地验证：Xcode / Android 模拟器；真机场景（Face ID 等）→ 走 Harness 打测试包" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="236" as="geometry" />
+        </mxCell>
+        <mxCell id="s6" parent="1" style="swimlane;startSize=36;rounded=1;html=1;fillColor=#d0cee2;strokeColor=#53449b;swimlaneFillColor=#f8f7fc;fontSize=15;fontStyle=1;letterSpacing=1;" value="6. Code Review 与 Merge（GitHub · Dev / Reviewer）" vertex="1">
+          <mxGeometry height="304" width="575" x="1310" y="548" as="geometry" />
+        </mxCell>
+        <mxCell id="s6a" parent="s6" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="提 Pull Request 至 develop" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="71" as="geometry" />
+        </mxCell>
+        <mxCell id="s6b" parent="s6" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="&lt;b&gt;2 人 Code Review&lt;/b&gt; 通过方可 Merge（release 分支更多人参审、优先级更高）？" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="s6c" parent="s6" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="合码在 GitHub 完成（打包与合码分离；&lt;b&gt;先合入 → 再验证&lt;/b&gt;）" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="199" as="geometry" />
+        </mxCell>
+        <mxCell id="s7" parent="1" style="swimlane;startSize=36;rounded=1;html=1;fillColor=#d5e8d4;strokeColor=#82b366;swimlaneFillColor=#f7fcf6;fontSize=15;fontStyle=1;letterSpacing=1;" value="7. QA&amp;nbsp;&lt;br&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Functional Test&lt;/span&gt;（QA）" vertex="1">
+          <mxGeometry height="304" width="575" x="675" y="548" as="geometry" />
+        </mxCell>
+        <mxCell id="s7a" parent="s7" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="feature 分支合入 &lt;b&gt;epic 分支&lt;/b&gt;（团队的 QA testing 分支）" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="71" as="geometry" />
+        </mxCell>
+        <mxCell id="s7b" parent="s7" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="Jira 状态：Test（QA 维护），在 epic 分支持续验证" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="s7c" parent="s7" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="Story bug 默认必修；无关 feature gap → 转新 Story 后续排期" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="199" as="geometry" />
+        </mxCell>
+        <mxCell id="s8" parent="1" style="swimlane;startSize=36;rounded=1;html=1;fillColor=#fff2cc;strokeColor=#d6b656;swimlaneFillColor=#fffdf5;fontSize=15;fontStyle=1;letterSpacing=1;" value="8. VQA 先验证一次，然后再PO Review 与 Done（PO · SM）" vertex="1">
+          <mxGeometry height="304" width="575" x="40" y="548" as="geometry" />
+        </mxCell>
+        <mxCell id="s8a" parent="s8" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="Jira 状态：PO Review → PO 验收通过 → &lt;b&gt;mark story Done&lt;/b&gt;" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="103" as="geometry" />
+        </mxCell>
+        <mxCell id="s8b" parent="s8" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="Sprint 期末由 SM 关闭 Sprint；未完成票 push 至下一 Sprint" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="167" as="geometry" />
+        </mxCell>
+        <mxCell id="s9" parent="1" style="swimlane;startSize=36;rounded=1;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;swimlaneFillColor=#fffaf4;fontSize=15;fontStyle=1;letterSpacing=1;" value="9. Release 准备（Dev · QA）" vertex="1">
+          <mxGeometry height="304" width="575" x="40" y="1012" as="geometry" />
+        </mxCell>
+        <mxCell id="s9a" parent="s9" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="每 2 个 Sprint 的产出汇入 1 个 Release（月度发版）" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="s9b" parent="s9" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="功能测试结束后，从 develop 拉出 release 分支&lt;div&gt;合并代码并在jira上打特定tag&lt;/div&gt;" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="s9c" parent="s9" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="release 分支持续做 Regression（发现 bug 即时修复）&lt;br&gt;LLE Regression 10工作日左右+ 2-3天pre prod Regression 测试？" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="172" as="geometry" />
+        </mxCell>
+        <mxCell id="s9d" parent="s9" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="Regression 通过 → 锁定 release 分支代码构建&lt;b&gt;生产包？&lt;/b&gt;" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="236" as="geometry" />
+        </mxCell>
+        <mxCell id="s10" parent="1" style="swimlane;startSize=36;rounded=1;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;swimlaneFillColor=#f5f8ff;fontSize=15;fontStyle=1;letterSpacing=1;" value="10. 构建与分发（Harness CI/CD · Dev / QA 触发）" vertex="1">
+          <mxGeometry height="304" width="575" x="675" y="1012" as="geometry" />
+        </mxCell>
+        <mxCell id="s10a" parent="s10" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="Harness 流水线构建（Dev / QA 手动触发）" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="s10b" parent="s10" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="共 &lt;b&gt;4 条流水线&lt;/b&gt;：iOS / Android × 生产环境 / 其他环境" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="s10c" parent="s10" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="非生产环境流水线以参数区分 Dev / Test 环境（多 API Host）；含部分安全扫描" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="172" as="geometry" />
+        </mxCell>
+        <mxCell id="s10d" parent="s10" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="分发：iOS → TestFlight（for internal use）；Android → 测试机安装" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="236" as="geometry" />
+        </mxCell>
+        <mxCell id="s11" parent="1" style="swimlane;startSize=36;rounded=1;html=1;fillColor=#f8cecc;strokeColor=#b85450;swimlaneFillColor=#fff7f6;fontSize=15;fontStyle=1;letterSpacing=1;" value="11. 上线发布（Release Manager）" vertex="1">
+          <mxGeometry height="304" width="575" x="1310" y="1012" as="geometry" />
+        </mxCell>
+        <mxCell id="s11a" parent="s11" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="&lt;b&gt;Release Manager 人工上架应用市场&lt;/b&gt;（iOS / Android 均人工）" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="103" as="geometry" />
+        </mxCell>
+        <mxCell id="s11b" parent="s11" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="Release 上线相对 Sprint 期末&lt;b&gt;后置&lt;/b&gt;（可能数周）" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="167" as="geometry" />
+        </mxCell>
+        <mxCell id="s12" parent="1" style="swimlane;startSize=36;rounded=1;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;swimlaneFillColor=#faf7fb;fontSize=15;fontStyle=1;letterSpacing=1;" value="12. 监控与反馈（线上运营）" vertex="1">
+          <mxGeometry height="304" width="575" x="1945" y="1012" as="geometry" />
+        </mxCell>
+        <mxCell id="s12a" parent="s12" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="&lt;b&gt;Embrace&lt;/b&gt;：Crash / ANR / Performance / 网络监控（自动采集 + 手动埋点）" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="s12b" parent="s12" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="业务监控：&lt;b&gt;Adobe&lt;/b&gt;（主）+ Quick Tracking（阿里），均为代码埋点" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="s12c" parent="s12" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="用户反馈：ServiceNow / 客服电话等多渠道 → 人工转 Jira ticket" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="172" as="geometry" />
+        </mxCell>
+        <mxCell id="s12d" parent="s12" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" value="问题与新诉求回流需求池 → 闭环" vertex="1">
+          <mxGeometry height="56" width="551" x="12" y="236" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=12;size=14;letterSpacing=1;" value="&lt;div style=&quot;line-height: 170%;&quot;&gt;① 需求文档&lt;br&gt;• 大需求（Project 级）先写 Confluence BRD，用于跨部门 / 跨团队沟通&lt;br&gt;• 小需求（UI 微调、小功能）跳过文档直接建票&lt;br&gt;• Confluence 页面以 link 挂到 Jira，并非所有需求都有文档&lt;/div&gt;" vertex="1">
+          <mxGeometry height="124" width="575" x="40" y="404" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=12;size=14;letterSpacing=1;" value="&lt;div style=&quot;line-height: 170%;&quot;&gt;② 需求变更&lt;br&gt;• 常规变更 = 新 ticket，重走 refine / 估点 / plan&lt;br&gt;• 极小改动（typo 等）align 后同步改 Jira 与 UI 文案即开发&lt;br&gt;• 开发交付物与 ticket 始终一致（不会按口头需求直接上线）&lt;/div&gt;" vertex="1">
+          <mxGeometry height="124" width="575" x="675" y="404" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=12;size=14;letterSpacing=1;" value="&lt;div style=&quot;line-height: 170%;&quot;&gt;③ 签核与事实源&lt;br&gt;• 无正式 requirement sign-off，「隐形签核」发生在 Grooming（AC 对齐即可推进）&lt;br&gt;• &lt;b&gt;Jira 为 single source of truth&lt;/b&gt;：与 Confluence / Figma 不一致时以 Jira 为准&lt;/div&gt;" vertex="1">
+          <mxGeometry height="124" width="575" x="1310" y="404" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=12;size=14;letterSpacing=1;" value="&lt;div style=&quot;line-height: 170%;&quot;&gt;④ 迭代节奏&lt;br&gt;• Sprint 双周、Release 月度；每 2 个 Sprint 汇入 1 个 Release&lt;br&gt;• Android 与 iOS 的 Sprint 错开一周&lt;br&gt;• 存在 cross-sprint 与 unplanned 票&lt;/div&gt;" vertex="1">
+          <mxGeometry height="124" width="575" x="1945" y="404" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=12;size=14;letterSpacing=1;" value="&lt;div style=&quot;line-height: 170%;&quot;&gt;⑤ 开发现状&lt;br&gt;• Cursor + 自建 rules / skills：Jira 需求导入 → AI 编码 → 自动生成 PR，已推广、大部分开发在用&lt;br&gt;• rules / skills 多存本地未入库（Android 标准版已入 codebase，iOS 待确认）&lt;br&gt;• Global 后端接口均已 ready，本地可直接调通&lt;/div&gt;" vertex="1">
+          <mxGeometry height="124" width="575" x="1945" y="868" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=12;size=14;letterSpacing=1;" value="&lt;div style=&quot;line-height: 170%;&quot;&gt;⑥ 分支与评审&lt;br&gt;• develop / main / release 均受保护，禁止直接 push，一律走 PR&lt;br&gt;• PR 需 2 人 Code Review 通过&lt;br&gt;• 合码只在 GitHub 进行，Harness 只出包（两件事分离）&lt;/div&gt;" vertex="1">
+          <mxGeometry height="124" width="575" x="1310" y="868" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=12;size=14;letterSpacing=1;" value="&lt;div style=&quot;line-height: 170%;&quot;&gt;⑦ Jira 状态流&lt;br&gt;• To Do → In Progress → PR Review → Test → PO Review → Done&lt;br&gt;• 维护者：Test 前由 Dev；Test 起由 QA；Done 由 PO 标记&lt;/div&gt;" vertex="1">
+          <mxGeometry height="124" width="575" x="675" y="868" as="geometry" />
+        </mxCell>
+        <mxCell id="n8" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=12;size=14;letterSpacing=1;" value="&lt;div style=&quot;line-height: 170%;&quot;&gt;⑧ 工单类型与收尾&lt;br&gt;• Jira 三种 issue type：Story / Task / Bug 平级&lt;br&gt;• Task 不涉及代码提交（investigation spike、日常 support、QA-only）&lt;br&gt;• Sprint 期末未完成票 push 至下一 Sprint 继续&lt;/div&gt;" vertex="1">
+          <mxGeometry height="124" width="575" x="40" y="868" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=12;size=14;letterSpacing=1;" value="⑨ Done ≠ 上线&lt;br&gt;• Story Done 只代表迭代内完成，不代表参加当期 Release&lt;br&gt;• Release 上线相对 Sprint 期末后置（可数周）" vertex="1">
+          <mxGeometry height="124" width="575" x="40" y="1332" as="geometry" />
+        </mxCell>
+        <mxCell id="n10" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=12;size=14;letterSpacing=1;" value="&lt;div style=&quot;line-height: 170%;&quot;&gt;⑩ CI/CD 细节&lt;br&gt;• 4 条 Harness 流水线：iOS / Android × 生产环境 / 其他环境&lt;br&gt;• Dev / QA 均可手动触发生产流水线（TestFlight 包 for internal use）&lt;br&gt;• 监控随 build 打包、全环境生效，CI/CD 无需额外动作；流水线含部分安全扫描&lt;/div&gt;" vertex="1">
+          <mxGeometry height="124" width="575" x="675" y="1332" as="geometry" />
+        </mxCell>
+        <mxCell id="n11" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=12;size=14;letterSpacing=1;" value="&lt;div style=&quot;line-height: 170%;&quot;&gt;⑪ 发布与反馈&lt;br&gt;• 上架应用市场为人工动作，由 Release Manager 处理（iOS / Android 一致）&lt;br&gt;• 用户反馈渠道多样（ServiceNow、客服电话等）→ 人工转 Jira ticket&lt;br&gt;• 暂无统一的反馈收集系统&lt;/div&gt;" vertex="1">
+          <mxGeometry height="124" width="575" x="1310" y="1332" as="geometry" />
+        </mxCell>
+        <mxCell id="n12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;letterSpacing=1;" value="&lt;div style=&quot;line-height: 170%;&quot;&gt;⑫ KPMG AI 陪跑试点&lt;br&gt;后续将选定 user case 以&lt;b&gt;双链路对比&lt;/b&gt;（链路 1 = 团队现状人工 / AI 混合模式；链路 2 = 引入 AI 工具链）；衡量口径与 ROI 于 2026-08-19 专项会讨论；试点期间上线仍走团队现有人工交付物，不影响正常发版节奏。&lt;/div&gt;" vertex="1">
+          <mxGeometry height="124" width="575" x="1945" y="1332" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="s1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" edge="1" parent="1" source="s2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e34" edge="1" parent="1" source="s3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e45" edge="1" parent="1" source="s4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="s5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2544" y="236" />
+              <mxPoint x="2544" y="700" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e56" edge="1" parent="1" source="s5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="s6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e67" edge="1" parent="1" source="s6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="s7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e78" edge="1" parent="1" source="s7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="s8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e89" edge="1" parent="1" source="s8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="s9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="16" y="700" />
+              <mxPoint x="16" y="1164" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e910" edge="1" parent="1" source="s9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="s10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1011" edge="1" parent="1" source="s10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="s11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1112" edge="1" parent="1" source="s11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="s12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eloop" edge="1" parent="1" source="n12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#9673a6;strokeWidth=2;endArrow=block;fontSize=13;fontColor=#9673a6;letterSpacing=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="s1" value="反馈闭环：问题与新需求回流需求池">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2232" y="1484" />
+              <mxPoint x="8" y="1484" />
+              <mxPoint x="8" y="236" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="es1ab" edge="1" parent="1" source="s1a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s1b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es1bcl" edge="1" parent="1" source="s1b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;fontSize=12;letterSpacing=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s1cL" value="大需求">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es1bcr" edge="1" parent="1" source="s1b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;fontSize=12;letterSpacing=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s1cR" value="小需求">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es1cld" edge="1" parent="1" source="s1cL" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" target="s1d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es1crd" edge="1" parent="1" source="s1cR" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.7;entryY=0;entryDx=0;entryDy=0;" target="s1d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es2ab" edge="1" parent="1" source="s2a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s2b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es2bc" edge="1" parent="1" source="s2b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s2c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es2cd" edge="1" parent="1" source="s2c" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s2d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es3ab" edge="1" parent="1" source="s3a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s3b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es3bc" edge="1" parent="1" source="s3b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s3c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es3cd" edge="1" parent="1" source="s3c" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s3d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es4ab" edge="1" parent="1" source="s4a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s4b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es4bc" edge="1" parent="1" source="s4b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s4c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es5ab" edge="1" parent="1" source="s5a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s5b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es5bc" edge="1" parent="1" source="s5b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s5c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es5cd" edge="1" parent="1" source="s5c" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s5d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es6ab" edge="1" parent="1" source="s6a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s6b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es6bc" edge="1" parent="1" source="s6b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s6c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es7ab" edge="1" parent="1" source="s7a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s7b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es7bc" edge="1" parent="1" source="s7b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s7c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es8ab" edge="1" parent="1" source="s8a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s8b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es9ab" edge="1" parent="1" source="s9a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s9b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es9bc" edge="1" parent="1" source="s9b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s9c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es9cd" edge="1" parent="1" source="s9c" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s9d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es10ab" edge="1" parent="1" source="s10a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s10b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es10bc" edge="1" parent="1" source="s10b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s10c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es10cd" edge="1" parent="1" source="s10c" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s10d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es11ab" edge="1" parent="1" source="s11a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s11b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es12ab" edge="1" parent="1" source="s12a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s12b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es12bc" edge="1" parent="1" source="s12b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s12c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es12cd" edge="1" parent="1" source="s12c" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s12d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="OQmVK6W8sSg-TJFCSnx9-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="zhao lu&lt;br&gt;release manager&lt;div&gt;&lt;br&gt;Osborn Li SRE提&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;CRQ&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;提前3个工作日&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;问PO，偶发&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;GIS内部扫描&lt;br&gt;公安三所扫描&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="187" width="160" x="1210" y="992" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Mobile Team SDLC (EN)" id="marriott-mobile-sdlc-en">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2560" pageHeight="1500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Marriott AI SDLC Process for APP" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#333333;letterSpacing=2;" vertex="1" parent="1">
+          <mxGeometry x="280" y="20" width="2000" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" value="1. Requirements Gathering (Business · PO)" style="swimlane;startSize=36;rounded=1;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;swimlaneFillColor=#f5f8ff;fontSize=15;fontStyle=1;letterSpacing=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="84" width="575" height="304" as="geometry" />
+        </mxCell>
+        <mxCell id="s1a" value="Business submits requests → PO works with business stakeholders to align on priorities and scope" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s1">
+          <mxGeometry x="12" y="44" width="551" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="s1b" value="Request size?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;" vertex="1" parent="s1">
+          <mxGeometry x="210" y="104" width="155" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="s1cL" value="&lt;b&gt;Large initiative&lt;/b&gt; (project-level)&lt;br&gt;write a Confluence BRD (for cross-department / cross-team alignment)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;" vertex="1" parent="s1">
+          <mxGeometry x="12" y="162" width="270" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="s1cR" value="&lt;b&gt;Small ask&lt;/b&gt; (UI tweak / minor feature)&lt;br&gt;skip the doc, create a ticket directly" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;" vertex="1" parent="s1">
+          <mxGeometry x="293" y="162" width="270" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="s1d" value="Create Epic + Story in Jira (BRD page linked to the Jira ticket)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s1">
+          <mxGeometry x="12" y="238" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="2. UI/UX Design (UI/UX · PO)" style="swimlane;startSize=36;rounded=1;html=1;fillColor=#d5e8d4;strokeColor=#82b366;swimlaneFillColor=#f7fcf6;fontSize=15;fontStyle=1;letterSpacing=1;" vertex="1" parent="1">
+          <mxGeometry x="675" y="84" width="575" height="304" as="geometry" />
+        </mxCell>
+        <mxCell id="s2a" value="UI/UX comes in at the PRD / requirement brief stage (not at Story level)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s2">
+          <mxGeometry x="12" y="44" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s2b" value="Design in Figma: page components · full-page layouts · all page states" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s2">
+          <mxGeometry x="12" y="108" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s2c" value="Designs reviewed by the PO (kept in sync as requirements change)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s2">
+          <mxGeometry x="12" y="172" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s2d" value="Review approved → &lt;b&gt;Ready for Dev&lt;/b&gt;; PO writes the Story" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s2">
+          <mxGeometry x="12" y="236" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="3. Grooming / Refinement (PO · entire Scrum team)" style="swimlane;startSize=36;rounded=1;html=1;fillColor=#fff2cc;strokeColor=#d6b656;swimlaneFillColor=#fffdf5;fontSize=15;fontStyle=1;letterSpacing=1;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="84" width="575" height="304" as="geometry" />
+        </mxCell>
+        <mxCell id="s3a" value="Refinement / Grooming sessions (1–2 before the sprint starts; whole team + PO attend)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s3">
+          <mxGeometry x="12" y="44" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s3b" value="Walk through each Story to align on the Acceptance Criteria" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s3">
+          <mxGeometry x="12" y="108" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s3c" value="Planning Poker estimation: &lt;b&gt;Story Point = vote (Dev Point + QA Point)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s3">
+          <mxGeometry x="12" y="172" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s3d" value="ACs agreed → an &quot;implicit sign-off&quot; is reached; ready to enter Planning" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s3">
+          <mxGeometry x="12" y="236" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" value="4. Sprint Planning / Calibration (PO · Tech Lead · SM · QA Lead)" style="swimlane;startSize=36;rounded=1;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;swimlaneFillColor=#fffaf4;fontSize=15;fontStyle=1;letterSpacing=1;" vertex="1" parent="1">
+          <mxGeometry x="1945" y="84" width="575" height="304" as="geometry" />
+        </mxCell>
+        <mxCell id="s4a" value="Calibration (Planning) every Tuesday → the two-week Sprint kicks off Wednesday" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s4">
+          <mxGeometry x="12" y="71" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s4b" value="PO / Tech Lead / SM / QA Lead pick Stories based on the Roadmap and capacity" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s4">
+          <mxGeometry x="12" y="135" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s4c" value="Define the &lt;b&gt;Commit&lt;/b&gt; (must-complete) vs. &lt;b&gt;Non-commit&lt;/b&gt; (cross-sprint / unplanned) scope" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s4">
+          <mxGeometry x="12" y="199" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" value="5. Development (Two-week Sprint · Dev)" style="swimlane;startSize=36;rounded=1;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;swimlaneFillColor=#f5f8ff;fontSize=15;fontStyle=1;letterSpacing=1;" vertex="1" parent="1">
+          <mxGeometry x="1945" y="548" width="575" height="304" as="geometry" />
+        </mxCell>
+        <mxCell id="s5a" value="Jira status: To Do → In Progress (maintained by Dev)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s5">
+          <mxGeometry x="12" y="44" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s5b" value="Branch off develop into per-task feature branches (Git Flow–style)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s5">
+          <mxGeometry x="12" y="108" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s5c" value="&lt;b&gt;Cursor AI&lt;/b&gt;: pull in Jira requirements → AI coding → auto-commit and open a GitHub PR (rolled out; most devs are on it)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s5">
+          <mxGeometry x="12" y="172" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s5d" value="Local testing: Xcode / Android emulators; device-dependent cases (Face ID etc.) → test build via Harness" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s5">
+          <mxGeometry x="12" y="236" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s6" value="6. Code Review &amp; Merge (GitHub · Dev / Reviewers)" style="swimlane;startSize=36;rounded=1;html=1;fillColor=#d0cee2;strokeColor=#53449b;swimlaneFillColor=#f8f7fc;fontSize=15;fontStyle=1;letterSpacing=1;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="548" width="575" height="304" as="geometry" />
+        </mxCell>
+        <mxCell id="s6a" value="Open a Pull Request against develop" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s6">
+          <mxGeometry x="12" y="71" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s6b" value="&lt;b&gt;Two code reviews&lt;/b&gt; required before merge (release PRs draw more reviewers and get higher scrutiny)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s6">
+          <mxGeometry x="12" y="135" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s6c" value="Merges happen in GitHub (builds and merges stay separate; &lt;b&gt;merge first → verify after&lt;/b&gt;)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s6">
+          <mxGeometry x="12" y="199" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s7" value="7. QA Testing (QA)" style="swimlane;startSize=36;rounded=1;html=1;fillColor=#d5e8d4;strokeColor=#82b366;swimlaneFillColor=#f7fcf6;fontSize=15;fontStyle=1;letterSpacing=1;" vertex="1" parent="1">
+          <mxGeometry x="675" y="548" width="575" height="304" as="geometry" />
+        </mxCell>
+        <mxCell id="s7a" value="Feature branches merge into the &lt;b&gt;epic branch&lt;/b&gt; (the team&#39;s QA testing branch)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s7">
+          <mxGeometry x="12" y="71" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s7b" value="Jira status: Test (maintained by QA); ongoing verification on the epic branch" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s7">
+          <mxGeometry x="12" y="135" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s7c" value="Story bugs are must-fix by default; unrelated feature gaps → spun off as a new Story for later sprints" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s7">
+          <mxGeometry x="12" y="199" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s8" value="8. PO Review &amp; Done (PO · SM)" style="swimlane;startSize=36;rounded=1;html=1;fillColor=#fff2cc;strokeColor=#d6b656;swimlaneFillColor=#fffdf5;fontSize=15;fontStyle=1;letterSpacing=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="548" width="575" height="304" as="geometry" />
+        </mxCell>
+        <mxCell id="s8a" value="Jira status: PO Review → PO accepts → &lt;b&gt;mark the story Done&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s8">
+          <mxGeometry x="12" y="103" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s8b" value="SM closes the Sprint at sprint end; unfinished tickets roll over to the next Sprint" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s8">
+          <mxGeometry x="12" y="167" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s9" value="9. Release Readiness (Dev · QA)" style="swimlane;startSize=36;rounded=1;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;swimlaneFillColor=#fffaf4;fontSize=15;fontStyle=1;letterSpacing=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1012" width="575" height="304" as="geometry" />
+        </mxCell>
+        <mxCell id="s9a" value="Every two Sprints&#39; output rolls into one Release (monthly release cadence)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s9">
+          <mxGeometry x="12" y="44" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s9b" value="Once functional testing wraps up, cut a release branch from develop" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s9">
+          <mxGeometry x="12" y="108" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s9c" value="Regression testing runs on the release branch (bugs get fixed right away)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s9">
+          <mxGeometry x="12" y="172" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s9d" value="Regression passed → lock the release branch and build the &lt;b&gt;production package&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s9">
+          <mxGeometry x="12" y="236" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s10" value="10. Build &amp; Distribution (Harness CI/CD · triggered by Dev / QA)" style="swimlane;startSize=36;rounded=1;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;swimlaneFillColor=#f5f8ff;fontSize=15;fontStyle=1;letterSpacing=1;" vertex="1" parent="1">
+          <mxGeometry x="675" y="1012" width="575" height="304" as="geometry" />
+        </mxCell>
+        <mxCell id="s10a" value="Builds run on Harness pipelines (triggered manually by Dev / QA)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s10">
+          <mxGeometry x="12" y="44" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s10b" value="&lt;b&gt;Four pipelines&lt;/b&gt; in total: iOS / Android × Production / Non-production" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s10">
+          <mxGeometry x="12" y="108" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s10c" value="Non-production pipeline takes a parameter to switch Dev / Test environments (multiple API hosts); includes some security scanning" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s10">
+          <mxGeometry x="12" y="172" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s10d" value="Distribution: iOS → TestFlight (internal use only); Android → installed on test devices" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s10">
+          <mxGeometry x="12" y="236" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s11" value="11. Launch &amp; Release (Release Manager)" style="swimlane;startSize=36;rounded=1;html=1;fillColor=#f8cecc;strokeColor=#b85450;swimlaneFillColor=#fff7f6;fontSize=15;fontStyle=1;letterSpacing=1;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="1012" width="575" height="304" as="geometry" />
+        </mxCell>
+        <mxCell id="s11a" value="&lt;b&gt;Release Manager submits to the app stores manually&lt;/b&gt; (both iOS and Android)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s11">
+          <mxGeometry x="12" y="103" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s11b" value="The launch itself &lt;b&gt;lags&lt;/b&gt; sprint end (by several weeks)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s11">
+          <mxGeometry x="12" y="167" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s12" value="12. Monitoring &amp; Feedback (Production Operations)" style="swimlane;startSize=36;rounded=1;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;swimlaneFillColor=#faf7fb;fontSize=15;fontStyle=1;letterSpacing=1;" vertex="1" parent="1">
+          <mxGeometry x="1945" y="1012" width="575" height="304" as="geometry" />
+        </mxCell>
+        <mxCell id="s12a" value="&lt;b&gt;Embrace&lt;/b&gt;: crash / ANR / performance / network monitoring (auto-collected + manual instrumentation)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s12">
+          <mxGeometry x="12" y="44" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s12b" value="Business analytics: &lt;b&gt;Adobe&lt;/b&gt; (primary) + Quick Tracking (Alibaba); all code-instrumented" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s12">
+          <mxGeometry x="12" y="108" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s12c" value="User feedback: ServiceNow, support hotline, and other channels → manually converted into Jira tickets" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s12">
+          <mxGeometry x="12" y="172" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s12d" value="Issues and new requests flow back into the backlog → closed loop" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;letterSpacing=1;" vertex="1" parent="s12">
+          <mxGeometry x="12" y="236" width="551" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" value="&lt;div style=&quot;line-height: 170%;&quot;&gt;① Requirement Docs&lt;br&gt;• Large initiatives (project-level) start with a Confluence BRD for cross-department / cross-team alignment&lt;br&gt;• Small asks (UI tweaks, minor features) skip documentation and go straight to a ticket&lt;br&gt;• Confluence pages are linked to Jira; not every requirement has a doc&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=12;size=14;letterSpacing=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="404" width="575" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="&lt;div style=&quot;line-height: 170%;&quot;&gt;② Requirement Changes&lt;br&gt;• Regular changes = a new ticket; re-run refine / estimate / plan&lt;br&gt;• Trivial fixes (typos etc.): align, update Jira and the UI copy in sync, then build&lt;br&gt;• Dev deliverables always match the ticket (nothing ships off a verbal request)&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=12;size=14;letterSpacing=1;" vertex="1" parent="1">
+          <mxGeometry x="675" y="404" width="575" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="&lt;div style=&quot;line-height: 170%;&quot;&gt;③ Sign-off &amp;amp; Source of Truth&lt;br&gt;• No formal requirement sign-off; the &quot;implicit sign-off&quot; happens in Grooming (aligned ACs = good to go)&lt;br&gt;• &lt;b&gt;Jira is the single source of truth&lt;/b&gt;: when Confluence / Figma disagree, Jira wins&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=12;size=14;letterSpacing=1;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="404" width="575" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="&lt;div style=&quot;line-height: 170%;&quot;&gt;④ Cadence&lt;br&gt;• Two-week Sprints, monthly Releases; every two Sprints roll into one Release&lt;br&gt;• Android and iOS Sprints are offset by one week&lt;br&gt;• Cross-sprint and unplanned tickets do exist&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=12;size=14;letterSpacing=1;" vertex="1" parent="1">
+          <mxGeometry x="1945" y="404" width="575" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="&lt;div style=&quot;line-height: 170%;&quot;&gt;⑤ Dev Practices Today&lt;br&gt;• Cursor + homegrown rules / skills: pull in Jira requirements → AI coding → auto-opened PR; rolled out, most devs use it&lt;br&gt;• Rules / skills mostly live on local machines (the Android standard set is in the codebase; iOS TBD)&lt;br&gt;• Global backend APIs are all ready and callable locally&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=12;size=14;letterSpacing=1;" vertex="1" parent="1">
+          <mxGeometry x="1945" y="868" width="575" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" value="&lt;div style=&quot;line-height: 170%;&quot;&gt;⑥ Branching &amp;amp; Review&lt;br&gt;• develop / main / release are all protected — no direct pushes, everything goes through PRs&lt;br&gt;• PRs need two approving code reviews&lt;br&gt;• Merges happen only in GitHub; Harness only builds (two separate concerns)&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=12;size=14;letterSpacing=1;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="868" width="575" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="&lt;div style=&quot;line-height: 170%;&quot;&gt;⑦ Jira Workflow&lt;br&gt;• To Do → In Progress → PR Review → Test → PO Review → Done&lt;br&gt;• Owners: Dev up to Test; QA from Test on; PO marks Done&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=12;size=14;letterSpacing=1;" vertex="1" parent="1">
+          <mxGeometry x="675" y="868" width="575" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="n8" value="&lt;div style=&quot;line-height: 170%;&quot;&gt;⑧ Ticket Types &amp;amp; Wrap-up&lt;br&gt;• Three Jira issue types, all peers: Story / Task / Bug&lt;br&gt;• Tasks involve no code commits (investigation spikes, day-to-day support, QA-only work)&lt;br&gt;• Unfinished tickets at sprint end roll over to the next Sprint&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=12;size=14;letterSpacing=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="868" width="575" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" value="&lt;div style=&quot;line-height: 170%;&quot;&gt;⑨ Done ≠ Launched&lt;br&gt;• A Story marked Done just means finished within the sprint — it doesn&#39;t mean it ships in the current Release&lt;br&gt;• Launches lag sprint end (by weeks)&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=12;size=14;letterSpacing=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1332" width="575" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="n10" value="&lt;div style=&quot;line-height: 170%;&quot;&gt;⑩ CI/CD Details&lt;br&gt;• Four Harness pipelines: iOS / Android × Production / Non-production&lt;br&gt;• Dev / QA can both trigger the production pipeline manually (TestFlight builds, internal use)&lt;br&gt;• Monitoring ships with every build in all environments — no extra CI/CD steps; pipelines include some security scanning&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=12;size=14;letterSpacing=1;" vertex="1" parent="1">
+          <mxGeometry x="675" y="1332" width="575" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="n11" value="&lt;div style=&quot;line-height: 170%;&quot;&gt;⑪ Release &amp;amp; Feedback&lt;br&gt;• App store submission is a manual step handled by the Release Manager (same for iOS and Android)&lt;br&gt;• User feedback comes in through many channels (ServiceNow, support hotline, etc.) → manually converted into Jira tickets&lt;br&gt;• No unified feedback-collection system today&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=12;size=14;letterSpacing=1;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="1332" width="575" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="n12" value="&lt;div style=&quot;line-height: 170%;&quot;&gt;⑫ KPMG AI Pilot&lt;br&gt;Selected use cases will run as a &lt;b&gt;two-track comparison&lt;/b&gt; (Track 1 = the team&#39;s current manual / AI hybrid workflow; Track 2 = the AI toolchain brought in). Measurement criteria and ROI will be settled in a dedicated session on Aug 19, 2026. During the pilot, releases still go out through the team&#39;s existing manual deliverables — the normal release cadence stays untouched.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;letterSpacing=1;" vertex="1" parent="1">
+          <mxGeometry x="1945" y="1332" width="575" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s2" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e34" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s3" target="s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e45" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s4" target="s5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2544" y="236" />
+              <mxPoint x="2544" y="700" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e56" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s5" target="s6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e67" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s6" target="s7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e78" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s7" target="s8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e89" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s8" target="s9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="16" y="700" />
+              <mxPoint x="16" y="1164" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e910" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s9" target="s10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1011" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s10" target="s11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1112" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s11" target="s12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eloop" value="Feedback loop: issues and new requests flow back to the backlog" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#9673a6;strokeWidth=2;endArrow=block;fontSize=13;fontColor=#9673a6;letterSpacing=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n12" target="s1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2232" y="1484" />
+              <mxPoint x="8" y="1484" />
+              <mxPoint x="8" y="236" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="es1ab" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s1a" target="s1b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es1bcl" value="Large" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;fontSize=12;letterSpacing=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s1b" target="s1cL">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es1bcr" value="Small" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;fontSize=12;letterSpacing=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s1b" target="s1cR">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es1cld" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s1cL" target="s1d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es1crd" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.7;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s1cR" target="s1d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es2ab" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s2a" target="s2b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es2bc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s2b" target="s2c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es2cd" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s2c" target="s2d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es3ab" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s3a" target="s3b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es3bc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s3b" target="s3c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es3cd" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s3c" target="s3d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es4ab" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s4a" target="s4b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es4bc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s4b" target="s4c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es5ab" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s5a" target="s5b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es5bc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s5b" target="s5c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es5cd" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s5c" target="s5d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es6ab" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s6a" target="s6b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es6bc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s6b" target="s6c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es7ab" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s7a" target="s7b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es7bc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s7b" target="s7c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es8ab" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s8a" target="s8b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es9ab" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s9a" target="s9b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es9bc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s9b" target="s9c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es9cd" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s9c" target="s9d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es10ab" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s10a" target="s10b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es10bc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s10b" target="s10c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es10cd" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s10c" target="s10d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es11ab" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s11a" target="s11b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es12ab" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s12a" target="s12b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es12bc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s12b" target="s12c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es12cd" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s12c" target="s12d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Mobile团队SDLC角色x阶段矩阵" id="marriott-mobile-sdlc-matrix">
+    <mxGraphModel dx="2000" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2870" pageHeight="3178" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+          <mxCell id="gtitle" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#333333;letterSpacing=2;" value="Marriott AI SDLC Process — 角色 &#215; 阶段矩阵视图" vertex="1"><mxGeometry x="40" y="20" width="2790" height="48" as="geometry" /></mxCell>
+          <mxCell id="gcorner" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#666666;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="阶段 &#92; 角色" vertex="1"><mxGeometry x="40" y="88" width="190" height="50" as="geometry" /></mxCell>
+          <mxCell id="gch0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="业务方" vertex="1"><mxGeometry x="230" y="88" width="260" height="50" as="geometry" /></mxCell>
+          <mxCell id="gch1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="UI/UX" vertex="1"><mxGeometry x="490" y="88" width="260" height="50" as="geometry" /></mxCell>
+          <mxCell id="gch2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="PO" vertex="1"><mxGeometry x="750" y="88" width="260" height="50" as="geometry" /></mxCell>
+          <mxCell id="gch3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="Tech Lead" vertex="1"><mxGeometry x="1010" y="88" width="260" height="50" as="geometry" /></mxCell>
+          <mxCell id="gch4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="QA Lead" vertex="1"><mxGeometry x="1270" y="88" width="260" height="50" as="geometry" /></mxCell>
+          <mxCell id="gch5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="SM" vertex="1"><mxGeometry x="1530" y="88" width="260" height="50" as="geometry" /></mxCell>
+          <mxCell id="gch6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="Dev" vertex="1"><mxGeometry x="1790" y="88" width="260" height="50" as="geometry" /></mxCell>
+          <mxCell id="gch7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="QA" vertex="1"><mxGeometry x="2050" y="88" width="260" height="50" as="geometry" /></mxCell>
+          <mxCell id="gch8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="Release Manager" vertex="1"><mxGeometry x="2310" y="88" width="260" height="50" as="geometry" /></mxCell>
+          <mxCell id="gch9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="运营(线上)" vertex="1"><mxGeometry x="2570" y="88" width="260" height="50" as="geometry" /></mxCell>
+          <mxCell id="grh0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="1. 需求收集" vertex="1"><mxGeometry x="40" y="138" width="190" height="340" as="geometry" /></mxCell>
+          <mxCell id="grh1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="2. UI/UX 设计" vertex="1"><mxGeometry x="40" y="478" width="190" height="280" as="geometry" /></mxCell>
+          <mxCell id="grh2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="3. Grooming / Refinement" vertex="1"><mxGeometry x="40" y="758" width="190" height="280" as="geometry" /></mxCell>
+          <mxCell id="grh3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="4. Sprint Planning / Calibration" vertex="1"><mxGeometry x="40" y="1038" width="190" height="220" as="geometry" /></mxCell>
+          <mxCell id="grh4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="5. 开发（Sprint）" vertex="1"><mxGeometry x="40" y="1258" width="190" height="280" as="geometry" /></mxCell>
+          <mxCell id="grh5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d0cee2;strokeColor=#53449b;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="6. Code Review 与 Merge" vertex="1"><mxGeometry x="40" y="1538" width="190" height="220" as="geometry" /></mxCell>
+          <mxCell id="grh6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="7. QA Functional Test" vertex="1"><mxGeometry x="40" y="1758" width="190" height="220" as="geometry" /></mxCell>
+          <mxCell id="grh7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="8. PO Review &amp; Done" vertex="1"><mxGeometry x="40" y="1978" width="190" height="160" as="geometry" /></mxCell>
+          <mxCell id="grh8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="9. Release 准备" vertex="1"><mxGeometry x="40" y="2138" width="190" height="280" as="geometry" /></mxCell>
+          <mxCell id="grh9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="10. 构建与分发" vertex="1"><mxGeometry x="40" y="2418" width="190" height="280" as="geometry" /></mxCell>
+          <mxCell id="grh10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="11. 上线发布" vertex="1"><mxGeometry x="40" y="2698" width="190" height="160" as="geometry" /></mxCell>
+          <mxCell id="grh11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="12. 监控与反馈" vertex="1"><mxGeometry x="40" y="2858" width="190" height="280" as="geometry" /></mxCell>
+          <mxCell id="ggv0" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="230" y="88" width="0" height="3050" as="geometry" /></mxCell>
+          <mxCell id="ggv1" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="490" y="88" width="0" height="3050" as="geometry" /></mxCell>
+          <mxCell id="ggv2" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="750" y="88" width="0" height="3050" as="geometry" /></mxCell>
+          <mxCell id="ggv3" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="1010" y="88" width="0" height="3050" as="geometry" /></mxCell>
+          <mxCell id="ggv4" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="1270" y="88" width="0" height="3050" as="geometry" /></mxCell>
+          <mxCell id="ggv5" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="1530" y="88" width="0" height="3050" as="geometry" /></mxCell>
+          <mxCell id="ggv6" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="1790" y="88" width="0" height="3050" as="geometry" /></mxCell>
+          <mxCell id="ggv7" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="2050" y="88" width="0" height="3050" as="geometry" /></mxCell>
+          <mxCell id="ggv8" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="2310" y="88" width="0" height="3050" as="geometry" /></mxCell>
+          <mxCell id="ggv9" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="2570" y="88" width="0" height="3050" as="geometry" /></mxCell>
+          <mxCell id="ggv10" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="2830" y="88" width="0" height="3050" as="geometry" /></mxCell>
+          <mxCell id="ggh0" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="40" y="138" width="2790" height="0" as="geometry" /></mxCell>
+          <mxCell id="ggh1" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="40" y="478" width="2790" height="0" as="geometry" /></mxCell>
+          <mxCell id="ggh2" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="40" y="758" width="2790" height="0" as="geometry" /></mxCell>
+          <mxCell id="ggh3" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="40" y="1038" width="2790" height="0" as="geometry" /></mxCell>
+          <mxCell id="ggh4" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="40" y="1258" width="2790" height="0" as="geometry" /></mxCell>
+          <mxCell id="ggh5" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="40" y="1538" width="2790" height="0" as="geometry" /></mxCell>
+          <mxCell id="ggh6" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="40" y="1758" width="2790" height="0" as="geometry" /></mxCell>
+          <mxCell id="ggh7" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="40" y="1978" width="2790" height="0" as="geometry" /></mxCell>
+          <mxCell id="ggh8" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="40" y="2138" width="2790" height="0" as="geometry" /></mxCell>
+          <mxCell id="ggh9" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="40" y="2418" width="2790" height="0" as="geometry" /></mxCell>
+          <mxCell id="ggh10" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="40" y="2698" width="2790" height="0" as="geometry" /></mxCell>
+          <mxCell id="ggh11" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="40" y="2858" width="2790" height="0" as="geometry" /></mxCell>
+          <mxCell id="ggh12" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="40" y="3138" width="2790" height="0" as="geometry" /></mxCell>
+          <mxCell id="g1_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="业务方提出需求" vertex="1"><mxGeometry x="240" y="168" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g1_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="PO 与业务讨论&lt;br&gt;对齐优先级与范围" vertex="1"><mxGeometry x="760" y="228" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g1_3" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="需求规模？" vertex="1"><mxGeometry x="760" y="288" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g1_4L" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="&lt;b&gt;大需求&lt;/b&gt;（Project级）&lt;br&gt;写 Confluence BRD" vertex="1"><mxGeometry x="760" y="348" width="115" height="50" as="geometry" /></mxCell>
+          <mxCell id="g1_4R" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="&lt;b&gt;小需求&lt;/b&gt;（UI微调/小功能）&lt;br&gt;跳过文档直接建票" vertex="1"><mxGeometry x="885" y="348" width="115" height="50" as="geometry" /></mxCell>
+          <mxCell id="g1_5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="Jira 创建 Epic + Story&lt;br&gt;（BRD 以 link 关联）" vertex="1"><mxGeometry x="760" y="408" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g2_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="UI/UX 介入 PRD / 需求 brief 阶段" vertex="1"><mxGeometry x="500" y="508" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g2_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="Figma 设计：组件 · 整页 · 各状态" vertex="1"><mxGeometry x="500" y="568" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g2_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="设计稿交 PO Review" vertex="1"><mxGeometry x="760" y="628" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g2_4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="Review 通过 → &lt;b&gt;Ready for Dev&lt;/b&gt;&lt;br&gt;PO 撰写 Story" vertex="1"><mxGeometry x="760" y="688" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g3_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="Refinement / Grooming 会议&lt;br&gt;（全团队参加）" vertex="1"><mxGeometry x="760" y="788" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g3_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="Story 确认 AC 理解一致" vertex="1"><mxGeometry x="760" y="848" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g3_3a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="Dev Point 估点" vertex="1"><mxGeometry x="1800" y="908" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g3_3b" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="QA Point 估点" vertex="1"><mxGeometry x="2060" y="908" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g3_4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="&lt;b&gt;Story Point = max(Dev,QA)&lt;/b&gt;&lt;br&gt;达成隐形 sign-off" vertex="1"><mxGeometry x="760" y="968" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g4_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="每周二 Calibration&lt;br&gt;周三开启双周 Sprint" vertex="1"><mxGeometry x="1540" y="1068" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g4_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="PO / Tech Lead / SM / QA Lead&lt;br&gt;依 Roadmap 与容量圈定 Story" vertex="1"><mxGeometry x="760" y="1128" width="1020" height="50" as="geometry" /></mxCell>
+          <mxCell id="g4_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="划定 &lt;b&gt;Commit&lt;/b&gt; / &lt;b&gt;Non-commit&lt;/b&gt; scope" vertex="1"><mxGeometry x="1020" y="1188" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g5_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="Jira 状态：To Do → In Progress" vertex="1"><mxGeometry x="1800" y="1288" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g5_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="基于 develop 拉 feature 分支开发" vertex="1"><mxGeometry x="1800" y="1348" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g5_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="&lt;b&gt;Cursor AI&lt;/b&gt;：需求分析 → AI编码 → 自动生成PR" vertex="1"><mxGeometry x="1800" y="1408" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g5_4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="本地验证：Xcode/模拟器；真机场景 → Harness打包" vertex="1"><mxGeometry x="1800" y="1468" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g6_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="提 Pull Request 至 develop" vertex="1"><mxGeometry x="1800" y="1568" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g6_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="&lt;b&gt;2 人 Code Review&lt;/b&gt; 通过方可 Merge" vertex="1"><mxGeometry x="1800" y="1628" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g6_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="合码在 GitHub 完成&lt;br&gt;（先合入 → 再验证）" vertex="1"><mxGeometry x="1800" y="1688" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g7_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="feature 分支合入 &lt;b&gt;epic 分支&lt;/b&gt;" vertex="1"><mxGeometry x="2060" y="1788" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g7_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="Jira 状态：Test（QA维护）&lt;br&gt;持续验证" vertex="1"><mxGeometry x="2060" y="1848" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g7_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="Story bug 默认必修&lt;br&gt;gap 转新 Story" vertex="1"><mxGeometry x="2060" y="1908" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g8_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="PO Review → 验收通过&lt;br&gt;&lt;b&gt;mark story Done&lt;/b&gt;" vertex="1"><mxGeometry x="760" y="2008" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g8_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="Sprint期末 SM 关闭 Sprint&lt;br&gt;未完成票 push 至下一 Sprint" vertex="1"><mxGeometry x="1540" y="2068" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g9_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="每 2 个 Sprint 产出汇入 1 个 Release" vertex="1"><mxGeometry x="1800" y="2168" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g9_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="功能测试结束后拉 release 分支&lt;br&gt;合并代码打 tag" vertex="1"><mxGeometry x="1800" y="2228" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g9_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="release 分支持续 Regression&lt;br&gt;发现 bug 即时修复" vertex="1"><mxGeometry x="2060" y="2288" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g9_4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="Regression 通过 → 锁定 release 分支&lt;br&gt;构建&lt;b&gt;生产包&lt;/b&gt;" vertex="1"><mxGeometry x="1800" y="2348" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g10_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="Harness 流水线构建&lt;br&gt;（Dev/QA 手动触发）" vertex="1"><mxGeometry x="1800" y="2448" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g10_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="&lt;b&gt;4 条流水线&lt;/b&gt;：iOS/Android × 生产/其他环境" vertex="1"><mxGeometry x="1800" y="2508" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g10_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="非生产流水线区分 Dev/Test 环境&lt;br&gt;含部分安全扫描" vertex="1"><mxGeometry x="2060" y="2568" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g10_4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="分发：iOS → TestFlight；Android → 测试机安装" vertex="1"><mxGeometry x="1800" y="2628" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g11_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="&lt;b&gt;Release Manager 人工上架应用市场&lt;/b&gt;&lt;br&gt;（iOS/Android 均人工）" vertex="1"><mxGeometry x="2320" y="2728" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g11_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="Release 上线相对 Sprint 期末&lt;b&gt;后置&lt;/b&gt;（可能数周）" vertex="1"><mxGeometry x="2320" y="2788" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g12_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="&lt;b&gt;Embrace&lt;/b&gt;：Crash/ANR/性能/网络监控" vertex="1"><mxGeometry x="2580" y="2888" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g12_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="业务监控：&lt;b&gt;Adobe&lt;/b&gt;（主）+ Quick Tracking" vertex="1"><mxGeometry x="2580" y="2948" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g12_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="用户反馈：ServiceNow/客服 → 人工转 Jira" vertex="1"><mxGeometry x="2580" y="3008" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g12_4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="问题与新诉求回流需求池 → 闭环" vertex="1"><mxGeometry x="2580" y="3068" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="ge1_12" parent="1" source="g1_1" target="g1_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge1_23" parent="1" source="g1_2" target="g1_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge1_34L" parent="1" source="g1_3" target="g1_4L" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;fontSize=11;exitX=0.3;exitY=1;entryX=0.5;entryY=0;" value="大需求" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge1_34R" parent="1" source="g1_3" target="g1_4R" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;fontSize=11;exitX=0.7;exitY=1;entryX=0.5;entryY=0;" value="小需求" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge1_4L5" parent="1" source="g1_4L" target="g1_5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;entryX=0.3;entryY=0;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge1_4R5" parent="1" source="g1_4R" target="g1_5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;entryX=0.7;entryY=0;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge2_12" parent="1" source="g2_1" target="g2_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge2_23" parent="1" source="g2_2" target="g2_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge2_34" parent="1" source="g2_3" target="g2_4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge3_12" parent="1" source="g3_1" target="g3_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge3_23a" parent="1" source="g3_2" target="g3_3a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge3_23b" parent="1" source="g3_2" target="g3_3b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=1;exitY=0.7;entryX=0;entryY=0.5;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge3_3a4" parent="1" source="g3_3a" target="g3_4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0;exitY=0.5;entryX=1;entryY=0.3;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge3_3b4" parent="1" source="g3_3b" target="g3_4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0;exitY=0.5;entryX=1;entryY=0.7;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge4_12" parent="1" source="g4_1" target="g4_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;entryX=0.85;entryY=0;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge4_23" parent="1" source="g4_2" target="g4_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.2;exitY=1;entryX=0.5;entryY=0;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge_g5_1_g5_2" parent="1" source="g5_1" target="g5_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge_g5_2_g5_3" parent="1" source="g5_2" target="g5_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge_g5_3_g5_4" parent="1" source="g5_3" target="g5_4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge_g6_1_g6_2" parent="1" source="g6_1" target="g6_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge_g6_2_g6_3" parent="1" source="g6_2" target="g6_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge_g7_1_g7_2" parent="1" source="g7_1" target="g7_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge_g7_2_g7_3" parent="1" source="g7_2" target="g7_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge8_12" parent="1" source="g8_1" target="g8_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge9_12" parent="1" source="g9_1" target="g9_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge9_23" parent="1" source="g9_2" target="g9_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge9_34" parent="1" source="g9_3" target="g9_4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge10_12" parent="1" source="g10_1" target="g10_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge10_23" parent="1" source="g10_2" target="g10_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge10_34" parent="1" source="g10_3" target="g10_4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge11_12" parent="1" source="g11_1" target="g11_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge_g12_1_g12_2" parent="1" source="g12_1" target="g12_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge_g12_2_g12_3" parent="1" source="g12_2" target="g12_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge_g12_3_g12_4" parent="1" source="g12_3" target="g12_4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="gmain0" parent="1" source="g1_5" target="g2_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="gmain1" parent="1" source="g2_4" target="g3_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="gmain2" parent="1" source="g3_4" target="g4_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="gmain3" parent="1" source="g4_3" target="g5_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="gmain4" parent="1" source="g5_4" target="g6_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="gmain5" parent="1" source="g6_3" target="g7_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="gmain6" parent="1" source="g7_3" target="g8_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="gmain7" parent="1" source="g8_2" target="g9_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="gmain8" parent="1" source="g9_4" target="g10_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="gmain9" parent="1" source="g10_4" target="g11_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="gmain10" parent="1" source="g11_2" target="g12_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="gloop" parent="1" source="g12_4" target="g1_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#9673a6;strokeWidth=2;endArrow=block;fontSize=12;fontColor=#9673a6;letterSpacing=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value="反馈闭环：问题与新需求回流需求池" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Mobile团队SDLC阶段x角色矩阵" id="marriott-mobile-sdlc-matrix-t">
+    <mxGraphModel dx="2000" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3390" pageHeight="1968" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+          <mxCell id="gtitle" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#333333;letterSpacing=2;" value="Marriott AI SDLC Process — 阶段 &#215; 角色矩阵视图" vertex="1"><mxGeometry x="40" y="20" width="3310" height="48" as="geometry" /></mxCell>
+          <mxCell id="gcorner" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#666666;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="角色 &#92; 阶段" vertex="1"><mxGeometry x="40" y="88" width="190" height="60" as="geometry" /></mxCell>
+          <mxCell id="gsh0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="1. 需求收集" vertex="1"><mxGeometry x="230" y="88" width="260" height="60" as="geometry" /></mxCell>
+          <mxCell id="gsh1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="2. UI/UX 设计" vertex="1"><mxGeometry x="490" y="88" width="260" height="60" as="geometry" /></mxCell>
+          <mxCell id="gsh2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="3. Grooming /&lt;br&gt;Refinement" vertex="1"><mxGeometry x="750" y="88" width="260" height="60" as="geometry" /></mxCell>
+          <mxCell id="gsh3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="4. Sprint Planning /&lt;br&gt;Calibration" vertex="1"><mxGeometry x="1010" y="88" width="260" height="60" as="geometry" /></mxCell>
+          <mxCell id="gsh4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="5. 开发（Sprint）" vertex="1"><mxGeometry x="1270" y="88" width="260" height="60" as="geometry" /></mxCell>
+          <mxCell id="gsh5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d0cee2;strokeColor=#53449b;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="6. Code Review&lt;br&gt;与 Merge" vertex="1"><mxGeometry x="1530" y="88" width="260" height="60" as="geometry" /></mxCell>
+          <mxCell id="gsh6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="7. QA Functional&lt;br&gt;Test" vertex="1"><mxGeometry x="1790" y="88" width="260" height="60" as="geometry" /></mxCell>
+          <mxCell id="gsh7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="8. PO Review&lt;br&gt;&amp; Done" vertex="1"><mxGeometry x="2050" y="88" width="260" height="60" as="geometry" /></mxCell>
+          <mxCell id="gsh8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="9. Release 准备" vertex="1"><mxGeometry x="2310" y="88" width="260" height="60" as="geometry" /></mxCell>
+          <mxCell id="gsh9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="10. 构建与分发" vertex="1"><mxGeometry x="2570" y="88" width="260" height="60" as="geometry" /></mxCell>
+          <mxCell id="gsh10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="11. 上线发布" vertex="1"><mxGeometry x="2830" y="88" width="260" height="60" as="geometry" /></mxCell>
+          <mxCell id="gsh11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="12. 监控与反馈" vertex="1"><mxGeometry x="3090" y="88" width="260" height="60" as="geometry" /></mxCell>
+          <mxCell id="grh0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="业务方" vertex="1"><mxGeometry x="40" y="148" width="190" height="100" as="geometry" /></mxCell>
+          <mxCell id="grh1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="UI/UX" vertex="1"><mxGeometry x="40" y="248" width="190" height="160" as="geometry" /></mxCell>
+          <mxCell id="grh2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="PO" vertex="1"><mxGeometry x="40" y="408" width="190" height="280" as="geometry" /></mxCell>
+          <mxCell id="grh3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="Tech Lead" vertex="1"><mxGeometry x="40" y="688" width="190" height="100" as="geometry" /></mxCell>
+          <mxCell id="grh4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="QA Lead" vertex="1"><mxGeometry x="40" y="788" width="190" height="100" as="geometry" /></mxCell>
+          <mxCell id="grh5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="SM" vertex="1"><mxGeometry x="40" y="888" width="190" height="100" as="geometry" /></mxCell>
+          <mxCell id="grh6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="Dev" vertex="1"><mxGeometry x="40" y="988" width="190" height="280" as="geometry" /></mxCell>
+          <mxCell id="grh7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="QA" vertex="1"><mxGeometry x="40" y="1268" width="190" height="220" as="geometry" /></mxCell>
+          <mxCell id="grh8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="Release Manager" vertex="1"><mxGeometry x="40" y="1488" width="190" height="160" as="geometry" /></mxCell>
+          <mxCell id="grh9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;letterSpacing=1;" value="运营(线上)" vertex="1"><mxGeometry x="40" y="1648" width="190" height="280" as="geometry" /></mxCell>
+          <mxCell id="ggv0" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="230" y="88" width="0" height="1840" as="geometry" /></mxCell>
+          <mxCell id="ggv1" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="490" y="88" width="0" height="1840" as="geometry" /></mxCell>
+          <mxCell id="ggv2" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="750" y="88" width="0" height="1840" as="geometry" /></mxCell>
+          <mxCell id="ggv3" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="1010" y="88" width="0" height="1840" as="geometry" /></mxCell>
+          <mxCell id="ggv4" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="1270" y="88" width="0" height="1840" as="geometry" /></mxCell>
+          <mxCell id="ggv5" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="1530" y="88" width="0" height="1840" as="geometry" /></mxCell>
+          <mxCell id="ggv6" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="1790" y="88" width="0" height="1840" as="geometry" /></mxCell>
+          <mxCell id="ggv7" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="2050" y="88" width="0" height="1840" as="geometry" /></mxCell>
+          <mxCell id="ggv8" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="2310" y="88" width="0" height="1840" as="geometry" /></mxCell>
+          <mxCell id="ggv9" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="2570" y="88" width="0" height="1840" as="geometry" /></mxCell>
+          <mxCell id="ggv10" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="2830" y="88" width="0" height="1840" as="geometry" /></mxCell>
+          <mxCell id="ggv11" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="3090" y="88" width="0" height="1840" as="geometry" /></mxCell>
+          <mxCell id="ggv12" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="3350" y="88" width="0" height="1840" as="geometry" /></mxCell>
+          <mxCell id="ggh0" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="40" y="148" width="3310" height="0" as="geometry" /></mxCell>
+          <mxCell id="ggh1" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="40" y="248" width="3310" height="0" as="geometry" /></mxCell>
+          <mxCell id="ggh2" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="40" y="408" width="3310" height="0" as="geometry" /></mxCell>
+          <mxCell id="ggh3" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="40" y="688" width="3310" height="0" as="geometry" /></mxCell>
+          <mxCell id="ggh4" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="40" y="788" width="3310" height="0" as="geometry" /></mxCell>
+          <mxCell id="ggh5" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="40" y="888" width="3310" height="0" as="geometry" /></mxCell>
+          <mxCell id="ggh6" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="40" y="988" width="3310" height="0" as="geometry" /></mxCell>
+          <mxCell id="ggh7" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="40" y="1268" width="3310" height="0" as="geometry" /></mxCell>
+          <mxCell id="ggh8" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="40" y="1488" width="3310" height="0" as="geometry" /></mxCell>
+          <mxCell id="ggh9" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="40" y="1648" width="3310" height="0" as="geometry" /></mxCell>
+          <mxCell id="ggh10" parent="1" style="endArrow=none;html=1;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1"><mxGeometry x="40" y="1928" width="3310" height="0" as="geometry" /></mxCell>
+          <mxCell id="g1_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="业务方提出需求" vertex="1"><mxGeometry x="240" y="178" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g1_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="PO 与业务讨论&lt;br&gt;对齐优先级与范围" vertex="1"><mxGeometry x="240" y="498" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g1_3" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="需求规模？" vertex="1"><mxGeometry x="240" y="558" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g1_4L" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="&lt;b&gt;大需求&lt;/b&gt;（Project级）&lt;br&gt;写 Confluence BRD" vertex="1"><mxGeometry x="240" y="618" width="115" height="50" as="geometry" /></mxCell>
+          <mxCell id="g1_4R" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="&lt;b&gt;小需求&lt;/b&gt;（UI微调/小功能）&lt;br&gt;跳过文档直接建票" vertex="1"><mxGeometry x="365" y="618" width="115" height="50" as="geometry" /></mxCell>
+          <mxCell id="g1_5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="Jira 创建 Epic + Story&lt;br&gt;（BRD 以 link 关联）" vertex="1"><mxGeometry x="240" y="678" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g2_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="UI/UX 介入 PRD / 需求 brief 阶段" vertex="1"><mxGeometry x="500" y="278" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g2_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="Figma 设计：组件 · 整页 · 各状态" vertex="1"><mxGeometry x="500" y="338" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g2_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="设计稿交 PO Review" vertex="1"><mxGeometry x="500" y="558" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g2_4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="Review 通过 → &lt;b&gt;Ready for Dev&lt;/b&gt;&lt;br&gt;PO 撰写 Story" vertex="1"><mxGeometry x="500" y="618" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g3_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="Refinement / Grooming 会议&lt;br&gt;（全团队参加）" vertex="1"><mxGeometry x="760" y="438" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g3_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="Story 确认 AC 理解一致" vertex="1"><mxGeometry x="760" y="498" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g3_3a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="Dev Point 估点" vertex="1"><mxGeometry x="760" y="1138" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g3_3b" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="QA Point 估点" vertex="1"><mxGeometry x="760" y="1418" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g3_4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="&lt;b&gt;Story Point = max(Dev,QA)&lt;/b&gt;&lt;br&gt;达成隐形 sign-off" vertex="1"><mxGeometry x="760" y="618" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g4_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="每周二 Calibration&lt;br&gt;周三开启双周 Sprint" vertex="1"><mxGeometry x="1020" y="918" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g4_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="PO / Tech Lead / SM / QA Lead&lt;br&gt;依 Roadmap 与容量圈定 Story" vertex="1"><mxGeometry x="1020" y="438" width="240" height="530" as="geometry" /></mxCell>
+          <mxCell id="g4_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="划定 &lt;b&gt;Commit&lt;/b&gt; / &lt;b&gt;Non-commit&lt;/b&gt; scope" vertex="1"><mxGeometry x="1020" y="838" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g5_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="Jira 状态：To Do → In Progress" vertex="1"><mxGeometry x="1280" y="1018" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g5_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="基于 develop 拉 feature 分支开发" vertex="1"><mxGeometry x="1280" y="1078" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g5_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="&lt;b&gt;Cursor AI&lt;/b&gt;：需求分析 → AI编码 → 自动生成PR" vertex="1"><mxGeometry x="1280" y="1138" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g5_4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="本地验证：Xcode/模拟器；真机场景 → Harness打包" vertex="1"><mxGeometry x="1280" y="1198" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g6_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="提 Pull Request 至 develop" vertex="1"><mxGeometry x="1540" y="1018" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g6_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="&lt;b&gt;2 人 Code Review&lt;/b&gt; 通过方可 Merge" vertex="1"><mxGeometry x="1540" y="1078" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g6_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="合码在 GitHub 完成&lt;br&gt;（先合入 → 再验证）" vertex="1"><mxGeometry x="1540" y="1138" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g7_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="feature 分支合入 &lt;b&gt;epic 分支&lt;/b&gt;" vertex="1"><mxGeometry x="1800" y="1298" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g7_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="Jira 状态：Test（QA维护）&lt;br&gt;持续验证" vertex="1"><mxGeometry x="1800" y="1358" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g7_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="Story bug 默认必修&lt;br&gt;gap 转新 Story" vertex="1"><mxGeometry x="1800" y="1418" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g8_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="PO Review → 验收通过&lt;br&gt;&lt;b&gt;mark story Done&lt;/b&gt;" vertex="1"><mxGeometry x="2060" y="438" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g8_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="Sprint期末 SM 关闭 Sprint&lt;br&gt;未完成票 push 至下一 Sprint" vertex="1"><mxGeometry x="2060" y="978" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g9_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="每 2 个 Sprint 产出汇入 1 个 Release" vertex="1"><mxGeometry x="2320" y="1018" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g9_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="功能测试结束后拉 release 分支&lt;br&gt;合并代码打 tag" vertex="1"><mxGeometry x="2320" y="1078" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g9_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="release 分支持续 Regression&lt;br&gt;发现 bug 即时修复" vertex="1"><mxGeometry x="2320" y="1418" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g9_4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="Regression 通过 → 锁定 release 分支&lt;br&gt;构建&lt;b&gt;生产包&lt;/b&gt;" vertex="1"><mxGeometry x="2320" y="1198" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g10_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="Harness 流水线构建&lt;br&gt;（Dev/QA 手动触发）" vertex="1"><mxGeometry x="2580" y="1018" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g10_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="&lt;b&gt;4 条流水线&lt;/b&gt;：iOS/Android × 生产/其他环境" vertex="1"><mxGeometry x="2580" y="1078" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g10_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="非生产流水线区分 Dev/Test 环境&lt;br&gt;含部分安全扫描" vertex="1"><mxGeometry x="2580" y="1418" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g10_4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="分发：iOS → TestFlight；Android → 测试机安装" vertex="1"><mxGeometry x="2580" y="1198" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g11_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="&lt;b&gt;Release Manager 人工上架应用市场&lt;/b&gt;&lt;br&gt;（iOS/Android 均人工）" vertex="1"><mxGeometry x="2840" y="1518" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g11_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="Release 上线相对 Sprint 期末&lt;b&gt;后置&lt;/b&gt;（可能数周）" vertex="1"><mxGeometry x="2840" y="1578" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g12_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="&lt;b&gt;Embrace&lt;/b&gt;：Crash/ANR/性能/网络监控" vertex="1"><mxGeometry x="3100" y="1678" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g12_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="业务监控：&lt;b&gt;Adobe&lt;/b&gt;（主）+ Quick Tracking" vertex="1"><mxGeometry x="3100" y="1738" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g12_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="用户反馈：ServiceNow/客服 → 人工转 Jira" vertex="1"><mxGeometry x="3100" y="1798" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="g12_4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;letterSpacing=1;align=center;verticalAlign=middle;" value="问题与新诉求回流需求池 → 闭环" vertex="1"><mxGeometry x="3100" y="1858" width="240" height="50" as="geometry" /></mxCell>
+          <mxCell id="ge1_12" parent="1" source="g1_1" target="g1_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge1_23" parent="1" source="g1_2" target="g1_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge1_34L" parent="1" source="g1_3" target="g1_4L" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;fontSize=11;" value="大需求" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge1_34R" parent="1" source="g1_3" target="g1_4R" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;fontSize=11;" value="小需求" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge1_4L5" parent="1" source="g1_4L" target="g1_5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge1_4R5" parent="1" source="g1_4R" target="g1_5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge2_12" parent="1" source="g2_1" target="g2_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge2_23" parent="1" source="g2_2" target="g2_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge2_34" parent="1" source="g2_3" target="g2_4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge3_12" parent="1" source="g3_1" target="g3_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge3_23a" parent="1" source="g3_2" target="g3_3a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge3_23b" parent="1" source="g3_2" target="g3_3b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge3_3a4" parent="1" source="g3_3a" target="g3_4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge3_3b4" parent="1" source="g3_3b" target="g3_4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge4_12" parent="1" source="g4_1" target="g4_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge4_23" parent="1" source="g4_2" target="g4_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge_g5_1_g5_2" parent="1" source="g5_1" target="g5_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge_g5_2_g5_3" parent="1" source="g5_2" target="g5_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge_g5_3_g5_4" parent="1" source="g5_3" target="g5_4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge_g6_1_g6_2" parent="1" source="g6_1" target="g6_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge_g6_2_g6_3" parent="1" source="g6_2" target="g6_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge_g7_1_g7_2" parent="1" source="g7_1" target="g7_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge_g7_2_g7_3" parent="1" source="g7_2" target="g7_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge8_12" parent="1" source="g8_1" target="g8_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge9_12" parent="1" source="g9_1" target="g9_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge9_23" parent="1" source="g9_2" target="g9_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge9_34" parent="1" source="g9_3" target="g9_4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge10_12" parent="1" source="g10_1" target="g10_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge10_23" parent="1" source="g10_2" target="g10_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge10_34" parent="1" source="g10_3" target="g10_4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge11_12" parent="1" source="g11_1" target="g11_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge_g12_1_g12_2" parent="1" source="g12_1" target="g12_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge_g12_2_g12_3" parent="1" source="g12_2" target="g12_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="ge_g12_3_g12_4" parent="1" source="g12_3" target="g12_4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="gmain0" parent="1" source="g1_5" target="g2_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="gmain1" parent="1" source="g2_4" target="g3_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="gmain2" parent="1" source="g3_4" target="g4_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="gmain3" parent="1" source="g4_3" target="g5_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="gmain4" parent="1" source="g5_4" target="g6_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="gmain5" parent="1" source="g6_3" target="g7_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="gmain6" parent="1" source="g7_3" target="g8_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="gmain7" parent="1" source="g8_2" target="g9_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="gmain8" parent="1" source="g9_4" target="g10_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="gmain9" parent="1" source="g10_4" target="g11_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="gmain10" parent="1" source="g11_2" target="g12_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2.5;endArrow=block;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+          <mxCell id="gloop" parent="1" source="g12_4" target="g1_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#9673a6;strokeWidth=2;endArrow=block;fontSize=12;fontColor=#9673a6;letterSpacing=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="反馈闭环：问题与新需求回流需求池" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

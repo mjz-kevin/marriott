@@ -1,0 +1,12 @@
+fragment iOSChinaDragonRoomDetailsFragment on HotelRoom {
+    descriptions {
+        name
+        description
+        details {
+            descriptions
+            type {
+                ...iOSChinaLookupFragment
+            }
+        }
+    }
+}

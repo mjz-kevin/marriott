@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.sign_in.sub_features.join.adapter_items.BodyConsentItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:colorBackground="@{item.bgColor}">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/join_consent_category_text_view"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="@dimen/space_xlarge"
+            android:paddingVertical="@dimen/space_large"
+            android:text="@{item.content}"
+            android:textAppearance="@{item.textStyle}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="@string/KOREAN_CONSENT_ALL_SUBTITLE"
+            tools:textAppearance="@style/Text.Body.Small" />
+
+        <View
+            android:id="@+id/join_consent_category_divider"
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/border_width_thin"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:visibility="@{item.showDivider}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/join_consent_category_text_view"
+            tools:visibility="visible" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

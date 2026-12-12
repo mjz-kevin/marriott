@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.promotions.view.adapter_model.RegisteredPromotionInProgressActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.promotions.view.adapter_model.RegisteredPromotionInProgressItem" />
+
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/materialCardView"
+        style="@style/Card.Type1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_large"
+        android:layout_marginHorizontal="@dimen/space_xlarge"
+        app:layoutMarginBottom="@{item.isLastItem ? @dimen/space_large : @dimen/space_none}"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/space_demi_xlarge">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/my_accounts_registered_promotion_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:onClick="@{()-> adapterAction.onRegisteredPromotionButtonDetailCLicked(item.promotionId)}">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/my_accounts_registered_promotion_heading"
+                style="@style/Text.SubTitle.Large"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:gravity="center_vertical"
+                android:text="@{item.promotionHeader}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="Unlock More: Get 2,000 bonus points, then get even more." />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/my_accounts_registered_promotion_body"
+                style="@style/Text.Body.Small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginTop="@dimen/space_medium"
+                android:gravity="center"
+                android:text="@{item.endDate}"
+                app:layout_constraintStart_toStartOf="@+id/my_accounts_registered_promotion_heading"
+                app:layout_constraintTop_toBottomOf="@+id/my_accounts_registered_promotion_heading"
+                tools:text="Earn until 12/31/19" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/my_accounts_registered_promotion_no_of_stays"
+                style="@style/Text.Overline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginTop="@dimen/space_large"
+                android:text="@{item.promotionNoOfStay}"
+                app:layout_constraintStart_toStartOf="@+id/my_accounts_registered_promotion_heading"
+                app:layout_constraintTop_toBottomOf="@+id/my_accounts_registered_promotion_body"
+                tools:text="1 of 2 Stays" />
+
+            <ProgressBar
+                android:id="@+id/m_progress_bar_progress_view"
+                style="@style/ProgressBar.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/space_medium"
+                android:layout_marginTop="@dimen/space_medium"
+                android:max="@{item.maxHurdle}"
+                android:progress="@{item.hurdleAchieved}"
+                app:progressDrawable="@{item.progressDrawable}"
+                app:layout_constraintStart_toStartOf="@+id/my_accounts_registered_promotion_heading"
+                app:layout_constraintTop_toBottomOf="@+id/my_accounts_registered_promotion_no_of_stays"
+                tools:progress="50" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/my_accounts_registered_promotion_points_earned"
+                style="@style/Text.Overline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginTop="@dimen/space_large"
+                android:text="@{item.promotionPointsEarnedTitle}"
+                app:layout_constraintStart_toStartOf="@+id/my_accounts_registered_promotion_heading"
+                app:layout_constraintTop_toBottomOf="@+id/m_progress_bar_progress_view"
+                tools:text="Bonus Points Earned" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/my_accounts_registered_promotion_points"
+                style="@style/Text.Numeric.Small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginTop="@dimen/space_small"
+                android:gravity="center"
+                android:text="@{item.promotionPointsEarned}"
+                app:layout_constraintStart_toStartOf="@+id/my_accounts_registered_promotion_points_earned"
+                app:layout_constraintTop_toBottomOf="@+id/my_accounts_registered_promotion_points_earned"
+                tools:text="4000" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/accounts_registered_promotion_bonus_nights_text_view"
+                style="@style/Text.Overline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginTop="@dimen/space_large"
+                android:text="@string/PROMOTIONS_ELITE_NIGHTS_CREDIT"
+                app:layout_constraintStart_toStartOf="@+id/my_accounts_registered_promotion_heading"
+                app:layout_constraintTop_toBottomOf="@+id/my_accounts_registered_promotion_points"
+                tools:text="@string/PROMOTIONS_ELITE_NIGHTS_CREDIT" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/accounts_registered_promotion_hurdle_achieved_text_view"
+                style="@style/Text.Numeric.Small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginTop="@dimen/space_small"
+                android:gravity="center"
+                android:text="@{item.hurdleAchievedString}"
+                app:layout_constraintStart_toStartOf="@+id/my_accounts_registered_promotion_points_earned"
+                app:layout_constraintTop_toBottomOf="@+id/accounts_registered_promotion_bonus_nights_text_view"
+                tools:text="4000" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/my_accounts_registered_promotion_book_a_stay"
+                style="@style/Button.Text.Arrow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingTop="@dimen/space_large"
+                android:gravity="center_horizontal|center_vertical"
+                android:text="@{item.promotionButtonDetail}"
+                android:onClick="@{()-> adapterAction.onBookStayClicked()}"
+                app:layout_constraintStart_toStartOf="@+id/my_accounts_registered_promotion_layout"
+                app:layout_constraintTop_toBottomOf="@+id/my_accounts_registered_promotion_layout"
+                tools:text="@string/BOOK_A_STAY" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</layout>

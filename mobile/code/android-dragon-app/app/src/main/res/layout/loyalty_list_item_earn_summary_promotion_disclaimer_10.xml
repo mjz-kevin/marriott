@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.account_hub.earn_summary.adapter_model.EarningSummaryPromotionDisclaimerTileItem" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/promotion_disclaimer_card_view"
+        style="@style/Card.Type9"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_large"
+        android:layout_marginHorizontal="@dimen/space_large">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/promotion_disclaimer_constraint_layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/promotion_disclaimer_card_image"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="@dimen/space_large"
+                android:layout_marginStart="@dimen/space_large"
+                android:src="@{item.tileIcon}"
+                android:importantForAccessibility="no"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@{item.tileIconTint}"
+                tools:src="@drawable/ic_sparkle_trophy_10" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/promotion_disclaimer_card_text"
+                style="@style/Text.Body.XSmall.Alternate.Inverse"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_large"
+                android:layout_marginVertical="@dimen/space_large"
+                android:text="@{item.promotionDisclaimerText}"
+                app:layout_constraintStart_toEndOf="@id/promotion_disclaimer_card_image"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:text="@string/EARN_SUMMARY_PROMOTION_DISCLAIMER" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+</layout>

@@ -1,0 +1,35 @@
+service:
+  name: travelpartneringress
+  identifier: travelpartneringress
+  orgIdentifier: cnexperience
+  projectIdentifier: cncms
+  serviceDefinition:
+    spec:
+      artifacts:
+        primary:
+          primaryArtifactRef: didi_renderer
+          sources:
+            - spec:
+                connectorRef: org.artifactoryDocker
+                imagePath: cnexperience-docker-local/cnexperience-cncms-didi-renderer
+                tag: basepath
+                digest: ""
+              identifier: didi_renderer
+              type: DockerRegistry
+      manifests:
+        - manifest:
+            identifier: manifest1
+            type: K8sManifest
+            spec:
+              store:
+                type: Github
+                spec:
+                  connectorRef: org.git
+                  gitFetchType: Branch
+                  paths:
+                    - manifests/travelpartner-proxy/<+env.name>/proxy.yaml
+                  repoName: travelpartner-proxy
+                  branch: <+input>
+              skipResourceVersioning: false
+              enableDeclarativeRollback: false
+    type: Kubernetes

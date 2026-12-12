@@ -1,0 +1,119 @@
+meta {
+  name: dragonSignInUser
+  type: graphql
+  seq: 2
+}
+
+post {
+  url: https://{{host}}/v1/graph/query/{{requestName}}
+  body: graphql
+  auth: basic
+}
+
+headers {
+  langCode: {{langCode}}
+}
+
+auth:basic {
+  username: {{client_id}}
+  password: {{client_secret}}
+}
+
+body:graphql {
+  query dragonSignInUser($input: SignInUserInput!) {
+    signInUser(input: $input) {
+      __typename
+      ...AuthenticatedUser
+      ...OneTimePasswordRequiredUser
+    }
+  }
+  fragment responseMessage on ResponseMessage {
+    details
+    field
+    id
+    message
+    type
+  }
+  fragment responseStatus on ResponseStatus {
+    code
+    httpStatus
+    messages {
+      dev {
+        __typename
+        ...responseMessage
+      }
+      user {
+        __typename
+        ...responseMessage
+      }
+      ops {
+        __typename
+        ...responseMessage
+      }
+    }
+  }
+  fragment AuthenticatedUser on AuthenticatedUser {
+    customerId
+    alternateCustomerId
+    accessToken
+    idToken
+    refreshToken
+    scope
+    tokenType
+    expiresIn
+    status {
+      __typename
+      ...responseStatus
+    }
+  }
+  fragment OneTimePasswordRequiredUser on OneTimePasswordRequiredResponse {
+    sessionId
+    alternateCustomerId
+    mfaOptions
+    emailAddress
+    phones {
+      type {
+        code
+        description
+        label
+        enumCode
+      }
+      number {
+        number
+        national
+        display
+        countryCode
+        areaCityCode
+        extension
+        international
+        original
+      }
+    }
+    status {
+      __typename
+      ...responseStatus
+    }
+  }
+  
+}
+
+body:graphql:vars {
+  {
+    "input": {
+      "clientId": "{{client_id}}",
+      "deviceInformation": "5ba194d9-93df-42c2-bd83-021defd92293",
+      "grantType": "authorization_code",
+      "redirectUri": "https://www.marriott.com",
+      "responseType": "code",
+      "scope": "READ_CONSUMERS WRITE_CONSUMERS READ_LOCATIONS WRITE_TRIPS READ_TRIPS READ_STAYS WRITE_STAYS admin:READ_OTP admin:WRITE_OTP admin:AUTHENTICATE_PHONE MANAGE_ACCT_AUTH_E INVOKE_GRAPH_QRY_B",
+      "state": "currently unused by Android client",
+      "userName": "{{user_name}}",
+      "password": "{{user_password}}"
+    }
+  }
+}
+
+vars:post-response {
+  accessToken: res.body.data.signInUser.accessToken
+  alternateCustomerId: res.body.data.signInUser.alternateCustomerId
+}

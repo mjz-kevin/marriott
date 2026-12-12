@@ -1,0 +1,28 @@
+mutation androidUpdateCustomerSubscriptions($input: UpdateCustomerSubscriptionsInput!) {
+    updateCustomerSubscriptions(input: $input) {
+        subscriptions {
+            deviceId
+            deviceInfo
+            guestServiceDeviceId
+            method {
+                code
+                description
+                enumCode
+                label
+            }
+            subscribed
+            type {
+                code
+                description
+                enumCode
+                label
+            }
+            brand {
+                code
+            }
+        }
+        status {
+            ...responseStatus
+        }
+    }
+}

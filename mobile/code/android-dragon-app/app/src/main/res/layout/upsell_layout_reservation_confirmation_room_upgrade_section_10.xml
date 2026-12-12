@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="roomUpgrade"
+            type="com.marriott.mrt.v10.features.booking.sub_features.upsell.room_upgrade.view_model.RoomUpgradeNestedViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/room_upgrade_list_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="@dimen/space_large">
+
+        <View
+            android:id="@+id/room_upgrade_top_divider"
+            style="@style/Divider.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/border_width_thin"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_large"
+            android:visibility="@{!roomUpgrade.viewState.upgradeCardListItems.empty || roomUpgrade.viewState.loading}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/room_upgrade_overline_text_view"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xlarge"
+            android:paddingStart="@dimen/space_xlarge"
+            android:text="@string/ROOM_UPGRADE_TITLE"
+            android:visibility="@{!roomUpgrade.viewState.upgradeCardListItems.empty}"
+            app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/room_upgrade_top_divider" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/room_upgrade_tile_recycler_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingEnd="@dimen/space_demi_xlarge"
+            android:visibility="@{!roomUpgrade.viewState.upgradeCardListItems.empty}"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintDimensionRatio="1:0.9"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/room_upgrade_overline_text_view"
+            app:layout_constraintVertical_bias="0.0"
+            android:paddingTop="@dimen/space_small"
+            android:layout_marginTop="@dimen/space_medium"
+            android:paddingBottom="@dimen/space_large"
+            app:setTileItems="@{roomUpgrade.viewState.upgradeCardListItems}"
+            app:spaceDecoration="@{@dimen/space_large}"
+            app:tileItemWidthPercent="@{R.dimen.carousel_tile_item_width_eighty_three_percent}"
+            tools:itemCount="3"
+            tools:listitem="@layout/upsell_list_item_room_upgrade_card"
+            tools:orientation="horizontal" />
+
+        <include
+            android:id="@+id/reservation_confirmation_room_upgrade_skeleton"
+            layout="@layout/upsell_list_item_room_upgrade_card_skeleton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:visibility="@{roomUpgrade.viewState.loading}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

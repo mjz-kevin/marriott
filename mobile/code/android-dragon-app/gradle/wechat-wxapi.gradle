@@ -1,0 +1,43 @@
+// Iterate over all build variants (Variant = Flavor + BuildType)
+android.applicationVariants.all { variant ->
+    def variantName = variant.name // e.g., "freeDebug", "paidRelease"
+    def appId = variant.applicationId // Get the actual applicationId (package name) for the current variant
+
+    // 1. Specify an independent output directory for each variant to prevent files from different flavors from overwriting or mixing
+    def outputDir = file("$buildDir/generated/wechat/kotlin/${variantName}")
+
+    // 2. Register a dedicated generation task for the current variant (e.g., generateWeChatWxapiForFreeDebug)
+    def taskName = "generateWeChatWxapiFor${variantName.capitalize()}"
+    def generateTask = tasks.register(taskName) {
+        inputs.property("appId", appId)
+        outputs.dir(outputDir)
+
+        doLast {
+            def wxapiDir = new File(outputDir, "${appId.replace('.', '/')}/wxapi")
+            wxapiDir.mkdirs()
+
+            new File(wxapiDir, 'WXEntryActivity.kt').text = """\
+package ${appId}.wxapi
+
+import com.marriott.mrt.wxapi.BaseWXEntryActivity
+import dagger.hilt.android.AndroidEntryPoint
+
+@AndroidEntryPoint
+open class WXEntryActivity : BaseWXEntryActivity()
+""".stripIndent()
+
+            new File(wxapiDir, 'WXPayEntryActivity.kt').text = """\
+package ${appId}.wxapi
+
+import dagger.hilt.android.AndroidEntryPoint
+
+@AndroidEntryPoint
+class WXPayEntryActivity : WXEntryActivity()
+""".stripIndent()
+        }
+    }
+
+    // 3. Official AGP recommended practice: Register the generated directory as a Java/Kotlin source directory
+    // This automatically handles two things: 1. Adds the directory to sourceSets; 2. Makes the compilation task depend on this generation task
+    variant.registerJavaGeneratingTask(generateTask.get(), outputDir)
+}

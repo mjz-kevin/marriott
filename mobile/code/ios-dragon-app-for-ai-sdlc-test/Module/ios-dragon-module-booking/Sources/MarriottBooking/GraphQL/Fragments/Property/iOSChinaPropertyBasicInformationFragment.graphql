@@ -1,0 +1,96 @@
+fragment iOSChinaPropertyBasicInformationFragment on Property {
+    id
+    basicInformation {
+        bookable
+        category
+        currency
+        gmtOffset
+        hasSpa
+        hasGolf
+        hasFitness
+        hasUniquePropertyLogo
+        latitude
+        longitude
+        legalName
+        maxNumberInRooms
+        numberOfRooms
+        name
+        newProperty
+        openingDate
+        participateRewards
+        resort
+        isMax
+        descriptions {
+            text
+            type {
+                code
+                description
+            }
+        }
+        brand {
+            id
+            name
+        }
+    }
+    contactInformation {
+        address {
+            city
+            country {
+                code
+                description
+            }
+            line1
+            postalCode
+            stateProvince {
+                code
+                description
+            }
+        }
+        contactNumbers {
+            phoneNumber {
+                original
+            }
+            type {
+                code
+                description
+            }
+        }
+    }
+    reviews {
+        numberOfReviews {
+            count
+            ratingSummary {
+                rating
+            }
+        }
+    }
+    acceptedPaymentMethods {
+        acceptedPaymentMethods {
+            asGuarantee
+            asPayment
+            type {
+                code
+                description
+            }
+        }
+        creditcards {
+            code
+            description
+        }
+    }
+    matchingSearchFacets {
+        dimension {
+            code
+        }
+    }
+    ... on Hotel {
+        media {
+            photoGallery {
+                ...iOSChinaMediaGalleryFragment
+            }
+            primaryImage {
+                ...iOSChinaProductImageFragment
+            }
+        }
+    }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@marriott/didi-partnership-app",
+  "version": "0.0.1",
+  "private": true,
+  "dependencies": {
+    "@marriott/didi-partnership-components": "workspace:*",
+    "@marriott/shared-cms-renderer": "workspace:*",
+    "@marriott/shared-cms-utils": "workspace:*",
+    "ioredis": "^5.10.1",
+    "jwt-decode": "^4.0.0",
+    "next": "16.2.11",
+    "next-auth": "5.0.0-beta.32",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "nx": {
+    "tags": [
+      "scope:campaigns",
+      "type:app"
+    ],
+    "implicitDependencies": [
+      "@marriott/didi-partnership-components"
+    ]
+  }
+}

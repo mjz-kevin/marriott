@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/booking_location_selections_10"
+    app:startDestination="@id/locationInputDialogFragment">
+
+    <dialog
+        android:id="@+id/locationInputDialogFragment"
+        android:name="com.marriott.mrt.v10.features.search.sub_features.location_input.view.LocationInputDialogFragment"
+        android:label="LocationInputDialogFragment">
+        <action
+            android:id="@+id/action_locationInputDialogFragment_to_hotelDetailsFragment"
+            app:destination="@id/hotelDetailsFragment" />
+        <action
+            android:id="@+id/action_locationInputDialogFragment_to_groupReservationFragment"
+            app:destination="@id/groupReservationFragment" />
+        <action
+            android:id="@+id/action_locationInputDialogFragment_to_searchCalendarDialogFragment"
+            app:destination="@id/searchCalendarDialogFragment" />
+        <action
+            android:id="@+id/action_locationInputDialogFragment_to_searchResultsFragment"
+            app:destination="@id/searchResultsFragment" />
+        <action
+            android:id="@+id/action_locationInputDialogFragment_to_roomListFragment"
+            app:destination="@id/roomListFragment" />
+        <action
+            android:id="@+id/action_locationInputDialogFragment_to_reviewReservationFragment"
+            app:destination="@id/reviewReservationFragment" />
+        <action
+            android:id="@+id/action_locationInputDialogFragment_to_confirmDeletionSearchHistoryFragment"
+            app:destination="@id/confirmationSearchHistoryDeletionFragment" />
+        <argument
+            android:name="startFromDifferentGraph"
+            android:defaultValue="false"
+            app:argType="boolean" />
+    </dialog>
+    <dialog
+        android:id="@+id/confirmationSearchHistoryDeletionFragment"
+        android:name="com.marriott.mrt.v10.features.search.sub_features.location_input.search_history_deletion.view.ConfirmationSearchHistoryDeletionFragment"
+        android:label="ConfirmationSearchHistoryDeletionFragment" />
+</navigation>

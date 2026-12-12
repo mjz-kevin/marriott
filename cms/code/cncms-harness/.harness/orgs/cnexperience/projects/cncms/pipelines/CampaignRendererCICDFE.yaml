@@ -1,0 +1,147 @@
+pipeline:
+  name: Campaign-Renderer-CICD-FE
+  identifier: CampaignRendererCICDFE
+  projectIdentifier: cncms
+  orgIdentifier: cnexperience
+  tags: {}
+  variables:
+    - name: build
+      type: String
+      description: ""
+      required: true
+      value: <+input>.default(true).selectOneFrom(true,false)
+    - name: deploy_to_env
+      type: String
+      description: ""
+      required: false
+      value: <+input>.selectManyFrom(dev,test,stg,perf,prod)
+    - name: deploy_to_region
+      type: String
+      description: ""
+      required: true
+      value: <+input>.default(sh).selectOneFrom(sh,sz)
+  stages:
+    - stage:
+        name: CI
+        identifier: CI
+        when:
+          pipelineStatus: Success
+          condition: <+<+pipeline.variables.build> == "true">
+        template:
+          templateRef: org.CI
+          versionLabel: 2.1.8-campaign
+          templateInputs:
+            type: CI
+            variables:
+              - name: customtag
+                type: String
+                value: <+input>
+              - name: app
+                type: String
+                value: campaign-renderer
+              - name: dockerfilename
+                type: String
+                value: ""
+              - name: build_arg_cn_cms_subgraph_url
+                type: String
+                value: <+input>
+              - name: build_arg_campaign_static_slugs
+                type: String
+                value: <+input>
+              - name: build_arg_campaign_public_base_path
+                type: String
+                value: <+input>
+              - name: build_arg_next_public_asset_prefix
+                type: String
+                value: <+input>
+              - name: build_arg_next_public_server_url
+                type: String
+                value: <+input>
+              - name: build_arg_next_public_cms_server_url
+                type: String
+                value: <+input>
+              - name: build_arg_media_assets_base_url
+                type: String
+                value: <+input>
+    - stage:
+        name: Deploy
+        identifier: Deploy
+        strategy:
+          matrix:
+            nodeName: <+matrix.env>
+            env: <+<+pipeline.variables.deploy_to_env>.split(",")>
+        when:
+          pipelineStatus: Success
+          condition: <+<+matrix.env> != "">
+        template:
+          templateRef: org.CD_Full
+          versionLabel: 1.1.24-campaign
+          templateInputs:
+            type: Deployment
+            spec:
+              service:
+                serviceRef: campaign_renderer
+                serviceInputs:
+                  serviceDefinition:
+                    type: Kubernetes
+                    spec:
+                      artifacts:
+                        primary:
+                          sources:
+                            - identifier: campaign_renderer
+                              type: DockerRegistry
+                              spec:
+                                tag: <+input>.default(latest)
+                      manifests:
+                        - manifest:
+                            identifier: manifest
+                            type: HelmChart
+                            spec:
+                              store:
+                                type: Github
+                                spec:
+                                  connectorRef: account.git
+                                  gitFetchType: Commit
+                                  folderPath: /mi-microservice
+                                  repoName: workflow-automation/mgp-helm
+                                  commitId: 1.1.36
+                              subChartPath: ""
+                              optionalValuesYaml: false
+                              skipResourceVersioning: false
+                              enableDeclarativeRollback: false
+                              helmVersion: V3
+                              fetchHelmChartMetadata: false
+                        - manifest:
+                            identifier: helmvalues
+                            type: Values
+                            spec:
+                              store:
+                                type: Github
+                                spec:
+                                  connectorRef: org.git
+                                  gitFetchType: Branch
+                                  paths:
+                                    - env/<+env.name>/<+infra.connector.name>/<+infra.namespace>/<+service.name>.yaml
+                                  repoName: cn-frontend-monorepo
+                                  branch: <+input>
+              environment:
+                environmentRef: <+matrix.env>
+                infrastructureDefinitions:
+                  - identifier: 'milzackshared<+<+matrix.env> == "test" ? "dev" : <+matrix.env> == "stg" ? "perf" : <+matrix.env>>rcn<+pipeline.variables.deploy_to_region>'
+              execution:
+                steps:
+                  - parallel:
+                      - stepGroup:
+                          identifier: VerifyCR
+                          template:
+                            templateInputs:
+                              variables:
+                                - name: chg_number
+                                  type: String
+                                  value: <+input>.default("")
+  properties:
+    ci:
+      codebase:
+        connectorRef: org.git
+        repoName: cn-frontend-monorepo
+        build: <+input>

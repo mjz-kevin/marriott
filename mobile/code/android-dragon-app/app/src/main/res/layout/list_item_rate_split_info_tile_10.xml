@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.booking.adapter_model.RateSplitInfoTileItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_small">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/item_rate_split_info_label"
+            style="@style/Text.Body.XSmall.Alternate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/space_large"
+            android:ellipsize="end"
+            android:focusable="true"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:maxLines="2"
+            android:onClick="@{() -> item.onRateSplitInfoClicked()}"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:drawableEnd="@{R.drawable.ic_alert_10}"
+            app:drawableTint="@{R.color.action_disabled_alternate}"
+            app:layout_constraintBottom_toBottomOf="@id/item_rate_split_info_rate"
+            app:layout_constraintEnd_toStartOf="@+id/item_rate_split_info_rate"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/item_rate_split_info_rate"
+            app:stringRes="@{item.label}"
+            tools:text="@string/SUMMARY_CHARGES_PREFERRED_CURRENCY" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/item_rate_split_info_rate"
+            style="@style/Text.Body.Small.Alternate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:focusable="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:text="@{item.rate}"
+            tools:text="2,888.73 USD" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

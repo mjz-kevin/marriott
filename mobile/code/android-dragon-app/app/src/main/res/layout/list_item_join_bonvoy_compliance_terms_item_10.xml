@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.sign_in.sub_features.join.adapter_items.TermLinkConsentItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.loyalty.sign_in.sub_features.join.adapter_items.TermAndConditionAction" />
+
+    </data>
+
+    <LinearLayout
+        android:id="@+id/join_privacy_consents_terms_root_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:colorBackground="@{item.bgColor}">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/join_privacy_consents_terms_view"
+            style="@style/Text.Body.XSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawableEnd="@drawable/ic_forward_arrow_10"
+            android:drawablePadding="@dimen/space_small"
+            android:onClick="@{() -> adapterAction.onTermAndConditionClicked(item.termsUrl)}"
+            android:paddingVertical="@dimen/space_medium"
+            android:paddingStart="@dimen/space_xlarge"
+            android:text="@{item.content}"
+            app:accessibilityRole="@{@string/LINK_ROLE_ADA}"
+            tools:text="@string/CN_CONSENT_PRIVACY_STATEMENT_TEXT" />
+    </LinearLayout>
+
+
+</layout>

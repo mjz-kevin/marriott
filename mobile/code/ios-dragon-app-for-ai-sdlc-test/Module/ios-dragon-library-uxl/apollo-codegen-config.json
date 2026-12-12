@@ -1,0 +1,40 @@
+{
+  "schemaNamespace" : "UXLGraph",
+  "input" : {
+    "operationSearchPaths" : [
+      "**/*.graphql"
+    ],
+    "schemaSearchPaths" : [
+      "**/*.graphqls"
+    ]
+  },
+  "output" : {
+    "testMocks" : {
+      "absolute" : {
+          "path": "./Sources/UXLMocks/Generated",
+          "accessModifier": "public"
+      }
+    },
+    "schemaTypes" : {
+      "path" : "./Sources/UXL/GraphQL/Generated",
+      "moduleType" : {
+        "embeddedInTarget": {
+            "name": "UXL",
+            "accessModifier": "public"
+        }
+      }
+    },
+    "operations" : {
+      "inSchemaModule" : {
+      }
+    },
+    
+  },
+  "options": {
+      "pruneGeneratedFiles": true,
+      "selectionSetInitializers": {
+          "namedFragments": true,
+          "operations": true
+      }
+  }
+}

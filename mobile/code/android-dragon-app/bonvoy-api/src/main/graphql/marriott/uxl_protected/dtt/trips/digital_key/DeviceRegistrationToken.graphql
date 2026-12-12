@@ -1,0 +1,21 @@
+query androidDeviceRegistrationToken($input: HotelOpsDeviceRegistrationTokenInput!) {
+    hotelOperations {
+        guestServices {
+            deviceRegistrationToken(input: $input) {
+                ... on HotelOpsDeviceRegistrationToken {
+                    count
+                    deviceId
+                    vendorRegistrationTokens {
+                        name
+                        token
+                    }
+                }
+                ... on HotelOpsDeviceRegistrationTokenErrors {
+                    errors {
+                        ...AndroidDttResponseStatus
+                    }
+                }
+            }
+        }
+    }
+}

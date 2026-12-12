@@ -1,0 +1,30 @@
+query androidProductsByProperty($search: ProductByPropertySearchInput, $offset: Int, $limit: Int, $modes: [RateMode]) {
+    searchProductsByProperty(search: $search, offset: $offset, limit: $limit) {
+        edges {
+            node {
+                ... on HotelRoom {
+                    rateDetails {
+                        startDate
+                        rateAmounts {
+                            ...LowestAvailableRateAmount
+                        }
+                    }
+                    totalPricing {
+                        rateAmounts(modes: $modes) {
+                            ...LowestAvailableRateAmount
+                        }
+                        rateAmountsByMode {
+                            grandTotal {
+                                ...LowestAvailableRateAmount
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        total
+        status {
+            ...responseStatus
+        }
+    }
+}

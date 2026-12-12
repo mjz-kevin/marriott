@@ -1,0 +1,162 @@
+fragment TripItemFields on OrderLineItem {
+    basicInformation {
+        ...tripsBasicInformationFields
+        lengthOfStay
+        isRedemption
+        certificateAttached
+        isCancellable
+        isModifiable
+        svoOwner
+        isOTA
+        creatorId
+        creatorChannelId
+        agent {
+            id
+        }
+    }
+    product {
+        id
+        ... on HotelRoom {
+            basicInformation {
+                type
+            }
+            descriptions {
+                name
+                description
+            }
+            rateDetails {
+                name
+                description
+                rateAmounts {
+                    amount {
+                        ...amountFields
+                    }
+                    points
+                    freeNightsPoints
+                    rateMode {
+                        ...codeDescriptionFields
+                    }
+                }
+                id
+                startDate
+                ratePlanType {
+                    ...codeDescriptionFields
+                }
+                isGuestViewable
+                isFreeNight
+                fnaTopOffPoints
+                certificateNumber
+                marketCode
+                miniHotelCode
+            }
+            termsAndConditions {
+                mustAcceptTermsAndConditions
+                verificationRequired
+                rules {
+                    type {
+                        ...codeDescriptionFields
+                    }
+                    descriptions
+                    nonRefundable
+                    includesTax
+                }
+            }
+        }
+    }
+    quantity
+    guests {
+        primaryGuest {
+            name {
+                givenName
+                surname
+            }
+            addresses {
+                line2
+                line1
+                country {
+                    ...codeDescriptionFields
+                }
+                city
+                stateProvince
+                postalCode
+                type {
+                    code
+                }
+            }
+            phones {
+                number
+            }
+            emails {
+                address
+            }
+        }
+        rewardsNumber
+    }
+    addOns {
+        description
+        id
+        category {
+            ...codeDescriptionFields
+        }
+        startDate
+        endDate
+        status {
+            ...codeDescriptionFields
+        }
+        ordinal
+    }
+    paymentMethods {
+        id
+        type {
+            ...codeDescriptionFields
+        }
+        asPayment
+        creditCards {
+            number
+            lastFourDigits
+            type {
+                ...codeDescriptionFields
+            }
+            cardHolderName
+            expirationDate {
+                month
+                year
+            }
+        }
+    }
+    property {
+        id
+    }
+    totalPricing {
+        childAges
+        numberInParty
+        rateAmountsByMode {
+            grandTotal {
+                amount {
+                    ...amountFields
+                }
+            }
+            totalTaxesPerQuantity {
+                amount {
+                    ...amountFields
+                }
+            }
+            pointsPerQuantity {
+                points
+                freeNights
+            }
+        }
+        fees {
+            costType {
+                ...codeDescriptionFields
+            }
+            rateAmountsByMode {
+                totalFeeItemPerPerQuantity {
+                    amount {
+                        ...amountFields
+                    }
+                }
+            }
+        }
+    }
+}

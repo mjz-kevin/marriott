@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.trips.sub_features.sonder_prearrival.view_model.TripsSonderPreArrivalBottomSheetViewModel" />
+    </data>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/space_xlarge">
+
+        <ImageView
+            android:id="@+id/sonder_prearrival_close_icon"
+            style="@style/ImageView.Back.Arrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentTop="true"
+            android:layout_marginStart="@dimen/space_medium"
+            android:contentDescription="@string/CLOSE_ADA"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:onClick="@{() -> viewModel.onBackButtonClicked()}"
+            android:padding="@dimen/space_demi_xlarge"
+            android:src="@drawable/ic_close_10" />
+
+        <ImageView
+            android:id="@+id/sonder_prearrival_grab_bar_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="@dimen/space_medium"
+            android:importantForAccessibility="no"
+            android:src="@drawable/drag_bar_image" />
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/sonder_prearrival_nested_scroll_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/sonder_prearrival_close_icon">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/sonder_prearrival_primary_content_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:id="@+id/sonder_prearrival_brand_logo_image_view"
+                    android:layout_width="wrap_content"
+                    android:layout_height="66dp"
+                    android:layout_marginTop="@dimen/space_semi_large"
+                    android:importantForAccessibility="no"
+                    app:brandLogo="@{viewModel.viewState.brandCode}"
+                    app:hasUniqueLogo="@{viewModel.viewState.hasUniqueLogo}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:propertyCode="@{viewModel.viewState.propertyCode}"
+                    app:tint="@color/brand_sn_primary_button"
+                    tools:src="@drawable/ic_brand_sn_10" />
+
+                <TextView
+                    android:id="@+id/sonder_prearrival_sonder_verification_description_text_view"
+                    style="@style/Text.Body.Medium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:gravity="center"
+                    android:paddingHorizontal="@dimen/space_xlarge"
+                    android:text="@string/TRIPS_SONDER_VERIFICATION_DESCRIPTION"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/sonder_prearrival_brand_logo_image_view" />
+
+                <View
+                    android:id="@+id/sonder_prearrival_divider_top"
+                    style="@style/Divider.Horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/border_width_thin"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/sonder_prearrival_sonder_verification_description_text_view" />
+
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/sonder_prearrival_list_link_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="@dimen/space_xlarge"
+                    app:layout_constraintTop_toBottomOf="@id/sonder_prearrival_divider_top">
+
+                    <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                        android:id="@+id/sonder_prearrival_verification_mlistlink"
+                        style="@style/MListLink.Type8B"
+                        brandCodeForMListLinkView="@{viewModel.viewState.brandCode}"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_demi_xlarge"
+                        app:alignStartImageToHeader="true"
+                        app:headerOneStyle="@style/Text.SubTitle.Large"
+                        app:headerOneText="@string/TRIPS_SONDER_PRE_ARRIVAL_VERIFICATION_TITLE"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:startImageIcon="@drawable/ic_identification_10"
+                        app:textLabelText="@string/TRIPS_SONDER_PRE_ARRIVAL_VERIFICATION_SUBTITLE" />
+
+                    <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                        android:id="@+id/sonder_prearrival_pre_access_your_space_mlistlink"
+                        style="@style/MListLink.Type8B"
+                        brandCodeForMListLinkView="@{viewModel.viewState.brandCode}"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_demi_xlarge"
+                        app:alignStartImageToHeader="true"
+                        app:headerOneStyle="@style/Text.SubTitle.Large"
+                        app:headerOneText="@string/TRIPS_SONDER_ACCESS_YOUR_SPACE_TITLE"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/sonder_prearrival_verification_mlistlink"
+                        app:startImageIcon="@drawable/ic_info_10"
+                        app:textLabelText="@string/TRIPS_SONDER_ACCESS_YOUR_SPACE_SUBTITLE" />
+
+                    <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                        android:id="@+id/sonder_prearrival_pre_chat_support_mlistlink"
+                        style="@style/MListLink.Type8B"
+                        brandCodeForMListLinkView="@{viewModel.viewState.brandCode}"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_demi_xlarge"
+                        app:alignStartImageToHeader="true"
+                        app:headerOneStyle="@style/Text.SubTitle.Large"
+                        app:headerOneText="@string/TRIPS_SONDER_CHAT_SUPPORT_TITLE"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/sonder_prearrival_pre_access_your_space_mlistlink"
+                        app:startImageIcon="@drawable/ic_ico_chat_10"
+                        app:textLabelText="@string/TRIPS_SONDER_CHAT_SUPPORT_SUBTITLE" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <View
+                    android:id="@+id/sonder_prearrival_primary_content_divider"
+                    style="@style/Divider.Horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/border_width_thin"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/sonder_prearrival_list_link_container" />
+
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Button.Primary.Round"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xlarge"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:onClick="@{() -> viewModel.onContinueToSonderClicked()}"
+                    android:text="@string/TRIPS_SONDER_VERIFICATION_BUTTON_TITLE"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/sonder_prearrival_primary_content_divider" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.core.widget.NestedScrollView>
+    </RelativeLayout>
+</layout>

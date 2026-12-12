@@ -1,0 +1,88 @@
+query iOSChinaGuestInformationQuery($id: ID!) {
+	customer(id: $id) {
+		id
+		mfaOptIn
+		communicationOptions {
+		  method {
+			...iOSChinaUXLLookupFragment
+		  }
+		  subscribed
+		  type {
+			...iOSChinaUXLLookupFragment
+		  }
+		}
+		preferences {
+		  preferences {
+			category {
+			  ...iOSChinaUXLLookupFragment
+			}
+			description
+			id
+			scope {
+			  type {
+				...iOSChinaUXLLookupFragment
+			  }
+			  value
+			}
+		  }
+		  roomPreferencePriority {
+			...iOSChinaUXLLookupFragment
+		  }
+		}
+		profile {
+		  name {
+			givenName
+			surname
+			middleName
+		  }
+		  localizedLanguage {
+			...iOSChinaUXLLookupFragment
+		  }
+		}
+		contactInformation {
+		  addresses {
+			address {
+			  line1
+			  line2
+			  line3
+			  city
+			  stateProvince
+			  postalCode
+			  country {
+				...iOSChinaUXLLookupFragment
+			  }
+			}
+			localizedAddress {
+			  line1
+			  line2
+			  line3
+			  city
+			  stateProvince
+			  postalCode
+			  country {
+				...iOSChinaUXLLookupFragment
+			  }
+			}
+		  }
+		  emails {
+			address
+			primary
+		  }
+		  phones {
+			country {
+			  ...iOSChinaUXLLookupFragment
+			}
+			number
+			type {
+			  ...iOSChinaUXLLookupFragment
+			}
+		  }
+		}
+	  qrCode {
+		encryptedPayLoad
+	  }
+	  revisionToken
+	}
+}
+
+

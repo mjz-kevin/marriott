@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ico_shortcut_book"
+        android:shortcutId="book_a_stay"
+        android:shortcutLongLabel="@string/BOOKING_PAGE_TAB_BAR_ITEM_TITLE"
+        android:shortcutShortLabel="@string/BOOKING_PAGE_TAB_BAR_ITEM_TITLE">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="marriottcn://mobile?fid=hp&amp;link_type=shortcut"
+            android:targetClass="com.marriott.mrt.v10.features.common.splash_screen.MainSplashScreenActivity" />
+        <categories android:name="android.marriott.shortcut" />
+    </shortcut>
+
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ico_shortcut_res"
+        android:shortcutId="my_trips"
+        android:shortcutLongLabel="@string/MY_TRIPS_PAGE_TAB_BAR_ITEM_TITLE"
+        android:shortcutShortLabel="@string/MY_TRIPS_PAGE_TAB_BAR_ITEM_TITLE">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="marriottcn://mobile?fid=yr&amp;link_type=shortcut"
+            android:targetClass="com.marriott.mrt.v10.features.common.splash_screen.MainSplashScreenActivity" />
+        <categories android:name="android.marriott.shortcut" />
+    </shortcut>
+
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ico_shortcut_account"
+        android:shortcutId="my_account"
+        android:shortcutLongLabel="@string/MY_ACCOUNT_PAGE_TAB_BAR_ITEM_TITLE"
+        android:shortcutShortLabel="@string/MY_ACCOUNT_PAGE_TAB_BAR_ITEM_TITLE">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="marriottcn://mobile?fid=ya&amp;link_type=shortcut"
+            android:targetClass="com.marriott.mrt.v10.features.common.splash_screen.MainSplashScreenActivity" />
+        <categories android:name="android.marriott.shortcut" />
+    </shortcut>
+</shortcuts>

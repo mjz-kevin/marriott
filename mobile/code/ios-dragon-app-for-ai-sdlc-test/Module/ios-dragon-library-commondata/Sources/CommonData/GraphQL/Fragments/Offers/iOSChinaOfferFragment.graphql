@@ -1,0 +1,26 @@
+fragment iOSChinaOfferFragment on Offer {
+    id
+    title
+    offerCategory
+    bookingStartDate
+    bookingEndDate
+    numProperties
+    media @include(if: $isMediaFromDac) {
+        primaryImage {
+            caption
+            alternateDescription
+            imageUrls {
+                classicHorizontal
+            }
+        }
+    }
+    photos @skip(if: $isMediaFromDac) {
+        images {
+            url
+        }
+        captions {
+            length
+            caption
+        }
+    }
+}

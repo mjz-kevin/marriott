@@ -1,0 +1,14 @@
+fragment LARSearchConnection on LowestAvailableRatesSearchConnection {
+    total
+    edges {
+        node {
+            distance
+            property{
+                id
+            }
+            rates {
+                ...LowestAvailableRate
+            }
+        }
+    }
+}

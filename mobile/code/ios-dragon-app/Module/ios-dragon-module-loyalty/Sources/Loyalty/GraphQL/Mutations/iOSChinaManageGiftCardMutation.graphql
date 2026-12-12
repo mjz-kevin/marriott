@@ -1,0 +1,25 @@
+mutation iOSChinaManageGiftCardMutation($input: CommercePaymentGiftCardManageCardInput!) {
+  commerce {
+    payment {
+      giftcard {
+        manageCard(input: $input) @contentError(
+          options: {
+            overrides: [
+              {
+                codesToReplace: ["fallback"]
+                replaceWithCode: "LOY-MOB-GC-404"
+              }
+            ]
+          }
+        ) {
+          ... on CommercePaymentGiftCardManageCardResponseSuccess {
+            cardISO
+            certificateBalance
+            serialNumber
+          }
+          ...iOSChinaStatusFragment
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1424 @@
+template:
+  name: unit_test_step_group_template
+  orgIdentifier: cnexperience
+  type: StepGroup
+  spec:
+    steps:
+      - step:
+          type: Background
+          name: postgresql_background
+          identifier: postgresql_background
+          spec:
+            connectorRef: org.Artifactory_Docker
+            image: artifactory.marriott.com/cnexperience/postgres:18-alpine
+            shell: Bash
+            envVariables:
+              POSTGRES_USER: cncms
+              POSTGRES_DB: cncms
+              POSTGRES_PASSWORD: cncms
+      - step:
+          type: Run
+          name: postgresql_test
+          identifier: postgresql_test
+          spec:
+            connectorRef: org.Artifactory_Docker
+            image: artifactory.marriott.com/cnexperience/postgres:18-alpine
+            shell: Bash
+            command: |-
+              echo "test postgres connection"
+              for attempt in $(seq 1 30); do
+                if psql -U cncms -h 127.0.0.1 cncms -c 'select 1'; then
+                  exit 0
+                fi
+                echo "Waiting for PostgreSQL to accept connections..."
+                sleep 2
+              done
+              echo "PostgreSQL did not accept connections within 60 seconds."
+              exit 1
+            envVariables:
+              PGPASSWORD: cncms
+            runAsUser: "0"
+      - step:
+          type: Background
+          name: redis_background
+          identifier: redis_background
+          spec:
+            connectorRef: org.Artifactory_Docker
+            image: artifactory.marriott.com/cnexperience/redis:8.6.2-alpine3.23
+            shell: Bash
+      - step:
+          type: Background
+          name: redis_test
+          identifier: redis_test
+          spec:
+            connectorRef: org.Artifactory_Docker
+            image: artifactory.marriott.com/cnexperience/redis:8.6.2-alpine3.23
+            shell: Bash
+            command: |-
+              echo "test redis connection"
+              redis-cli info
+            runAsUser: "0"
+      - step:
+          type: Test
+          name: NodeJS Test Intelligence
+          identifier: NodeJS_Test_Intelligence
+          spec:
+            connectorRef: <+variable.org.dockerconnector>
+            image: icd-docker-local/icd-baseimages-node:22.19.0-bookworm-slim
+            shell: Bash
+            command: |-
+              #!/bin/bash
+              set -x
+              id
+              export NODE_OPTIONS=--max_old_space_size=4096
+              export HUSKY=0
+
+              export ARTIFACTORY_USERNAME="<+stepGroup.variables.ARTIFACTORY_USERNAME>"
+              export ARTIFACTORY_TOKEN="<+stepGroup.variables.ARTIFACTORY_TOKEN>"
+
+              # Set context directory
+              if [ ! -z "<+stepGroup.variables.CONTEXT>" ]; then
+                cd "<+stepGroup.variables.CONTEXT>"
+              fi
+              echo "CONTEXT HERE: $(pwd)"
+
+              # Authenticate to Artifactory
+              #npm config set registry https://artifactory.marriott.com/artifactory/api/npm/npm/
+
+              # cat << EOF > .npmrc
+              # always-auth = true
+              # registry=https://artifactory.marriott.com/artifactory/api/npm/npm
+              # https://artifactory.marriott.com/artifactory/api/npm/npm/:_authToken=${ARTIFACTORY_TOKEN}
+              # EOF
+
+              # set npm configs for payloadcms
+              npm config set @payloadcms:registry https://registry.npmjs.org
+              npm config set //registry.npmjs.org/:_authToken "<+secrets.getValue('org.payloadcms-npm-token')>"
+
+              npm config fix
+              cat .npmrc
+
+              # Locate package.json
+              PACKAGE_JSON_PATH="<+stepGroup.variables.JSONPATH>"
+              #if [[ -z "$PACKAGE_JSON_PATH" || "$PACKAGE_JSON_PATH" == "null" ]]; then
+              #  PACKAGE_JSON_PATH="<+stepGroup.variables.JSONPATH>"
+
+              if [[ ! -f "$PACKAGE_JSON_PATH" ]]; then
+                echo "ERROR: No valid package.json found at $PACKAGE_JSON_PATH."
+                exit 1
+              fi
+
+              cd "$(dirname "$PACKAGE_JSON_PATH")" || exit 1
+              echo "Current directory: $(pwd)"
+              echo "Using Node version: $(node --version)"
+
+              # Setup report directories
+              mkdir -p reports /harness/reports
+
+
+              # Run tests
+              if [ -f "pnpm-lock.yaml" ]; then
+                echo "Using pnpm"
+                corepack enable pnpm
+                pnpm install --frozen-lockfile --ignore-scripts
+                echo "Installing e2e tests prerequisites"
+                PLAYWRIGHT_DOWNLOAD_HOST=https://npmmirror.com/mirrors/playwright NODE_TLS_REJECT_UNAUTHORIZED=0 pnpm test:e2e:install
+                echo "Prepare .env file"
+                # echo "<+secrets.getValue('org.cncms-dotenv-test')>" | base64 -d > .env
+                cp .harness/ci-test.env .env
+                # cat .env
+                echo "Running migration"
+                pnpm run migration:apply
+                echo "Running tests"
+                pnpm test
+              elif [ -f "yarn.lock" ]; then
+                echo "Using yarn..."
+                yarn install
+                yarn add --dev jest-junit
+                JEST_JUNIT_OUTPUT_DIR=reports JEST_JUNIT_OUTPUT_NAME=node_results.xml \
+                                              yarn run test:cov --ci --runInBand --reporters=jest-junit --detectOpenHandles --colors
+
+              elif [ -f "nx.json" ]; then
+                echo "Using Nx..."
+                yarn install
+                yarn add --dev jest-junit
+                export JEST_JUNIT_OUTPUT_DIR=reports
+                export JEST_JUNIT_OUTPUT_NAME=node_results.xml
+                if [ "<+pipeline.stages.CI.spec.execution.steps.prepare.steps.export.output.outputVariables.MONOREPO>" = true ]; then
+                  ./node_modules/.bin/nx run <+pipeline.stages.CI.variables.app>:test --parallel=5 --ci --code-coverage --coverageReporters=lcov
+                else
+                  ./node_modules/.bin/nx run-many --all --target=test --parallel=5 --ci --code-coverage --coverageReporters=lcov
+                fi
+
+
+              elif grep -o 'npx prisma' package.json 2>/dev/null; then
+                echo "Using npx prisma generate (detected in package.json)..."
+                CI=true JEST_JUNIT_OUTPUT_DIR=reports JEST_JUNIT_OUTPUT_NAME=node_results.xml \
+                        npx prisma generate --schema=apps/api/prisma/schema.prisma &&
+                  npm run test:cov -- --runInBand --reporters=jest-junit --coverage --color=always
+
+
+              # elif grep -q '"vitest"' package.json 2>/dev/null; then
+              #   echo "Using Vitest (detected in package.json)..."
+              #   npm ci --legacy-peer-deps || npm install --legacy-peer-deps
+
+              #   # Ensure coverage provider is installed
+              #   npm list @vitest/coverage-v8 || npm install -D @vitest/coverage-v8 --legacy-peer-deps
+
+              #   # Pretty header
+              #   echo ""
+              #   echo "╔════════════════════════════════════════╗"
+              #   echo "║         Running Vitest Tests        ║"
+              #   echo "╚════════════════════════════════════════╝"
+              #   echo ""
+
+              #   # Run tests and capture exit code
+              #   CI=true npx vitest run \
+              #           --coverage.enabled \
+              #           --coverage.provider=v8 \
+              #           --coverage.reporter=text \
+              #           --coverage.reporter=lcov \
+              #           --coverage.reportsDirectory=./coverage \
+              #           --reporter=default \
+              #           --reporter=junit \
+              #           --outputFile=/harness/reports/node_results.xml
+              #   TEST_EXIT_CODE=$?
+
+              #   # Summary section
+              #   echo ""
+              #   echo "╔════════════════════════════════════════╗"
+              #   echo "║           Test Results                 ║"
+              #   echo "╚════════════════════════════════════════╝"
+
+              #   if [ $TEST_EXIT_CODE -eq 0 ]; then
+              #     echo "✅ All tests passed!"
+              #   else
+              #     echo "❌ Some tests failed (exit code: $TEST_EXIT_CODE)"
+              #   fi
+
+              #   # Check for coverage
+              #   if [ -d "./coverage" ] && [ -f "./coverage/lcov.info" ]; then
+              #     echo "✅ Coverage report generated"
+
+              #     # Get absolute paths to check if they're the same
+              #     COVERAGE_SOURCE=$(realpath ./coverage/lcov.info)
+              #     COVERAGE_DEST="/harness/coverage/lcov.info"
+
+              #     if [ "$COVERAGE_SOURCE" != "$COVERAGE_DEST" ]; then
+              #       mkdir -p /harness/coverage
+              #       cp ./coverage/lcov.info /harness/coverage/lcov.info
+              #       echo "✅ Copied coverage to /harness/coverage/"
+              #     else
+              #       echo "✅ Coverage already in correct location"
+              #     fi
+              #   else
+              #     echo "⚠️  No coverage report found"
+              #   fi
+
+              #   # Check for junit report
+              #   if [ -f "/harness/reports/node_results.xml" ]; then
+              #     echo "✅ JUnit report generated"
+              #   else
+              #     echo "⚠️  No JUnit report found"
+              #   fi
+
+              #   echo "════════════════════════════════════════"
+
+
+
+              #   # Exit with the test exit code to fail CI if tests failed
+              #   if [ $TEST_EXIT_CODE -ne 0 ]; then
+              #     exit $TEST_EXIT_CODE
+              #   fi
+
+              else
+                echo "Fallback to NPM/jest..."
+                npm install --legacy-peer-deps
+                npm install jest-junit colors --legacy-peer-deps
+                CI=true JEST_JUNIT_OUTPUT_DIR=reports JEST_JUNIT_OUTPUT_NAME=node_results.xml \
+                        npm run test:cov -- --runInBand --reporters=jest-junit --detectOpenHandles --coverage --color=always --verbose
+              fi
+
+              # # --- Fallback: search for XML if not found where expected ---
+              # if [ ! -f /harness/reports/node_results.xml ]; then
+              #   echo "node_results.xml not found. Trying fallback report locations..."
+
+              #   if [ -f "./reports/test-output.xml" ]; then
+              #     mv ./reports/test-output.xml /harness/reports/node_results.xml
+              #     echo "Moved ./reports/test-output.xml to /harness/reports/node_results.xml"
+
+              #   elif [ -f "./test-results.xml" ]; then
+              #     mv ./test-results.xml /harness/reports/node_results.xml
+              #     echo "Moved ./test-results.xml to /harness/reports/node_results.xml"
+
+              #   elif [ -f "./junit.xml" ]; then
+              #     mv ./junit.xml /harness/reports/node_results.xml
+              #     echo "Moved ./junit.xml to /harness/reports/node_results.xml"
+
+              #   elif [ -f "./coverage/junit.xml" ]; then
+              #     cp ./coverage/junit.xml /harness/reports/node_results.xml
+              #     echo "Copied ./coverage/junit.xml to /harness/reports/node_results.xml"
+
+              #   else
+              #     echo "Searching for any recent XML file..."
+              #     FOUND_XML=$(find . -name "*.xml" -type f -mmin -1 | grep -v node_modules | head -1)
+              #     if [ ! -z "$FOUND_XML" ]; then
+              #       cp "$FOUND_XML" /harness/reports/node_results.xml
+              #       echo "Copied $FOUND_XML to /harness/reports/node_results.xml"
+              #     else
+              #       echo "ERROR: No test report XML file found. Retrying vitest with explicit output..."
+              #       CI=true npx vitest run --coverage --reporter=junit --coverage.reporter=lcov \
+              #               --outputFile=/harness/reports/node_results.xml
+              #     fi
+              #   fi
+              # fi
+
+              # Output contents
+              echo "Final contents of /harness/reports:"
+              ls -la /harness/reports/
+
+              #echo "Script completed successfully"
+              #exit 0
+            reports:
+              type: JUnit
+              spec:
+                paths:
+                  - /harness/reports/*.xml
+            runAsUser: "0"
+            resources:
+              limits:
+                memory: 8G
+                cpu: "4"
+            intelligenceMode: false
+          when:
+            stageStatus: Success
+            condition: <+stepGroup.variables.LANGUAGE> == "nodejs"
+      - step:
+          type: Test
+          name: Java Test Intelligence Maven 8
+          identifier: Java_Test_Intelligence_Maven_8
+          spec:
+            connectorRef: <+variable.org.dockerconnector>
+            image: icd-docker-local/icd-baseimages-mvn:8u372-al2023-mvn3.9.11
+            shell: Sh
+            command: |-
+              echo 'template version: 1.6.1'
+
+              export ARTIFACTORY_USERNAME=<+stepGroup.variables.ARTIFACTORY_USERNAME>
+              export ARTIFACTORY_TOKEN=<+stepGroup.variables.ARTIFACTORY_TOKEN>
+
+              export MAVEN_OPTS="-Dmaven.repo.local=/harness/.m2/repository"
+
+              if [ ! -z "<+stepGroup.variables.CONTEXT>" ]; then
+                cd <+stepGroup.variables.CONTEXT>
+              fi
+
+              #mvn test 4 -s settings.xml -Dstyle.color=always
+              mvn test -T 4 -s settings.xml -Dstyle.color=always
+              mvn jacoco:report -Dstyle.color=always
+            resources:
+              limits:
+                memory: 4G
+                cpu: "2"
+            intelligenceMode: false
+          timeout: 1h
+          when:
+            stageStatus: Success
+            condition: <+stepGroup.variables.LANGUAGE> == "java" && <+stepGroup.variables.JAVA_VERSION> == "8"
+        contextType: StepGroupTemplate
+      - step:
+          type: Test
+          name: Java Test Intelligence Maven 11
+          identifier: Java_Test_Intelligence_Maven_11
+          spec:
+            connectorRef: <+variable.org.dockerconnector>
+            image: aad/aad-base-images-java:11.0.28-al2023
+            shell: Sh
+            command: |-
+              echo 'template version: 1.6.1'
+
+              export ARTIFACTORY_USERNAME=<+stepGroup.variables.ARTIFACTORY_USERNAME>
+              export ARTIFACTORY_TOKEN=<+stepGroup.variables.ARTIFACTORY_TOKEN>
+
+              export MAVEN_OPTS="-Dmaven.repo.local=/harness/.m2/repository"
+
+              if [ ! -z "<+stepGroup.variables.CONTEXT>" ]; then
+                cd <+stepGroup.variables.CONTEXT>
+              fi
+
+              mvn test -s settings.xml -Dstyle.color=always
+              mvn jacoco:report -Dstyle.color=always
+            resources:
+              limits:
+                memory: 4G
+                cpu: "2"
+            intelligenceMode: false
+          when:
+            stageStatus: Success
+            condition: <+stepGroup.variables.LANGUAGE> == "java" && <+stepGroup.variables.JAVA_VERSION> == "11"
+          timeout: 1h
+        contextType: StepGroupTemplate
+      - step:
+          type: Test
+          name: Java Test Intelligence Maven 17
+          identifier: Java_Test_Intelligence_Maven_17
+          spec:
+            connectorRef: <+variable.org.dockerconnector>
+            image: aad/aad-base-images-java:17.0.16-al2023
+            shell: Sh
+            command: |-
+              echo 'template version: 1.6.1'
+
+              export ARTIFACTORY_USERNAME=<+stepGroup.variables.ARTIFACTORY_USERNAME>
+              export ARTIFACTORY_TOKEN=<+stepGroup.variables.ARTIFACTORY_TOKEN>
+
+              export MAVEN_OPTS="-Dmaven.repo.local=/harness/.m2/repository"
+
+              if [ ! -z "<+stepGroup.variables.CONTEXT>" ]; then
+                cd <+stepGroup.variables.CONTEXT>
+              fi
+
+              mvn test -s settings.xml -Dstyle.color=always
+              mvn jacoco:report -Dstyle.color=always
+            resources:
+              limits:
+                memory: 4G
+                cpu: "2"
+            intelligenceMode: false
+          when:
+            stageStatus: Success
+            condition: <+stepGroup.variables.LANGUAGE> == "java" && <+stepGroup.variables.JAVA_VERSION> == "17"
+          timeout: 1h
+        contextType: StepGroupTemplate
+      - step:
+          type: Test
+          name: Java Test Intelligence Maven 21
+          identifier: Java_Test_Intelligence_Maven_21
+          spec:
+            connectorRef: <+variable.org.dockerconnector>
+            image: aad/aad-base-images-java:21.0.8-al2023
+            shell: Sh
+            command: |-
+              echo 'template version: 1.6.1'
+
+              export ARTIFACTORY_USERNAME=<+stepGroup.variables.ARTIFACTORY_USERNAME>
+              export ARTIFACTORY_TOKEN=<+stepGroup.variables.ARTIFACTORY_TOKEN>
+
+              export MAVEN_OPTS="-Dmaven.repo.local=/harness/.m2/repository"
+
+              if [ ! -z "<+stepGroup.variables.CONTEXT>" ]; then
+                cd <+stepGroup.variables.CONTEXT>
+              fi
+
+              mvn test -s settings.xml -Dstyle.color=always
+              mvn jacoco:report -Dstyle.color=always
+            resources:
+              limits:
+                memory: 4G
+                cpu: "2"
+            intelligenceMode: false
+          when:
+            stageStatus: Success
+            condition: "(<+stepGroup.variables.LANGUAGE> == \"java\" && <+stepGroup.variables.JAVA_VERSION> == \"21\") || <+stepGroup.variables.LANGUAGE> == \"jboss\" "
+          timeout: 1h
+        contextType: StepGroupTemplate
+      - step:
+          type: Test
+          name: Java Test Intelligence Maven 25
+          identifier: Java_Test_Intelligence_Maven_25
+          spec:
+            connectorRef: <+variable.org.dockerconnector>
+            image: icd-docker-local/icd-baseimages-mvn:25.0.0-al2023-mvn3.9.9
+            shell: Sh
+            command: |-
+              echo 'template version: 1.6.1'
+
+              export ARTIFACTORY_USERNAME=<+stepGroup.variables.ARTIFACTORY_USERNAME>
+              export ARTIFACTORY_TOKEN=<+stepGroup.variables.ARTIFACTORY_TOKEN>
+
+              export MAVEN_OPTS="-Dmaven.repo.local=/harness/.m2/repository"
+
+              if [ ! -z "<+stepGroup.variables.CONTEXT>" ]; then
+                cd <+stepGroup.variables.CONTEXT>
+              fi
+
+              mvn test -s settings.xml -Dstyle.color=always
+              mvn jacoco:report -Dstyle.color=always
+            resources:
+              limits:
+                memory: 4G
+                cpu: "2"
+            intelligenceMode: false
+          when:
+            stageStatus: Success
+            condition: (<+stepGroup.variables.LANGUAGE> == "java" && <+stepGroup.variables.JAVA_VERSION> == "25")
+        contextType: StepGroupTemplate
+      - step:
+          type: Test
+          name: Scala TI JDK8 SBT
+          identifier: Scala_TI_JDK8_SBT
+          spec:
+            connectorRef: <+variable.org.dockerconnector>
+            image: icd/icd-baseimages-sbt:8u372-al2023-sbt1.11.2
+            shell: Sh
+            command: |-
+              pwd
+
+              export ARTIFACTORY_USERNAME=<+stepGroup.variables.ARTIFACTORY_USERNAME>
+              export ARTIFACTORY_TOKEN=<+stepGroup.variables.ARTIFACTORY_TOKEN>
+
+              mkdir -p /opt/.sbt/1.0/plugins
+              echo 'credentials += Credentials(Path.userHome / ".sbt" / ".credentials")' > /opt/.sbt/1.0/plugins/credentials.sbt
+              cat /opt/.sbt/1.0/plugins/credentials.sbt
+              cp credentials.properties /opt/.sbt/.credentials
+              cat /opt/.sbt/.credentials
+
+              # strictly for testing.
+              if [ <+project.name> == "oy" ]; then
+                echo "In RMS OY project.  Before SBT can execute, need to change directory to the app dir: <+<+stage.variables.app>.toLowerCase()>"
+                cd <+<+stage.variables.app>.toLowerCase()>
+              fi
+
+              ## sbt -Dtest.target.dir=/harness/test-target -Dsbt.ivy.home=/harness/.ivy2-test/ -Divy.home=/harness/.ivy2-test/ -Dsbt.repository.config=/harness/sbt_repositories -Dsbt.override.build.repos=true -Dsbt.boot.credentials=/opt/.sbt/.credentials test:compile test jacoco jacocoReport
+              sbt -Dsbt.ivy.home=/harness/.ivy2/ -Divy.home=/harness/.ivy2/ -Dsbt.repository.config=/harness/sbt_repositories -Dsbt.override.build.repos=true -Dsbt.boot.credentials=/opt/.sbt/.credentials test:compile test jacoco jacocoReport
+
+              ls -al
+              ls -al target/
+              ls -al target/*/
+            envVariables:
+              SBT_CREDENTIALS: /opt/.sbt/.credentials
+            runAsUser: "0"
+            resources:
+              limits:
+                memory: 4G
+                cpu: "2"
+            intelligenceMode: false
+          when:
+            stageStatus: Success
+            condition: <+stepGroup.variables.LANGUAGE> == "scala" && <+stepGroup.variables.JAVA_VERSION> == "8"
+        contextType: StepGroupTemplate
+      - step:
+          type: Test
+          name: Scala TI JDK11 SBT
+          identifier: Scala_TI_JDK11_SBT
+          spec:
+            connectorRef: <+variable.org.dockerconnector>
+            image: icd/icd-baseimages-sbt:11.0.27-al2023-sbt1.11.2
+            shell: Sh
+            command: |-
+              pwd
+
+              export ARTIFACTORY_USERNAME=<+stepGroup.variables.ARTIFACTORY_USERNAME>
+              export ARTIFACTORY_TOKEN=<+stepGroup.variables.ARTIFACTORY_TOKEN>
+
+              ls -lrta
+
+              mkdir -p /opt/.sbt/1.0/plugins
+              echo 'credentials += Credentials(Path.userHome / ".sbt" / ".credentials")' > /opt/.sbt/1.0/plugins/credentials.sbt
+              cat /opt/.sbt/1.0/plugins/credentials.sbt
+              cp credentials.properties /opt/.sbt/.credentials
+              cat /opt/.sbt/.credentials
+
+              # strictly for testing.
+              if [ -d rms-property-app ]; then
+                echo "Found: rms-property-app"
+                cd rms-property-app
+              fi
+
+              sbt -Dsbt.ivy.home=/harness/.ivy2/ -Divy.home=/harness/.ivy2/ -Dsbt.repository.config=/harness/sbt_repositories -Dsbt.override.build.repos=true -Dsbt.boot.credentials=/opt/.sbt/.credentials test:compile test jacoco jacocoReport
+
+              ls -al
+              ls -al target/
+              ls -al target/*/
+            envVariables:
+              SBT_CREDENTIALS: /opt/.sbt/.credentials
+            runAsUser: "0"
+            resources:
+              limits:
+                memory: 4G
+                cpu: "2"
+            intelligenceMode: false
+          when:
+            stageStatus: Success
+            condition: <+stepGroup.variables.LANGUAGE> == "scala" && <+stepGroup.variables.JAVA_VERSION> == "11"
+        contextType: StepGroupTemplate
+      - step:
+          type: Test
+          name: Scala TI JDK17 SBT
+          identifier: Scala_TI_JDK17_SBT
+          spec:
+            connectorRef: <+variable.org.dockerconnector>
+            image: icd/icd-baseimages-sbt:17.0.15-al2023-sbt1.11.2
+            shell: Sh
+            command: |-
+              pwd
+
+              export ARTIFACTORY_USERNAME=<+stepGroup.variables.ARTIFACTORY_USERNAME>
+              export ARTIFACTORY_TOKEN=<+stepGroup.variables.ARTIFACTORY_TOKEN>
+
+              mkdir -p /opt/.sbt/1.0/plugins
+              echo 'credentials += Credentials(Path.userHome / ".sbt" / ".credentials")' > /opt/.sbt/1.0/plugins/credentials.sbt
+              cat /opt/.sbt/1.0/plugins/credentials.sbt
+              cp credentials.properties /opt/.sbt/.credentials
+              cat /opt/.sbt/.credentials
+
+              # strictly for testing.
+              if [ -d rms-property-app ]; then
+                echo "Found: rms-property-app"
+                cd rms-property-app
+              fi
+
+              sbt -Dsbt.ivy.home=/harness/.ivy2/ -Divy.home=/harness/.ivy2/ -Dsbt.repository.config=/harness/sbt_repositories -Dsbt.override.build.repos=true -Dsbt.boot.credentials=/opt/.sbt/.credentials test:compile test jacoco jacocoReport
+
+              ls -al
+              ls -al target/
+              ls -al target/*/
+            envVariables:
+              SBT_CREDENTIALS: credentials.properties
+            runAsUser: "0"
+            resources:
+              limits:
+                memory: 4G
+                cpu: "2"
+            intelligenceMode: false
+          when:
+            condition: <+stepGroup.variables.LANGUAGE> == "scala" && <+stepGroup.variables.JAVA_VERSION> == "17"
+            stageStatus: Success
+        contextType: StepGroupTemplate
+      - step:
+          type: Test
+          name: Scala TI JDK21 SBT
+          identifier: Scala_TI_JDK21_SBT
+          spec:
+            connectorRef: <+variable.org.dockerconnector>
+            image: icd/icd-baseimages-sbt:21.0.7-al2023-sbt1.11.2
+            shell: Sh
+            command: |-
+              pwd
+
+              export ARTIFACTORY_USERNAME=<+stepGroup.variables.ARTIFACTORY_USERNAME>
+              export ARTIFACTORY_TOKEN=<+stepGroup.variables.ARTIFACTORY_TOKEN>
+
+              mkdir -p /opt/.sbt/1.0/plugins
+              echo 'credentials += Credentials(Path.userHome / ".sbt" / ".credentials")' > /opt/.sbt/1.0/plugins/credentials.sbt
+              cat /opt/.sbt/1.0/plugins/credentials.sbt
+              cp credentials.properties /opt/.sbt/.credentials
+              cat /opt/.sbt/.credentials
+
+              # strictly for testing.
+              if [[ <+project.name> == "oy" || <+project.name> == "oycld" ]]; then
+                echo "In RMS <+project.name> project.  Before SBT can execute, need to change directory to the app dir: <+<+stage.variables.app>.toLowerCase()>"
+                cd <+<+stage.variables.app>.toLowerCase()>
+              fi
+
+
+              sbt -Dsbt.ivy.home=/harness/.ivy2/ -Divy.home=/harness/.ivy2/ -Dsbt.repository.config=/harness/sbt_repositories -Dsbt.override.build.repos=true -Dsbt.boot.credentials=/opt/.sbt/.credentials test:compile test jacoco jacocoReport
+
+              ls -al
+              ls -al target/
+              ls -al target/*/
+            envVariables:
+              SBT_CREDENTIALS: /opt/.sbt/.credentials
+            runAsUser: "0"
+            resources:
+              limits:
+                memory: 4G
+                cpu: "2"
+            intelligenceMode: false
+          description: Scala / SBT for JDK21
+          when:
+            stageStatus: Success
+            condition: <+stepGroup.variables.LANGUAGE> == "scala" && <+stepGroup.variables.JAVA_VERSION> == "21"
+        contextType: StepGroupTemplate
+      - step:
+          type: Test
+          name: Python Test Intelligence 313
+          identifier: Python_Test_Intelligence_313
+          spec:
+            connectorRef: <+variable.org.dockerconnector>
+            image: icd-docker-local/icd-baseimages-python:3.13.9-slim-bookworm
+            shell: Bash
+            command: |-
+              #!/bin/bash
+
+              export ARTIFACTORY_USERNAME=<+stepGroup.variables.ARTIFACTORY_USERNAME>
+              export ARTIFACTORY_TOKEN=<+stepGroup.variables.ARTIFACTORY_TOKEN>
+
+              if [ ! -z "<+stepGroup.variables.CONTEXT>" ]; then
+                cd <+stepGroup.variables.CONTEXT>
+              fi
+
+              # Default to Poetry if not specified
+              PACKAGE_MANAGER="poetry"
+
+              ## FOR DEV ARTIFACTORY TESTING ##
+              #PIP_INDEX_URL=https://jssch756:<REMOVE_TO_USE+secrets.getValue("org.artifactory_dev_test")>@artifactory-dev.tools.marriott.com/artifactory/api/pypi/pypi/simple
+              #export PIP_TRUSTED_HOST="artifactory-dev.tools.marriott.com"
+
+              PIP_INDEX_URL=https://<+stepGroup.variables.ARTIFACTORY_USERNAME>:<+stepGroup.variables.ARTIFACTORY_TOKEN>@artifactory.marriott.com/artifactory/api/pypi/pypi/simple
+              export PIP_TRUSTED_HOST="artifactory.marriott.com"
+
+              if [ -e "requirements.txt" ]; then
+                echo "=== requirements.txt file found"
+                PACKAGE_MANAGER="pip"
+                  echo "=== running with ${PACKAGE_MANAGER}"
+                pip install --cache-dir=/harness/cache/pip -r requirements.txt
+                pip install --cache-dir=/harness/cache/pip pytest==8.4.2 pytest-cov coverage
+                mkdir -p reports
+                pytest --cov=app tests/ --junitxml=reports/out_report.xml --cov-report=xml
+              elif [ -e "uv.lock" ]; then
+                PACKAGE_MANAGER="uv"
+                echo "=== running with ${PACKAGE_MANAGER}"
+                export UV_INDEX_ARTIFACTORY_USERNAME=<+stepGroup.variables.ARTIFACTORY_USERNAME>
+                export UV_INDEX_ARTIFACTORY_PASSWORD=<+stepGroup.variables.ARTIFACTORY_TOKEN>
+                # ============================================
+                # UV PATH
+                # ============================================
+                
+                # Install uv if not present
+                pip install --cache-dir=/harness/cache/uv uv
+
+                echo "=== UV configured =="
+                # Sync dependencies from pyproject.toml/uv.lock
+                echo "=== uv sync =="
+                uv sync --frozen --cache-dir=/harness/cache/uv
+                uv sync --extra dev --cache-dir=/harness/cache/uv
+                echo "=== dependencies installed"
+
+                if [ -d app ]; then
+                  echo "app dir exists."
+                  projectName='app'
+                else
+                  echo "=== getting project name: $projectName"
+                  projectName=`uv version | awk {'print $1'}`
+                fi
+                  
+                  echo "=== PYTEST =="
+                  uv run pytest --cov=${projectName} tests/ --junitxml=reports/out_report.xml --cov-report=xml --color=auto
+                  echo "=== tests complete and coverage generated"
+
+                elif [ -e "pyproject.toml" ]; then
+                  PACKAGE_MANAGER="poetry"
+                  echo "=== running with ${PACKAGE_MANAGER}"
+                  # ============================================
+                  # POETRY PATH (default)
+                  # ============================================
+                  
+                  echo "reinstalling poetry because of userid issues 1000 vs 10000"
+                  pip install --cache-dir=/harness/cache/pip poetry coverage
+
+                  ## FOR DEV ARTIFACTORY TESTING ##
+                  #pip install --cache-dir=/harness/cache/pip --trusted-host artifactory-dev.tools.marriott.com poetry coverage
+
+                  ## configure Artifactory as primary source
+                  ## NOTE: for poetry.lock file to be consistent, developers must have the following in their pyproject.toml file
+                  #### [[tool.poetry.source]]
+                  #### name = "artifactory"
+                  #### url = "https://artifactory.marriott.com/artifactory/api/pypi/pypi/simple"
+                  #### priority = "primary"
+
+                  poetry source add --priority=primary artifactory https://artifactory.marriott.com/artifactory/api/pypi/pypi/simple
+                  poetry config http-basic.artifactory ${ARTIFACTORY_USERNAME} ${ARTIFACTORY_TOKEN}
+
+                  ## FOR DEV ARTIFACTORY TESTING ##
+                  #poetry source add --priority=primary devartifactory-pypi https://artifactory-dev.tools.marriott.com/artifactory/api/pypi/pypi/simple
+                  #poetry config http-basic.devartifactory-pypi jssch756 <REMOTE_TO_USE+secrets.getValue("org.artifactory_dev_test")>
+                  #poetry config certificates.devartifactory-pypi.cert false
+
+                  poetry config virtualenvs.create true
+                  poetry config virtualenvs.in-project true
+                  poetry config installer.max-workers 10
+                  poetry config cache-dir /harness/cache/poetry
+                  poetry config --list
+
+                  ## Note: poetry install will fail if the poetry.lock file is out of date. ##
+                  ## It could be old or the 'source' line could be different from our artifactory data ##
+                  #echo "===  poetry install =="
+                  poetry install
+                  #echo "=== dependencies installed"
+
+                  if [ -d app ]; then
+                    echo "app dir exists."
+                    projectName='app'
+                  else
+                    echo "=== getting project name: $projectName"
+                    projectName=`poetry version | awk {'print $1'}`
+                  fi
+                  
+                  echo "=== PYTEST =="
+                  poetry run pytest --cov=${projectName} tests/ --junitxml=reports/out_report.xml --cov-report=xml
+                  echo "=== tests complete and coverage generated"
+                else
+                  echo "Python configuration not found, exiting"
+                  exit 1
+              fi
+            reports:
+              type: JUnit
+              spec:
+                paths:
+                  - <+stepGroup.variables.CONTEXT>/reports/*.xml
+            intelligenceMode: false
+          when:
+            stageStatus: Success
+            condition: |+
+              <+stepGroup.variables.LANGUAGE> == "python" && <+stepGroup.variables.PYTHON_VERSION> == "313"
+
+        contextType: StepGroupTemplate
+      - step:
+          type: Test
+          name: Python Test Intelligence 312
+          identifier: Python_Test_Intelligence_312
+          spec:
+            connectorRef: <+variable.org.dockerconnector>
+            image: icd-docker-local/icd-baseimages-python:3.12.12-slim-bookworm
+            shell: Bash
+            command: |-
+              #!/bin/bash
+
+              export ARTIFACTORY_USERNAME=<+stepGroup.variables.ARTIFACTORY_USERNAME>
+              export ARTIFACTORY_TOKEN=<+stepGroup.variables.ARTIFACTORY_TOKEN>
+
+              if [ ! -z "<+stepGroup.variables.CONTEXT>" ]; then
+                cd <+stepGroup.variables.CONTEXT>
+              fi
+
+              # Default to Poetry if not specified
+              PACKAGE_MANAGER="poetry"
+
+              ## FOR DEV ARTIFACTORY TESTING ##
+              #PIP_INDEX_URL=https://jssch756:<REMOVE_TO_USE+secrets.getValue("org.artifactory_dev_test")>@artifactory-dev.tools.marriott.com/artifactory/api/pypi/pypi/simple
+              #export PIP_TRUSTED_HOST="artifactory-dev.tools.marriott.com"
+
+              PIP_INDEX_URL=https://<+stepGroup.variables.ARTIFACTORY_USERNAME>:<+stepGroup.variables.ARTIFACTORY_TOKEN>@artifactory.marriott.com/artifactory/api/pypi/pypi/simple
+              export PIP_TRUSTED_HOST="artifactory.marriott.com"
+
+              if [ -e "requirements.txt" ]; then
+                echo "=== requirements.txt file found"
+                PACKAGE_MANAGER="pip"
+                  echo "=== running with ${PACKAGE_MANAGER}"
+                pip install --cache-dir=/harness/cache/pip -r requirements.txt
+                pip install --cache-dir=/harness/cache/pip pytest==8.4.2 pytest-cov coverage
+                mkdir -p reports
+                pytest --cov=app tests/ --junitxml=reports/out_report.xml --cov-report=xml
+              elif [ -e "uv.lock" ]; then
+                PACKAGE_MANAGER="uv"
+                echo "=== running with ${PACKAGE_MANAGER}"
+                export UV_INDEX_ARTIFACTORY_USERNAME=<+stepGroup.variables.ARTIFACTORY_USERNAME>
+                export UV_INDEX_ARTIFACTORY_PASSWORD=<+stepGroup.variables.ARTIFACTORY_TOKEN>
+                # ============================================
+                # UV PATH
+                # ============================================
+                
+                # Install uv if not present
+                pip install --cache-dir=/harness/cache/uv uv
+
+                echo "=== UV configured =="
+                # Sync dependencies from pyproject.toml/uv.lock
+                echo "=== uv sync =="
+                uv sync --frozen --cache-dir=/harness/cache/uv
+                uv sync --extra dev --cache-dir=/harness/cache/uv
+                echo "=== dependencies installed"
+
+                if [ -d app ]; then
+                  echo "app dir exists."
+                  projectName='app'
+                else
+                  echo "=== getting project name: $projectName"
+                  projectName=`uv version | awk {'print $1'}`
+                fi
+                  
+                  echo "=== PYTEST =="
+                  uv run pytest --cov=${projectName} tests/ --junitxml=reports/out_report.xml --cov-report=xml --color=auto
+                  echo "=== tests complete and coverage generated"
+
+                elif [ -e "pyproject.toml" ]; then
+                  PACKAGE_MANAGER="poetry"
+                  echo "=== running with ${PACKAGE_MANAGER}"
+                  # ============================================
+                  # POETRY PATH (default)
+                  # ============================================
+                  
+                  echo "reinstalling poetry because of userid issues 1000 vs 10000"
+                  pip install --cache-dir=/harness/cache/pip poetry coverage
+
+                  ## FOR DEV ARTIFACTORY TESTING ##
+                  #pip install --cache-dir=/harness/cache/pip --trusted-host artifactory-dev.tools.marriott.com poetry coverage
+
+                  ## configure Artifactory as primary source
+                  ## NOTE: for poetry.lock file to be consistent, developers must have the following in their pyproject.toml file
+                  #### [[tool.poetry.source]]
+                  #### name = "artifactory"
+                  #### url = "https://artifactory.marriott.com/artifactory/api/pypi/pypi/simple"
+                  #### priority = "primary"
+
+                  poetry source add --priority=primary artifactory https://artifactory.marriott.com/artifactory/api/pypi/pypi/simple
+                  poetry config http-basic.artifactory ${ARTIFACTORY_USERNAME} ${ARTIFACTORY_TOKEN}
+
+                  ## FOR DEV ARTIFACTORY TESTING ##
+                  #poetry source add --priority=primary devartifactory-pypi https://artifactory-dev.tools.marriott.com/artifactory/api/pypi/pypi/simple
+                  #poetry config http-basic.devartifactory-pypi jssch756 <REMOTE_TO_USE+secrets.getValue("org.artifactory_dev_test")>
+                  #poetry config certificates.devartifactory-pypi.cert false
+
+                  poetry config virtualenvs.create true
+                  poetry config virtualenvs.in-project true
+                  poetry config installer.max-workers 10
+                  poetry config cache-dir /harness/cache/poetry
+                  poetry config --list
+
+                  ## Note: poetry install will fail if the poetry.lock file is out of date. ##
+                  ## It could be old or the 'source' line could be different from our artifactory data ##
+                  #echo "===  poetry install =="
+                  poetry install
+                  #echo "=== dependencies installed"
+
+                  if [ -d app ]; then
+                    echo "app dir exists."
+                    projectName='app'
+                  else
+                    echo "=== getting project name: $projectName"
+                    projectName=`poetry version | awk {'print $1'}`
+                  fi
+                  
+                  echo "=== PYTEST =="
+                  poetry run pytest --cov=${projectName} tests/ --junitxml=reports/out_report.xml --cov-report=xml
+                  echo "=== tests complete and coverage generated"
+                else
+                  echo "Python configuration not found, exiting"
+                  exit 1
+              fi
+            reports:
+              type: JUnit
+              spec:
+                paths:
+                  - <+stepGroup.variables.CONTEXT>/reports/*.xml
+            intelligenceMode: false
+          when:
+            stageStatus: Success
+            condition: <+stepGroup.variables.LANGUAGE> == "python" && <+stepGroup.variables.PYTHON_VERSION> == "312"
+        contextType: StepGroupTemplate
+      - step:
+          type: Test
+          name: Python Test Intelligence 311
+          identifier: Python_Test_Intelligence_311
+          spec:
+            connectorRef: <+variable.org.dockerconnector>
+            image: icd-docker-local/icd-baseimages-python:3.11.13-slim-bookworm
+            shell: Bash
+            command: |-
+              #!/bin/bash
+
+              export ARTIFACTORY_USERNAME=<+stepGroup.variables.ARTIFACTORY_USERNAME>
+              export ARTIFACTORY_TOKEN=<+stepGroup.variables.ARTIFACTORY_TOKEN>
+
+
+              if [ ! -z "<+stepGroup.variables.CONTEXT>" ]; then
+                cd <+stepGroup.variables.CONTEXT>
+              fi
+
+              # Default to Poetry if not specified
+              PACKAGE_MANAGER="poetry"
+
+              ## FOR DEV ARTIFACTORY TESTING ##
+              #PIP_INDEX_URL=https://jssch756:<REMOVE_TO_USE+secrets.getValue("org.artifactory_dev_test")>@artifactory-dev.tools.marriott.com/artifactory/api/pypi/pypi/simple
+              #export PIP_TRUSTED_HOST="artifactory-dev.tools.marriott.com"
+
+              PIP_INDEX_URL=https://<+stepGroup.variables.ARTIFACTORY_USERNAME>:<+stepGroup.variables.ARTIFACTORY_TOKEN>@artifactory.marriott.com/artifactory/api/pypi/pypi/simple
+              export PIP_TRUSTED_HOST="artifactory.marriott.com"
+
+              if [ -e "requirements.txt" ]; then
+                echo "=== requirements.txt file found"
+                PACKAGE_MANAGER="pip"
+                echo "pip debug"
+                pip config debug
+                export PIP_CONFIG_FILE=/home/marriott/.pip/pip.conf
+                  echo "=== running with ${PACKAGE_MANAGER}"
+                pip install --cache-dir=/harness/cache/pip -r requirements.txt
+                pip install --cache-dir=/harness/cache/pip pytest==8.4.2 pytest-cov coverage
+                mkdir -p reports
+                pytest --cov=app tests/ --junitxml=reports/out_report.xml --cov-report=xml
+              elif [ -e "uv.lock" ]; then
+                PACKAGE_MANAGER="uv"
+                echo "=== running with ${PACKAGE_MANAGER}"
+                export UV_INDEX_ARTIFACTORY_USERNAME=<+stepGroup.variables.ARTIFACTORY_USERNAME>
+                export UV_INDEX_ARTIFACTORY_PASSWORD=<+stepGroup.variables.ARTIFACTORY_TOKEN>
+                # ============================================
+                # UV PATH
+                # ============================================
+                
+                # Install uv if not present
+                pip install --cache-dir=/harness/cache/uv uv
+
+                echo "=== UV configured =="
+                # Sync dependencies from pyproject.toml/uv.lock
+                echo "=== uv sync =="
+                uv sync --frozen --cache-dir=/harness/cache/uv
+                uv sync --extra dev --cache-dir=/harness/cache/uv
+                echo "=== dependencies installed"
+
+                if [ -d app ]; then
+                  echo "app dir exists."
+                  projectName='app'
+                else
+                  echo "=== getting project name: $projectName"
+                  projectName=`uv version | awk {'print $1'}`
+                fi
+
+                echo $projectName
+                  
+                  echo "=== PYTEST =="
+                  uv run pytest --cov=${projectName} tests/ --junitxml=reports/out_report.xml --cov-report=xml --color=auto
+                  echo "=== tests complete and coverage generated"
+
+                elif [ -e "pyproject.toml" ]; then
+                  PACKAGE_MANAGER="poetry"
+                  echo "=== running with ${PACKAGE_MANAGER}"
+                  # ============================================
+                  # POETRY PATH (default)
+                  # ============================================
+                  
+                  echo "reinstalling poetry because of userid issues 1000 vs 10000"
+                  pip install --cache-dir=/harness/cache/pip poetry coverage
+
+                  ## FOR DEV ARTIFACTORY TESTING ##
+                  #pip install --cache-dir=/harness/cache/pip --trusted-host artifactory-dev.tools.marriott.com poetry coverage
+
+                  ## configure Artifactory as primary source
+                  ## NOTE: for poetry.lock file to be consistent, developers must have the following in their pyproject.toml file
+                  #### [[tool.poetry.source]]
+                  #### name = "artifactory"
+                  #### url = "https://artifactory.marriott.com/artifactory/api/pypi/pypi/simple"
+                  #### priority = "primary"
+
+                  poetry source add --priority=primary artifactory https://artifactory.marriott.com/artifactory/api/pypi/pypi/simple
+                  poetry config http-basic.artifactory ${ARTIFACTORY_USERNAME} ${ARTIFACTORY_TOKEN}
+
+                  ## FOR DEV ARTIFACTORY TESTING ##
+                  #poetry source add --priority=primary devartifactory-pypi https://artifactory-dev.tools.marriott.com/artifactory/api/pypi/pypi/simple
+                  #poetry config http-basic.devartifactory-pypi jssch756 <REMOTE_TO_USE+secrets.getValue("org.artifactory_dev_test")>
+                  #poetry config certificates.devartifactory-pypi.cert false
+
+                  poetry config virtualenvs.create true
+                  poetry config virtualenvs.in-project true
+                  poetry config installer.max-workers 10
+                  poetry config cache-dir /harness/cache/poetry
+                  poetry config --list
+
+                  ## Note: poetry install will fail if the poetry.lock file is out of date. ##
+                  ## It could be old or the 'source' line could be different from our artifactory data ##
+                  #echo "===  poetry install =="
+                  poetry install
+                  #echo "=== dependencies installed"
+
+                  if [ -d app ]; then
+                    echo "app dir exists."
+                    projectName='app'
+                  else
+                    echo "=== getting project name: $projectName"
+                    projectName=`poetry version | awk {'print $1'}`
+                  fi
+                  
+                  echo "=== PYTEST =="
+                  poetry run pytest --cov=${projectName} tests/ --junitxml=reports/out_report.xml --cov-report=xml
+                  echo "=== tests complete and coverage generated"
+                else
+                  echo "Python configuration not found, exiting"
+                  exit 1
+              fi
+            reports:
+              type: JUnit
+              spec:
+                paths:
+                  - <+stepGroup.variables.CONTEXT>/reports/*.xml
+            intelligenceMode: false
+          when:
+            stageStatus: Success
+            condition: <+stepGroup.variables.LANGUAGE> == "python" && <+stepGroup.variables.PYTHON_VERSION> == "311"
+        contextType: StepGroupTemplate
+      - step:
+          type: Test
+          name: Python Test Intelligence 310
+          identifier: Python_Test_Intelligence_310
+          spec:
+            connectorRef: <+variable.org.dockerconnector>
+            image: icd-docker-local/icd-baseimages-python:3.10.18-slim-bookworm
+            shell: Bash
+            command: |-
+              #!/bin/bash
+
+              export ARTIFACTORY_USERNAME=<+stepGroup.variables.ARTIFACTORY_USERNAME>
+              export ARTIFACTORY_TOKEN=<+stepGroup.variables.ARTIFACTORY_TOKEN>
+
+              if [ ! -z "<+stepGroup.variables.CONTEXT>" ]; then
+                cd <+stepGroup.variables.CONTEXT>
+              fi
+
+              # Default to Poetry if not specified
+              PACKAGE_MANAGER="poetry"
+
+              ## FOR DEV ARTIFACTORY TESTING ##
+              #PIP_INDEX_URL=https://jssch756:<REMOVE_TO_USE+secrets.getValue("org.artifactory_dev_test")>@artifactory-dev.tools.marriott.com/artifactory/api/pypi/pypi/simple
+              #export PIP_TRUSTED_HOST="artifactory-dev.tools.marriott.com"
+
+              PIP_INDEX_URL=https://<+stepGroup.variables.ARTIFACTORY_USERNAME>:<+stepGroup.variables.ARTIFACTORY_TOKEN>@artifactory.marriott.com/artifactory/api/pypi/pypi/simple
+              export PIP_TRUSTED_HOST="artifactory.marriott.com"
+
+              if [ -e "requirements.txt" ]; then
+                echo "=== requirements.txt file found"
+                PACKAGE_MANAGER="pip"
+                  echo "=== running with ${PACKAGE_MANAGER}"
+                pip install --cache-dir=/harness/cache/pip -r requirements.txt
+                pip install --cache-dir=/harness/cache/pip pytest==8.4.2 pytest-cov coverage
+                mkdir -p reports
+                pytest --cov=app tests/ --junitxml=reports/out_report.xml --cov-report=xml
+              elif [ -e "uv.lock" ]; then
+                PACKAGE_MANAGER="uv"
+                echo "=== running with ${PACKAGE_MANAGER}"
+                export UV_INDEX_ARTIFACTORY_USERNAME=<+stepGroup.variables.ARTIFACTORY_USERNAME>
+                export UV_INDEX_ARTIFACTORY_PASSWORD=<+stepGroup.variables.ARTIFACTORY_TOKEN>
+                # ============================================
+                # UV PATH
+                # ============================================
+                
+                # Install uv if not present
+                pip install --cache-dir=/harness/cache/uv uv
+
+                echo "=== UV configured =="
+                # Sync dependencies from pyproject.toml/uv.lock
+                echo "=== uv sync =="
+                uv sync --frozen --cache-dir=/harness/cache/uv
+                uv sync --extra dev --cache-dir=/harness/cache/uv
+                echo "=== dependencies installed"
+
+                if [ -d app ]; then
+                  echo "app dir exists."
+                  projectName='app'
+                else
+                  echo "=== getting project name: $projectName"
+                  projectName=`uv version | awk {'print $1'}`
+                fi
+                  
+                  echo "=== PYTEST =="
+                  uv run pytest --cov=${projectName} tests/ --junitxml=reports/out_report.xml --cov-report=xml --color=auto
+                  echo "=== tests complete and coverage generated"
+
+                elif [ -e "pyproject.toml" ]; then
+                  PACKAGE_MANAGER="poetry"
+                  echo "=== running with ${PACKAGE_MANAGER}"
+                  # ============================================
+                  # POETRY PATH (default)
+                  # ============================================
+                  
+                  echo "reinstalling poetry because of userid issues 1000 vs 10000"
+                  pip install --cache-dir=/harness/cache/pip poetry coverage
+
+                  ## FOR DEV ARTIFACTORY TESTING ##
+                  #pip install --cache-dir=/harness/cache/pip --trusted-host artifactory-dev.tools.marriott.com poetry coverage
+
+                  ## configure Artifactory as primary source
+                  ## NOTE: for poetry.lock file to be consistent, developers must have the following in their pyproject.toml file
+                  #### [[tool.poetry.source]]
+                  #### name = "artifactory"
+                  #### url = "https://artifactory.marriott.com/artifactory/api/pypi/pypi/simple"
+                  #### priority = "primary"
+
+                  poetry source add --priority=primary artifactory https://artifactory.marriott.com/artifactory/api/pypi/pypi/simple
+                  poetry config http-basic.artifactory ${ARTIFACTORY_USERNAME} ${ARTIFACTORY_TOKEN}
+
+                  ## FOR DEV ARTIFACTORY TESTING ##
+                  #poetry source add --priority=primary devartifactory-pypi https://artifactory-dev.tools.marriott.com/artifactory/api/pypi/pypi/simple
+                  #poetry config http-basic.devartifactory-pypi jssch756 <REMOTE_TO_USE+secrets.getValue("org.artifactory_dev_test")>
+                  #poetry config certificates.devartifactory-pypi.cert false
+
+                  poetry config virtualenvs.create true
+                  poetry config virtualenvs.in-project true
+                  poetry config installer.max-workers 10
+                  poetry config cache-dir /harness/cache/poetry
+                  poetry config --list
+
+                  ## Note: poetry install will fail if the poetry.lock file is out of date. ##
+                  ## It could be old or the 'source' line could be different from our artifactory data ##
+                  #echo "===  poetry install =="
+                  poetry install
+                  #echo "=== dependencies installed"
+
+                  if [ -d app ]; then
+                    echo "app dir exists."
+                    projectName='app'
+                  else
+                    echo "=== getting project name: $projectName"
+                    projectName=`poetry version | awk {'print $1'}`
+                  fi
+                  
+                  echo "=== PYTEST =="
+                  poetry run pytest --cov=${projectName} tests/ --junitxml=reports/out_report.xml --cov-report=xml
+                  echo "=== tests complete and coverage generated"
+                else
+                  echo "Python configuration not found, exiting"
+                  exit 1
+              fi
+            reports:
+              type: JUnit
+              spec:
+                paths:
+                  - <+stepGroup.variables.CONTEXT>/reports/*.xml
+            intelligenceMode: false
+          when:
+            stageStatus: Success
+            condition: <+stepGroup.variables.LANGUAGE> == "python" && <+stepGroup.variables.PYTHON_VERSION> == "310"
+        contextType: StepGroupTemplate
+      - step:
+          type: Test
+          name: Gradle Test JDK8
+          identifier: Gradle_Test_JDK8
+          spec:
+            connectorRef: <+variable.org.dockerconnector>
+            image: artifactory.marriott.com/icd/icd-baseimages-gradle:8-8.14
+            shell: Sh
+            command: |-
+              export ARTIFACTORY_URL='https://artifactory.marriott.com/artifactory'
+              export GRADLE_USER_HOME=/harness/.gradle
+              export ARTIFACTORY_USERNAME=<+stepGroup.variables.ARTIFACTORY_USERNAME>
+              export ARTIFACTORY_TOKEN=<+stepGroup.variables.ARTIFACTORY_TOKEN>
+
+              if [[ -e "gradlew" ]]; then
+                chmod +x gradlew
+                ./gradlew
+                ./gradlew test
+              elif [[ -e "settings.gradle" ]]; then
+                export GRADLE_PRJ_DIR=$(grep 'rootProject.name ' settings.gradle | cut -d "=" -f 2 | tr -d "'")
+                if [ -z $GRADLE_PRJ_DIR ]; then
+                  export GRADLE_PRJ_DIR=$(grep 'include' settings.gradle | cut -d " " -f 2 | tr -d "'")
+                fi
+                echo "GRADLE_PRJ_DIR" $GRADLE_PRJ_DIR
+                cd $GRADLE_PRJ_DIR
+                if [[ -e "gradlew" ]]; then
+                chmod +x gradlew
+                ./gradlew --version
+                ./gradlew test
+                ./gradlew jacocoTestReport
+                else
+                echo "WARN: Could not find gradlew file, running default gradle test"
+                gradle test
+                gradle jacocoTestReport
+                fi
+              else
+                echo "WARN: Could not find gradlew file, running default gradle test"
+                gradle test
+                gradle jacocoTestReport
+              fi
+            intelligenceMode: false
+          when:
+            stageStatus: Success
+            condition: <+stepGroup.variables.LANGUAGE> == "gradle" && <+stepGroup.variables.JAVA_VERSION> == "8"
+        contextType: StepGroupTemplate
+      - step:
+          type: Test
+          name: Gradle Test JDK11
+          identifier: Gradle_Test_JDK11
+          spec:
+            connectorRef: <+variable.org.dockerconnector>
+            image: artifactory.marriott.com/icd/icd-baseimages-gradle:11-8.14
+            shell: Sh
+            command: |-
+              export ARTIFACTORY_URL='https://artifactory.marriott.com/artifactory'
+              export GRADLE_USER_HOME=/harness/.gradle
+              export ARTIFACTORY_USERNAME=<+stepGroup.variables.ARTIFACTORY_USERNAME>
+              export ARTIFACTORY_TOKEN=<+stepGroup.variables.ARTIFACTORY_TOKEN>
+
+              if [[ -e "gradlew" ]]; then
+                chmod +x gradlew
+                ./gradlew
+                ./gradlew test
+              elif [[ -e "settings.gradle" ]]; then
+                export GRADLE_PRJ_DIR=$(grep 'rootProject.name ' settings.gradle | cut -d "=" -f 2 | tr -d "'")
+                if [ -z $GRADLE_PRJ_DIR ]; then
+                  export GRADLE_PRJ_DIR=$(grep 'include' settings.gradle | cut -d " " -f 2 | tr -d "'")
+                fi
+                echo "GRADLE_PRJ_DIR" $GRADLE_PRJ_DIR
+                cd $GRADLE_PRJ_DIR
+                if [[ -e "gradlew" ]]; then
+                chmod +x gradlew
+                ./gradlew --version
+                ./gradlew test
+                ./gradlew jacocoTestReport
+                else
+                echo "WARN: Could not find gradlew file, running default gradle test"
+                gradle test
+                gradle jacocoTestReport
+                fi
+              else
+                echo "WARN: Could not find gradlew file, running default gradle test"
+                gradle test
+                gradle jacocoTestReport
+              fi
+            intelligenceMode: false
+          when:
+            stageStatus: Success
+            condition: <+stepGroup.variables.LANGUAGE> == "gradle" && <+stepGroup.variables.JAVA_VERSION> == "11"
+        contextType: StepGroupTemplate
+      - step:
+          type: Test
+          name: Gradle Test JDK17
+          identifier: Gradle_Test_JDK17
+          spec:
+            connectorRef: <+variable.org.dockerconnector>
+            image: artifactory.marriott.com/icd/icd-baseimages-gradle:17-8.14
+            shell: Sh
+            command: |-
+              export ARTIFACTORY_URL='https://artifactory.marriott.com/artifactory'
+              export GRADLE_USER_HOME=/harness/.gradle
+              export ARTIFACTORY_USERNAME=<+stepGroup.variables.ARTIFACTORY_USERNAME>
+              export ARTIFACTORY_TOKEN=<+stepGroup.variables.ARTIFACTORY_TOKEN>
+
+              if [[ -e "gradlew" ]]; then
+                chmod +x gradlew
+                ./gradlew
+                ./gradlew test
+              elif [[ -e "settings.gradle" ]]; then
+                export GRADLE_PRJ_DIR=$(grep 'rootProject.name ' settings.gradle | cut -d "=" -f 2 | tr -d "'")
+                if [ -z $GRADLE_PRJ_DIR ]; then
+                  export GRADLE_PRJ_DIR=$(grep 'include' settings.gradle | cut -d " " -f 2 | tr -d "'")
+                fi
+                echo "GRADLE_PRJ_DIR" $GRADLE_PRJ_DIR
+                cd $GRADLE_PRJ_DIR
+                if [[ -e "gradlew" ]]; then
+                chmod +x gradlew
+                ./gradlew --version
+                ./gradlew test
+                ./gradlew jacocoTestReport
+                else
+                echo "WARN: Could not find gradlew file, running default gradle test"
+                gradle test
+                gradle jacocoTestReport
+                fi
+              else
+                echo "WARN: Could not find gradlew file, running default gradle test"
+                gradle test
+                gradle jacocoTestReport
+              fi
+            intelligenceMode: false
+          when:
+            stageStatus: Success
+            condition: <+stepGroup.variables.LANGUAGE> == "gradle" && <+stepGroup.variables.JAVA_VERSION> == "17"
+        contextType: StepGroupTemplate
+      - step:
+          type: Test
+          name: Gradle Test JDK21
+          identifier: Test_7
+          spec:
+            connectorRef: <+variable.org.dockerconnector>
+            image: artifactory.marriott.com/icd/icd-baseimages-gradle:21-8.14
+            shell: Sh
+            command: |-
+              export ARTIFACTORY_URL='https://artifactory.marriott.com/artifactory'
+              export GRADLE_USER_HOME=/harness/.gradle
+              export ARTIFACTORY_USERNAME=<+stepGroup.variables.ARTIFACTORY_USERNAME>
+              export ARTIFACTORY_TOKEN=<+stepGroup.variables.ARTIFACTORY_TOKEN>
+
+              if [[ -e "gradlew" ]]; then
+                chmod +x gradlew
+                ./gradlew
+                ./gradlew test
+              elif [[ -e "settings.gradle" ]]; then
+                export GRADLE_PRJ_DIR=$(grep 'rootProject.name ' settings.gradle | cut -d "=" -f 2 | tr -d "'")
+                if [ -z $GRADLE_PRJ_DIR ]; then
+                  export GRADLE_PRJ_DIR=$(grep 'include' settings.gradle | cut -d " " -f 2 | tr -d "'")
+                fi
+                echo "GRADLE_PRJ_DIR" $GRADLE_PRJ_DIR
+                cd $GRADLE_PRJ_DIR
+                if [[ -e "gradlew" ]]; then
+                chmod +x gradlew
+                ./gradlew --version
+                ./gradlew test
+                ./gradlew jacocoTestReport
+                else
+                echo "WARN: Could not find gradlew file, running default gradle test"
+                gradle test
+                gradle jacocoTestReport
+                fi
+              else
+                echo "WARN: Could not find gradlew file, running default gradle test"
+                gradle test
+                gradle jacocoTestReport
+              fi
+            intelligenceMode: false
+          when:
+            stageStatus: Success
+            condition: <+stepGroup.variables.LANGUAGE> == "gradle" && <+stepGroup.variables.JAVA_VERSION> == "21"
+        contextType: StepGroupTemplate
+      - step:
+          type: Run
+          name: status
+          identifier: status
+          spec:
+            connectorRef: <+variable.org.dockerconnector>
+            image: icd-docker-local/icd-baseimages-amazon-linux:2023.8.20250915.0
+            shell: Sh
+            command: |-
+              status="SUCCEEDED"
+
+              if [ "$Java_Test_Intelligence" = "failed" ]; then
+                  status="failed"
+                  echo "java unit test: $status "
+              fi
+              if [ "$run_node_tests" = "failed" ]; then
+                  status="failed"
+                  echo "node unit test: $status"
+              fi
+              if [ "$Scala_Test_Intelligence_SBT" = "failed" ]; then
+                  status="failed"
+                   echo "scala unit test: $status"
+              fi
+              if [ "$Python_Test_Intelligence" = "failed" ]; then
+                  status="failed"
+                  echo "Python unit test: $status"
+              fi
+
+              echo "status of unit test $status "
+            outputVariables:
+              - name: status
+          when:
+            stageStatus: Success
+            condition: <+pipeline.triggerType> == "WEBHOOK" ||  <+trigger.event> == "PUSH"
+        contextType: StepGroupTemplate
+    variables:
+      - name: LANGUAGE
+        type: String
+        description: ""
+        required: false
+        value: <+input>
+      - name: CONTEXT
+        type: String
+        description: ""
+        required: false
+        value: <+input>
+      - name: JSONPATH
+        type: String
+        description: ""
+        required: false
+        value: <+input>
+      - name: JAVA_VERSION
+        type: String
+        description: ""
+        required: false
+        value: <+input>
+      - name: PYTHON_VERSION
+        type: String
+        description: ""
+        required: false
+        value: <+input>
+      - name: ARTIFACTORY_USERNAME
+        type: String
+        description: ""
+        required: false
+        value: <+secrets.getValue("org.svc_username")>
+      - name: ARTIFACTORY_TOKEN
+        type: String
+        description: ""
+        required: false
+        value: <+secrets.getValue("org.artifactory_token")>
+    stageType: CI
+    when:
+      stageStatus: Success
+  identifier: unit_test_step_group_template
+  versionLabel: 1.7.7-cncms

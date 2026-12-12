@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "_comment": "Aligns snapshot chain with source after deleting CampaignTemplates.status (collided with drafts-injected _status). Drops the user column from main and versions tables, then EMC the two status enums to remove 'archived' — pre-flight throws if any surviving _status / version__status row still has the value (drafts plugin only writes draft/published, so the assertion is a no-op unless something else wrote to the column).",
+  "renames": {},
+  "drops": {
+    "columns": {
+      "public.camp_templates": ["status"],
+      "public._camp_templates_v": ["version_status"]
+    },
+    "enumValues": {
+      "public.enum_camp_templates_status": {
+        "archived": null
+      },
+      "public.enum__camp_templates_v_version_status": {
+        "archived": null
+      }
+    }
+  }
+}

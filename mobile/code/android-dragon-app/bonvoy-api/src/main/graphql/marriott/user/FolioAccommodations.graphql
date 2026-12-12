@@ -1,0 +1,8 @@
+fragment FolioAccommodations on FolioAccommodations {
+    startDate
+    endDate
+    roomNumber
+    amount {
+        ...MonetaryAmountValues
+    }
+}

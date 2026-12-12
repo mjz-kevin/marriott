@@ -1,0 +1,31 @@
+fragment iOSChinaUserContactInformationFragment on CustomerContactInformation {
+	phones{
+		country {
+			...iOSChinaCodeLookupFragment
+		}
+		type {
+			...iOSChinaCodeLookupFragment
+		}
+		number
+	}
+	emails{
+		address
+		primary
+		suspendEmailCommunications
+	}
+	addresses {
+		type
+		primary
+		isMailable
+		address {
+			line1
+			line2
+			city
+			stateProvince
+			country {
+				...iOSChinaCodeLookupFragment
+			}
+			postalCode
+		}
+	}
+}

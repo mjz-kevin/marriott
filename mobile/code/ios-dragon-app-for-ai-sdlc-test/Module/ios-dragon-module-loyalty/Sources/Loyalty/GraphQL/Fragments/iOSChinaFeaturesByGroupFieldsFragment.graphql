@@ -1,0 +1,11 @@
+fragment iOSChinaFeaturesByGroupFieldsFragment on CustomerFeatures {
+	ancillaryFeatures {
+		...iOSChinaCustomerFeatureDetailsFragment
+	}
+	privacyConsentFeatures {
+		...iOSChinaCustomerFeatureDetailsFragment
+	}
+	preferencesFeatures {
+		...iOSChinaCustomerFeatureDetailsFragment
+	}
+}

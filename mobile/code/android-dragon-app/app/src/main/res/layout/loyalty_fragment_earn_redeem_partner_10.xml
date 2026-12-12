@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.loyalty.account_hub.earn_redeem_pages.earn_redeem_partners.view_model.EarnRedeemPartnerViewModel" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/earn_redeem_partner_grab_bar_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:layout_centerHorizontal="true"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/space_medium"
+            android:importantForAccessibility="no"
+            android:src="@drawable/drag_bar_image"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+        <ImageView
+            android:id="@+id/earn_redeem_partner_back_button_image_view"
+            style="@style/ImageView.Back.Arrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentEnd="true"
+            android:layout_marginStart="@dimen/space_medium"
+            android:contentDescription="@string/CLOSE_ADA"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:onClick="@{()-> viewModel.onBackClicked()}"
+            android:paddingHorizontal="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_semi_large"
+            android:src="@drawable/ic_close_10"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/earn_redeem_partner_grab_bar_image_view"
+            app:tint="@color/icon_default" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/earn_redeem_partner_recycler_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="@dimen/space_xlarge"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/earn_redeem_partner_back_button_image_view"
+            app:setTileItems="@{viewModel.viewState.partnerItems}" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

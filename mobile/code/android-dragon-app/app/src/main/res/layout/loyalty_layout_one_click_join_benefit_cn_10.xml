@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="pointText"
+            type="String" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/cn_benefit_wifi_description_text_view"
+            style="@style/Text.Body.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:drawablePadding="@dimen/space_medium"
+            android:gravity="center"
+            android:text="@string/ONE_CLICK_JOIN_PAGE_BENEFIT_MOBILE_SERVICES_TEXT"
+            app:drawableTopCompat="@drawable/ic_benefit_mobile_check_in_services_10"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/cn_benefit_member_rates_description_text_view"
+            style="@style/Text.Body.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:drawablePadding="@dimen/space_medium"
+            android:gravity="center"
+            android:text="@string/ONE_CLICK_JOIN_PAGE_BENEFIT_MEMBER_RATES_TEXT"
+            app:drawableTint="@color/accent_10"
+            app:drawableTopCompat="@drawable/ic_member_rates_10"
+            app:layout_constraintEnd_toStartOf="@id/benefit_mobile_check_in_service_description_text_view"
+            app:layout_constraintStart_toEndOf="@id/benefit_wifi_description_text_view"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/cn_benefit_mobile_check_in_service_description_text_view"
+            style="@style/Text.Body.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:drawablePadding="@dimen/space_medium"
+            android:gravity="center"
+            android:text="@{pointText}"
+            app:drawableTint="@color/accent_10"
+            app:drawableTopCompat="@drawable/ic_confetti_ambassador_cash_point_10"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="获约2080积分" />
+
+    </LinearLayout>
+</layout>

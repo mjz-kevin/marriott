@@ -1,0 +1,19 @@
+mutation iOSChinaMobileKeyCreateMutation($input: HotelOpsCreateDigitalKeyInput!) {
+    hotelOperations {
+        guestServices {
+            createDigitalKey(input: $input) {
+                ...iOSChinaMobileKeyResponseStatusFragment
+                ... on HotelOpsCreateDigitalKeyErrors {
+                    digitalKeyErrors: errors {
+                      ...iOSChinaMobileKeyResponseStatusFragment
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+
+
+

@@ -1,0 +1,50 @@
+query androidSearchProductsByProperty($offset: Int, $limit: Int, $search: ProductByPropertySearchInput!) {
+    commerce {
+        product {
+            searchProductsByProperty(offset: $offset, limit: $limit, search: $search) {
+                ...AndroidProductSearchByPropertyConnection
+                ...AndroidDttResponseStatus
+            }
+        }
+    }
+}
+
+fragment AndroidProductSearchByPropertyConnection on ProductSearchByPropertyConnection {
+    total
+    edges {
+        node {
+            id
+            ...AndroidHotelRoom
+        }
+    }
+    pageInfo {
+        previousOffset
+        currentOffset
+        nextOffset
+        hasNextPage
+        hasPreviousPage
+    }
+    resultsCollectionId
+}
+
+fragment AndroidHotelRoom on HotelRoom {
+    id
+    availabilityAttributes {
+        ...AndroidHotelRoomAvailabilityAttributes
+    }
+    totalPricing {
+        ...HotelRoomTotalPricing
+    }
+    basicInformation {
+        ...AndroidHotelRoomBasicInformation
+    }
+    rates {
+        ...AndroidHotelRoomRate
+    }
+    roomDetails {
+        ...AndroidHotelRoomRoomDetails
+    }
+    roomAttributes {
+        ...AndroidHotelRoomAttribute
+    }
+}

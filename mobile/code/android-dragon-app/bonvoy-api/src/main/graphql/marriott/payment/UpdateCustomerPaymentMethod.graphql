@@ -1,0 +1,10 @@
+mutation androidUpdateCustomerPaymentMethod($input: UpdateCustomerPaymentMethodInput!) {
+    updateCustomerPaymentMethod(input: $input) {
+        paymentMethods {
+            ...CustomerPaymentMethod
+        }
+        status {
+            ... responseStatus
+        }
+    }
+}

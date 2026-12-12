@@ -1,0 +1,2644 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>TRBrokerConfig Class Reference</title>
+    <link rel="stylesheet" type="text/css" href="../css/jazzy.css" />
+    <link rel="stylesheet" type="text/css" href="../css/highlight.css" />
+    <meta charset='utf-8'>
+    <script src="../js/jquery.min.js" defer></script>
+    <script src="../js/jazzy.js" defer></script>
+    
+  </head>
+  <body>
+    <a name="//apple_ref/objc/Class/TRBrokerConfig" class="dashAnchor"></a>
+    <a title="TRBrokerConfig Class Reference"></a>
+    <header>
+      <div class="content-wrapper">
+        <p><a href="../index.html">TRFramework 4.5.1</a> (100% documented)</p>
+      </div>
+    </header>
+    <div class="content-wrapper">
+      <p id="breadcrumbs">
+        <a href="../index.html">TRFramework Reference</a>
+        <img id="carat" src="../img/carat.png" alt=""/>
+        TRBrokerConfig Class Reference
+      </p>
+    </div>
+    <div class="content-wrapper">
+      <nav class="sidebar">
+        <ul class="nav-groups">
+          <li class="nav-group-name">
+            <a href="../Categories.html">Categories</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Categories/NSData%28DKFrameworkNSDataExtensions%29.html">NSData(DKFrameworkNSDataExtensions)</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Categories/NSError%28TRFramework%29.html">NSError(TRFramework)</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Classes.html">Classes</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Classes/DKAuditLogRecord.html">DKAuditLogRecord</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKClaimModuleRequest.html">DKClaimModuleRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKClaimModuleResponse">DKClaimModuleResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKCoreData.html">DKCoreData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKFrameworkConfig.html">DKFrameworkConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKKeychain.html">DKKeychain</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKModuleAccessHours.html">DKModuleAccessHours</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKModuleAdvertisement.html">DKModuleAdvertisement</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKModuleClaimProfile.html">DKModuleClaimProfile</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKModuleSession.html">DKModuleSession</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKModuleTimeWindow.html">DKModuleTimeWindow</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKOperationAuthentication.html">DKOperationAuthentication</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKOperationRequest.html">DKOperationRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKOperationResponse.html">DKOperationResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKOwnerPermission.html">DKOwnerPermission</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKPrimaryOpenRequest.html">DKPrimaryOpenRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKPrimaryOpenResponse">DKPrimaryOpenResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKReadAuditLogRequest.html">DKReadAuditLogRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKReadAuditLogResponse.html">DKReadAuditLogResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKReadConfigRequest">DKReadConfigRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKReadConfigResponse.html">DKReadConfigResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKRemoteRebootRequest.html">DKRemoteRebootRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKRemoteRebootResponse">DKRemoteRebootResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKReturnModuleRequest.html">DKReturnModuleRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKReturnModuleResponse">DKReturnModuleResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKSecondaryOpenRequest.html">DKSecondaryOpenRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKSecondaryOpenResponse.html">DKSecondaryOpenResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKStringPair.html">DKStringPair</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKTimedAccess.html">DKTimedAccess</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKTracking.html">DKTracking</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKWriteConfigRequest.html">DKWriteConfigRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKWriteConfigResponse">DKWriteConfigResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRBeacon.html">TRBeacon</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRBrokerConfig.html">TRBrokerConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRComponentVersion.html">TRComponentVersion</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRDevice.html">TRDevice</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRDeviceFlashRequest.html">TRDeviceFlashRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRDeviceInstallRequest.html">TRDeviceInstallRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRDeviceName.html">TRDeviceName</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRDiscoveryRequest.html">TRDiscoveryRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRFirmwareImage.html">TRFirmwareImage</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRFirmwareSet.html">TRFirmwareSet</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRFlashImageProgress.html">TRFlashImageProgress</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRFramework.html">TRFramework</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRHostSession.html">TRHostSession</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRLogEntry.html">TRLogEntry</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRMetering.html">TRMetering</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TROwner.html">TROwner</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRPayloadRequest.html">TRPayloadRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRSyncRequest.html">TRSyncRequest</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Constants.html">Constants</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@DKFrameworkConfigKeyBleCommSetupTimeout">DKFrameworkConfigKeyBleCommSetupTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@DKFrameworkConfigKeyBleConnectAttempts">DKFrameworkConfigKeyBleConnectAttempts</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@DKFrameworkConfigKeyBleConnectTimeout">DKFrameworkConfigKeyBleConnectTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@DKFrameworkConfigKeyBleMessageTimeout">DKFrameworkConfigKeyBleMessageTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@DKFrameworkConfigKeyServerCommTimeout">DKFrameworkConfigKeyServerCommTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkAutoSyncEndedNotification">TRFrameworkAutoSyncEndedNotification</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkBluetoothStateChangedNotification">TRFrameworkBluetoothStateChangedNotification</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigAutosyncEnabled">TRFrameworkConfigAutosyncEnabled</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigBrokerCommSetupTimeout">TRFrameworkConfigBrokerCommSetupTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigBrokerConnectAttempts">TRFrameworkConfigBrokerConnectAttempts</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigBrokerConnectTimeout">TRFrameworkConfigBrokerConnectTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigBrokerMessageTimeout">TRFrameworkConfigBrokerMessageTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigKeychainAccessLevel">TRFrameworkConfigKeychainAccessLevel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigPassiveScanningEnabled">TRFrameworkConfigPassiveScanningEnabled</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigServerCommTimeout">TRFrameworkConfigServerCommTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkVersionNumber">TRFrameworkVersionNumber</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkVersionString">TRFrameworkVersionString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRSyncNotificationKeySyncRequest">TRSyncNotificationKeySyncRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRSyncNotificationKeyTriggeredFrom">TRSyncNotificationKeyTriggeredFrom</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kDKKeychainErrorDomain">kDKKeychainErrorDomain</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kDefaultPostFlashDiscoveryDelay">kDefaultPostFlashDiscoveryDelay</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kDefaultPostFlashTimeout">kDefaultPostFlashTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kFlashNow">kFlashNow</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kFlashStartDelayMax">kFlashStartDelayMax</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kFlashStartDelayMin">kFlashStartDelayMin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kIntentTypeMaxLength">kIntentTypeMaxLength</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultAllowDupBeacons">kTRDiscoveryRequestDefaultAllowDupBeacons</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultBeaconLoggingMode">kTRDiscoveryRequestDefaultBeaconLoggingMode</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultIncludeUnclaimedModules">kTRDiscoveryRequestDefaultIncludeUnclaimedModules</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultIntentToOpenRssi">kTRDiscoveryRequestDefaultIntentToOpenRssi</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultIntentToOpenTime">kTRDiscoveryRequestDefaultIntentToOpenTime</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultOutOfRangeTimeout">kTRDiscoveryRequestDefaultOutOfRangeTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultRssiAverageParam">kTRDiscoveryRequestDefaultRssiAverageParam</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultRssiFilterLevel">kTRDiscoveryRequestDefaultRssiFilterLevel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultRssiOutOfRangeFilterLevel">kTRDiscoveryRequestDefaultRssiOutOfRangeFilterLevel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultUpdateFrequency">kTRDiscoveryRequestDefaultUpdateFrequency</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkBrokerAdvertisementConstant">kTRFrameworkBrokerAdvertisementConstant</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkBrokerAdvertisementMicrosecondsConstant">kTRFrameworkBrokerAdvertisementMicrosecondsConstant</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultAutosyncEnabled">kTRFrameworkDefaultAutosyncEnabled</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultBrokerCommSetupTimeout">kTRFrameworkDefaultBrokerCommSetupTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultBrokerConnectAttempts">kTRFrameworkDefaultBrokerConnectAttempts</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultBrokerConnectTimeout">kTRFrameworkDefaultBrokerConnectTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultBrokerMessageTimeout">kTRFrameworkDefaultBrokerMessageTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultCredentialSyncFrequency">kTRFrameworkDefaultCredentialSyncFrequency</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultInvalidFrameAckLimit">kTRFrameworkDefaultInvalidFrameAckLimit</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultInventoryApiUrl">kTRFrameworkDefaultInventoryApiUrl</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultNoDeviceOnScanSyncDelay">kTRFrameworkDefaultNoDeviceOnScanSyncDelay</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultServerCommTimeout">kTRFrameworkDefaultServerCommTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkErrorDomain">kTRFrameworkErrorDomain</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkInvalidApiCallMethodKey">kTRFrameworkInvalidApiCallMethodKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkInvalidApiCallReasonKey">kTRFrameworkInvalidApiCallReasonKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkInvalidParamKey">kTRFrameworkInvalidParamKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkInvalidParamReasonKey">kTRFrameworkInvalidParamReasonKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkKeyboxSessionTimeKey">kTRFrameworkKeyboxSessionTimeKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkUnderlyingErrorCodeKey">kTRFrameworkUnderlyingErrorCodeKey</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Enums.html">Enumerations</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Enums/DKAuthorizationAction.html">DKAuthorizationAction</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/DKClaimModuleRequestState.html">DKClaimModuleRequestState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/DKDownloadType.html">DKDownloadType</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/DKInstallOpenType.html">DKInstallOpenType</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/DKReturnModuleRequestState.html">DKReturnModuleRequestState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRBeaconLoggingMode.html">TRBeaconLoggingMode</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRDeviceConnectionState.html">TRDeviceConnectionState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRFeature.html">TRFeature</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRFlashImageState.html">TRFlashImageState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRFlashState.html">TRFlashState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRFrameworkError.html">TRFrameworkError</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRInstallState.html">TRInstallState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRSyncType.html">TRSyncType</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Protocols.html">Protocols</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Protocols/TRLocationProvider.html">TRLocationProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Protocols/TRSyncGeoLocationProvider.html">TRSyncGeoLocationProvider</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Type%20Definitions.html">Type Definitions</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKClaimModuleCompletionBlock">DKClaimModuleCompletionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKClaimModuleProgressBlock">DKClaimModuleProgressBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKPrimaryOpenBlock">DKPrimaryOpenBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKReadAuditLogCompletionBlock">DKReadAuditLogCompletionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:DKReadAuditLogRequest.h@T@DKReadAuditLogProgressBlock">DKReadAuditLogProgressBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKReadConfigBlock">DKReadConfigBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKRemoteRebootCompletionBlock">DKRemoteRebootCompletionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKReturnModuleCompletionBlock">DKReturnModuleCompletionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKReturnModuleProgressBlock">DKReturnModuleProgressBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKSecondaryOpenBlock">DKSecondaryOpenBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKWriteConfigBlock">DKWriteConfigBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@TRDeviceBlock">TRDeviceBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@TRDeviceOperationBlock">TRDeviceOperationBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestDeviceEnteredIntentRegionBlock">TRDiscoveryRequestDeviceEnteredIntentRegionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestDeviceExitedIntentRegionBlock">TRDiscoveryRequestDeviceExitedIntentRegionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestErrorEncounteredBlock">TRDiscoveryRequestErrorEncounteredBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestNearbyDevicesChangedBlock">TRDiscoveryRequestNearbyDevicesChangedBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestScanEndedBlock">TRDiscoveryRequestScanEndedBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestScanStartedBlock">TRDiscoveryRequestScanStartedBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestShouldAuthenticateBlock">TRDiscoveryRequestShouldAuthenticateBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestShouldConnectBlock">TRDiscoveryRequestShouldConnectBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRSyncRequest.h@T@TRSyncCompletedCallback">TRSyncCompletedCallback</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Functions.html">Functions</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@DKAuthorizationActionToString">DKAuthorizationActionToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@DKClaimModuleRequestStateToString">DKClaimModuleRequestStateToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@DKDownloadTypeToString">DKDownloadTypeToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@DKReturnModuleRequestStateToString">DKReturnModuleRequestStateToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@TRBeaconLoggingModeToString">TRBeaconLoggingModeToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@TRDeviceConnectionStateToString">TRDeviceConnectionStateToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@TRFeatureToString">TRFeatureToString</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <article class="main-content">
+        <section>
+          <section class="section">
+            <h1>TRBrokerConfig</h1>
+              <div class="declaration">
+                <div class="language">
+                  
+                  <pre class="highlight objective_c"><code><span class="k">@interface</span> <span class="nc">TRBrokerConfig</span> <span class="p">:</span> <span class="nc">NSObject</span></code></pre>
+
+                </div>
+              </div>
+            <p><code>TRBrokerConfig</code> represents the configuration settings of the  DirectKey™
+module.</p>
+
+          </section>
+          <section class="section task-group-section">
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Module%20Information"></a>
+                <a name="//apple_ref/objc/Section/Module Information" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Module%20Information"></a>
+                  <h3 class="section-name"><span>Module Information</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)serialNumber"></a>
+                    <a name="//apple_ref/objc/Property/serialNumber" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)serialNumber">serialNumber</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The module Serial Number</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="n">UInt32</span> <span class="n">serialNumber</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)systemCode"></a>
+                    <a name="//apple_ref/objc/Property/systemCode" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)systemCode">systemCode</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The module System Code</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="n">UInt32</span> <span class="n">systemCode</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)familyCode"></a>
+                    <a name="//apple_ref/objc/Property/familyCode" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)familyCode">familyCode</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The family code of the module</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="n">UInt8</span> <span class="n">familyCode</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)configBits"></a>
+                    <a name="//apple_ref/objc/Property/configBits" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)configBits">configBits</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The whole configuration bits</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="n">UInt8</span> <span class="n">configBits</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)productCode"></a>
+                    <a name="//apple_ref/objc/Property/productCode" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)productCode">productCode</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The product code of the module.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="n">UInt8</span> <span class="n">productCode</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)batteryLevel"></a>
+                    <a name="//apple_ref/objc/Property/batteryLevel" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)batteryLevel">batteryLevel</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The battery level of the module.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="n">UInt8</span> <span class="n">batteryLevel</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)batteryVoltage"></a>
+                    <a name="//apple_ref/objc/Property/batteryVoltage" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)batteryVoltage">batteryVoltage</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The battery voltage as a float.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="kt">float</span> <span class="n">batteryVoltage</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)firmwareVersion"></a>
+                    <a name="//apple_ref/objc/Property/firmwareVersion" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)firmwareVersion">firmwareVersion</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The firmware version of the module</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="n">UInt8</span> <span class="n">firmwareVersion</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)upi"></a>
+                    <a name="//apple_ref/objc/Property/upi" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)upi">upi</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Unique Product Identifier</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="n">UInt32</span> <span class="n">upi</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)connectResponse"></a>
+                    <a name="//apple_ref/objc/Property/connectResponse" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)connectResponse">connectResponse</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Raw response of the module from the connect command</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nonnull</span><span class="p">)</span> <span class="n">NSData</span> <span class="o">*</span><span class="n">connectResponse</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)bluetoothMacAddress"></a>
+                    <a name="//apple_ref/objc/Property/bluetoothMacAddress" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)bluetoothMacAddress">bluetoothMacAddress</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Bluetooth mac address</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nonnull</span><span class="p">)</span> <span class="n">NSData</span> <span class="o">*</span><span class="n">bluetoothMacAddress</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Advertisement%20Configuration"></a>
+                <a name="//apple_ref/objc/Section/Advertisement Configuration" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Advertisement%20Configuration"></a>
+                  <h3 class="section-name"><span>Advertisement Configuration</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)isLockCalibrationSupported"></a>
+                    <a name="//apple_ref/objc/Property/isLockCalibrationSupported" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)isLockCalibrationSupported">isLockCalibrationSupported</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicating if Lock calibibration is supported.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="n">BOOL</span> <span class="n">isLockCalibrationSupported</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)txPower"></a>
+                    <a name="//apple_ref/objc/Property/txPower" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)txPower">txPower</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Power level that the module transmits</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="n">UInt8</span> <span class="n">txPower</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)advertisingRate"></a>
+                    <a name="//apple_ref/objc/Property/advertisingRate" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)advertisingRate">advertisingRate</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Raw advertising rate of the DirectKey™ module. Represents rate in 1/32 of a
+second intervals.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="n">UInt8</span> <span class="n">advertisingRate</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)advertisingRatePerSecond"></a>
+                    <a name="//apple_ref/objc/Property/advertisingRatePerSecond" class="dashAnchor"></a>
+                    <a class="token discouraged" href="#/c:objc(cs)TRBrokerConfig(py)advertisingRatePerSecond">advertisingRatePerSecond</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="aside aside-deprecated">
+                        <p class="aside-title">Deprecated</p>
+                        <p>Deprecated in 4.0. Use <code><a href="../Classes/TRBrokerConfig.html#/c:objc(cs)TRBrokerConfig(py)advertisingInterval">TRBrokerConfig.advertisingInterval</a></code></p>
+
+                      </div>
+                      <div class="abstract">
+                        <p>Advertising rate per second of the DirectKey™ module. Calculated from the
+<code><a href="../Classes/TRBrokerConfig.html#/c:objc(cs)TRBrokerConfig(py)advertisingRate">advertisingRate</a></code>.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="kt">int</span> <span class="n">advertisingRatePerSecond</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)advertisingInterval"></a>
+                    <a name="//apple_ref/objc/Property/advertisingInterval" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)advertisingInterval">advertisingInterval</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Advertising interval of the DirectKey™ module. Calculated from the
+<code><a href="../Classes/TRBrokerConfig.html#/c:objc(cs)TRBrokerConfig(py)advertisingRate">advertisingRate</a></code>.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="kt">int</span> <span class="n">advertisingInterval</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)rmsIsSupported"></a>
+                    <a name="//apple_ref/objc/Property/rmsIsSupported" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)rmsIsSupported">rmsIsSupported</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicaing if RMS is supported on the DirectKey™ module</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="n">BOOL</span> <span class="n">rmsIsSupported</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)rmsEventEnabled"></a>
+                    <a name="//apple_ref/objc/Property/rmsEventEnabled" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)rmsEventEnabled">rmsEventEnabled</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicaing if RMS event is enabled on the DirectKey™ module</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="n">BOOL</span> <span class="n">rmsEventEnabled</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)rmsEncryptionEnabled"></a>
+                    <a name="//apple_ref/objc/Property/rmsEncryptionEnabled" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)rmsEncryptionEnabled">rmsEncryptionEnabled</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicaing if RMS encryption is enabled on the DirectKey™ module</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="n">BOOL</span> <span class="n">rmsEncryptionEnabled</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/iBeacon%20Configuration"></a>
+                <a name="//apple_ref/objc/Section/iBeacon Configuration" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/iBeacon%20Configuration"></a>
+                  <h3 class="section-name"><span>iBeacon Configuration</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)iBeaconIsSupported"></a>
+                    <a name="//apple_ref/objc/Property/iBeaconIsSupported" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)iBeaconIsSupported">iBeaconIsSupported</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicaing if iBeacon is supported on the DirectKey™ module</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="n">BOOL</span> <span class="n">iBeaconIsSupported</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)iBeaconEnabled"></a>
+                    <a name="//apple_ref/objc/Property/iBeaconEnabled" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)iBeaconEnabled">iBeaconEnabled</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicaing if iBeacon is enabled on the DirectKey™ module</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="n">BOOL</span> <span class="n">iBeaconEnabled</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)iBeaconProximityUuid"></a>
+                    <a name="//apple_ref/objc/Property/iBeaconProximityUuid" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)iBeaconProximityUuid">iBeaconProximityUuid</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>iBeacon UUID</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSData</span> <span class="o">*</span><span class="n">iBeaconProximityUuid</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)iBeaconTxPowerRef"></a>
+                    <a name="//apple_ref/objc/Property/iBeaconTxPowerRef" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)iBeaconTxPowerRef">iBeaconTxPowerRef</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>iBeacon power</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="n">SInt8</span> <span class="n">iBeaconTxPowerRef</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)iBeaconMajor"></a>
+                    <a name="//apple_ref/objc/Property/iBeaconMajor" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)iBeaconMajor">iBeaconMajor</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>iBeacon Major</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="n">UInt16</span> <span class="n">iBeaconMajor</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)iBeaconMinor"></a>
+                    <a name="//apple_ref/objc/Property/iBeaconMinor" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)iBeaconMinor">iBeaconMinor</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>iBeacon Minor</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="n">UInt16</span> <span class="n">iBeaconMinor</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)iBeaconMacAddress"></a>
+                    <a name="//apple_ref/objc/Property/iBeaconMacAddress" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)iBeaconMacAddress">iBeaconMacAddress</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>iBeacon Mac Address</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSData</span> <span class="o">*</span><span class="n">iBeaconMacAddress</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Module%20Time%2FLocation%20Configuration"></a>
+                <a name="//apple_ref/objc/Section/Module Time/Location Configuration" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Module%20Time%2FLocation%20Configuration"></a>
+                  <h3 class="section-name"><span>Module Time/Location Configuration</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)rtcTimestamp"></a>
+                    <a name="//apple_ref/objc/Property/rtcTimestamp" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)rtcTimestamp">rtcTimestamp</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The timestamp that will be programmed into the DirectKey™ module.  Nil by default.  If
+nil then the RTC time will be set to the current phone time</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSDate</span> <span class="o">*</span><span class="n">rtcTimestamp</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)rmsEventData"></a>
+                    <a name="//apple_ref/objc/Property/rmsEventData" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)rmsEventData">rmsEventData</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>RMS Event Data</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSData</span> <span class="o">*</span><span class="n">rmsEventData</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)versions"></a>
+                    <a name="//apple_ref/objc/Property/versions" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)versions">versions</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Firmware/Hardware Versions on the DirectKey™ module</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSArray</span><span class="o">&lt;</span><span class="n"><a href="../Classes/TRComponentVersion.html">TRComponentVersion</a></span> <span class="o">*&gt;</span> <span class="o">*</span><span class="n">versions</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)brokerTime"></a>
+                    <a name="//apple_ref/objc/Property/brokerTime" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)brokerTime">brokerTime</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The timestamp of the DirectKey™ module when the <code>TRBrokerConfig</code> was read.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSDate</span> <span class="o">*</span><span class="n">brokerTime</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)phoneTime"></a>
+                    <a name="//apple_ref/objc/Property/phoneTime" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)phoneTime">phoneTime</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The timestamp of the phone when the <code>TRBrokerConfig</code> was read.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSDate</span> <span class="o">*</span><span class="n">phoneTime</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)testStampDate"></a>
+                    <a name="//apple_ref/objc/Property/testStampDate" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)testStampDate">testStampDate</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Test stamp date</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSDate</span> <span class="o">*</span><span class="n">testStampDate</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)gpsLatitude"></a>
+                    <a name="//apple_ref/objc/Property/gpsLatitude" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)gpsLatitude">gpsLatitude</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The Location Latitude derived from <code><a href="../Classes/TRDevice.html#/c:objc(cs)TRDevice(py)latitude">TRDevice.latitude</a></code></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="n">gpsLatitude</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)gpsLongitude"></a>
+                    <a name="//apple_ref/objc/Property/gpsLongitude" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)gpsLongitude">gpsLongitude</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The Location Latitude derived from <code><a href="../Classes/TRDevice.html#/c:objc(cs)TRDevice(py)longitude">TRDevice.longitude</a></code></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="n">gpsLongitude</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(im)firmwareHardwareVersionSummary"></a>
+                    <a name="//apple_ref/objc/Method/-firmwareHardwareVersionSummary" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(im)firmwareHardwareVersionSummary">-firmwareHardwareVersionSummary</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">nonnull</span> <span class="n">NSString</span> <span class="o">*</span><span class="p">)</span><span class="n">firmwareHardwareVersionSummary</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>The DirectKey™ module firmware/hardware version summary derived from
+the <code><a href="../Classes/TRBrokerConfig.html#/c:objc(cs)TRBrokerConfig(py)versions">versions</a></code> property.</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)product"></a>
+                    <a name="//apple_ref/objc/Property/product" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)product">product</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Formatted Family &amp; Product code</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">copy</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nonnull</span><span class="p">)</span> <span class="n">NSString</span> <span class="o">*</span><span class="n">product</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Access%20Configuration"></a>
+                <a name="//apple_ref/objc/Section/Access Configuration" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Access%20Configuration"></a>
+                  <h3 class="section-name"><span>Access Configuration</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)timedAccessSupported"></a>
+                    <a name="//apple_ref/objc/Property/timedAccessSupported" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)timedAccessSupported">timedAccessSupported</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicating if timedAccess is supported on the DirectKey™ module.</p>
+
+<p><em>Since 4.0</em></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="n">BOOL</span> <span class="n">timedAccessSupported</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)timedAccessEnabled"></a>
+                    <a name="//apple_ref/objc/Property/timedAccessEnabled" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)timedAccessEnabled">timedAccessEnabled</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicating if timed access enabled on the DirectKey™ module. The default value is false.</p>
+
+<p><em>Since 4.0</em></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="n">BOOL</span> <span class="n">timedAccessEnabled</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)numberOfTimeslotsSupported"></a>
+                    <a name="//apple_ref/objc/Property/numberOfTimeslotsSupported" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)numberOfTimeslotsSupported">numberOfTimeslotsSupported</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Number of timeslots supported on the DirectKey™ module</p>
+
+<p><em>Since 4.0</em></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="n">NSUInteger</span> <span class="n">numberOfTimeslotsSupported</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)timedAccessList"></a>
+                    <a name="//apple_ref/objc/Property/timedAccessList" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)timedAccessList">timedAccessList</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>List of <code><a href="../Classes/DKTimedAccess.html">DKTimedAccess</a></code> values on the DirectKey™ module.</p>
+
+<p><em>Since 4.0</em></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nonnull</span><span class="p">)</span> <span class="n">NSArray</span><span class="o">&lt;</span><span class="n"><a href="../Classes/DKTimedAccess.html">DKTimedAccess</a></span> <span class="o">*&gt;</span> <span class="o">*</span><span class="n">timedAccessList</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(im)setTimedAccess:atIndex:"></a>
+                    <a name="//apple_ref/objc/Method/-setTimedAccess:atIndex:" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(im)setTimedAccess:atIndex:">-setTimedAccess:<wbr>atIndex:<wbr></a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Sets the timed access on the DirectKey™ module.</p>
+
+<p><em>Since 4.0</em></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">setTimedAccess</span><span class="p">:(</span><span class="n">nonnull</span> <span class="n"><a href="../Classes/DKTimedAccess.html">DKTimedAccess</a></span> <span class="o">*</span><span class="p">)</span><span class="nv">timedAccess</span>
+               <span class="nf">atIndex</span><span class="p">:(</span><span class="n">NSInteger</span><span class="p">)</span><span class="nv">index</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>timedAccess</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>a <code><a href="../Classes/DKTimedAccess.html">DKTimedAccess</a></code> object.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>index</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>the index of the timed access object</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)accessHours"></a>
+                    <a name="//apple_ref/objc/Property/accessHours" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)accessHours">accessHours</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The access hours of the DirectKey™ module.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n"><a href="../Classes/DKModuleAccessHours.html">DKModuleAccessHours</a></span> <span class="o">*</span><span class="n">accessHours</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)moduleCodeSupported"></a>
+                    <a name="//apple_ref/objc/Property/moduleCodeSupported" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)moduleCodeSupported">moduleCodeSupported</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicating if module code is supported on the DirectKey™ module.</p>
+
+<p><em>Since 4.0</em></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="n">BOOL</span> <span class="n">moduleCodeSupported</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)moduleCode"></a>
+                    <a name="//apple_ref/objc/Property/moduleCode" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)moduleCode">moduleCode</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Module code of the DirectKey™ module.</p>
+
+<p><em>Since 4.0</em></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSString</span> <span class="o">*</span><span class="n">moduleCode</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)accessCodeSupported"></a>
+                    <a name="//apple_ref/objc/Property/accessCodeSupported" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)accessCodeSupported">accessCodeSupported</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicating if access code is supported on the DirectKey™ module.</p>
+
+<p><em>Since 4.0</em></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="n">BOOL</span> <span class="n">accessCodeSupported</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)accessCodeRequired"></a>
+                    <a name="//apple_ref/objc/Property/accessCodeRequired" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)accessCodeRequired">accessCodeRequired</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicating if Access code is required to open the DirectKey™ module.</p>
+
+<p><em>Since 4.0</em></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="n">BOOL</span> <span class="n">accessCodeRequired</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)accessCode"></a>
+                    <a name="//apple_ref/objc/Property/accessCode" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)accessCode">accessCode</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The Access code of the DirectKey™ module.</p>
+
+<p><em>Since 4.0</em></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSString</span> <span class="o">*</span><span class="n">accessCode</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Advanced%20Beaconing"></a>
+                <a name="//apple_ref/objc/Section/Advanced Beaconing" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Advanced%20Beaconing"></a>
+                  <h3 class="section-name"><span>Advanced Beaconing</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)advancedBeaconingSupported"></a>
+                    <a name="//apple_ref/objc/Property/advancedBeaconingSupported" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)advancedBeaconingSupported">advancedBeaconingSupported</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicating if advanced beaconing is supported on the DirectKey™ module.</p>
+
+<p>Advanced beaconing properties include:</p>
+
+<ul>
+<li><code><a href="../Classes/TRBrokerConfig.html#/c:objc(cs)TRBrokerConfig(py)burstModeDuration">burstModeDuration</a></code></li>
+<li><code><a href="../Classes/TRBrokerConfig.html#/c:objc(cs)TRBrokerConfig(py)burstModeRate">burstModeRate</a></code></li>
+<li><code><a href="../Classes/TRBrokerConfig.html#/c:objc(cs)TRBrokerConfig(py)burstModeTxPower">burstModeTxPower</a></code></li>
+<li><code><a href="../Classes/TRBrokerConfig.html#/c:objc(cs)TRBrokerConfig(py)normalModeRate">normalModeRate</a></code></li>
+<li><code><a href="../Classes/TRBrokerConfig.html#/c:objc(cs)TRBrokerConfig(py)normalModeTxPower">normalModeTxPower</a></code></li>
+<li><code><a href="../Classes/TRBrokerConfig.html#/c:objc(cs)TRBrokerConfig(py)lowPowerModeRate">lowPowerModeRate</a></code></li>
+<li><code><a href="../Classes/TRBrokerConfig.html#/c:objc(cs)TRBrokerConfig(py)lowPowerModeTxPower">lowPowerModeTxPower</a></code></li>
+</ul>
+
+<p><em>Since 4.0</em></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="n">BOOL</span> <span class="n">advancedBeaconingSupported</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)burstModeDuration"></a>
+                    <a name="//apple_ref/objc/Property/burstModeDuration" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)burstModeDuration">burstModeDuration</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Burst mode duration of the DirectKey™ module.</p>
+
+<p><em>Since 4.0</em></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="n">UInt16</span> <span class="n">burstModeDuration</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)burstModeRate"></a>
+                    <a name="//apple_ref/objc/Property/burstModeRate" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)burstModeRate">burstModeRate</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Burst mode advertisement rate of the DirectKey™ module.</p>
+
+<p><em>Since 4.0</em></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="n">UInt16</span> <span class="n">burstModeRate</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)burstModeInterval"></a>
+                    <a name="//apple_ref/objc/Property/burstModeInterval" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)burstModeInterval">burstModeInterval</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Burst mode advertising interval in milliseconds of the DirectKey™ module.</p>
+
+<p><em>Since 4.0</em></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="kt">float</span> <span class="n">burstModeInterval</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)burstModeTxPower"></a>
+                    <a name="//apple_ref/objc/Property/burstModeTxPower" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)burstModeTxPower">burstModeTxPower</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Burst mode power of the DirectKey™ module.</p>
+
+<p><em>Since 4.0</em></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="n">UInt8</span> <span class="n">burstModeTxPower</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)normalModeRate"></a>
+                    <a name="//apple_ref/objc/Property/normalModeRate" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)normalModeRate">normalModeRate</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Normal mode advertisement rate of the DirectKey™ module.</p>
+
+<p><em>Since 4.0</em></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="n">UInt16</span> <span class="n">normalModeRate</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)normalModeInterval"></a>
+                    <a name="//apple_ref/objc/Property/normalModeInterval" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)normalModeInterval">normalModeInterval</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Normal mode advertising interval in milliseconds of the DirectKey™ module.</p>
+
+<p><em>Since 4.0</em></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="kt">float</span> <span class="n">normalModeInterval</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)normalModeTxPower"></a>
+                    <a name="//apple_ref/objc/Property/normalModeTxPower" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)normalModeTxPower">normalModeTxPower</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Normal mode power of the DirectKey™ module.</p>
+
+<p><em>Since 4.0</em></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="n">UInt8</span> <span class="n">normalModeTxPower</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)lowPowerModeRate"></a>
+                    <a name="//apple_ref/objc/Property/lowPowerModeRate" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)lowPowerModeRate">lowPowerModeRate</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Low Power mode advertisement rate of the DirectKey™ module.</p>
+
+<p><em>Since 4.0</em></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="n">UInt16</span> <span class="n">lowPowerModeRate</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)lowPowerModeInterval"></a>
+                    <a name="//apple_ref/objc/Property/lowPowerModeInterval" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)lowPowerModeInterval">lowPowerModeInterval</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Low Power mode advertising interval in milliseconds of the DirectKey™ module.</p>
+
+<p><em>Since 4.0</em></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="kt">float</span> <span class="n">lowPowerModeInterval</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)lowPowerModeTxPower"></a>
+                    <a name="//apple_ref/objc/Property/lowPowerModeTxPower" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)lowPowerModeTxPower">lowPowerModeTxPower</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Low Power mode power of the DirectKey™ module.</p>
+
+<p><em>Since 4.0</em></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="n">UInt8</span> <span class="n">lowPowerModeTxPower</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)operationalFlags"></a>
+                    <a name="//apple_ref/objc/Property/operationalFlags" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)operationalFlags">operationalFlags</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The raw operation flags</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="n">UInt16</span> <span class="n">operationalFlags</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)accessibleByKdpOnlySupported"></a>
+                    <a name="//apple_ref/objc/Property/accessibleByKdpOnlySupported" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)accessibleByKdpOnlySupported">accessibleByKdpOnlySupported</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicating if this module supports the &lsquo;Require Key Device Permission for Primary Open&rsquo; flag</p>
+
+<p><em>Since 4.5.0</em></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="n">BOOL</span> <span class="n">accessibleByKdpOnlySupported</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(py)isKeyDevicePermissionRequiredForPrimaryOpen"></a>
+                    <a name="//apple_ref/objc/Property/isKeyDevicePermissionRequiredForPrimaryOpen" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(py)isKeyDevicePermissionRequiredForPrimaryOpen">isKeyDevicePermissionRequiredForPrimaryOpen</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>&lsquo;Require Key Device Permission for Primary Open&rsquo; flag on the Direct Key module.</p>
+
+<p><em>Since 4.5.0</em></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="n">BOOL</span> <span class="n">isKeyDevicePermissionRequiredForPrimaryOpen</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(im)init:"></a>
+                    <a name="//apple_ref/objc/Method/-init:" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(im)init:">-init:<wbr></a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Creates an instance of <code>TRBrokerConfig</code> with default values.</p>
+
+<p><em>Since 4.0</em></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">nullable</span> <span class="n">instancetype</span><span class="p">)</span><span class="nf">init</span><span class="p">:(</span><span class="n">nonnull</span> <span class="n"><a href="../Classes/TRDevice.html">TRDevice</a></span> <span class="o">*</span><span class="p">)</span><span class="nv">device</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>device</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>device a <code><a href="../Classes/TRDevice.html">TRDevice</a></code> obtained during BLE discovery</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRBrokerConfig(im)toJsonSummary"></a>
+                    <a name="//apple_ref/objc/Method/-toJsonSummary" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRBrokerConfig(im)toJsonSummary">-toJsonSummary</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Creates a developer friendly JSON representation of this object</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">nonnull</span> <span class="n">NSString</span> <span class="o">*</span><span class="p">)</span><span class="n">toJsonSummary</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>an NSString</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </section>
+        <section id="footer">
+          <br>
+          <img src="../carrier.png"\>
+          <br>
+          <br>
+          Carrier Proprietary and Confidential<br><br>&copy; 2023 Carrier. All rights reserved.<br><br>
+        </section>
+      </article>
+    </div>
+  </body>
+</html>

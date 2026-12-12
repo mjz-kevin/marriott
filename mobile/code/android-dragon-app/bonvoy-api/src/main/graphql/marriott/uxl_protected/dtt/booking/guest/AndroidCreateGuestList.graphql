@@ -1,0 +1,23 @@
+mutation androidCommerceCreateGuestList($input: CommerceCreateGuestListInput!) {
+    commerce {
+        guestList {
+            createGuestList(input: $input) {
+                ...AndroidCommerceCreateGuestListSuccessResponse
+                ...AndroidDttResponseStatus
+            }
+        }
+    }
+}
+
+fragment AndroidCommerceCreateGuestListSuccessResponse on CommerceCreateGuestListSuccessResponse {
+    guests {
+        ...AndroidCommerceCreateGuestInfo
+        ...AndroidDttResponseStatus
+    }
+}
+
+fragment AndroidCommerceCreateGuestInfo on CommerceCreateGuestInfo {
+    guest {
+        id
+    }
+}

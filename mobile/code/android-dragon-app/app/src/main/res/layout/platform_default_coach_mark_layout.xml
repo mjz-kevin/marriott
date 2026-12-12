@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="@dimen/space_xlarge">
+
+    <FrameLayout
+        android:id="@+id/coach_mark_arrow_top"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:elevation="2dp"
+        android:importantForAccessibility="no"
+        android:paddingTop="@dimen/space_small"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:layout_width="51dp"
+            android:layout_height="16dp"
+            android:importantForAccessibility="no"
+            android:rotationX="180"
+            android:scaleType="fitXY"
+            android:src="@drawable/coachmark_arrow_ic"
+            app:tint="@color/border_default" />
+
+        <ImageView
+            android:layout_width="46dp"
+            android:layout_height="15dp"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="-1dp"
+            android:importantForAccessibility="no"
+            android:rotationX="180"
+            android:scaleType="fitXY"
+            android:src="@drawable/coachmark_arrow_ic"
+            app:tint="@color/card_background" />
+    </FrameLayout>
+
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/default_coach_mark_card_view"
+        style="@style/Card.Type9"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="-2dp"
+        app:layout_constraintTop_toBottomOf="@+id/coach_mark_arrow_top">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/close_default_coach_mark"
+                style="@style/ImageView.Close"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/CLOSE_BUTTON"
+                android:padding="@dimen/space_large"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/title_default_coach_mark"
+                style="@style/Text.SubTitle.Medium"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:paddingVertical="@dimen/space_large"
+                android:paddingStart="@dimen/space_large"
+                app:layout_constraintEnd_toStartOf="@id/close_default_coach_mark"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="Sample Coach Mark" />
+
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/title_barrier_default_coach_mark"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="bottom"
+                app:constraint_referenced_ids="title_default_coach_mark,close_default_coach_mark" />
+
+            <TextView
+                android:id="@+id/body_default_coach_mark"
+                style="@style/Text.Body.Small.Alternate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/space_large"
+                android:paddingEnd="@dimen/space_large"
+                android:paddingBottom="@dimen/space_large"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/title_barrier_default_coach_mark"
+                tools:text="Tap here to access your personal information, member card and preferences. " />
+
+            <View
+                android:id="@+id/body_divider_default_coach_mark"
+                style="@style/Divider.Horizontal"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/border_width_thin"
+                android:layout_marginStart="@dimen/space_large"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/body_default_coach_mark" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/button_default_coach_mark"
+                style="@style/Button.Text"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/space_large"
+                android:paddingVertical="@dimen/space_large"
+                android:gravity="start|center_vertical"
+                android:textAppearance="@style/Text.SubTitle.Medium"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/body_divider_default_coach_mark"
+                tools:text="Okay" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <FrameLayout
+        android:id="@+id/coach_mark_arrow_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="-2dp"
+        android:importantForAccessibility="no"
+        android:paddingBottom="@dimen/space_small"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/default_coach_mark_card_view">
+
+        <ImageView
+            android:layout_width="51dp"
+            android:layout_height="16dp"
+            android:importantForAccessibility="no"
+            android:scaleType="fitXY"
+            android:src="@drawable/coachmark_arrow_ic"
+            app:tint="@color/border_default" />
+
+        <ImageView
+            android:layout_width="46dp"
+            android:layout_height="15dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="-1dp"
+            android:importantForAccessibility="no"
+            android:scaleType="fitXY"
+            android:src="@drawable/coachmark_arrow_ic"
+            app:tint="@color/card_background" />
+    </FrameLayout>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

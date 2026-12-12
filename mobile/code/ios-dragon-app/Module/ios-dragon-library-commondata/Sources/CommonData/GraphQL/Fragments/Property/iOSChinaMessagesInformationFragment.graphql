@@ -1,0 +1,16 @@
+fragment iOSChinaMessagesInformationFragment on PropertyMessageConnection {
+    edges {
+            node {
+                alternateImageText
+                categoryTypes {
+                    code
+                    description
+                }
+                image
+                text
+                title
+                url
+            }
+        }
+    total
+}

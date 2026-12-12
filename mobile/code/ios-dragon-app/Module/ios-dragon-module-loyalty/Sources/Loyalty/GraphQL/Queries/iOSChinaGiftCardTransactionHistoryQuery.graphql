@@ -1,0 +1,33 @@
+query iOSChinaGiftCardTransactionHistoryQuery($input: CommercePaymentGiftCardCertificateTransactionHistoryInput!) {
+  commerce {
+    payment {
+      giftcard {
+        certificateTransactionHistory(input: $input) @contentError(
+          options: {
+            overrides: [
+              {
+                codesToReplace: ["fallback"]
+                replaceWithCode: "LOY-MOB-GC-404"
+              }
+            ]
+          }
+        ) {
+          ... on CommercePaymentGiftCardCertificateTransactionHistorySuccess {
+            totalRows
+            transactionHistory {
+              edges {
+                node {
+                  amount
+                  storeName
+                  transactionLocalDate
+                  transactionLocalTime
+                }
+              }
+            }
+          }
+          ...iOSChinaStatusFragment
+        }
+      }
+    }
+  }
+}

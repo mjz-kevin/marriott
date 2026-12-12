@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.home.view_model.adapter_model.LazySharedKeyActiveCardItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.home.view_model.adapter_model.SharedKeyActiveCardItemActions" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/shared_key_active_card_view"
+        style="@style/Card.Type2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/app_margin"
+        android:layout_marginVertical="@dimen/space_large">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/shared_key_active_card_dates_text_view"
+                style="@style/Text.Overline"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_demi_xlarge"
+                android:layout_marginTop="@dimen/space_large"
+                android:maxLines="1"
+                android:text="@{item.viewState.dateString}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="JUL 14 - 15" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/property_name_text_view"
+                style="@style/Text.SubTitle.Medium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_demi_xlarge"
+                android:layout_marginTop="3dp"
+                android:layout_marginEnd="@dimen/space_demi_xlarge"
+                android:scrollHorizontally="false"
+                android:text="@{item.viewState.propertyName}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/shared_key_active_card_dates_text_view"
+                tools:text="San Mateo Marriott San Francisco" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/show_your_id_layout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_demi_xlarge"
+                android:layout_marginTop="@dimen/space_medium"
+                android:layout_marginBottom="@dimen/space_large"
+                android:foreground="?android:attr/selectableItemBackground"
+                android:onClick="@{()->adapterAction.onSharedKeyShowIdInfoClicked(item.viewState.brandCode)}"
+                android:visibility="@{item.viewState.displayShowYourId}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:touchPadding="@{@dimen/space_xlarge}"
+                app:layout_constraintTop_toBottomOf="@id/property_name_text_view">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/show_your_id_text_view"
+                    style="@style/Text.Body.XSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingEnd="@dimen/space_small"
+                    android:text="@string/TRIPS_SHOW_YOUR_ID_TITLE"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <ImageView
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:src="@drawable/ic_info_10"
+                    app:layout_constraintBottom_toBottomOf="@+id/show_your_id_text_view"
+                    app:layout_constraintStart_toEndOf="@+id/show_your_id_text_view"
+                    app:layout_constraintTop_toTopOf="@+id/show_your_id_text_view"
+                    app:tint="@color/icon_default" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/shared_key_active_card_mobile_key_button"
+                style="@style/Button.Primary.Medium"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_demi_xlarge"
+                android:layout_marginTop="@dimen/space_medium"
+                android:layout_marginEnd="@dimen/space_demi_xlarge"
+                android:enabled="@{!item.viewState.displayShowYourId}"
+                android:onClick="@{() -> adapterAction.onSharedKeyClicked(item.viewState.confirmationNumber, item.viewState.sharedKeyToken)}"
+                android:text="@string/MOBILE_KEY_TITLE"
+                app:brandCodeForButton="@{item.viewState.brandCode}"
+                app:icon="@drawable/ic_mobile_key_10"
+                app:iconGravity="textStart"
+                app:iconTint="@null"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/show_your_id_layout" />
+
+            <View
+                android:id="@+id/shared_key_active_card_room_number_divider_view"
+                style="@style/Divider.Horizontal"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/border_width_thin"
+                android:layout_marginTop="@dimen/space_large"
+                android:layout_marginBottom="@dimen/space_large"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/shared_key_active_card_mobile_key_button" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/room_number_section"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="12dp"
+                android:visibility="@{item.viewState.roomNumber != null}"
+                app:layout_constraintTop_toBottomOf="@+id/shared_key_active_card_room_number_divider_view"
+                tools:visibility="visible">
+
+                <ImageView
+                    android:id="@+id/shared_key_active_card_room_number_icon"
+                    brandCodeForIcon="@{item.viewState.brandCode}"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_demi_xlarge"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_room_ready_10"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:visibility="visible" />
+
+                <com.marriott.mrt.v10.ui.common.views.MListToggleView
+                    android:id="@+id/shared_key_active_card_room_number_m_toggle_view"
+                    style="@style/MListToggle.Type1"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="@dimen/space_large"
+                    android:paddingEnd="22dp"
+                    app:headerOneText="@string/MOBILE_KEY_ROOM"
+                    app:headerTextStyle="@style/Text.SubTitle.Small"
+                    app:headerTwoText="@{item.viewState.roomNumber}"
+                    app:isTextHidden="@{item.viewState.isRoomNumberHidden}"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toEndOf="@+id/shared_key_active_card_room_number_icon"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:onToggleChangedListener="@{(isHidden) -> item.onSharedKeyRoomNumberVisibilityToggled(item.viewState.confirmationNumber, isHidden)}"
+                    tools:visibility="visible" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <View
+                android:id="@+id/hotel_details_divider_view"
+                style="@style/Divider.Horizontal"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/border_width_thin"
+                android:layout_marginBottom="@dimen/space_large"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/room_number_section" />
+
+            <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                android:id="@+id/hotel_details_link_view"
+                style="@style/MListLink.Type4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="@{() -> adapterAction.onSharedKeyHotelDetailsClicked(item.viewState.propertyCode)}"
+                android:paddingVertical="@dimen/space_large"
+                android:paddingStart="@dimen/space_demi_xlarge"
+                android:paddingEnd="@dimen/space_large"
+                app:brandCodeForMListLinkView="@{item.viewState.brandCode}"
+                app:clickAnimation="@{true}"
+                app:headerOneStyle="@style/Text.SubTitle.Small"
+                app:headerOneText="@string/MOBILE_KEY_SHARED_KEY_HOTEL_DETAILS_LINK"
+                app:horizontalDividerVisible="false"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/hotel_details_divider_view"
+                app:startImageIcon="@drawable/ic_status_ambassador_elite_10"
+                tools:headerOneText="Hotel Details" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+</layout>

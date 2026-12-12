@@ -1,0 +1,69 @@
+{
+  "configurations" : [
+    {
+      "id" : "9E8F7D6C-5B4A-3C2D-1E0F-9A8B7C6D5E4F",
+      "name" : "Simulator Configuration",
+      "options" : {
+        "targetForVariableExpansion" : {
+          "containerPath" : "container:HarnessApp\/MobileKeyHarnessApp.xcodeproj",
+          "identifier" : "com.marriott.mobilekey.harness",
+          "name" : "MobileKeyHarnessApp"
+        }
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "codeCoverage" : {
+      "targets" : [
+        {
+          "containerPath" : "container:",
+          "identifier" : "MarriottMobileKey",
+          "name" : "MarriottMobileKey"
+        }
+      ]
+    },
+    "environmentVariableEntries" : [
+      {
+        "key" : "TEST_ENVIRONMENT",
+        "value" : "simulator"
+      }
+    ],
+    "language" : "en",
+    "maximumTestRepetitions" : 3,
+    "region" : "US",
+    "testRepetitionMode" : "retryOnFailure",
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:",
+        "identifier" : "MarriottMobileKeyTests",
+        "name" : "MarriottMobileKeyTests"
+      },
+      "selectedTests" : [
+        "SystemRequirementTests"
+      ],
+      "skippedTests" : [
+        "DeviceRequirementValidationTests"
+      ]
+    },
+    {
+      "parallelizable" : false,
+      "target" : {
+        "containerPath" : "container:HarnessApp\/MobileKeyHarnessApp.xcodeproj",
+        "identifier" : "MobileKeyHarnessAppUITests",
+        "name" : "MobileKeyHarnessAppUITests"
+      },
+      "selectedTests" : [
+        "SystemRequirementUITests\/testNavigateToModuleIntegration()",
+        "SystemRequirementUITests\/testLaunchMobileKeyButtonExists()",
+        "SystemRequirementUITests\/testSystemRequirementsRowsExist()",
+        "SystemRequirementUITests\/testHowMobileKeyWorksButtonExists()",
+        "SystemRequirementUITests\/testAcceptTermsButtonExists()"
+      ]
+    }
+  ],
+  "version" : 1
+}

@@ -1,0 +1,174 @@
+# AI SDLC 角色分发包 · Windows 安装脚本 (PowerShell)
+# 把本包内的 agents / skills / profiles / mcp 示例落到 %USERPROFILE%\.cursor\，
+# 并复用运行时初始化包已铺好的 C:\AI-SDLC\runtime\（node + 离线 MCP 包）生成 mcp.json。
+# 幂等：重复运行会覆盖同名资产（profiles\setup.json 与已填凭证的 mcp.json 除外）。凭证不代填。
+#
+# 首次运行若被执行策略拦截，先执行：
+#   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+$ErrorActionPreference = "Stop"
+
+$PkgDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+$CursorHome = if ($env:CURSOR_HOME) { $env:CURSOR_HOME } else { Join-Path $env:USERPROFILE ".cursor" }
+
+Write-Host "==> AI SDLC 安装器 (Windows)"
+
+$manifestPath = Join-Path $PkgDir "manifest.json"
+if (Test-Path $manifestPath) {
+    try {
+        $role = (Get-Content $manifestPath -Raw | ConvertFrom-Json).role
+        Write-Host "    角色：$role"
+    } catch { }
+}
+Write-Host "    目标：$CursorHome"
+
+# 创建目标目录
+foreach ($sub in @("agents", "skills", "profiles")) {
+    New-Item -ItemType Directory -Force -Path (Join-Path $CursorHome $sub) | Out-Null
+}
+
+function Copy-Contents($src, $dst) {
+    if (-not (Test-Path $src)) { return }
+    New-Item -ItemType Directory -Force -Path $dst | Out-Null
+    Get-ChildItem -Path $src -Force | ForEach-Object {
+        Copy-Item -Path $_.FullName -Destination $dst -Recurse -Force
+    }
+}
+
+Write-Host "--> 安装 agents"
+Copy-Contents (Join-Path $PkgDir "agents") (Join-Path $CursorHome "agents")
+
+Write-Host "--> 安装 skills"
+Copy-Contents (Join-Path $PkgDir "skills") (Join-Path $CursorHome "skills")
+
+Write-Host "--> 安装 profiles"
+# profile 的 *.yaml 无条件覆盖（团队统一配置，无用户修改场景）；
+# setup.json 是用户本地运行时路径配置，已存在则保留，不覆盖。
+$profilesSrc = Join-Path $PkgDir "profiles"
+$profilesDst = Join-Path $CursorHome "profiles"
+if (Test-Path $profilesSrc) {
+    New-Item -ItemType Directory -Force -Path $profilesDst | Out-Null
+    Get-ChildItem -Path $profilesSrc -Force | ForEach-Object {
+        if ($_.Name -eq "setup.json" -and (Test-Path (Join-Path $profilesDst "setup.json"))) {
+            Write-Host "    保留已有 setup.json（用户本地运行时配置，未覆盖）"
+        } else {
+            Copy-Item -Path $_.FullName -Destination $profilesDst -Recurse -Force
+        }
+    }
+}
+
+Write-Host "--> 安装 mcp 示例到 $CursorHome"
+Copy-Contents (Join-Path $PkgDir "cursor-files") $CursorHome
+
+# ---- 运行时（node/python + 离线 MCP 包 + 离线工具包）不随角色包分发 ----
+# 由独立的运行时初始化包（AI-SDLC-Runtime-win-<ver>.zip）铺到 C:\AI-SDLC\runtime\。
+# 本脚本只复用已就位的运行时：定位 node.exe 与离线 MCP 入口，写进 mcp.json。
+$runtimeRoot = if ($env:AI_SDLC_RUNTIME) { $env:AI_SDLC_RUNTIME } else { "C:\AI-SDLC\runtime" }
+if (Test-Path $runtimeRoot) {
+    Write-Host "--> 检测到运行时：$runtimeRoot"
+} else {
+    Write-Warning "未检测到运行时（$runtimeRoot）。请先安装运行时初始化包（AI-SDLC-Runtime-win-*.zip），否则将回退到系统 PATH 上的 node，且离线 MCP 包入口缺失。"
+}
+
+# ---- 自检：定位 node.exe（绿色版运行时 → 系统 PATH）----
+function Resolve-Node {
+    # 1) 运行时根目录（$env:AI_SDLC_RUNTIME 或默认 C:\AI-SDLC\runtime）下的 node-*\node.exe（取字典序最大=最新）
+    $root = $runtimeRoot
+    if (Test-Path $root) {
+        $nodeDir = Get-ChildItem -Path $root -Directory -Filter "node-*" -ErrorAction SilentlyContinue |
+                   Sort-Object Name | Select-Object -Last 1
+        if ($nodeDir) {
+            $node = Join-Path $nodeDir.FullName "node.exe"
+            if (Test-Path $node) { return @{ path = ($node -replace '\\','/'); source = "runtime" } }
+        }
+    }
+    # 2) 系统 PATH
+    $cmd = Get-Command node -ErrorAction SilentlyContinue
+    if ($cmd) { return @{ path = ($cmd.Source -replace '\\','/'); source = "path" } }
+    return @{ path = ""; source = "default" }
+}
+
+# ---- 生成 ~/.cursor/mcp.json（Windows 模板 + 填 node/入口 js 绝对路径，凭证留空，幂等保留已填凭证）----
+$nodeInfo = Resolve-Node
+Write-Host "--> 自检 node：$($nodeInfo.path) [$($nodeInfo.source)]"
+if ($nodeInfo.source -eq "default") {
+    Write-Warning "未能定位 node.exe。请确认 C:\AI-SDLC\runtime\node-*\node.exe 存在，或设环境变量 AI_SDLC_RUNTIME 指向运行时根目录后重跑本脚本。"
+}
+
+# 离线 MCP 包入口（随运行时铺开在 runtime\mcp-offline\ 下），转正斜杠供 JSON 使用
+$figmaEntry = ((Join-Path $runtimeRoot "mcp-offline\figma\node_modules\figma-developer-mcp\dist\bin.js") -replace '\\','/')
+$githubEntry = ((Join-Path $runtimeRoot "mcp-offline\github\node_modules\github-mcp-server-js\dist\cli.js") -replace '\\','/')
+$harnessEntry = ((Join-Path $runtimeRoot "mcp-offline\harness\node_modules\harness-mcp-v2\build\index.js") -replace '\\','/')
+if ((Test-Path $figmaEntry) -and (Test-Path $githubEntry) -and (Test-Path $harnessEntry)) {
+    Write-Host "--> 离线 MCP 包已就位：$($runtimeRoot)\mcp-offline"
+} else {
+    Write-Warning "未找到离线 MCP 包入口（$($runtimeRoot)\mcp-offline），请先安装运行时初始化包后重跑本脚本。"
+}
+
+$mcpTemplate = Join-Path $CursorHome "mcp.example.windows.json"
+$mcpTarget = Join-Path $CursorHome "mcp.json"
+if (Test-Path $mcpTemplate) {
+    Write-Host "--> 生成 $mcpTarget"
+    $tpl = Get-Content $mcpTemplate -Raw | ConvertFrom-Json
+
+    # 用自检到的 node 绝对路径 + 离线包入口改写 figma / marriott-github / harness 的 command/args。
+    # 离线 node 直跑不需要 Path 注入，改写时清掉模板可能残留的 Path/PATH。
+    $entryMap = @{ "figma" = @{ entry = $figmaEntry; extra = @("--stdio") }; "marriott-github" = @{ entry = $githubEntry; extra = @() }; "harness" = @{ entry = $harnessEntry; extra = @() } }
+    foreach ($srv in @("figma", "marriott-github", "harness")) {
+        if ($tpl.mcpServers.$srv) {
+            if ($nodeInfo.path) { $tpl.mcpServers.$srv.command = $nodeInfo.path }
+            $e = $entryMap[$srv]
+            if (Test-Path $e.entry) {
+                $tpl.mcpServers.$srv.args = @($e.entry) + $e.extra
+            }
+            if ($tpl.mcpServers.$srv.env) {
+                $tpl.mcpServers.$srv.env.PSObject.Properties.Remove("Path") | Out-Null
+                $tpl.mcpServers.$srv.env.PSObject.Properties.Remove("PATH") | Out-Null
+            }
+        }
+    }
+
+    # 幂等：若已存在 mcp.json，保留用户已填的凭证
+    if (Test-Path $mcpTarget) {
+        try {
+            $old = Get-Content $mcpTarget -Raw | ConvertFrom-Json
+            if ($old.confluenceRest) {
+                if ($old.confluenceRest.email)     { $tpl.confluenceRest.email = $old.confluenceRest.email }
+                if ($old.confluenceRest.api_token) { $tpl.confluenceRest.api_token = $old.confluenceRest.api_token }
+            }
+            if ($old.mcpServers.figma.env.FIGMA_API_KEY) { $tpl.mcpServers.figma.env.FIGMA_API_KEY = $old.mcpServers.figma.env.FIGMA_API_KEY }
+            if ($old.mcpServers.'marriott-github'.env.GITHUB_TOKEN) { $tpl.mcpServers.'marriott-github'.env.GITHUB_TOKEN = $old.mcpServers.'marriott-github'.env.GITHUB_TOKEN }
+            if ($old.mcpServers.harness.env.HARNESS_ACCOUNT_ID) { $tpl.mcpServers.harness.env.HARNESS_ACCOUNT_ID = $old.mcpServers.harness.env.HARNESS_ACCOUNT_ID }
+            if ($old.mcpServers.harness.env.HARNESS_API_KEY) { $tpl.mcpServers.harness.env.HARNESS_API_KEY = $old.mcpServers.harness.env.HARNESS_API_KEY }
+            Write-Host "    检测到已有 mcp.json，已保留其中已填的凭证"
+        } catch {
+            Write-Warning "已有 mcp.json 解析失败，将直接覆盖为新骨架（凭证需重填）"
+        }
+    }
+
+    # 删除所有 _comment 注释键后写出（PowerShell ConvertTo-Json 不保留 _comment 也无妨，这里显式清理）
+    $tpl.PSObject.Properties.Remove("_comment") | Out-Null
+    $json = $tpl | ConvertTo-Json -Depth 20
+    # ConvertTo-Json 会把 _comment 转义保留，做一次清理（逐行去掉 "_comment": 行）
+    $json = ($json -split "`n" | Where-Object { $_ -notmatch '"_comment"\s*:' }) -join "`n"
+    # 以「无 BOM 的 UTF-8」写出：PS 5.1 的 Set-Content -Encoding UTF8 会带 BOM，
+    # 部分 JSON/MCP 解析器不接受 BOM，故改用 .NET 写文件。
+    [System.IO.File]::WriteAllText($mcpTarget, $json, (New-Object System.Text.UTF8Encoding($false)))
+    Write-Host "    mcp.json 已生成（凭证字段留空，待你手动填写）"
+} else {
+    Write-Warning "未找到 $mcpTemplate，跳过 mcp.json 生成。"
+}
+
+# 清理垃圾文件
+Get-ChildItem -Path (Join-Path $CursorHome "agents"),(Join-Path $CursorHome "skills") -Recurse -Force -Filter ".DS_Store" -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
+
+Write-Host ""
+Write-Host "==> 安装完成 ✅"
+Write-Host "后续步骤："
+Write-Host "  1) 打开 $CursorHome\mcp.json，填入 Atlassian / Figma / GitHub / Harness 凭证（敏感信息需手动填）"
+Write-Host "     - Confluence/Jira: email + api_token  https://id.atlassian.com/manage-profile/security/api-tokens"
+Write-Host "     - Figma: FIGMA_API_KEY                https://www.figma.com/settings （用 Island 浏览器登录后，进 Security 标签，在 Personal access tokens 下点 Generate new token）"
+Write-Host "     - GitHub: GITHUB_TOKEN                https://git.marriott.com/settings/tokens/new （到此页面创建）"
+Write-Host "     - Harness: HARNESS_ACCOUNT_ID + HARNESS_API_KEY  marriott.harness.io → 头像 → Account Settings / My API Keys（新建 Personal Access Token）"
+Write-Host "  2) 在 Cursor 的 MCP 设置里确认 Atlassian / figma / marriott-github / harness 四个 server 已连接"
+Write-Host "     （agents / skills 已放入 ~/.cursor/，Cursor 会自动识别，无需重启）"

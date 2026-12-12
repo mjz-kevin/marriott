@@ -1,0 +1,14 @@
+infrastructureDefinition:
+  name: mi-lz-ack-shared-dev-r-cnsh
+  identifier: milzackshareddevrcnsh
+  orgIdentifier: cnexperience
+  projectIdentifier: cncms
+  environmentRef: dev
+  deploymentType: Kubernetes
+  type: KubernetesDirect
+  spec:
+    connectorRef: mi_lz_ack_shared_dev_r_cnsh
+    namespace: cnexp-cncms-dev
+    releaseName: <+service.name>
+  allowSimultaneousDeployments: false
+  scopedServices: []

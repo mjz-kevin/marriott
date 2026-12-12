@@ -1,0 +1,85 @@
+---
+description: Kotlin standards for Android app development
+globs: **/*.kt
+alwaysApply: false
+---
+
+# Kotlin Code Standards
+
+- Use 4 spaces as the default indentation for Kotlin files.
+- Define private primitive constants at file level outside classes.
+
+```kotlin
+// Bad
+class TokenRepository {
+    private companion object {
+        private const val RETRY_COUNT = 3
+    }
+}
+
+// Good
+private const val RETRY_COUNT = 3
+
+class TokenRepository
+```
+
+- Prefer immutable public state: expose `StateFlow<UiState>` or stable Compose state as read-only, and keep mutable state private.
+- Keep coroutine ownership explicit. Use `viewModelScope` in ViewModels and avoid launching unmanaged work from composables.
+- Prefer constructor injection with Hilt for dependencies. Avoid service locators, static singletons, or manual dependency creation inside Android components.
+- Use Kotlin nullability intentionally. Avoid `!!` unless the invariant is local, obvious, and documented by surrounding code.
+- Keep mapping code at layer boundaries: DTO to domain, entity to domain, and domain to UI state.
+- When a function or composable call has three or more parameters, format it across multiple lines and use named arguments.
+
+```kotlin
+// Bad
+Text(state.memberName, Text.Type.SUB_TITLE, Text.Size.LARGE, Modifier.padding(16.dp))
+
+// Good
+Text(
+    text = state.memberName,
+    type = Text.Type.SUB_TITLE,
+    textSize = Text.Size.LARGE,
+    modifier = Modifier.padding(16.dp),
+)
+```
+
+# Compose And ViewModel Rules
+
+- Obtain ViewModels at screen, route, or navigation destination boundaries, then pass state and callbacks to child composables.
+
+```kotlin
+// Bad
+@Composable
+fun PaymentMethodRow() {
+    val viewModel: PaymentViewModel = hiltViewModel()
+}
+
+// Good
+@Composable
+fun PaymentMethodRow(
+    state: PaymentMethodUiState,
+    onSelected: () -> Unit,
+)
+```
+
+- Keep composables side-effect aware. Use `LaunchedEffect`, `DisposableEffect`, or callbacks for effects instead of running work directly during composition.
+- Avoid passing ViewModels deeply through the UI tree. Pass the smallest required state and event lambdas instead.
+- Do not pass mutable collections as parameter values. Prefer immutable `List`, `Set`, or `Map` types at API and composable boundaries.
+
+# Error Handling
+
+- Prefer `runCatching` over `try-catch` for wrapping operations that may throw. Use `.onSuccess`, `.onFailure`, `.getOrElse`, or `.getOrNull` to handle the result idiomatically.
+
+```kotlin
+// Bad
+fun fetchData(): Data? {
+    return try {
+        repository.getData()
+    } catch (e: Exception) {
+        null
+    }
+}
+
+// Good
+fun fetchData(): Data? = runCatching { repository.getData() }.getOrNull()
+```

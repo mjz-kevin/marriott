@@ -1,0 +1,10 @@
+mutation androidUpdateOrderLineItem($input: CommerceUpdateOrderLineItemInput!) {
+    commerce {
+        order {
+            updateOrderLineItem(input: $input) {
+                ...AndroidCommerceOrder
+                ...AndroidDttResponseStatus
+            }
+        }
+    }
+}

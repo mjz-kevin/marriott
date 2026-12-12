@@ -1,0 +1,19 @@
+trigger:
+  name: Nightly
+  identifier: Nightly
+  enabled: true
+  stagesToExecute: []
+  tags: {}
+  orgIdentifier: cnexperience
+  projectIdentifier: cnmobile
+  pipelineIdentifier: iOS_Dragon_App_Testflight_Dev
+  source:
+    type: Scheduled
+    spec:
+      type: Cron
+      spec:
+        expression: 0 0 * * MON,TUE,WED,THU,FRI
+        type: UNIX
+  pipelineBranchName: develop
+  inputSetRefs:
+    - triggerDevelop

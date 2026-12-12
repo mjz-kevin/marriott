@@ -1,0 +1,10 @@
+query iOSChinaProductByIdRoomDetailsQuery($productId: ID!) {
+    commerce {
+        product {
+            productById(id: $productId) {
+                ...iOSChinaDragonRoomDetailsFragment
+                ...iOSChinaDttResponseStatusFragment
+            }
+        }
+    }
+}

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.DEMTileAction" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.booking.sub_features.home.view_model.adapter_model.ExplorePropertyTileItem" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/booking_home_explore_property_card_view"
+        style="@style/Card.Type1"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:onClick="@{()-> adapterAction.onItemClicked()}"
+        app:index="@{item.itemIndex}"
+        app:loadMoreResId="@{R.string.IMAGE_GALLERY_SWIPE_TO_LOAD_MORE_ADA}"
+        app:size="@{item.totalCards}"
+        app:stringResId="@{R.string.BOOKING_HOME_CARD_ADA_FORMAT}"
+        app:tileDescription="@{item.tileDescription}"
+        tools:layout_height="204dp"
+        tools:layout_width="278dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/booking_home_explore_property_image_view"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                app:imageUrl="@{item.imageUrl}"
+                app:layout_constraintHeight_percent=".77"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:src="@drawable/mbop_default_01" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:background="@drawable/bg_home_image_gradient_bottom_10"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/booking_home_explore_property_image_view"
+                app:layout_constraintBottom_toBottomOf="@id/booking_home_explore_property_image_view"
+                android:importantForAccessibility="no" />
+
+            <ImageView
+                android:id="@+id/booking_home_explore_property_icon_image_view"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginStart="@dimen/space_large"
+                android:layout_marginBottom="@dimen/space_medium"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:src="@{item.hotelLogoImageRes}"
+                app:layout_constraintBottom_toBottomOf="@id/booking_home_explore_property_image_view"
+                app:layout_constraintDimensionRatio="2"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintWidth_percent=".43"
+                tools:src="@drawable/ic_brand_tx_10" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/booking_home_explore_property_title_text_view"
+                style="@style/Text.SubTitle.Medium"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginHorizontal="@dimen/space_large"
+                android:ellipsize="end"
+                android:gravity="center_vertical"
+                android:maxLines="1"
+                app:autoSizeTextType="@integer/auto_text_size_enabled"
+                android:importantForAccessibility="no"
+                android:paddingVertical="@dimen/space_small"
+                android:text="@{item.headlineText}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/booking_home_explore_property_image_view"
+                tools:text="Marriott Hotels" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+</layout>

@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="view"
+            type="android.view.View" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.check_in_legacy.adapter.MobileKeyItemActionCallBack" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.check_in_legacy.adapter.CheckInMobileKeyItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/content_background"
+        android:paddingHorizontal="@dimen/space_demi_xlarge"
+        android:paddingTop="@dimen/space_large">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/text_view_title"
+            style="@style/Text.SubTitle.Large"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_medium"
+            android:layout_marginBottom="@dimen/space_medium"
+            android:text="@string/STAY_CHECK_IN_REQUEST_MOBILE_KEY_HEADING"
+            app:layout_constraintBottom_toTopOf="@id/text_view_guide_text"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0" />
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_marginStart="@dimen/space_medium"
+            android:background="?android:attr/actionBarItemBackground"
+            android:clickable="@{item.isToolTipVisible}"
+            android:contentDescription="@string/STAY_CHECK_IN_REQUEST_MOBILE_KEY_ACTION_BUTTON"
+            android:onClick="@{() -> adapterAction.onMobileKeyToolTipClicked()}"
+            android:src="@drawable/ic_info_10"
+            android:visibility="@{item.isToolTipVisible}"
+            app:layout_constraintBottom_toBottomOf="@+id/text_view_title"
+            app:layout_constraintStart_toEndOf="@+id/text_view_title"
+            app:layout_constraintTop_toTopOf="@+id/text_view_title"
+            app:tint="@color/neutral_35"
+            app:touchPadding="@{@dimen/space_large}" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/text_view_guide_text"
+            style="@style/Text.Body.Small.Alternate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_medium"
+            app:layout_constraintBottom_toTopOf="@id/list_item_card_action_button"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/text_view_title"
+            app:layout_goneMarginBottom="@dimen/space_large"
+            app:textResIdWithVisibility="@{item.guideText}"
+            tools:text="@string/STAY_CHECK_IN_REQUEST_MOBILE_KEY_BODY" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/list_item_card_action_button"
+            style="@style/Card.Type2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_medium"
+            android:layout_marginTop="@dimen/space_large"
+            android:layout_marginBottom="@dimen/space_large"
+            android:alpha="@{item.toggleAlpha}"
+            android:clickable="@{item.isToggleEnabled}"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:onClick="@{() -> adapterAction.onToggleMobileKey()}"
+            android:visibility="@{item.isToggleVisible}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/text_view_guide_text">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="16dp">
+
+                <ImageView
+                    android:id="@+id/mobile_key_icon"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginStart="@dimen/space_large"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_mobile_key_10"
+                    app:brandCodeForIcon="@{item.brandCode}"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:src="@drawable/ic_mobile_key_10" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/mobile_key_selection_label"
+                    style="@style/Text.SubTitle.Large"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_large"
+                    android:text="@{item.toggleLabel}"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/action_icon_barrier"
+                    app:layout_constraintStart_toEndOf="@+id/mobile_key_icon"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:text="Mobile Key Added" />
+
+                <androidx.constraintlayout.widget.Barrier
+                    android:id="@+id/action_icon_barrier"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:barrierDirection="start"
+                    app:constraint_referenced_ids="add_mobile_key_action_icon,mobile_key_added_action_icon" />
+
+                <ImageView
+                    android:id="@+id/add_mobile_key_action_icon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="21dp"
+                    android:foregroundGravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_button_plus_10"
+                    android:visibility="@{!item.mobileKeyChecked}"
+                    app:layout_constraintBottom_toBottomOf="@+id/mobile_key_icon"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1"
+                    app:layout_constraintStart_toEndOf="@+id/mobile_key_selection_label"
+                    app:layout_constraintTop_toTopOf="@+id/mobile_key_icon"
+                    app:tint="@color/icon_10"
+                    tools:src="@drawable/ic_button_plus_10"
+                    tools:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/mobile_key_added_action_icon"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginEnd="21dp"
+                    android:foregroundGravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_check_small_10"
+                    android:visibility="@{item.mobileKeyChecked}"
+                    app:layout_constraintBottom_toBottomOf="@+id/mobile_key_icon"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1"
+                    app:layout_constraintStart_toEndOf="@+id/mobile_key_selection_label"
+                    app:layout_constraintTop_toTopOf="@+id/mobile_key_icon"
+                    app:tint="@color/icon_10"
+                    tools:src="@drawable/ic_check_small_10"
+                    tools:tint="@color/icon_10"
+                    tools:visibility="visible" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/check_in_mobile_key_subtitle_text_view"
+            style="@style/Text.Label.Small.Alternate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_medium"
+            android:layout_marginTop="@dimen/space_medium"
+            android:layout_marginBottom="@dimen/space_large"
+            android:text="@string/STAY_CHECK_IN_CONFIRMATION_MOBILE_KEY_REQUESTED"
+            android:visibility="@{item.isRequestedLabelVisible}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/text_view_title"
+            tools:text="@string/STAY_CHECK_IN_CONFIRMATION_MOBILE_KEY_REQUESTED"
+            tools:visibility="gone" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

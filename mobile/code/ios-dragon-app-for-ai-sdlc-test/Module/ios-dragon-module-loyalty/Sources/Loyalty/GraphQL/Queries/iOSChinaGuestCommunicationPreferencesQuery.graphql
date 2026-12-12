@@ -1,0 +1,42 @@
+query iOSChinaGuestCommunicationPreferencesQuery($customerId: ID!) {
+	customer(id: $customerId) {
+		id
+		revisionToken
+		profile {
+			preferredLanguage {
+				code
+				label
+			}
+		}
+		communicationOptions {
+			type {
+				label
+				code
+			}
+			subscribed
+			method {
+				label
+				code
+			}
+		}
+        subscriptions {
+            subscribed
+            guestServiceDeviceId
+        }
+		featuresByGroup {
+			preferencesFeatures {
+				value
+				feature {
+					code
+                    enumCode
+				}
+			}
+            privacyConsentFeatures {
+                feature {
+                    code
+                }
+                value
+            }
+		}
+	}
+}

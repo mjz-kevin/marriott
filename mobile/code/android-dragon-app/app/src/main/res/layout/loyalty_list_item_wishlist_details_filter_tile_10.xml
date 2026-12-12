@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.wishlist.wishListDetails.adapter.WishListDetailsFilterItem" />
+    </data>
+
+    <com.marriott.mrt.v10.ui.common.views.MChipFilter
+        android:id="@+id/filter_chip"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/space_xlarge"
+        app:chipLabel="@{item.label}"
+        app:chipIconImage="@{item.labelIcon}"
+        app:chipEndIconImage="@{R.drawable.ic_dropdown_down_10}"
+        tools:chipLabel="Sep 21-29" />
+
+</layout>

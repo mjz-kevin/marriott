@@ -1,0 +1,159 @@
+appEnv:
+- name: APP_PORT
+  value: "3000"
+- name: PUBLIC_SERVER_URL
+  value: https://dxp-test.marriott.com.cn
+- name: CORS_ALLOWED_HOSTS
+  value: https://dxp-test.marriott.com.cn
+- name: NODE_ENV
+  value: production
+- name: LOG_LEVEL
+  value: info
+- name: LOG_FORMAT
+  value: pretty
+- name: AUTH_TOKEN_EXPIRATION_SECONDS
+  value: "3600"
+- name: REDIS_KEY_PREFIX
+  value: cncms:v1
+- name: REDIS_DB_NAMESPACE
+  value: cncms
+- name: LD_PRELOAD
+  value: /usr/local/lib/libjemalloc.so.2
+- name: PREVIEW_SECRET
+  valueFrom:
+    secretKeyRef:
+      key: PREVIEW_SECRET
+      name: test-cncms
+- name: CAMPAIGN_PAGE_IN_APP_BASE_URL
+  value: https://travelpartner-test.marriott.com.cn/member-day
+- name: CAMPAIGN_PAGE_DRAFT_MODE_SECRET
+  valueFrom:
+    secretKeyRef:
+      key: CAMPAIGN_PAGE_DRAFT_MODE_SECRET
+      name: test-cncms
+- name: CAMPAIGN_PAGE_REVALIDATE_URL
+  value: https://travelpartner-test.marriott.com.cn/member-day/api/revalidate/member-day
+- name: CAMPAIGN_PAGE_REVALIDATE_SECRET
+  valueFrom:
+    secretKeyRef:
+      key: CAMPAIGN_PAGE_REVALIDATE_SECRET
+      name: test-cncms
+- name: LEGAL_PAGE_IN_APP_BASE_URL
+  value: https://travelpartner-test.marriott.com.cn/legal-pages
+- name: LEGAL_PAGE_DRAFT_MODE_SECRET
+  valueFrom:
+    secretKeyRef:
+      key: LEGAL_PAGE_DRAFT_MODE_SECRET
+      name: test-cncms
+- name: LEGAL_PAGE_REVALIDATE_URL
+  value: https://travelpartner-test.marriott.com.cn/legal-pages/api/revalidate/legal-page
+- name: LEGAL_PAGE_REVALIDATE_SECRET
+  valueFrom:
+    secretKeyRef:
+      key: LEGAL_PAGE_REVALIDATE_SECRET
+      name: test-cncms
+- name: PAYLOAD_SECRET
+  valueFrom:
+    secretKeyRef:
+      key: PAYLOAD_SECRET
+      name: test-cncms
+- name: DATABASE_URL
+  valueFrom:
+    secretKeyRef:
+      key: DATABASE_URL
+      name: test-cncms
+- name: REDIS_URL
+  valueFrom:
+    secretKeyRef:
+      key: REDIS_URL
+      name: test-cncms
+- name: OSS_BUCKET
+  value: mi-cms-test
+- name: OSS_REGION
+  value: cn-shanghai
+- name: OSS_ENDPOINT
+  value: https://oss-cn-shanghai.aliyuncs.com
+- name: OSS_PUBLIC_ENDPOINT
+  value: https://dxp-assets-test.marriott.com.cn
+- name: OSS_CLIENT_UPLOADS
+  value: "true"
+- name: PUBLIC_CONSOLE_ASSET_HOST
+  value: https://dxp-assets-test.marriott.com.cn
+- name: SSO_ENABLED
+  value: "true"
+- name: SSO_ISSUER
+  value: https://extranetcloudtest.marriott.com/marrsso
+- name: SSO_CLIENT_ID
+  valueFrom:
+    secretKeyRef:
+      key: SSO_CLIENT_ID
+      name: test-cncms
+- name: SSO_CLIENT_SECRET
+  valueFrom:
+    secretKeyRef:
+      key: SSO_CLIENT_SECRET
+      name: test-cncms
+
+appReadinessProbe:
+  enabled: true
+  path: /api/health
+  port: 3000
+  # defaults: scheme HTTP, initialDelaySeconds 75, periodSeconds 10, timeoutSeconds 5, successThreshold 1, failureThreshold 5
+appLivenessProbe:
+  enabled: true
+  path: /api/health
+  port: 3000
+  # defaults: scheme HTTP, initialDelaySeconds 75, periodSeconds 20, timeoutSeconds 5, successThreshold 1, failureThreshold 10
+
+appResources:
+  limits:
+    cpu: 1000m
+    memory: 2Gi
+  requests:
+    cpu: 500m
+    memory: 1Gi
+
+vault:
+  enabled: true
+  namespace: cnexp-cncms-test
+  endpoint: "auth/cncms-nonprod/login"
+  engine_type: kv-v2
+  # credential_provider is the secret engine mount path (usually `${project-name}-${environment}`)
+  # secret_path is the secret path in secret engine
+  # here means the secret will be found in this path in vault
+  # cnpartnerch-nonprod/dev/partnership-service
+  credential_provider: "cncms-nonprod"
+  secret_path: "test/cncms"
+  kube_namespace: "cnexp-cncms-test"
+  vaultAuthRef: cncms-nonprod-auth
+
+certManager:
+  enabled: true
+
+appProxy:
+  enabled: false
+
+servicemesh:
+  enabled: true
+  ambient:
+    enabled: true
+
+ingress:
+  backendProtocol: http
+  enabled: true
+  hostname: cncms.cnexp-cncms-test.dev.ali.marriott.com
+  port: 3000
+  sslPassthrough: false
+  tlsDisabled: true
+
+appImage:
+  port: 3000
+  containerPort: 3000
+  targetPort: 3000
+  
+# uncomment after setting up RRSA for test environment
+customServiceAccount:
+  name: cnexp-cncms-test-rrsa
+
+nameOverride: cncms
+fullnameOverride: cncms

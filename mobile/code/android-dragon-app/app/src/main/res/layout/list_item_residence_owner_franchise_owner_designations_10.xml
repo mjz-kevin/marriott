@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.view.adapter.model.base.MyAccountPartnerRelationShipTileItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/owner_designation_image_view"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:importantForAccessibility="no"
+            android:src="@{item.relationshipImage}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/owner_designation_text_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@{item.iconTint}"
+            tools:src="@drawable/ic_my_accounts_hotel_owner_10" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/owner_designation_text_view"
+            style="@style/Text.Body.XSmall"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/space_small"
+            android:textColor="@{item.iconTint}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/owner_designation_image_view"
+            app:layout_constraintTop_toTopOf="parent"
+            app:textWithVisibility="@{item.relationshipText}"
+            tools:text="@string/RESIDENCES_CLUB_MEMBER_TITLE" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

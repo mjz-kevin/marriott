@@ -1,0 +1,107 @@
+query androidUserAccountActivity($customerId : ID!, $sort: String!, $numberOfMonths: Int!) {
+    loyaltyInformation(customerId: $customerId){
+        accountActivity (sort: $sort, numberOfMonths: $numberOfMonths){
+            pageInfo {
+                hasNextPage
+                hasPreviousPage
+                previousOffset
+                currentOffset
+            }
+
+            edges {
+                node {
+                    postDate
+                    startDate
+                    endDate
+                    description
+                    type {
+                    code
+                    description
+                    }
+
+                    properties {
+                        id
+                        }
+                    ... on LoyaltyAccountAwardActivity {
+                    type {
+                        code
+                        description
+                        }
+                    postDate
+                    endDate
+                    startDate
+                    description
+                    properties {
+                        id
+                        }
+                    count
+                    awardType {
+                        code
+                        description
+                        }
+                    actions {
+                        status {
+                            code
+                            description
+                            }
+                        }
+                    }
+                    ... on LoyaltyAccountActivity {
+                    type {
+                        code
+                        description
+                        }
+                    postDate
+                    endDate
+                    startDate
+                    description
+                    properties {
+                        id
+                        }
+
+                    actions {
+                        type {
+                            code
+                            description
+                            }
+                        actionDate
+                        totalEarning
+                        }
+
+                    partner {
+                        account
+                            type {
+                            code
+                            description
+                            }
+                        }
+                    baseEarning
+                    eliteEarning
+                    extraEarning
+                    totalEarning
+                    isQualifyingActivity
+                    currency {
+                        code
+                        description
+                        }
+                    }
+                }
+            }
+            total
+        }
+
+    rewardsSummary{
+        monthly(numberOfMonths: $numberOfMonths){
+            startDate
+            endDate
+            pointsEarned
+            previousPointsBalance
+            endingPointsBalance
+            }
+
+        yearly{
+            totalNights
+            }
+        }
+    }
+}

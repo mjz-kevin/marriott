@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.trips.sub_features.room_upgrade.view_model.RoomUpgradeViewModel" />
+    </data>
+
+    <com.marriott.components.motion.MRTMotionLayout
+        android:id="@+id/room_upgrade_root_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/content_background"
+        android:orientation="vertical"
+        app:applyStatusInsetPadding="@{true}"
+        app:layoutDescription="@xml/collapsable_header_scene_10">
+
+        <include
+            android:id="@+id/included_header_layout"
+            layout="@layout/collapsable_header_layout_10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:hideRightButton="@{true}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:onLeftAction="@{() -> viewModel.onBackPressed()}"
+            app:title="@{@string/GUEST_EXPERIENCE_ROOM_UPGRADE_TITLE}" />
+
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/anchor_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:background="@color/content_background"
+            app:isRefreshing="@{viewModel.viewState.refreshLoaderVisible}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/header_bottom_barrier"
+            app:onRefreshListener="@{() -> viewModel.onRefresh()}">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/room_upgrade_recycler_view"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:background="@color/content_background"
+                android:clipToPadding="false"
+                android:orientation="vertical"
+                android:paddingBottom="@dimen/space_large"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintTop_toBottomOf="@+id/header_bottom_barrier"
+                app:setTileItems="@{viewModel.viewState.roomUpgradeList}"
+                tools:itemCount="3"
+                tools:listitem="@layout/trips_list_item_room_upgrade_current_room_10" />
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+    </com.marriott.components.motion.MRTMotionLayout>
+</layout>

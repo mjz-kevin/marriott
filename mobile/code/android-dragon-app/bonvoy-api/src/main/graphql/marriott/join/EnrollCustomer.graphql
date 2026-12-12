@@ -1,0 +1,9 @@
+mutation androidEnrollCustomer($enrollCustomerInput: EnrollCustomerInput!){
+    enrollCustomer(input: $enrollCustomerInput)
+    {
+        rewardsNumber
+        status {
+            ...responseStatus
+        }
+    }
+}

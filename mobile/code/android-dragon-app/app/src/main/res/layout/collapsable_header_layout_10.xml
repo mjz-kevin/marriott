@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="kotlin.jvm.functions.Function0" />
+
+        <import type="android.view.View" />
+
+        <import type="kotlin.Unit" />
+
+        <variable
+            name="headerOverlineText"
+            type="String" />
+
+        <variable
+            name="onLeftAction"
+            type="Function0&lt;Unit>" />
+
+        <variable
+            name="onRightAction"
+            type="Function0&lt;Unit>" />
+
+        <variable
+            name="title"
+            type="String" />
+
+        <variable
+            name="titleRes"
+            type="int" />
+
+        <variable
+            name="rightActionText"
+            type="String" />
+
+        <variable
+            name="rightActionTextRes"
+            type="int" />
+
+        <variable
+            name="hideLeftButton"
+            type="Boolean" />
+
+        <variable
+            name="hideRightButton"
+            type="Boolean" />
+
+        <variable
+            name="hasBottomTitlePadding"
+            type="Boolean" />
+
+        <variable
+            name="leftIcon"
+            type="android.graphics.drawable.Drawable" />
+
+        <variable
+            name="leftIconContentDescription"
+            type="String" />
+
+        <variable
+            name="rightIcon"
+            type="android.graphics.drawable.Drawable" />
+
+        <variable
+            name="rightIconContentDescription"
+            type="String" />
+
+        <variable
+            name="isDialog"
+            type="Boolean" />
+
+        <variable
+            name="disableDialogDrag"
+            type="Boolean" />
+
+        <variable
+            name="altBackground"
+            type="Boolean" />
+
+        <variable
+            name="headerTopTextImportantForAccessibility"
+            type="Boolean" />
+
+        <variable
+            name="headerBottomTextImportantForAccessibility"
+            type="Boolean" />
+
+        <variable
+            name="isSmallTitle"
+            type="Boolean" />
+
+        <variable
+            name="isSmallRightText"
+            type="Boolean" />
+
+        <variable
+            name="rightTextIcon"
+            type="android.graphics.drawable.Drawable" />
+
+        <variable
+            name="rightText"
+            type="String" />
+
+    </data>
+
+    <merge>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/collapsable_header_large_text_view"
+            style="@style/Text.Title.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_small"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            android:maxLines="2"
+            android:paddingBottom="@{hasBottomTitlePadding ? @dimen/space_demi_xlarge : @dimen/border_width_none}"
+            app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+            app:layout_constraintEnd_toStartOf="@id/right_text_action_barrier"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/collapsable_header_divider_view"
+            app:stringResIdWithVisibility="@{isSmallTitle ? 0 : titleRes}"
+            app:stringWithVisibility="@{isSmallTitle ? null : title}"
+            tools:text="Expanded Text" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/collapsable_header_bottom_action_text_view"
+            style="@style/Text.Button.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:importantForAccessibility="@{headerBottomTextImportantForAccessibility ? View.IMPORTANT_FOR_ACCESSIBILITY_YES : View.IMPORTANT_FOR_ACCESSIBILITY_NO}"
+            android:onClick="@{() -> onRightAction.invoke()}"
+            android:paddingStart="@dimen/space_medium"
+            android:paddingTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xlarge"
+            android:paddingBottom="@dimen/space_large"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:layout_constraintBaseline_toBaselineOf="@id/collapsable_header_large_text_view"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:stringResIdWithVisibility="@{isSmallRightText ? 0 : rightActionTextRes}"
+            app:stringWithVisibility="@{isSmallRightText ? null : rightActionText}"
+            app:touchPadding="@{@dimen/space_medium}" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/collapsable_header_right_button_textview"
+            style="@style/Text.Button.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="28dp"
+            android:drawableEnd="@{rightTextIcon}"
+            android:drawablePadding="@dimen/space_small"
+            android:drawableTint="@color/icon_default"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:onClick="@{() -> onRightAction.invoke()}"
+            android:textFontWeight="500"
+            app:layout_constraintBottom_toBottomOf="@id/collapsable_header_large_text_view"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/collapsable_header_large_text_view"
+            app:stringWithVisibility="@{rightText}"
+            android:padding="@{@dimen/space_small}" />
+
+        <View
+            android:id="@+id/collapsable_header_back_ground_view"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@{altBackground ? @color/base_background : @color/content_background}"
+            android:visibility="@{!isDialog}"
+            app:layout_constraintBottom_toBottomOf="@id/collapsable_header_divider_view"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/collapsable_header_card_back_ground_view"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="@{isDialog}"
+            app:cardBackgroundColor="@{altBackground ? @color/base_background : @color/content_background}"
+            app:cardElevation="0dp"
+            app:layout_constraintBottom_toBottomOf="@id/collapsable_header_divider_view"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.BottomSheet.Rounded" />
+
+        <FrameLayout
+            android:id="@+id/large_text_space"
+            android:layout_width="wrap_content"
+            android:layout_height="6dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/collapsable_header_large_text_view" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/collapsable_header_overline_text_view"
+            style="@style/Text.Overline.Alternate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:text="@{headerOverlineText}"
+            app:layout_constraintBottom_toBottomOf="@id/large_text_space"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <ImageView
+            android:id="@+id/collapsable_header_back_image_view"
+            style="@style/ImageView.Back.Arrow"
+            android:layout_width="wrap_content"
+            android:layout_height="72dp"
+            android:contentDescription="@{leftIconContentDescription == null ? @string/BACK_ADA : leftIconContentDescription}"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:onClick="@{() -> onLeftAction.invoke()}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_medium"
+            android:paddingEnd="20dp"
+            android:paddingBottom="@dimen/space_semi_large"
+            android:src="@{leftIcon == null? @drawable/ic_arrow_back_10 : leftIcon}"
+            android:visibility="@{hideLeftButton ? View.INVISIBLE : View.VISIBLE}"
+            app:layout_constraintBottom_toTopOf="@id/collapsable_header_divider_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/icon_default" />
+
+        <ImageView
+            android:id="@+id/collapsable_header_right_button_image_view"
+            style="@style/ImageView.Close"
+            android:layout_width="wrap_content"
+            android:layout_height="72dp"
+            android:contentDescription="@{rightIconContentDescription == null ? @string/BACK_ADA : rightIconContentDescription}"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:onClick="@{() -> onRightAction.invoke()}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_medium"
+            android:paddingEnd="@dimen/space_xlarge"
+            android:paddingBottom="@dimen/space_semi_large"
+            android:src="@{rightIcon == null? @drawable/ic_close_10 : rightIcon}"
+            android:visibility="@{hideRightButton ? View.INVISIBLE : View.VISIBLE}"
+            app:layout_constraintBottom_toTopOf="@id/collapsable_header_divider_view"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/icon_default" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/collapsable_header_top_action_text_view"
+            style="@style/Text.Button.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:alpha="@{isSmallRightText ? 1 : 0}"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:importantForAccessibility="@{headerTopTextImportantForAccessibility ? View.IMPORTANT_FOR_ACCESSIBILITY_YES : View.IMPORTANT_FOR_ACCESSIBILITY_NO}"
+            android:onClick="@{() -> onRightAction.invoke()}"
+            android:paddingStart="@dimen/space_medium"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:layout_constraintBottom_toTopOf="@id/collapsable_header_divider_view"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:stringResIdWithVisibility="@{rightActionTextRes}"
+            app:stringWithVisibility="@{rightActionText}" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/right_action_barrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="start"
+            app:constraint_referenced_ids="collapsable_header_top_action_text_view,
+            collapsable_header_right_button_image_view" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/right_text_action_barrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="start"
+            app:constraint_referenced_ids="collapsable_header_bottom_action_text_view,collapsable_header_right_button_textview" />
+
+
+        <View
+            android:id="@+id/collapsable_header_divider_view"
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/border_width_thin"
+            android:alpha="@{isSmallTitle ? 1 : 0}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/collapsable_header_back_image_view" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/collapsable_header_small_text_view"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:layout_marginBottom="@dimen/space_demi_xlarge"
+            android:alpha="@{isSmallTitle ? 1 : 0}"
+            android:ellipsize="end"
+            android:importantForAccessibility="no"
+            android:maxLines="1"
+            android:paddingEnd="@dimen/space_medium"
+            app:layout_constraintBottom_toTopOf="@id/collapsable_header_divider_view"
+            app:layout_constraintEnd_toStartOf="@id/right_action_barrier"
+            app:layout_constraintStart_toEndOf="@id/collapsable_header_back_image_view"
+            app:layout_constraintTop_toTopOf="parent"
+            app:stringResIdWithVisibility="@{titleRes}"
+            app:stringWithVisibility="@{title}"
+            app:textAlignmentCenter="@{isSmallTitle}"
+            tools:text="Collapsed Text" />
+
+        <ImageView
+            android:id="@+id/collapsable_header_grab_bar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/space_medium"
+            android:importantForAccessibility="no"
+            android:src="@drawable/drag_bar_image"
+            app:disableDrag="@{disableDialogDrag}"
+            app:isDialog="@{isDialog}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/header_bottom_barrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="collapsable_header_divider_view, collapsable_header_large_text_view" />
+    </merge>
+</layout>

@@ -1,0 +1,34 @@
+fragment AndroidCommerceCartItemRedemptionDetails on CommerceCartItemRedemptionDetails {
+    awardDetails {
+        awardNumber
+        awardPointsValue
+        awardTypeCode
+        description
+        expirationDate
+        isSelected
+        numberOfNightsCovered
+        redemptionQuantity
+        shortDescription
+        topOff {
+            description
+            points
+            shortDescription
+        }
+    }
+    isAwardsAvailable
+    pointsPurchaseInfo {
+        additionalPointsRequiredCost {
+            ...AndroidDttMonetaryAmount
+        }
+        additionalPointsRequiredRounded
+        canUserPurchasePoints
+        isFullPoints
+        pointPurchaseIncrementUnit
+        pointPurchaseIncrementUnitCost {
+            ...AndroidDttMonetaryAmount
+        }
+        totalPointsCost
+    }
+    pointsRequiredToRedeem
+    totalNumberOfFreeNights
+}

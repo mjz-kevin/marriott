@@ -1,0 +1,10 @@
+query iOSChinaLookupByTypeQuery($type: LookupType!) {
+  lookupsByType(type: $type) {
+    lookups {
+      code
+      label
+      description
+      enumCode
+    }
+  }
+}

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.promotions.view.adapter_model.MyAccountMyPromotionActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.promotions.view.adapter_model.MyAccountMyPromotionItem" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/materialCardView"
+        style="@style/Card.Type2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_xlarge"
+        android:layout_marginEnd="@dimen/space_xlarge"
+        android:layout_marginBottom="@dimen/space_large"
+        android:onClick="@{()->adapterAction.onMyPromotionsCLicked()}"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:importantForAccessibility="no"
+                android:visibility="@{item.isLoaderVisible}"
+                app:cardCornerRadius="@dimen/shadow_01"
+                app:layout_constraintTop_toTopOf="parent"
+                app:skeleton_background="@color/card_border_default" />
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="@{!item.isLoaderVisible}">
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/my_accounts_promotion_image_view"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/space_large"
+                    android:gravity="center_vertical"
+                    android:paddingVertical="@dimen/space_large"
+                    android:src="@drawable/ic_tag_10"
+                    android:tint="@color/icon_default"
+                    app:layout_constraintBottom_toBottomOf="@id/my_accounts_promotion_title"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/my_accounts_promotion_title"
+                    tools:src="@drawable/ic_tag_10" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/my_accounts_promotion_title"
+                    style="@style/Text.SubTitle.Large"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/space_large"
+                    android:layout_toEndOf="@+id/my_accounts_promotion_image_view"
+                    android:gravity="center_vertical"
+                    android:maxLines="2"
+                    android:paddingVertical="@dimen/space_large"
+                    android:text="@string/PROMOTIONS_AND_OFFERS"
+                    app:accessibilityRole="@{@string/BUTTON_ADA}"
+                    app:layout_constraintEnd_toEndOf="@id/my_accounts_promotion_badge_count"
+                    app:layout_constraintStart_toEndOf="@+id/my_accounts_promotion_image_view"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/my_accounts_promotion_badge_count"
+                    style="@style/Text.Body.XSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="@dimen/space_large"
+                    android:background="@drawable/bg_my_accounts_my_promotions_badge_10"
+                    android:gravity="center"
+                    android:text="@{item.badgeCountText}"
+                    android:textColor="@color/action_button_group"
+                    android:visibility="@{item.isBadgeVisible}"
+                    app:accessibilityRole="@{@string/BUTTON_ADA}"
+                    app:layout_constraintBottom_toBottomOf="@id/my_accounts_promotion_title"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/my_accounts_promotion_title"
+                    tools:text="4" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+</layout>

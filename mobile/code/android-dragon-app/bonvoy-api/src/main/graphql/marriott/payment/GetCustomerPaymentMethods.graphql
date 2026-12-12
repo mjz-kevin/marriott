@@ -1,0 +1,5 @@
+query androidCustomerPaymentMethods($customerId: ID!) {
+    customerPaymentMethods(customerId: $customerId) {
+        ...CustomerPaymentMethod
+    }
+}

@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "renames": {},
+  "drops": {
+    "enums": [
+      "public.enum__legal_pages_v_version_channel",
+      "public.enum__loyalty_pages_v_version_channel",
+      "public.enum__marketing_pages_v_version_channel",
+      "public.enum__more_choices_pages_v_version_channel",
+      "public.enum_legal_pages_channel",
+      "public.enum_loyalty_pages_channel",
+      "public.enum_marketing_pages_channel",
+      "public.enum_more_choices_pages_channel"
+    ],
+    "columns": {
+      "public.loyalty_pages": ["channel"],
+      "public._loyalty_pages_v": ["version_channel"],
+      "public.marketing_pages": ["channel"],
+      "public._marketing_pages_v": ["version_channel"],
+      "public.more_choices_pages": ["channel"],
+      "public._more_choices_pages_v": ["version_channel"],
+      "public.legal_pages": ["channel"],
+      "public._legal_pages_v": ["version_channel"]
+    },
+    "enumValues": {
+      "public._locales": {
+        "en": null
+      },
+      "public.enum__sandbox_pages_v_published_locale": {
+        "en": null
+      },
+      "public.enum__loyalty_pages_v_published_locale": {
+        "en": null
+      },
+      "public.enum__marketing_pages_v_published_locale": {
+        "en": null
+      },
+      "public.enum__camp_templates_v_published_locale": {
+        "en": null
+      },
+      "public.enum__more_choices_pages_v_published_locale": {
+        "en": null
+      },
+      "public.enum__legal_pages_v_published_locale": {
+        "en": null
+      },
+      "public.enum__page_layouts_v_published_locale": {
+        "en": null
+      },
+      "public.enum_payload_jobs_log_task_slug": {
+        "schedulePublish": null
+      },
+      "public.enum_payload_jobs_task_slug": {
+        "schedulePublish": null
+      }
+    }
+  },
+  "columnRenames": {},
+  "dataMigrations": []
+}

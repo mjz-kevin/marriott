@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mfa_10"
+    app:startDestination="@id/mfaFragment">
+
+    <fragment
+        android:id="@+id/mfaFragment"
+        android:name="com.marriott.mrt.v10.features.common.mfa.view.MFAFragment"
+        android:label="MFAFragment"
+        tools:layout="@layout/loyalty_fragment_mfa_10">
+
+        <argument
+            android:name="navigateTo"
+            android:defaultValue=""
+            app:argType="string"
+            app:nullable="false" />
+
+        <argument
+            android:name="shouldUpdateAuthPref"
+            android:defaultValue="false"
+            app:argType="boolean" />
+
+        <argument
+            android:name="isMFAEnabled"
+            android:defaultValue="false"
+            app:argType="boolean" />
+
+        <argument
+            android:name="hrtRequiredModel"
+            android:defaultValue="@null"
+            app:argType="com.marriott.mrt.v10.core.persistence.models.hrt.HrtRequiredModel"
+            app:nullable="true" />
+
+        <action
+            android:id="@+id/action_mfaFragment_to_webViewFragment"
+            app:destination="@id/webViewFragment" />
+
+        <action
+            android:id="@+id/action_mfaFragment_to_updateMobileNumberFragment"
+            app:destination="@+id/updateMobileFragment"
+            app:popUpTo="@+id/mfaFragment"
+            app:popUpToInclusive="true" />
+
+        <action
+            android:id="@+id/action_mfaFragment_to_messageDialogFragment"
+            app:destination="@+id/messageDialogFragment" />
+        <action
+            android:id="@+id/action_mfaFragment_to_enableNotificationFragment"
+            app:destination="@id/enableNotificationNudgeFragment" />
+        <action
+            android:id="@+id/action_mfaFragment_to_marketConsentFragment"
+            app:destination="@+id/marketingPushNotificationNudgeFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/webViewFragment"
+        android:name="com.marriott.mrt.v10.features.web.standard.view.StandardWebViewFragment"
+        android:label="StandardWebViewFragment">
+        <argument
+            android:name="url"
+            android:defaultValue=""
+            app:argType="string" />
+
+        <argument
+            android:name="title"
+            android:defaultValue=""
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/updateMobileFragment"
+        android:name="com.marriott.mrt.v10.features.common.mfa.view.UpdateMobileNumberFragment"
+        android:label="UpdateMobileDialogFragment"
+        tools:layout="@layout/loyalty_fragment_update_mobile_number_10">
+        <argument
+            android:name="shouldUpdateAuthPref"
+            android:defaultValue="false"
+            app:argType="boolean" />
+
+        <argument
+            android:name="isMFAEnabled"
+            android:defaultValue="false"
+            app:argType="boolean" />
+
+        <argument
+            android:name="isFromMFANudge"
+            android:defaultValue="false"
+            app:argType="boolean" />
+
+    </fragment>
+
+    <dialog
+        android:id="@+id/enableNotificationNudgeFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sub_features.nudges.enable_notification.view.EnableNotificationNudgeFragment"
+        android:label="EnableNotificationNudgeFragment" />
+
+    <dialog
+        android:id="@+id/marketingPushNotificationNudgeFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sub_features.nudges.marketing_push_notification.view.MarketingPushNotificationNudgeFragment"
+        android:label="MarketingPushNotificationNudgeFragment" />
+
+    <dialog
+        android:id="@+id/messageDialogFragment"
+        android:name="com.marriott.mrt.v10.features.common.message_dialog.view.MessageDialogFragment"
+        android:label="MessageDialogFragment"
+        tools:layout="@layout/platform_fragment_message_dialog_10">
+        <action
+            android:id="@+id/action_mfaFragment_to_webViewFragment"
+            app:destination="@id/webViewFragment" />
+        <action
+            android:id="@+id/action_tripsFragment_to_webFragment"
+            app:destination="@+id/webViewFragment" />
+        <action
+            android:id="@+id/action_myAccountFragment_to_webViewFragment"
+            app:destination="@+id/webViewFragment" />
+        <argument
+            android:name="titleRes"
+            android:defaultValue="0"
+            app:argType="integer" />
+        <argument
+            android:name="bodyRes"
+            android:defaultValue="0"
+            app:argType="integer" />
+        <argument
+            android:name="titleString"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="bodyString"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="detailsResList"
+            app:argType="integer[]"
+            app:nullable="true"
+            android:defaultValue="@null" />
+        <argument
+            android:name="buttonRes"
+            android:defaultValue="0"
+            app:argType="integer" />
+        <argument
+            android:name="button2Res"
+            android:defaultValue="0"
+            app:argType="integer" />
+        <argument
+            android:name="isTitleCenterAligned"
+            app:argType="boolean"
+            android:defaultValue="false" />
+    </dialog>
+
+</navigation>

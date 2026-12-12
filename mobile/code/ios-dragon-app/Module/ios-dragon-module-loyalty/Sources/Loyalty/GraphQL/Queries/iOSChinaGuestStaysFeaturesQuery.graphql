@@ -1,0 +1,5 @@
+query iOSChinaGuestStaysFeaturesQuery($customerId: ID!) {
+	customer(id: $customerId) {
+		...iOSChinaCustomerSummaryForFeaturesFragment
+	}
+}

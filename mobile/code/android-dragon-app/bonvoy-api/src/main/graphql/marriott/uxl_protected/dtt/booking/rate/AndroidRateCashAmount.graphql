@@ -1,0 +1,5 @@
+fragment AndroidRateAmountCash on RateAmountCash {
+    amount {
+        ...AndroidDttMonetaryAmount
+    }
+}

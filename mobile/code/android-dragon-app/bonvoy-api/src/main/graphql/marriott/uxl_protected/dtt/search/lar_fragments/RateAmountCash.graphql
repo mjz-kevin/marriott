@@ -1,0 +1,20 @@
+fragment SearchLowestAvailableRatesRateAmountCash on SearchLowestAvailableRatesRateAmountCash {
+    amount {
+        ...AndroidDttMonetaryAmount
+    }
+    fees {
+        ...AndroidDttMonetaryAmount
+    }
+    taxes {
+        ...AndroidDttMonetaryAmount
+    }
+    totalAmount {
+        ...AndroidDttMonetaryAmount
+    }
+    amountPlusMandatoryFees {
+        ...AndroidDttMonetaryAmount
+    }
+    mandatoryFees {
+        ...AndroidDttMonetaryAmount
+    }
+}

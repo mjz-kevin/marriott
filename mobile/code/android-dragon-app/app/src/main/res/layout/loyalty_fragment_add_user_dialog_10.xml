@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.loyalty.sign_in.sub_features.quick_login.view_model.QuickLoginAddUserViewModel" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ImageView
+            android:id="@+id/quick_login_grab_bar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:importantForAccessibility="no"
+            android:src="@drawable/drag_bar_image"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/account_hub_benefit_close_imageview"
+            style="@style/ImageView.Close"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            android:contentDescription="@string/CLOSE_ADA"
+            android:onClick="@{() -> viewModel.closeDialog()}"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/quick_login_grab_bar"
+            app:touchPadding="@{@dimen/space_medium}" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/titleTextView"
+            style="@style/Text.Title.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_large"
+            android:text="@string/QUICK_LOGIN_ADD_CREDENTIAL"
+            android:textAlignment="center"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/account_hub_benefit_close_imageview"
+            tools:text="Add User Credential" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/quick_login_dialog_email_text_input_layout"
+            style="@style/Input.TextInputLayout.Clear"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_large"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            android:layout_marginBottom="@dimen/space_xlarge"
+            android:hint="@string/STAY_FOLIO_TEXT_MEMBER_NUMBER_ABBREVIATED"
+            app:errorMessage="@{viewModel.viewState.userNameErrorMsg}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/titleTextView">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/sign_in_email_edit_text"
+                style="@style/Input.TextInputEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints="emailAddress.phoneNumber"
+                android:inputType="number"
+                app:textWatcher="@{viewModel.userName}" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/quick_login_dialog_password_text_input_layout"
+            style="@style/Input.TextInputLayout.Clear"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            android:layout_marginBottom="@dimen/space_xxlarge"
+            android:hint="@string/LOGIN_PAGE_PASSWORD_TITLE"
+            app:errorMessage="@{viewModel.viewState.passwordErrorMsg}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/quick_login_dialog_email_text_input_layout">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/sign_in_password_edit_text"
+                style="@style/Input.TextInputEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints="password"
+                android:inputType="textPassword"
+                android:maxLength="20"
+                app:textWatcher="@{viewModel.password}" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/user_credential_dropdown"
+            style="@style/Input.TextInputLayout.Clear"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_large"
+            android:hint="@string/QUICK_LOGIN_ADD_DESCRIPTION"
+            app:errorMessage="@{viewModel.viewState.descriptionErrorMsg}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/quick_login_dialog_password_text_input_layout">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/sign_in_add_description_edit_text"
+                style="@style/Input.TextInputEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:maxLength="20"
+                android:inputType="text"
+                app:textWatcher="@{viewModel.description}" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.marriott.mrt.v10.ui.common.views.MProgressButton
+            android:id="@+id/quick_submit_button"
+            style="@style/Button.Primary.Group"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_xlarge"
+            android:layout_marginBottom="@dimen/space_demi_xlarge"
+            android:onClick="@{() -> viewModel.onSubmitClicked()}"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:buttonText="@string/FORGOT_PASSWORD_SUBMIT_BUTTON_TITLE"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/user_credential_dropdown" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

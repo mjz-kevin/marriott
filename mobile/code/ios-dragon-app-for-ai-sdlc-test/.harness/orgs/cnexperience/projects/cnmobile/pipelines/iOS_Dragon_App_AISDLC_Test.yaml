@@ -1,0 +1,78 @@
+pipeline:
+  name: iOS Dragon App AISDLC Test
+  identifier: iOS_Dragon_App_AISDLC_Test
+  projectIdentifier: cnmobile
+  orgIdentifier: cnexperience
+  tags:
+    ios: ""
+  template:
+    templateRef: iOS_Dragon_App_AISDLC
+    versionLabel: latest
+    templateInputs:
+      properties:
+        ci:
+          codebase:
+            build: <+input>
+      stages:
+        - parallel:
+            - stage:
+                identifier: set_update_summary_appdome
+                type: Custom
+                spec:
+                  environment:
+                    environmentRef: ios_appdome_uat
+        - stage:
+            identifier: Build
+            type: CI
+            spec:
+              execution:
+                steps:
+                  - step:
+                      identifier: Apply_Appdome
+                      type: Run
+                      spec:
+                        envVariables:
+                          APPDOME_API_KEY: <+secrets.getValue("hashicorpvault://Vault_iOS/appdome#APPDOME_API_KEY")>
+                          APPDOME_TEAM_ID: 8f950044-f8b0-4090-9cbd-a5420b58e5b0
+                          APPDOME_IOS_FS_ID: <+input>.default(46b1c597-79b1-4efd-ab59-d58462c402d5)
+            variables:
+              - name: apple_id
+                type: String
+                value: "6754868030"
+              - name: MARKETING_VERSION
+                type: String
+                value: <+input>
+      variables:
+        - name: API_BASE_URL
+          type: String
+          value: <+input>.default(https://gatewaydsaptst1.marriott.com/v1/graph).selectOneFrom(https://interceptor-stg.csh.marriott.com.cn/v1/graph,https://interceptor-perf.marriott.com.cn/v1/graph,https://gatewaydsaptst1.marriott.com/v1/graph,https://gatewaydsaptst1.marriott.com/v1/graph/ci,https://gatewaydsapstg1.marriott.com/v1/graph,https://gatewaydsapprf1.marriott.com/v1/graph,https://gatewaydsaptst1.marriott.com.cn/v1/graph,https://gatewaydsaptst1.marriott.com.cn/v1/graph/ci,https://gatewaydsapstg1.marriott.com.cn/v1/graph,https://gatewaydsapprf1.marriott.com.cn/v1/graph)
+        - name: LOCALCMS_PREVIEWSECRET
+          type: String
+          value: <+input>
+        - name: applyAppdome
+          type: String
+          value: <+input>.default(false).selectOneFrom(true,false)
+        - name: uploadTo
+          type: String
+          value: <+input>.default(Artifactory,TestFlight).selectManyFrom(Artifactory,TestFlight)
+        - name: artifactory_repo
+          type: String
+          value: cnexperience-docker-local
+        - name: buildConfiguration
+          type: String
+          value: Debug
+        - name: exportConfiguration
+          type: String
+          value: Testflight_Dev
+        - name: provisioningProfile
+          type: String
+          value: Bonvoy_China_App_Dev
+        - name: teamAppleId
+          type: String
+          value: 7cca0801-0f14-466e-b692-006b4d83e3a4
+        - name: appAppleId
+          type: String
+          value: "6754868030"
+        - name: EMBRACE_APP
+          type: String
+          value: cipts

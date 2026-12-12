@@ -1,0 +1,1051 @@
+template:
+  name: CD_Full
+  identifier: CD_Full
+  orgIdentifier: cnexperience
+  type: Stage
+  tags: {}
+  spec:
+    type: Deployment
+    spec:
+      deploymentType: Kubernetes
+      execution:
+        steps:
+          - parallel:
+              - stepGroup:
+                  name: VerifyCR
+                  identifier: VerifyCR
+                  template:
+                    templateRef: account.Verify_Change_Request
+                    versionLabel: 1.0.4
+                    templateInputs:
+                      variables:
+                        - name: chg_number
+                          type: String
+                          value: <+input>
+                contextType: StageTemplate
+              - stepGroup:
+                  name: cap_scan
+                  identifier: cap_scan
+                  steps:
+                    - parallel:
+                        - step:
+                            name: CAP Verification
+                            identifier: cap
+                            template:
+                              templateRef: account.cap_security_verification
+                              versionLabel: 1.0.3
+                              templateInputs:
+                                type: Run
+                                spec:
+                                  envVariables:
+                                    imagepath: <+artifact.imagePath>
+                                    imagetag: <+artifact.tag>
+                        - step:
+                            name: Verify Image Signature
+                            identifier: verify_image_signature
+                            template:
+                              templateRef: account.Verify_Docker_Image_Signature
+                              versionLabel: 1.0.2
+                              templateInputs:
+                                type: Run
+                                spec:
+                                  envVariables:
+                                    imagename: <+variable.account.artifactory>/<+artifact.imagePath>
+                                    imagetag: <+artifact.tag>
+                  stepGroupInfra:
+                    type: KubernetesDirect
+                    spec:
+                      connectorRef: account.aaddevopsharness
+                      namespace: aad-devops-harness
+              - step:
+                  type: Policy
+                  name: Helm_Version
+                  identifier: Helm_Version
+                  spec:
+                    policySets:
+                      - account.helm_test
+                    type: Custom
+                    policySpec:
+                      payload: |-
+                        {
+                            "version": <+manifests.<+manifestConfig.primaryManifestId>.helm.version>,
+                            "name": <+manifests.<+manifestConfig.primaryManifestId>.helm.name>,
+                            "manifests": <+manifests.<+manifestConfig.primaryManifestId>>
+                        }
+                  timeout: 10m
+                  failureStrategies:
+                    - onFailure:
+                        errors:
+                          - PolicyEvaluationFailure
+                        action:
+                          type: Ignore
+                  when:
+                    stageStatus: Success
+                    condition: <+manifests.<+manifestConfig.primaryManifestId>.type> == "HelmChart"
+          - parallel:
+              - stepGroup:
+                  name: manual_approval
+                  identifier: bypass_manual_approval
+                  steps:
+                    - step:
+                        name: Approval Required
+                        identifier: Approval_Required
+                        template:
+                          templateRef: account.Approval
+                          versionLabel: 1.0.2
+                  when:
+                    stageStatus: Success
+                    condition: <+execution.steps.VerifyCR.steps.verify_cr.output.outputVariables.BYPASS_MANUAL_APPROVAL> != "true"
+              - stepGroup:
+                  name: cap_email_sg
+                  identifier: cap_email_sg
+                  steps:
+                    - step:
+                        type: Email
+                        name: cap_send_email
+                        identifier: cap_send_email
+                        spec:
+                          to: application-security@marriott.com
+                          cc: jonathan.schiff@marriott.com, <+<+pipeline.triggerType>=="MANUAL"?<+pipeline.triggeredBy.email>:<+codebase.gitUserEmail>>
+                          subject: "<+env.name>: CAP Failure"
+                          body: |-
+                            <+pipeline.executionUrl> 
+                            <br /><br /> 
+                            <+execution.steps.cap_scan.steps.cap.output.outputVariables.maildata>
+                          delegateSelectors:
+                            - deploy-delegate-east-prod
+                          fireAndForget: false
+                        timeout: 10m
+                        failureStrategies:
+                          - onFailure:
+                              errors:
+                                - AllErrors
+                              action:
+                                type: Retry
+                                spec:
+                                  retryCount: 3
+                                  retryIntervals:
+                                    - 10s
+                                  onRetryFailure:
+                                    action:
+                                      type: Ignore
+                  when:
+                    stageStatus: Success
+                    condition: <+execution.steps.cap_scan.steps.cap.output.outputVariables.sendmail> == "yes"
+          - step:
+              name: BigPanda-start
+              identifier: BigPandastart
+              template:
+                templateRef: account.BigPanda_Change
+                versionLabel: 1.0.0
+                templateInputs:
+                  type: ShellScript
+                  spec:
+                    environmentVariables:
+                      - name: url
+                        type: String
+                        value: https://api.bigpanda.io/data/changes
+                      - name: phase
+                        type: String
+                        value: start
+          - step:
+              type: ShellScript
+              name: Evidence Validation
+              identifier: Evidence_Validation
+              spec:
+                shell: Bash
+                executionTarget: {}
+                delegateSelectors:
+                  - deploy-delegate-east-prod
+                source:
+                  type: Inline
+                  spec:
+                    script: |-
+                      set +e
+                      BASIC="<+secrets.getValue('org.svc_username')>:<+secrets.getValue('org.artifactory_token')>"
+                      BEARER="<+secrets.getValue('org.artifactory_token')>"
+
+                      IMAGEPATH="<+artifact.imagePath>"; IMAGETAG="<+artifact.tag>"
+                      if [ -z "$IMAGEPATH" ] || [ "$IMAGEPATH" = "null" ] || [ -z "$IMAGETAG" ] || [ "$IMAGETAG" = "null" ]; then
+                        echo "ℹ️  No artifact context (imagePath/tag empty); skipping evidence validation."
+                        exit 0
+                      fi
+                      IMAGE="${IMAGEPATH#*/}"
+
+                      # 1) Resolve the real release-bundle name+version (tag != RB version; RB
+                      # version is timestamped, e.g. main-de80c63-2009-2026-06-25.16_47_23).
+                      RB_JSON=$(mktemp)
+                      CODE=$(curl -s -u "$BASIC" -o "$RB_JSON" -w "%{http_code}" \
+                        "https://artifactory.marriott.com/lifecycle/api/v2/release_bundle/search-by-artifact?artifact_path=${IMAGE}/${IMAGETAG}/manifest.json")
+                      if [ "$CODE" != "200" ]; then
+                        echo "⚠️  Release-bundle lookup failed for ${IMAGE}/${IMAGETAG} (HTTP $CODE); skipping evidence validation."
+                        exit 0
+                      fi
+                      # Exclude derived deployment bundles (name ends in "-deployment"),
+                      # which are created per-env by the jfrog_evidence step and also match
+                      # this artifact — leaving only the original app release bundle.
+                      RB_FILTERED=$(jq -c '[.release_bundles[] | select((.release_bundle_name | endswith("-deployment")) | not)]' "$RB_JSON")
+                      RB_COUNT=$(echo "$RB_FILTERED" | jq -r 'length')
+                      if [ "$RB_COUNT" = "0" ]; then
+                        echo "ℹ️  No release bundle for ${IMAGE}/${IMAGETAG} (only main builds are bundled; nothing to validate). Skipping."
+                        exit 0
+                      fi
+                      if [ "$RB_COUNT" != "1" ]; then
+                        echo "⚠️  Expected 1 release bundle for ${IMAGE}/${IMAGETAG}, found $RB_COUNT; skipping evidence validation."
+                        exit 0
+                      fi
+                      RB_NAME=$(echo "$RB_FILTERED" | jq -r '.[0].release_bundle_name')
+                      RB_VER=$(echo "$RB_FILTERED" | jq -r '.[0].release_bundle_version')
+
+                      echo "=================================================="
+                      echo "  🔎 EVIDENCE VALIDATION — VERIFIED DETAILS"
+                      echo "=================================================="
+                      echo "  📦 Image                : $IMAGE"
+                      echo "  🏷️  Tag                  : $IMAGETAG"
+                      echo "  📦 Release bundle name  : $RB_NAME"
+                      echo "  🔖 Release bundle ver.  : $RB_VER"
+                      echo "  🔗 Resolved via         : search-by-artifact (${IMAGE}/${IMAGETAG}/manifest.json)"
+                      echo "=================================================="
+
+                      # 1b) Tag-source cross-check: create_git_release sets the GitHub release
+                      # tag_name = releaseBundleVersion = $RB_VER. Confirm a matching GitHub
+                      # release exists so the RB version is provably the same tag that was cut.
+                      # Only meaningful on WEBHOOK runs (manual runs lack git context and may not
+                      # have an org.git_token_<org> secret); skip otherwise.
+                      TRIGGER_TYPE="<+pipeline.triggerType>"
+                      GH_API="https://git.marriott.com/api/v3"
+                      GH_REPO=$(echo "<+codebase.repoUrl>" | sed -E 's#^https?://[^/]+/##; s#\.git$##')
+                      if [ "$TRIGGER_TYPE" != "WEBHOOK" ]; then
+                        echo "ℹ️  Tag source: trigger is $TRIGGER_TYPE (not WEBHOOK); skipping GitHub release cross-check."
+                      elif [ -z "$GH_REPO" ] || [ "$GH_REPO" = "null" ]; then
+                        echo "ℹ️  Tag source: no codebase repo context; skipping GitHub release cross-check."
+                      else
+                        GH_TOKEN="<+secrets.getValue('org.git_token')>"
+                        REL_JSON=$(mktemp)
+                        RCODE=$(curl -s -o "$REL_JSON" -w "%{http_code}" \
+                          -H "Authorization: token $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+                          "$GH_API/repos/${GH_REPO}/releases/tags/${RB_VER}")
+                        if [ "$RCODE" = "200" ]; then
+                          REL_ID=$(jq -r '.id' "$REL_JSON" 2>/dev/null)
+                          echo "✅ Tag source verified: GitHub release $REL_ID tag=$RB_VER (matches release bundle version)"
+                        else
+                          echo "⚠️  Tag source: no GitHub release found for tag $RB_VER in $GH_REPO (HTTP $RCODE)."
+                        fi
+                      fi
+                      echo "=================================================="
+
+                      # 2) Fetch evidence + predicate results (onemodel GraphQL, Bearer auth).
+                      EV=$(mktemp)
+                      Q=$(printf '{"query":"query($n:String!,$v:String!){releaseBundleVersion{getVersion(name:$n,version:$v){evidenceConnection{edges{node{predicateType predicateSlug verified predicate}}}}}}","variables":{"n":"%s","v":"%s"}}' "$RB_NAME" "$RB_VER")
+                      GCODE=$(curl -s -H "Authorization: Bearer $BEARER" -H "Content-Type: application/json" \
+                        -o "$EV" -w "%{http_code}" -X POST "https://artifactory.marriott.com/onemodel/api/v1/graphql" -d "$Q")
+                      if [ "$GCODE" != "200" ]; then
+                        echo "⚠️  Evidence query failed (HTTP $GCODE): $(cat "$EV"); passing through."
+                        exit 0
+                      fi
+
+                      # get <predicateType> <jq-filter-on-.predicate> -> value or empty
+                      get() {
+                        jq -r --arg t "$1" '.data.releaseBundleVersion.getVersion.evidenceConnection.edges[] | select(.node.predicateType==$t) | .node.predicate | '"$2"'' "$EV" 2>/dev/null | head -1
+                      }
+                      has() {
+                        jq -e --arg t "$1" '[.data.releaseBundleVersion.getVersion.evidenceConnection.edges[] | select(.node.predicateType==$t)] | length>0' "$EV" >/dev/null 2>&1
+                      }
+                      # has_results <predicateType> -> true if the evidence carries a non-empty .results object
+                      has_results() {
+                        jq -e --arg t "$1" '[.data.releaseBundleVersion.getVersion.evidenceConnection.edges[] | select(.node.predicateType==$t) | .node.predicate.results | select(. != null and (. | length) > 0)] | length>0' "$EV" >/dev/null 2>&1
+                      }
+                      # verified_flag <predicateType> -> the GraphQL node.verified boolean (or "-")
+                      verified_flag() {
+                        jq -r --arg t "$1" '[.data.releaseBundleVersion.getVersion.evidenceConnection.edges[] | select(.node.predicateType==$t) | .node.verified] | .[0] // "-"' "$EV" 2>/dev/null
+                      }
+                      # row <name> <status> <detail> -> aligned table row
+                      row() {
+                        printf '  %-18s | %-13s | %s\n' "$1" "$2" "$3"
+                      }
+
+                      WARN=0
+                      BASE="https://pipeline.marriott.com/evidence"
+                      # present? if not -> warn (missing). present but no machine-readable results -> OK (info).
+                      # returns 0 only when results ARE present and should be evaluated.
+                      gate() {
+                        if ! has "$1"; then row "$2" "❌ MISSING" "no evidence attached"; WARN=$((WARN+1)); return 1; fi
+                        if ! has_results "$1"; then row "$2" "🔏 VERIFIED" "present (verified=$(verified_flag "$1"), no machine-readable results)"; return 1; fi
+                        return 0
+                      }
+
+                      echo "  📋 EVIDENCE RESULTS"
+                      echo "  ------------------ | ------------- | --------------------------------------------------"
+                      printf '  %-18s | %-13s | %s\n' "EVIDENCE" "STATUS" "DETAIL"
+                      echo "  ------------------ | ------------- | --------------------------------------------------"
+
+                      # base-image-check: warn if not passed
+                      if gate "$BASE/base-image-check/v1" "base-image-check"; then
+                        p=$(get "$BASE/base-image-check/v1" '.results.passed'); s=$(get "$BASE/base-image-check/v1" '.status')
+                        if [ "$p" != "true" ]; then row "base-image-check" "⚠️  WARN" "not passed (passed=$p status=$s)"; WARN=$((WARN+1));
+                        else row "base-image-check" "✅ PASS" "passed (status=$s, verified=$(verified_flag "$BASE/base-image-check/v1"))"; fi
+                      fi
+                      # unit-tests: warn if not passed or failedTests>0
+                      if gate "$BASE/unit-tests/v1" "unit-tests"; then
+                        p=$(get "$BASE/unit-tests/v1" '.results.passed'); f=$(get "$BASE/unit-tests/v1" '.results.failedTests'); t=$(get "$BASE/unit-tests/v1" '.results.totalTests')
+                        if [ "$p" != "true" ] || { [ -n "$f" ] && [ "$f" != "0" ] && [ "$f" != "null" ]; }; then
+                          row "unit-tests" "⚠️  WARN" "failing ($f failed of $t)"; WARN=$((WARN+1));
+                        else row "unit-tests" "✅ PASS" "$t tests, 0 failed (verified=$(verified_flag "$BASE/unit-tests/v1"))"; fi
+                      fi
+                      # aqua-scan: honor the scanner's own gate (results.passed); counts are informational
+                      if gate "$BASE/aqua-scan/v1" "aqua-scan"; then
+                        p=$(get "$BASE/aqua-scan/v1" '.results.passed'); c=$(get "$BASE/aqua-scan/v1" '.results.vulnerabilities.critical'); h=$(get "$BASE/aqua-scan/v1" '.results.vulnerabilities.high')
+                        if [ "$p" != "true" ]; then row "aqua-scan" "⚠️  WARN" "not passed (passed=$p crit=$c high=$h)"; WARN=$((WARN+1));
+                        else row "aqua-scan" "✅ PASS" "passed (crit=$c high=$h, verified=$(verified_flag "$BASE/aqua-scan/v1"))"; fi
+                      fi
+                      # sonarqube-scan: warn if qualityGate != pass
+                      if gate "$BASE/sonarqube-scan/v1" "sonarqube-scan"; then
+                        g=$(get "$BASE/sonarqube-scan/v1" '.results.qualityGate'); cov=$(get "$BASE/sonarqube-scan/v1" '.results.codeCoverage')
+                        if [ "$g" != "pass" ]; then row "sonarqube-scan" "⚠️  WARN" "qualityGate=$g (coverage=$cov%)"; WARN=$((WARN+1));
+                        else row "sonarqube-scan" "✅ PASS" "gate=pass, coverage=$cov% (verified=$(verified_flag "$BASE/sonarqube-scan/v1"))"; fi
+                      fi
+                      # cap-verification: warn if complianceStatus != COMPLIANT
+                      if gate "$BASE/cap-verification/v1" "cap-verification"; then
+                        cs=$(get "$BASE/cap-verification/v1" '.results.complianceStatus')
+                        if [ "$cs" != "COMPLIANT" ]; then row "cap-verification" "⚠️  WARN" "complianceStatus=$cs"; WARN=$((WARN+1));
+                        else row "cap-verification" "✅ PASS" "$cs (verified=$(verified_flag "$BASE/cap-verification/v1"))"; fi
+                      fi
+
+                      # 3) Lower-environment deployment gate: confirm every env BEFORE the current
+                      # one (per the promotion order below) already has a successful deployment
+                      # evidence on the app release bundle ${RB_NAME} : ${RB_VER}. Each env's
+                      # deployment evidence has its own predicate type CD-Deployed-<env>/v1 (JFrog
+                      # slug pipeline-CD-Deployed-<env>), so per-env match is by predicateType.
+                      # stg/perf share a tier.
+                      CUR_ENV="<+env.identifier>"
+                      ORDER="dev,test,stg,perf,prod"
+
+                      # tier_index <env> -> 0-based tier position in ORDER (stg/perf collapse to
+                      # the same tier), or empty if the env is not listed in ORDER.
+                      tier_index() {
+                        echo "$ORDER" | tr ',' '\n' | awk -v e="$1" '
+                          { t=$0; if (t=="perf") t="stg"; x=$0; if (x=="perf") x="stg";
+                            if (!(t in seen)) { idx[t]=n++; seen[t]=1 }
+                            if (x==e || $0==e) { print idx[t]; found=1; exit } }
+                          END { if (!found) print "" }'
+                      }
+                      CUR_TIER=$(tier_index "$CUR_ENV")
+
+                      # Deployment evidences live on the same app release bundle already fetched into
+                      # $EV above, so reuse it (no extra query needed).
+                      DEP_EV="$EV"
+
+                      # dep_evidence_passed <env> -> reads the pre-fetched bundle evidence and matches
+                      # the per-env CD-Deployed-<env> evidence; echoes: PASS | FAIL | MISSING.
+                      dep_evidence_passed() {
+                        _env="$1"; _pred="$BASE/CD-Deployed-${_env}/v1"
+                        [ -z "$DEP_EV" ] && { echo "MISSING"; return; }
+                        _has=$(jq -r --arg t "$_pred" '[.data.releaseBundleVersion.getVersion.evidenceConnection.edges[]? | select(.node.predicateType==$t)] | length' "$DEP_EV" 2>/dev/null)
+                        if [ -z "$_has" ] || [ "$_has" = "0" ]; then echo "MISSING"; return; fi
+                        _passed=$(jq -r --arg t "$_pred" 'first(.data.releaseBundleVersion.getVersion.evidenceConnection.edges[]? | select(.node.predicateType==$t) | .node.predicate.results.passed)' "$DEP_EV" 2>/dev/null)
+                        if [ "$_passed" = "true" ]; then echo "PASS"; else echo "FAIL"; fi
+                      }
+
+                      if [ -z "$CUR_TIER" ]; then
+                        echo "ℹ️  Lower-env gate: current env '$CUR_ENV' not in promotion order ($ORDER); skipping lower-env deployment check."
+                      else
+                        # Collect the lower envs (strictly earlier tier than current), de-duped, in order.
+                        LOWER_ENVS=$(echo "$ORDER" | tr ',' '\n' | while read -r e; do
+                          [ -z "$e" ] && continue
+                          ti=$(tier_index "$e")
+                          if [ -n "$ti" ] && [ "$ti" -lt "$CUR_TIER" ]; then echo "$e"; fi
+                        done)
+                        if [ -z "$LOWER_ENVS" ]; then
+                          echo "ℹ️  Lower-env gate: no lower environments before '$CUR_ENV'; nothing to check."
+                        else
+                          echo "  🌐 LOWER-ENV DEPLOYMENTS on $RB_NAME:$RB_VER (prereq for $CUR_ENV: $(echo $LOWER_ENVS | tr '\n' ' '))"
+                          echo "  ------------------ | ------------- | --------------------------------------------------"
+                          for E in $LOWER_ENVS; do
+                            st=$(dep_evidence_passed "$E")
+                            case "$st" in
+                              PASS)    row "deploy:$E" "✅ PASS" "env=$E deployment evidence passed=true" ;;
+                              FAIL)    row "deploy:$E" "⚠️  WARN" "env=$E deployment evidence passed!=true"; WARN=$((WARN+1)) ;;
+                              *)       row "deploy:$E" "❌ MISSING" "no env=$E deployment evidence on $RB_NAME:$RB_VER"; WARN=$((WARN+1)) ;;
+                            esac
+                          done
+                        fi
+                      fi
+
+                      echo "--------------------------------------------------"
+                      if [ "$WARN" -gt 0 ]; then
+                        echo "⚠️  Evidence validation found $WARN issue(s) on $RB_NAME:$RB_VER — passing through (warn-only). 👍"
+                      else
+                        echo "🎉 All required evidence present and passing on $RB_NAME:$RB_VER. ✅"
+                      fi
+                      exit 0
+                environmentVariables: []
+                outputVariables: []
+              timeout: 10m
+              when:
+                stageStatus: Success
+              failureStrategies:
+                - onFailure:
+                    errors:
+                      - AllErrors
+                    action:
+                      type: Ignore
+          - step:
+              name: Promote Image to Prod
+              identifier: Promote_to_Prod
+              template:
+                templateRef: account.promote_image_prod
+                versionLabel: 4.1.3
+                templateInputs:
+                  type: ShellScript
+                  spec:
+                    environmentVariables:
+                      - name: imagepath
+                        type: String
+                        value: <+artifact.imagePath>
+                      - name: imagetag
+                        type: String
+                        value: <+artifact.tag>
+          - step:
+              name: Distribute Release Bundle
+              identifier: Distribute_Release_Bundle
+              template:
+                templateRef: account.distribute_release_bundle
+                versionLabel: 2.0.1
+                templateInputs:
+                  type: ShellScript
+                  spec:
+                    environmentVariables:
+                      - name: imagepath
+                        type: String
+                        value: <+artifact.imagePath>
+                      - name: imagetag
+                        type: String
+                        value: <+artifact.tag>
+          - parallel:
+              - step:
+                  type: K8sDryRun
+                  name: K8sDryRun
+                  identifier: K8sDryRun
+                  spec:
+                    encryptYamlOutput: false
+                    delegateSelectors:
+                      - deploy-delegate-east-prod
+                  timeout: 10m
+              - stepGroup:
+                  name: Create Monitored Service
+                  identifier: Create_Monitored_Service
+                  template:
+                    templateRef: account.Create_Monitored_Service
+                    versionLabel: 1.0.0
+                    templateInputs:
+                      variables:
+                        - name: create_monitored_service_enabled
+                          type: String
+                          value: <+input>.default(false).allowedValues(true,false)
+                        - name: dynatrace_key_requests
+                          type: String
+                          value: <+input>
+          - parallel:
+              - step:
+                  type: ShellScript
+                  name: Parse DryRun Manifest
+                  identifier: Parse_DryRun_Manifest
+                  spec:
+                    shell: Bash
+                    executionTarget: {}
+                    source:
+                      type: Inline
+                      spec:
+                        script: |-
+                          curl -u <+secrets.getValue("org.svc_username")>:<+secrets.getValue("org.artifactory_token")> -o /tmp/yq https://artifactory.marriott.com/artifactory/aad/binaries/yq/yq_v4.2.0
+                          chmod +x /tmp/yq
+
+                          echo '<+<+execution.steps.K8sDryRun.k8s.manifestDryRun>.replaceAll('(\')', '"')>' > /tmp/manifest.yaml
+                          /tmp/yq eval '.kind' /tmp/manifest.yaml > /tmp/workloads
+                          workloadCount=`egrep 'Deployment|StatefulSet' /tmp/workloads | wc -l`
+                          echo "Workloads found: "
+                          cat /tmp/workloads
+                          echo "Workload count: $workloadCount"
+
+                          echo "Checking for replicas in the Deployment and HorizontalPodAutoscaler K8S resources.  If 0, then will skip Canary"
+                          replicas=`/tmp/yq eval 'select(.kind == "Deployment") | .spec.replicas' /tmp/manifest.yaml`
+                          maxreplicas=`/tmp/yq eval 'select(.kind == "HorizontalPodAutoscaler") | .spec.maxReplicas' /tmp/manifest.yaml`
+                          echo "Deployment replica count: $replicas"
+                          echo "HPA max replica count: $maxreplicas"
+                          echo "========================================"
+
+                          if [[ ($replicas -ne 0 || $maxreplicas -ne 0) && $workloadCount -eq 1 ]]; then
+                            echo "Found single workload and replicas are NOT 0"
+                            echo "Canary can be used if applicable for this deployment"
+                            export DEPLOYWORKLOAD=TRUE
+                          else
+                            echo "Looking for exactly 1 workload (K8S Kind is a 'Deployment' or 'StatefulSet').  Found: $workloadCount"
+                            echo "Looking for replicas to NOT be 0.  Found $replicas replicas and $maxreplicas maxreplicas"
+                            echo "Canary will be skipped if applicable.  Only rolling will be used."
+                            export DEPLOYWORKLOAD=FALSE
+                          fi
+                    environmentVariables: []
+                    outputVariables:
+                      - name: DEPLOYWORKLOAD
+                        type: String
+                        value: DEPLOYWORKLOAD
+                  timeout: 10m
+              - step:
+                  type: ShellScript
+                  name: Servicemesh Check
+                  identifier: Servicemesh_Check
+                  spec:
+                    shell: Bash
+                    executionTarget: {}
+                    source:
+                      type: Inline
+                      spec:
+                        script: |
+                          export KUBECONFIG=${HARNESS_KUBE_CONFIG_PATH}
+                          set +e
+
+                          DEPLOYMENT="<+infra.releaseName>-mi-microservice"
+                          NAMESPACE="<+infra.namespace>"
+
+                          echo  "Deployment name $DEPLOYMENT"
+                          echo "NAMESPACE name $NAMESPACE"
+
+
+
+                          yaml=$(kubectl get deployment "$DEPLOYMENT" -n "$NAMESPACE" -o yaml)
+
+                          if echo "$yaml" | grep -q '"istio.io/dataplane-mode":"ambient"'; then
+                            echo "servicemesh enabled (ambient mode)"
+                          elif echo "$yaml" | grep -q 'sidecar.istio.io/inject: "true"'; then
+                           echo "servicemesh enabled (sidecar mode) — please upgrade to ambient"
+                            echo "Refer: https://docs.cld.marriott.com/docs/service-mesh/onboarding-playbook/"
+                          else
+                            echo "servicemesh disabled"
+                            echo "Refer: https://docs.cld.marriott.com/docs/service-mesh/onboarding-playbook/"
+                            exit 1
+
+                          fi
+                    environmentVariables: []
+                    outputVariables: []
+                  timeout: 10m
+                  failureStrategies:
+                    - onFailure:
+                        errors:
+                          - AllErrors
+                        action:
+                          type: Ignore
+          - stepGroup:
+              name: CICD Policy Gate
+              identifier: Policy_Violations_Check
+              steps:
+                - step:
+                    type: Policy
+                    name: "CICD Policy Check "
+                    identifier: RMS_Proxy_Policy_Check
+                    spec:
+                      policySets:
+                        - account.Approved_Registry_Policy
+                      type: Custom
+                      policySpec:
+                        payload: |-
+                          {
+                            "imagePath": "<+artifact.imagePath>",
+                            "imageTag": "<+artifact.tag>",
+                            "manifest": "<+<+execution.steps.K8sDryRun.k8s.manifestDryRun>.replaceAll('\\\\', '\\\\\\\\').replaceAll('\"', '\\\\\"').replaceAll('(\r\n)', '\\n').replaceAll('(\n)', '\\n').replaceAll('(\r)', '\\n').replaceAll('\t', '\\\\t')>"
+                          }
+                    timeout: 10m
+                    failureStrategies:
+                      - onFailure:
+                          errors:
+                            - PolicyEvaluationFailure
+                          action:
+                            type: Ignore
+                - step:
+                    type: HarnessApproval
+                    name: Policy Violations Approval
+                    identifier: Policy_Violations_Approval
+                    timeout: 1d
+                    spec:
+                      approvalMessage: |-
+                        Release Manager Approval Required —
+
+                        <+execution.steps.Policy_Violations_Check.steps.RMS_Proxy_Policy_Check.output.policySetDetails.get("account.Approved_Registry_Policy").policyDetails.get("account.RMS_Proxy_Policy").denyMessages.get(0).replaceAll("\\n", "\n")>
+                      includePipelineExecutionHistory: true
+                      approvers:
+                        userGroups:
+                          - account.<+org.name>_<+project.name>_release_manager
+                        minimumCount: 1
+                        disallowPipelineExecutor: false
+                        disallowedUserEmails: []
+                      isAutoRejectEnabled: false
+                      approverInputs: []
+                    when:
+                      stageStatus: Success
+                      condition: <+execution.steps.Policy_Violations_Check.steps.RMS_Proxy_Policy_Check.output.status> == "error"
+              when:
+                stageStatus: Success
+          - stepGroup:
+              name: Canary Deployment
+              identifier: Canary_Deployment
+              steps:
+                - step:
+                    type: K8sCanaryDeploy
+                    name: Canary Deploy
+                    identifier: Canary_Deploy
+                    spec:
+                      skipDryRun: true
+                      instanceSelection:
+                        spec:
+                          percentage: <+repeat.item>
+                        type: Percentage
+                    timeout: <+stage.variables.deploy_timeout>
+                    failureStrategies:
+                      - onFailure:
+                          errors:
+                            - AllErrors
+                          action:
+                            type: StageRollback
+                - parallel:
+                    - step:
+                        type: Verify
+                        name: Verify Canary
+                        identifier: Verify_Canary
+                        spec:
+                          isMultiServicesOrEnvs: true
+                          type: Canary
+                          monitoredService:
+                            type: Default
+                            spec: {}
+                          spec:
+                            sensitivity: LOW
+                            duration: 15m
+                        timeout: 2h
+                        failureStrategies:
+                          - onFailure:
+                              errors:
+                                - Verification
+                              action:
+                                type: ManualIntervention
+                                spec:
+                                  timeout: 2h
+                                  onTimeout:
+                                    action:
+                                      type: StageRollback
+                          - onFailure:
+                              errors:
+                                - Unknown
+                              action:
+                                type: ManualIntervention
+                                spec:
+                                  timeout: 2h
+                                  onTimeout:
+                                    action:
+                                      type: Ignore
+                    - insert:
+                        name: Canary Insert
+                        identifier: Canary_Insert
+                        steps: <+input>
+                - step:
+                    type: K8sCanaryDelete
+                    name: Canary Delete
+                    identifier: Canary_Delete
+                    spec: {}
+                    timeout: 10m
+              when:
+                stageStatus: Success
+                condition: <+execution.steps.Parse_DryRun_Manifest.output.outputVariables.DEPLOYWORKLOAD> == "TRUE" && (<+env.type> == "Production" || <+env.identifier> == "stg" || <+env.identifier> == "perf")
+              strategy:
+                repeat:
+                  items: <+stage.variables.canary_increment_list.split(',')>
+                  maxConcurrency: 1
+              delegateSelectors:
+                - deploy-delegate-east-prod
+          - step:
+              type: K8sRollingDeploy
+              name: Rolling Deployment
+              identifier: Rolling_Deployment
+              spec:
+                skipDryRun: true
+                pruningEnabled: true
+                delegateSelectors:
+                  - deploy-delegate-east-prod
+              timeout: <+stage.variables.deploy_timeout>
+              when:
+                stageStatus: Success
+          - insert:
+              name: Post Deployment Insert
+              identifier: Post_Deployment_Insert
+              steps: <+input>
+          - stepGroup:
+              name: Tosca
+              identifier: Tosca
+              template:
+                templateRef: account.Tosca
+                versionLabel: 1.0.1
+                templateInputs:
+                  variables:
+                    - name: run_events
+                      type: String
+                      value: <+input>
+                    - name: tosca_enabled
+                      type: String
+                      value: <+input>.default(false).allowedValues(true,false)
+          - step:
+              name: BigPanda-end
+              identifier: BigPandaend
+              template:
+                templateRef: account.BigPanda_Change
+                versionLabel: 1.0.0
+                templateInputs:
+                  type: ShellScript
+                  spec:
+                    environmentVariables:
+                      - name: url
+                        type: String
+                        value: https://api.bigpanda.io/data/changes
+                      - name: phase
+                        type: String
+                        value: end
+          - step:
+              name: Send Deployment Results
+              identifier: Send_Deployment_Results
+              template:
+                templateRef: account.Send_Results
+                versionLabel: 1.0.0
+                templateInputs:
+                  type: Email
+                  spec:
+                    cc: <+input>
+          - parallel:
+              - step:
+                  type: ShellScript
+                  name: GitHub Status and Deployment
+                  identifier: GitHub_Deployment_Status
+                  spec:
+                    shell: Bash
+                    executionTarget: {}
+                    delegateSelectors:
+                      - deploy-delegate-east-prod
+                    source:
+                      type: Inline
+                      spec:
+                        script: |-
+                          set -euo pipefail
+                          API="https://git.marriott.com/api/v3"
+                          REPO_PATH=$(echo "<+codebase.repoUrl>" | sed -E 's#^https?://[^/]+/##; s#\.git$##')
+                          SHA="<+codebase.commitSha>"
+                          if [ -z "$SHA" ] || [ -z "$REPO_PATH" ]; then
+                            echo "No codebase commit/repo context (manual run?); skipping GitHub commit status."
+                            exit 0
+                          fi
+                          GH_ORG="${REPO_PATH%%/*}"
+                          HARNESS_ORG="<+org.identifier>"
+                          TOKEN_MATCH="<+secrets.getValue('org.git_token')>"
+                          TOKEN_ORG="<+secrets.getValue('org.git_token_' + <+org.identifier>)>"
+                          if [ "$GH_ORG" = "$HARNESS_ORG" ]; then
+                            echo "GitHub org ($GH_ORG) matches Harness org ($HARNESS_ORG); using org.git_token"
+                            TOKEN="$TOKEN_MATCH"
+                          else
+                            echo "GitHub org ($GH_ORG) differs from Harness org ($HARNESS_ORG); using org.git_token_${GH_ORG}"
+                            TOKEN="$TOKEN_ORG"
+                          fi
+
+                          # In CD_Full only one deploy path runs: canary (canary-eligible envs)
+                          # OR rolling. Report the status of whichever one actually ran; benign
+                          # Ignore-strategy steps (Servicemesh Check, template-version check) are
+                          # not considered. A step that did not run is SKIPPED/NOT_STARTED/empty.
+                          ENV_ID="<+env.identifier>"
+                          CONTEXT="harness/cd-${ENV_ID}"
+                          CANARY_STATUS="<+execution.steps.Canary_Deployment.status>"
+                          ROLLING_STATUS="<+execution.steps.Rolling_Deployment.status>"
+
+                          ran_status() {
+                            # Echo the status of the deploy step that ran (canary preferred if it ran).
+                            case "$CANARY_STATUS" in
+                              ""|null|SKIPPED|NOT_STARTED|NOTSTARTED) ;;
+                              *) echo "$CANARY_STATUS"; return ;;
+                            esac
+                            case "$ROLLING_STATUS" in
+                              ""|null|SKIPPED|NOT_STARTED|NOTSTARTED) ;;
+                              *) echo "$ROLLING_STATUS"; return ;;
+                            esac
+                            echo "NONE"
+                          }
+                          DEPLOY_STATUS="$(ran_status)"
+
+                          case "$DEPLOY_STATUS" in
+                            SUCCEEDED|SUCCESS)
+                              STATE="success"; DESC="Harness CD ${ENV_ID} deploy succeeded" ;;
+                            NONE)
+                              STATE="failure"; DESC="Harness CD ${ENV_ID} deploy did not run (canary=$CANARY_STATUS rolling=$ROLLING_STATUS)" ;;
+                            *)
+                              STATE="failure"; DESC="Harness CD ${ENV_ID} deploy failed ($DEPLOY_STATUS)" ;;
+                          esac
+                          echo "GitHub commit status: repo=$REPO_PATH sha=$SHA env=$ENV_ID canary=$CANARY_STATUS rolling=$ROLLING_STATUS ran=$DEPLOY_STATUS -> state=$STATE"
+
+                          # Capture body + HTTP status separately so failures are diagnosable
+                          # (curl -sf hides the response body and status on error).
+                          STATUS_RESP=$(curl -sS -w $'\n%{http_code}' -X POST "$API/repos/$REPO_PATH/statuses/$SHA" \
+                            -H "Authorization: token $TOKEN" -H "Accept: application/vnd.github+json" \
+                            -d "{\"state\":\"$STATE\",\"context\":\"$CONTEXT\",\"description\":\"$DESC\",\"target_url\":\"<+pipeline.executionUrl>\"}" || true)
+                          STATUS_CODE=$(printf '%s' "$STATUS_RESP" | tail -n 1)
+                          STATUS_BODY=$(printf '%s' "$STATUS_RESP" | sed '$d')
+                          echo "Commit-status HTTP status: $STATUS_CODE"
+                          if ! printf '%s' "$STATUS_CODE" | grep -Eq '^2[0-9][0-9]$'; then
+                            echo "Set commit status failed (HTTP $STATUS_CODE): $STATUS_BODY" >&2
+                            exit 0
+                          fi
+                          echo "GitHub commit status for $SHA set to $STATE."
+
+                          # --- Also record a GitHub Deployment so the repo Deployments/Environments
+                          # --- page shows an entry. Deployment status mirrors the commit-status STATE.
+                          DEP_STATE="$STATE"
+                          DEP_RESP=$(curl -sS -w $'\n%{http_code}' -X POST "$API/repos/$REPO_PATH/deployments" \
+                            -H "Authorization: token $TOKEN" -H "Accept: application/vnd.github+json" \
+                            -d "{\"ref\":\"$SHA\",\"environment\":\"$ENV_ID\",\"auto_merge\":false,\"required_contexts\":[],\"transient_environment\":true,\"description\":\"$DESC\"}" || true)
+                          DEP_CODE=$(printf '%s' "$DEP_RESP" | tail -n 1)
+                          DEP_BODY=$(printf '%s' "$DEP_RESP" | sed '$d')
+                          echo "Create-deployment HTTP status: $DEP_CODE"
+                          if ! printf '%s' "$DEP_CODE" | grep -Eq '^2[0-9][0-9]$'; then
+                            echo "Create deployment failed (HTTP $DEP_CODE): $DEP_BODY" >&2
+                            exit 0
+                          fi
+                          DEP_ID=$(printf '%s' "$DEP_BODY" | grep -o '"id"[[:space:]]*:[[:space:]]*[0-9]*' | head -n 1 | sed -E 's/.*:[[:space:]]*//')
+                          if [ -z "$DEP_ID" ]; then
+                            echo "Failed to parse deployment id from GitHub response: $DEP_BODY" >&2
+                            exit 0
+                          fi
+                          DEPSTATUS_RESP=$(curl -sS -w $'\n%{http_code}' -X POST "$API/repos/$REPO_PATH/deployments/$DEP_ID/statuses" \
+                            -H "Authorization: token $TOKEN" -H "Accept: application/vnd.github+json" \
+                            -d "{\"state\":\"$DEP_STATE\",\"environment\":\"$ENV_ID\",\"description\":\"$DESC\",\"log_url\":\"<+pipeline.executionUrl>\"}" || true)
+                          DEPSTATUS_CODE=$(printf '%s' "$DEPSTATUS_RESP" | tail -n 1)
+                          DEPSTATUS_BODY=$(printf '%s' "$DEPSTATUS_RESP" | sed '$d')
+                          echo "Deployment-status HTTP status: $DEPSTATUS_CODE"
+                          if ! printf '%s' "$DEPSTATUS_CODE" | grep -Eq '^2[0-9][0-9]$'; then
+                            echo "Set deployment status failed (HTTP $DEPSTATUS_CODE): $DEPSTATUS_BODY" >&2
+                            exit 0
+                          fi
+                          echo "GitHub deployment $DEP_ID for env $ENV_ID marked $DEP_STATE."
+                    environmentVariables: []
+                    outputVariables: []
+                  timeout: 10m
+                  when:
+                    stageStatus: All
+                    condition: <+pipeline.triggerType> == "WEBHOOK"
+                  failureStrategies:
+                    - onFailure:
+                        errors:
+                          - AllErrors
+                        action:
+                          type: Ignore
+              - stepGroup:
+                  name: jfrog_evidence
+                  identifier: jfrog_evidence
+                  steps:
+                    - step:
+                        type: Run
+                        name: jfrog_evidence
+                        identifier: jfrog_evidence
+                        spec:
+                          connectorRef: <+variable.org.dockerconnector>
+                          image: /jfrog-docker-remote/jfrog/jfrog-cli-v2-jf:latest
+                          shell: Sh
+                          command: |-
+                            set -e
+                            IMAGEPATH="<+artifact.imagePath>"
+                            IMAGETAG="<+artifact.tag>"
+                            IMAGEPATH="${IMAGEPATH//\"/}"; IMAGETAG="${IMAGETAG//\"/}"
+                            [ "$IMAGEPATH" = "null" ] && IMAGEPATH=""
+                            [ "$IMAGETAG" = "null" ] && IMAGETAG=""
+                            if [ -z "$IMAGEPATH" ] || [ -z "$IMAGETAG" ]; then
+                              echo "ℹ️  No artifact context (imagePath/tag empty); skipping deployment-status evidence."
+                              exit 0
+                            fi
+
+                            # Attach the deployment evidence at the release-bundle level (Evidence
+                            # tab). JFrog forbids evidence on release-bundle contents, so per-artifact
+                            # / Content Graph is not possible. Resolve the bundle for this image; the
+                            # tag is NOT the RB version (RB version is timestamped), so look it up.
+                            #   IMAGE = rest of imagePath after the first '/'
+                            IMAGE="${IMAGEPATH#*/}"
+                            CRED="<+secrets.getValue('org.svc_username')>:<+secrets.getValue('org.artifactory_token')>"
+
+                            RB_JSON=$(mktemp)
+                            CODE=$(curl -s -u "$CRED" -o "$RB_JSON" -w "%{http_code}" \
+                              "https://artifactory.marriott.com/lifecycle/api/v2/release_bundle/search-by-artifact?artifact_path=${IMAGE}/${IMAGETAG}/manifest.json")
+                            if [ "$CODE" != "200" ]; then
+                              echo "⚠️  Release-bundle lookup failed for ${IMAGE}/${IMAGETAG} (HTTP $CODE); skipping deployment evidence. Body: $(cat "$RB_JSON")"
+                              exit 0
+                            fi
+                            RB_COUNT=$(jq -r '.release_bundles | length' "$RB_JSON")
+                            if [ "$RB_COUNT" = "0" ]; then
+                              echo "ℹ️  No release bundle for ${IMAGE}/${IMAGETAG} (only bundled builds appear in a Content Graph). Skipping deployment evidence."
+                              exit 0
+                            fi
+                            if [ "$RB_COUNT" != "1" ]; then
+                              echo "⚠️  Expected 1 release bundle for ${IMAGE}/${IMAGETAG}, found $RB_COUNT; skipping deployment evidence."
+                              exit 0
+                            fi
+                            RB_NAME=$(jq -r '.release_bundles[0].release_bundle_name' "$RB_JSON")
+                            RB_VER=$(jq -r '.release_bundles[0].release_bundle_version' "$RB_JSON")
+                            echo "🔎 Resolved release bundle: $RB_NAME : $RB_VER"
+
+                            ENV_ID="<+env.identifier>"
+                            CANARY_STATUS="<+execution.steps.Canary_Deployment.status>"
+                            ROLLING_STATUS="<+execution.steps.Rolling_Deployment.status>"
+                            DEPLOY_STATUS="NONE"
+                            for s in "$CANARY_STATUS" "$ROLLING_STATUS"; do
+                              case "$s" in
+                                ""|null|SKIPPED|NOT_STARTED|NOTSTARTED) ;;
+                                *) DEPLOY_STATUS="$s"; break ;;
+                              esac
+                            done
+
+                            # Attach the per-environment deployment evidence directly to the app's
+                            # EXISTING release bundle (no separate -deployment bundle). Each env deploy
+                            # APPENDS its own signed evidence to $RB_NAME:$RB_VER (Evidence tab), with a
+                            # per-env predicate type CD-Deployed-<env>/v1 so JFrog shows a distinct
+                            # slug (pipeline-CD-Deployed-<env>). Signing uses the cicd_evidence key
+                            # alias (the trusted alias registered in JFrog).
+                            echo "🚀 Appending deployment evidence to $RB_NAME : $RB_VER (env=$ENV_ID, deploy=$DEPLOY_STATUS, type=CD-Deployed-${ENV_ID}/v1)"
+
+                            RESULT="success"; PASSED="true"
+                            case "$DEPLOY_STATUS" in SUCCEEDED|SUCCESS) ;; *) RESULT="failure"; PASSED="false" ;; esac
+                            EXECUTED_BY="<+<+pipeline.triggerType>=="MANUAL"?<+pipeline.triggeredBy.email>:<+codebase.gitUserEmail>>"
+                            # Approver email from the manual Approval step (empty if approval was
+                            # bypassed / not required for this env).
+                            APPROVED_BY="<+execution.steps.bypass_manual_approval.steps.ApprovalRequired.output.approvalActivities[0].user.email>"
+                            case "$APPROVED_BY" in ""|null) APPROVED_BY="n/a" ;; esac
+
+                            jf config add \
+                              --user=<+secrets.getValue('org.svc_username')> \
+                              --access-token=<+secrets.getValue('org.artifactory_token')> \
+                              --url=https://artifactory.marriott.com --interactive=false art
+                            export JFROG_CLI_SIGNING_KEY='<+secrets.getValue("account.artifactory_evidence_pem")>'
+
+                            printf '{"status":"%s","environment":"%s","executedBy":"%s","approvedBy":"%s","executionUrl":"%s","executionId":"%s","results":{"checkType":"cd-deployment","result":"%s","passed":%s,"canaryStatus":"%s","rollingStatus":"%s"}}\n' \
+                              "$DEPLOY_STATUS" "$ENV_ID" "$EXECUTED_BY" "$APPROVED_BY" "<+pipeline.executionUrl>" "<+pipeline.sequenceId>" "$RESULT" "$PASSED" "$CANARY_STATUS" "$ROLLING_STATUS" > predicate_deployment.json
+
+                            if jf evd create \
+                              --predicate ./predicate_deployment.json \
+                              --predicate-type https://pipeline.marriott.com/evidence/CD-Deployed-${ENV_ID}/v1 \
+                              --release-bundle "$RB_NAME" \
+                              --release-bundle-version "$RB_VER" \
+                              --key-alias cicd_evidence \
+                              --server-id art; then
+                              echo "✅ Verified deployment evidence appended to $RB_NAME:$RB_VER (env=$ENV_ID result=$RESULT, slug=pipeline-CD-Deployed-${ENV_ID})"
+                            else
+                              echo "⚠️  Failed to append deployment evidence to $RB_NAME:$RB_VER (env=$ENV_ID)"
+                            fi
+                          envVariables: {}
+                          outputVariables: []
+                          runAsUser: "0"
+                        timeout: 10m
+                  stepGroupInfra:
+                    type: KubernetesDirect
+                    spec:
+                      connectorRef: account.aaddevopsharness
+                      namespace: aad-devops-harness
+                  when:
+                    stageStatus: All
+                    condition: <+pipeline.triggerType> == "WEBHOOK" || (<+pipeline.triggerType> == "MANUAL" && <+env.type> == "Production")
+                  failureStrategies:
+                    - onFailure:
+                        errors:
+                          - AllErrors
+                        action:
+                          type: Ignore
+          - step:
+              type: ShellScript
+              name: Check Tosca Status
+              identifier: Check_Tosca_Status
+              spec:
+                shell: Bash
+                executionTarget: {}
+                source:
+                  type: Inline
+                  spec:
+                    script: |-
+                      echo "Checking Tosca Status..."
+
+                      if [[ <+execution.steps.Tosca.steps.Extract_Tosca_Results.output.outputVariables.test_status> == "failed" ]]; then
+                        echo "Tosca test cases failed. Rolling back deployment..."
+                        exit 1
+                      fi
+                environmentVariables: []
+                outputVariables: []
+              timeout: 10m
+              when:
+                stageStatus: Success
+                condition: <+execution.steps.Tosca.variables.tosca_enabled> == "true"
+        rollbackSteps:
+          - step:
+              name: BigPanda-fail
+              identifier: BigPandafail
+              template:
+                templateRef: account.BigPanda_Change
+                versionLabel: 1.0.0
+                templateInputs:
+                  type: ShellScript
+                  spec:
+                    environmentVariables:
+                      - name: url
+                        type: String
+                        value: https://api.bigpanda.io/data/changes
+                      - name: phase
+                        type: String
+                        value: fail
+          - stepGroup:
+              name: Canary Rollback
+              identifier: Canary_Rollback
+              steps:
+                - step:
+                    type: K8sCanaryDelete
+                    name: K8s Canary Delete
+                    identifier: K8s_Canary_Delete
+                    spec: {}
+                    timeout: 10m
+                    when:
+                      stageStatus: All
+              strategy:
+                repeat:
+                  items: <+stage.variables.canary_increment_list.split(',')>
+                  maxConcurrency: 1
+              when:
+                stageStatus: All
+                condition: <+execution.steps.Parse_DryRun_Manifest.output.outputVariables.DEPLOYWORKLOAD> == "TRUE"
+          - step:
+              type: K8sRollingRollback
+              name: K8s Rolling Rollback
+              identifier: K8s_Rolling_Rollback
+              spec:
+                pruningEnabled: true
+              timeout: 10m
+      environment:
+        environmentRef: <+input>
+        infrastructureDefinitions: <+input>
+      service:
+        serviceRef: <+input>
+        serviceInputs: <+input>
+    failureStrategies:
+      - onFailure:
+          errors:
+            - AllErrors
+          action:
+            type: StageRollback
+    variables:
+      - name: canary_increment_list
+        type: String
+        default: "27"
+        description: "Canary only optional: increasing looping percentage(s)"
+        required: true
+        value: <+input>.default(27)
+      - name: deploy_timeout
+        type: String
+        default: 10m
+        description: Time Harness waits for a deployment to complete
+        required: true
+        value: <+input>.default(10m).allowedValues(10m,15m,20m,25m,1m,140m,200m)
+    delegateSelectors:
+      - deploy-delegate-prod
+  versionLabel: 1.1.24-campaign

@@ -1,0 +1,15 @@
+query androidCustomerCommunicationOptions($customerId: ID!) {
+    customerCommunicationOptions(customerId: $customerId) {
+        type {
+            code
+            description
+            label
+        }
+        method {
+            code
+            description
+            label
+        }
+        subscribed
+    }
+}

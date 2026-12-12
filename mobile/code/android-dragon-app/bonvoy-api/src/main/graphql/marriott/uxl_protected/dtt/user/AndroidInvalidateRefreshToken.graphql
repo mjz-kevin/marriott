@@ -1,0 +1,9 @@
+mutation AndroidInvalidateRefreshToken($input: InvalidateRefreshTokenInput!) {
+  customer {
+    signOut {
+      invalidateRefreshToken(input: $input) {
+        __typename
+      }
+    }
+  }
+}

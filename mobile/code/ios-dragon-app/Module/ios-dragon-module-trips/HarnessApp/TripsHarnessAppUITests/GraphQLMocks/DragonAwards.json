@@ -1,0 +1,42 @@
+{
+  "data": {
+    "commerce": {
+      "__typename": "CommerceQuery",
+      "order": {
+        "__typename": "CommerceOrderQuery",
+        "orderByConfirmationNumber": {
+          "__typename": "CommerceOrder",
+          "id": "80131968",
+          "items": [
+            {
+              "__typename": "CommerceOrderItem",
+              "basicInformation": {
+                "__typename": "CommerceOrderItemBasicInformation",
+                "cancellationNumber": null,
+                "confirmationNumber": "80131968"
+              },
+              "id": "ODAxNDQwNTNfaXRlbQ==",
+              "nuaInformation": {
+                "__typename": "CommerceOrderItemNuaInformation",
+                "nuaRequestStatus": {
+                  "__typename": "NuaRequestStatus",
+                  "nuaTokensAttached": null,
+                  "requestDate": null,
+                  "roomTypes": null,
+                  "status": null
+                },
+                "nuaEligibilityStatus": {
+                  "__typename": "NuaEligibilityStatusConnection",
+                  "eligibleForNuaUpgrade": false,
+                  "nuaTokensRequired": null,
+                  "edges": []
+                },
+                "confirmationNumber": "80144053"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

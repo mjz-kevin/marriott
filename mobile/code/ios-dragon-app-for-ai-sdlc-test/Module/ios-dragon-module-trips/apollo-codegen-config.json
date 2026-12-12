@@ -1,0 +1,37 @@
+{
+  "schemaNamespace" : "TripsUXLGraph",
+  "input" : {
+    "operationSearchPaths" : [
+      "**/*.graphql"
+    ],
+    "schemaSearchPaths" : [
+      "**/*.graphqls"
+    ],
+    "excludes": [
+      "**/_Legacy/**"
+    ]
+  },
+  "output" : {
+    "testMocks" : {
+      "none" : {}
+    },
+    "schemaTypes" : {
+      "path" : "./Sources/MarriottTrips/GraphQL/Generated",
+      "moduleType" : {
+        "embeddedInTarget": {
+            "name": "MarriottTrips",
+            "accessModifier": "public"
+        }
+      }
+    },
+    "operations" : {
+      "inSchemaModule" : {
+      }
+    },
+    
+  },
+  "options": {
+      "pruneGeneratedFiles": true,
+      "appendSchemaTypeFilenameSuffix": true
+  }
+}

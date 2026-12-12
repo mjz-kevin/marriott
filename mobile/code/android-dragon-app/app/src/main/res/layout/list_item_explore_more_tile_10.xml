@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.view.adapter.model.explore_more.ExploreMoreTileItem" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <include
+            layout="@layout/layout_include_card_image_with_two_text_10"
+            app:headlineText="@{item.headlineText}"
+            app:bodyText="@{item.bodyText}"
+            app:imageUrl="@{item.imageUrl}" />
+    </LinearLayout>
+</layout>

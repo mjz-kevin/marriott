@@ -1,0 +1,60 @@
+import MarriottKeys
+import Common
+import Foundation
+
+extension KeyRing {
+    public static func getDefaultKeys() -> Keys {
+    #if DEBUG
+        if APIEnvironmentStore.usesCustomClientID {
+            return APIEnvironmentStore.currentKeys
+        } else {
+            return getEnabledKeys()
+        }
+    #else
+        return getEnabledKeys()
+    #endif
+    }
+    
+    static func getEnabledKeys() -> Keys {
+        struct DynamicKeys: Keys {
+            var apiClientId: String { origin.apiClientId }
+            var apiClientSecret: String { origin.apiClientSecret }
+            var baseUrl: String { origin.baseUrl }
+            
+            var origin: Keys {
+                if FeatureFlagsManager.shared.configuration.featureFlags.mMRTCNClientIDEnabled {
+                    return CNEnvKeys()
+                } else {
+                    return EnvKeys()
+                }
+            }
+        }
+        return DynamicKeys()
+    }
+}
+
+func CNEnvKeys() -> APIKeys {
+#if DEBUG
+    let baseUrl = APIEnvironmentStore.currentKeys.baseUrl
+#else
+    let baseUrl = "${API_BASE_URL}"
+#endif
+    return APIKeys(
+        apiClientId: "${API_CLIENT_ID_CN}",
+        apiClientSecret: "${API_CLIENT_SECRET_CN}",
+        baseUrl: baseUrl
+    )
+}
+
+func EnvKeys() -> APIKeys {
+#if DEBUG
+    let baseUrl = APIEnvironmentStore.currentKeys.baseUrl
+#else
+    let baseUrl = "${API_BASE_URL}"
+#endif
+    return APIKeys(
+        apiClientId: "${API_CLIENT_ID}",
+        apiClientSecret: "${API_CLIENT_SECRET}",
+        baseUrl: baseUrl
+    )
+}

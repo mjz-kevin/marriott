@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.check_in_legacy.adapter.CheckInSkeletonItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/check_in_constraint_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/content_background"
+        android:paddingHorizontal="@dimen/space_xlarge"
+        android:paddingTop="36dp">
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/skeleton_component_line_1"
+            android:layout_width="126dp"
+            android:layout_height="8dp"
+            android:visibility="@{item.displayOverline}"
+            app:cardCornerRadius="@dimen/space_large"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:skeleton_background="@color/card_border_default"
+            tools:visibility="visible" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/skeleton_component_line_2"
+            android:layout_width="95dp"
+            android:layout_height="8dp"
+            android:layout_marginTop="37dp"
+            app:cardCornerRadius="@dimen/border_radius_sm"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/skeleton_component_line_1"
+            app:layout_goneMarginTop="0dp"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/skeleton_component_line_3"
+            android:layout_width="58dp"
+            android:layout_height="8dp"
+            android:layout_marginTop="37dp"
+            app:cardCornerRadius="@dimen/border_radius_sm"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/skeleton_component_line_1"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/skeleton_component_line_4"
+            android:layout_width="126dp"
+            android:layout_height="8dp"
+            android:layout_marginTop="@dimen/space_large"
+            app:cardCornerRadius="@dimen/border_radius_sm"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/skeleton_component_line_2"
+            app:skeleton_background="@color/card_border_default" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/barrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="skeleton_component_line_4,skeleton_component_line_3,skeleton_component_line_2,skeleton_component_line_1" />
+
+        <Space
+            android:id="@+id/space"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/space_demi_xlarge"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/barrier" />
+
+        <View
+            android:layout_width="wrap_content"
+            android:layout_height="1dp"
+            android:background="@drawable/divider_horizontal_thin_10"
+            android:visibility="@{item.bottomDivider}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/space"
+            tools:visibility="visible" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

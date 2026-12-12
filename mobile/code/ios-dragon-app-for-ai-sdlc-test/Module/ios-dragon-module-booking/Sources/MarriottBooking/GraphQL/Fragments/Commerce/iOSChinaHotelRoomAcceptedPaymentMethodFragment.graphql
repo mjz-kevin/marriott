@@ -1,0 +1,11 @@
+fragment iOSChinaHotelRoomAcceptedPaymentMethodFragment on HotelRoomAcceptedPaymentMethod {
+    acceptedPaymentMethods {
+        asGuarantee
+        asPayment
+        typeCode
+        typeEnum
+    }
+    creditCards {
+        ...iOSChinaLookupFragment
+    }
+}

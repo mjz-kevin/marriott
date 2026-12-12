@@ -1,0 +1,370 @@
+pipeline:
+  name: Android Regression Builds
+  identifier: Android_Regression_Builds
+  projectIdentifier: cnmobile
+  orgIdentifier: cnexperience
+  tags:
+    android: ""
+  properties:
+    ci:
+      codebase:
+        connectorRef: gittemp
+        repoName: android-dragon-app
+        build: <+input>
+        sparseCheckout: []
+  stages:
+    - parallel:
+        - stage:
+            name: Build Prod Regression
+            identifier: Build_Prod_Regression
+            description: Build prod regression app
+            type: CI
+            spec:
+              cloneCodebase: true
+              caching:
+                enabled: true
+                override: false
+              platform:
+                os: Linux
+                arch: Amd64
+              runtime:
+                type: Cloud
+                spec:
+                  size: xlarge
+                  nestedVirtualization: true
+                  imageSpec:
+                    imageName: ubuntu-24
+              execution:
+                steps:
+                  - parallel:
+                      - step:
+                          type: Run
+                          name: Decode Keystore
+                          identifier: Decode_Keystore
+                          spec:
+                            shell: Bash
+                            command: echo '<+secrets.getValue("androidKeyStoreProd")>' | base64 -d > app/signing.keystore
+                          description: Decode production keystore
+                      - step:
+                          type: Run
+                          name: Decode Keys
+                          identifier: Decode_Keys
+                          spec:
+                            shell: Bash
+                            command: echo '<+secrets.getValue("hashicorpvault://Vault_Android/secret_android_api_keys/<+pipeline.variables.apiClientId>")>' > secret_android_api_keys.json
+                          description: Decode Vault Keys
+                  - step:
+                      type: Run
+                      name: Build App
+                      identifier: Build_App
+                      spec:
+                        shell: Bash
+                        command: |-
+                          export PATH=$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin
+
+                          update-java-alternatives --set /usr/lib/jvm/temurin-17-jdk-amd64
+
+                          export JAVA_HOME=$JAVA_HOME_17_X64
+                          echo "JAVA_HOME: "$JAVA_HOME
+                          which java
+                          java -version
+
+                          chmod +x gradlew
+                          ./gradlew clean assembleOneProdRelease --no-daemon --stacktrace --no-build-cache
+                        envVariables:
+                          SIGNING_KEY_ALIAS: <+secrets.getValue("prodKeyAlias")>
+                          SIGNING_KEY_PASSWORD: <+secrets.getValue("prodKeyAliasPassword")>
+                          SIGNING_STORE_PASSWORD: <+secrets.getValue("prodKeyStorePassword")>
+                          BUILD_NUMBER: <+pipeline.sequenceId>
+                          IS_ACTION_RUNNER: "true"
+                      description: Build app
+                  - step:
+                      type: Run
+                      name: Appdome Prod Build
+                      identifier: Appdome_Prod_Build
+                      spec:
+                        shell: Bash
+                        command: |-
+                          python3 tools/appdome-cli/appdome_api.py \
+                              --app <+pipeline.variables.build_output_prod>/app-oneProd-release.apk \
+                              --sign_on_appdome \
+                              --keystore app/signing.keystore \
+                              --keystore_pass "$SIGNING_STORE_PASSWORD" \
+                              --keystore_alias "$SIGNING_KEY_ALIAS" \
+                              --key_pass "$SIGNING_KEY_PASSWORD" \
+                              --output "$APPDOME_BUILD_PATH" \
+                              --certificate_json "$APPDOME_CERTIFICATE_PATH" \
+                              -fs '<+pipeline.variables.AppdomeProdFusionSetId>' \
+                              -t '<+pipeline.variables.AppdomeProdTeamId>' \
+                              -key '<+pipeline.variables.APPDOME_API_KEY>'
+                        envVariables:
+                          APPDOME_BUILD_PATH: <+pipeline.variables.build_output_prod>/appdome_prod_<+pipeline.variables.releaseVersion>_<+pipeline.sequenceId>.apk
+                          APPDOME_CERTIFICATE_PATH: <+pipeline.variables.build_output_prod>/app-oneProd-certificate.json
+                          SIGNING_KEY_ALIAS: <+secrets.getValue("prodKeyAlias")>
+                          SIGNING_KEY_PASSWORD: <+secrets.getValue("prodKeyAliasPassword")>
+                          SIGNING_STORE_PASSWORD: <+secrets.getValue("prodKeyStorePassword")>
+                        outputVariables:
+                          - name: APPDOME_BUILD_PATH
+                          - name: APPDOME_CERTIFICATE_PATH
+                  - step:
+                      type: ArtifactoryUpload
+                      name: Upload Prod Appdome Cert to Artifactory
+                      identifier: Upload_Prod_Appdome_Cert_to_Artifactory
+                      spec:
+                        connectorRef: artifactory
+                        target: cnexperience-docker-local/<+org.name>-<+project.name>-android/appdome/<+pipeline.variables.releaseVersion>/Regression/app-oneProd_<+pipeline.variables.releaseVersion>_<+pipeline.sequenceId>-certificate.json
+                        sourcePath: <+execution.steps.Appdome_Prod_Build.output.outputVariables.APPDOME_CERTIFICATE_PATH>
+                  - parallel:
+                      - step:
+                          type: ArtifactoryUpload
+                          name: Upload Non Appdome APK to Artifactory
+                          identifier: Upload_Non_Appdome_APK_to_Artifactory
+                          spec:
+                            connectorRef: artifactory
+                            target: cnexperience-docker-local/<+org.name>-<+project.name>-android/apks/<+pipeline.variables.releaseVersion>/Regression/nonAppdome_prod_<+pipeline.variables.releaseVersion>_<+pipeline.sequenceId>.apk
+                            sourcePath: <+pipeline.variables.build_output_prod>/app-oneProd-release.apk
+                      - step:
+                          type: Run
+                          name: Upload Appdome APK to Appcircle
+                          identifier: Upload_Appdome_APK_to_Appcircle
+                          spec:
+                            shell: Bash
+                            command: |-
+                              echo "App: "<+pipeline.variables.appcircleAppId>
+                              echo "Package: "<+execution.steps.Appdome_Prod_Build.output.outputVariables.APPDOME_BUILD_PATH>
+
+                              if ! command -v appcircle-cli >/dev/null 2>&1 ; then
+                                  npm i @appcircle/cli@2.3.2
+                                  npm i -g @appcircle/cli@2.3.2
+                              fi
+
+                              if [ -s <+pipeline.variables.changeLog> ]; then
+                                  message=$(cat <+pipeline.variables.changeLog>)
+                                  echo "Message: ${message}"
+                                  appcircle login --pat '<+secrets.getValue("appcircleToken")>'
+                                  appcircle testing-distribution upload \
+                                      --message "$message" \
+                                      --distProfileId <+pipeline.variables.appcircleAppId> \
+                                      --app '<+execution.steps.Appdome_Prod_Build.output.outputVariables.APPDOME_BUILD_PATH>'
+                              else
+                                  appcircle login --pat '<+secrets.getValue("appcircleToken")>'
+                                  appcircle testing-distribution upload \
+                                      --message "Harness generated release notes coming soon." \
+                                      --distProfileId <+pipeline.variables.appcircleAppId> \
+                                      --app '<+execution.steps.Appdome_Prod_Build.output.outputVariables.APPDOME_BUILD_PATH>'
+                              fi
+        - stage:
+            name: Build TST1 Regression
+            identifier: Build_TST1_Regression
+            description: Build TST1 regression app
+            type: CI
+            spec:
+              cloneCodebase: true
+              caching:
+                enabled: true
+                override: false
+              platform:
+                os: Linux
+                arch: Amd64
+              runtime:
+                type: Cloud
+                spec:
+                  size: xlarge
+                  nestedVirtualization: true
+                  imageSpec:
+                    imageName: ubuntu-24
+              execution:
+                steps:
+                  - parallel:
+                      - step:
+                          type: Run
+                          name: Decode Keystore
+                          identifier: Decode_Keystore
+                          spec:
+                            shell: Bash
+                            command: echo '<+secrets.getValue("androidKeyStoreLLE")>' | base64 -d > app/signing.keystore
+                          description: Decode LLE keystore
+                      - step:
+                          type: Run
+                          name: Decode Keys
+                          identifier: Decode_Keys
+                          spec:
+                            shell: Bash
+                            command: echo '<+secrets.getValue("hashicorpvault://Vault_Android/secret_android_api_keys/<+pipeline.variables.apiClientId>")>' > secret_android_api_keys.json
+                          description: Decode Vault Keys
+                  - step:
+                      type: Run
+                      name: Build App
+                      identifier: Build_App
+                      spec:
+                        shell: Bash
+                        command: |-
+                          export PATH=$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin
+
+                          update-java-alternatives --set /usr/lib/jvm/temurin-17-jdk-amd64
+
+                          export JAVA_HOME=$JAVA_HOME_17_X64
+                          echo "JAVA_HOME: "$JAVA_HOME
+                          which java
+                          java -version
+
+                          chmod +x gradlew
+                          ./gradlew clean assembleOneTstRelease --no-daemon --stacktrace --no-build-cache
+                        envVariables:
+                          SIGNING_KEY_ALIAS: <+secrets.getValue("android_keyAlias_LLE")>
+                          SIGNING_KEY_PASSWORD: <+secrets.getValue("android_keyPassword_LLE")>
+                          SIGNING_STORE_PASSWORD: <+secrets.getValue("android_keyStorePassword_LLE")>
+                          BUILD_NUMBER: <+pipeline.sequenceId>
+                          IS_ACTION_RUNNER: "true"
+                      description: Build app
+                  - step:
+                      type: Run
+                      name: Appdome TST1 Build
+                      identifier: Appdome_Tst1_Build
+                      spec:
+                        shell: Bash
+                        command: |-
+                          python3 tools/appdome-cli/appdome_api.py \
+                              --app <+pipeline.variables.build_output_tst1>/app-oneTst-release.apk \
+                              --sign_on_appdome \
+                              --keystore app/signing.keystore \
+                              --keystore_pass "$SIGNING_STORE_PASSWORD" \
+                              --keystore_alias "$SIGNING_KEY_ALIAS" \
+                              --key_pass "$SIGNING_KEY_PASSWORD" \
+                              --output "$APPDOME_BUILD_PATH" \
+                              --certificate_json "$APPDOME_CERTIFICATE_PATH" \
+                              -fs '<+pipeline.variables.AppdomeFusionSetId>' \
+                              -t '<+pipeline.variables.AppdomeTeamId>' \
+                              -key '<+pipeline.variables.APPDOME_API_KEY>'
+                        envVariables:
+                          APPDOME_BUILD_PATH: <+pipeline.variables.build_output_tst1>/appdome_tst_<+pipeline.variables.releaseVersion>_<+pipeline.sequenceId>.apk
+                          APPDOME_CERTIFICATE_PATH: <+pipeline.variables.build_output_tst1>/app-oneTst1-certificate.json
+                          SIGNING_KEY_ALIAS: <+secrets.getValue("android_keyAlias_LLE")>
+                          SIGNING_KEY_PASSWORD: <+secrets.getValue("android_keyPassword_LLE")>
+                          SIGNING_STORE_PASSWORD: <+secrets.getValue("android_keyStorePassword_LLE")>
+                        outputVariables:
+                          - name: APPDOME_BUILD_PATH
+                          - name: APPDOME_CERTIFICATE_PATH
+                  - step:
+                      type: ArtifactoryUpload
+                      name: Upload Tst1 Appdome Cert to Artifactory
+                      identifier: Upload_Tst1_Appdome_Cert_to_Artifactory
+                      spec:
+                        connectorRef: artifactory
+                        target: cnexperience-docker-local/<+org.name>-<+project.name>-android/appdome/<+pipeline.variables.releaseVersion>/Regression/app-oneTst1_<+pipeline.variables.releaseVersion>_<+pipeline.sequenceId>-certificate.json
+                        sourcePath: <+execution.steps.Appdome_Tst1_Build.spec.envVariables.APPDOME_CERTIFICATE_PATH>
+                  - parallel:
+                      - step:
+                          type: ArtifactoryUpload
+                          name: Upload Non Appdome APK to Artifactory
+                          identifier: Upload_Non_Appdome_APK_to_Artifactory
+                          spec:
+                            connectorRef: artifactory
+                            target: cnexperience-docker-local/<+org.name>-<+project.name>-android/apks/<+pipeline.variables.releaseVersion>/Regression/nonAppdome_tst_<+pipeline.variables.releaseVersion>_<+pipeline.sequenceId>.apk
+                            sourcePath: <+pipeline.variables.build_output_tst1>/app-oneTst-release.apk
+                      - step:
+                          type: Run
+                          name: Upload Appdome APK to Appcircle
+                          identifier: Upload_Appdome_APK_to_Appcircle
+                          spec:
+                            shell: Bash
+                            command: |-
+                              echo "App: "<+pipeline.variables.appcircleAppId>
+                              echo "Package: "<+execution.steps.Appdome_Tst1_Build.output.outputVariables.APPDOME_BUILD_PATH>
+
+                              if ! command -v appcircle-cli >/dev/null 2>&1 ; then
+                                  npm i @appcircle/cli@2.3.2
+                                  npm i -g @appcircle/cli@2.3.2
+                              fi
+
+                              if [ -s <+pipeline.variables.changeLog> ]; then
+                                  message=$(cat <+pipeline.variables.changeLog>)
+                                  echo "Message: ${message}"
+                                  appcircle login --pat '<+secrets.getValue("appcircleToken")>'
+                                  appcircle testing-distribution upload \
+                                      --message "$message" \
+                                      --distProfileId <+pipeline.variables.appcircleAppId> \
+                                      --app '<+execution.steps.Appdome_Tst1_Build.output.outputVariables.APPDOME_BUILD_PATH>'
+                              else
+                                  appcircle login --pat '<+secrets.getValue("appcircleToken")>'
+                                  appcircle testing-distribution upload \
+                                      --message "Harness generated release notes coming soon." \
+                                      --distProfileId <+pipeline.variables.appcircleAppId> \
+                                      --app '<+execution.steps.Appdome_Tst1_Build.output.outputVariables.APPDOME_BUILD_PATH>'
+                              fi
+  variables:
+    - name: changeLog
+      type: String
+      description: ""
+      required: false
+      value: changes.txt
+    - name: changeLogProd
+      type: String
+      description: ""
+      required: false
+      value: changesProd.txt
+    - name: vaultNameSpace
+      type: String
+      description: ""
+      required: false
+      value: bonvoy-app-prod-china
+    - name: vaultSecretGroup
+      type: String
+      description: ""
+      required: false
+      value: bonvoy-android
+    - name: build_output_prod
+      type: String
+      description: ""
+      required: false
+      value: app/build/outputs/apk/oneProd/release
+    - name: build_output_tst1
+      type: String
+      description: ""
+      required: false
+      value: app/build/outputs/apk/oneTst/release
+    - name: appcircleToken
+      type: String
+      description: ""
+      required: false
+      value: <+secrets.getValue("appCircleToken")>
+    - name: appcircleAppId
+      type: String
+      description: ""
+      required: false
+      value: e2acd97e-aab2-4033-a73a-5c4ec41d7744
+    - name: APPDOME_API_KEY
+      type: String
+      description: ""
+      required: false
+      value: <+secrets.getValue("hashicorpvault://Vault_Android/appdome#APPDOME_API_KEY")>
+    - name: AppdomeFusionSetId
+      type: String
+      description: ""
+      required: false
+      value: <+input>.default(921a0457-45b5-443e-8505-83d72213495b)
+    - name: AppdomeTeamId
+      type: String
+      description: ""
+      required: false
+      value: <+input>.default(a9ea09d0-6e71-11ec-bfc1-394092a5574f)
+    - name: AppdomeProdFusionSetId
+      type: String
+      description: ""
+      required: false
+      value: <+input>.default(59e4fff4-0bf6-4638-a9f6-8d056bb52e90)
+    - name: AppdomeProdTeamId
+      type: String
+      description: ""
+      required: false
+      value: <+input>.default(3ee6a130-7578-11ec-9cae-ede3e4b164db)
+    - name: releaseVersion
+      type: String
+      description: ""
+      required: true
+      value: <+input>
+    - name: apiClientId
+      type: String
+      description: ""
+      required: true
+      value: <+input>.default(marriott_android).selectOneFrom(cn_marriott_android,marriott_android)

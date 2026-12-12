@@ -1,0 +1,36 @@
+mutation iOSChinaTripsCreateStayServiceRequestMutation(
+  $input: HotelOpsCreateStayServiceRequestInput!
+) {
+  hotelOperations {
+    guestServices {
+      createStayServiceRequest(input: $input) {
+        ...iOSChinaTripsHotelOpsCreateStayServiceRequestResponseFragment
+      }
+    }
+  }
+}
+
+fragment iOSChinaTripsHotelOpsCreateStayServiceRequestResponseFragment on HotelOpsCreateStayServiceRequestResponse {
+  ... on HotelOpsCreateStayServiceRequest {
+    ...iOSChinaTripsHotelOpsCreateStayServiceRequestFragment
+  }
+  ... on HotelOpsCreateStayServiceRequestErrors {
+    errors {
+      ...iOSChinaTripsResponseStatusFragment
+    }
+  }
+}
+
+fragment iOSChinaTripsHotelOpsCreateStayServiceRequestFragment on HotelOpsCreateStayServiceRequest {
+  items {
+    ...iOSChinaTripsHotelOpsStayServiceRequestItemFragment
+  }
+  status
+}
+
+fragment iOSChinaTripsHotelOpsStayServiceRequestItemFragment on HotelOpsStayServiceRequestItem {
+  id
+  status {
+    ...iOSChinaTripsResponseStatusFragment
+  }
+}

@@ -1,0 +1,7 @@
+query androidGetOrderRequestedBy($input: orderByOrderIdInput!){
+    orderByOrderId(input: $input) {
+        items {
+            requestedBy
+        }
+    }
+}

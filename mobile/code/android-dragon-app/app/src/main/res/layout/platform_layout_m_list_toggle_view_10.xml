@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/m_list_toggle_view_header_one_text_view"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:importantForAccessibility="no"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Room" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/m_list_toggle_view_header_two_text_view"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_small"
+            android:importantForAccessibility="no"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/m_list_toggle_view_icon_image_view"
+            app:layout_constraintStart_toEndOf="@+id/m_list_toggle_view_header_one_text_view"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="105" />
+
+        <ImageView
+            android:id="@+id/m_list_toggle_view_icon_image_view"
+            style="@style/Image.Icon.Primary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:importantForAccessibility="yes"
+            android:padding="@dimen/space_small"
+            android:src="@drawable/ic_room_number_toggle_10"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/icon_alt"
+            app:touchPadding="@{@dimen/space_xlarge}" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

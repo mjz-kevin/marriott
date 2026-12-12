@@ -1,0 +1,5023 @@
+{
+  "id": "lookups",
+  "lookups.address-types": {
+    "label": "Address Types",
+    "data": [
+      {
+        "code": "H",
+        "label": "Home",
+        "description": "Home Address"
+      },
+      {
+        "code": "B",
+        "label": "Business",
+        "description": "Business Address"
+      }
+    ]
+  },
+  "lookups.communication-option-type-types": {
+    "label": "Communication Option Type Types",
+    "data": [
+      {
+        "code": "PRGRM",
+        "label": "News & program information",
+        "description": "Get details about your benefits, account statements and member promotions."
+      },
+      {
+        "code": "HTLDS",
+        "label": "Hotel and destination specials",
+        "description": "Get personalized hotel offers and packages."
+      },
+      {
+        "code": "TRNS",
+        "label": "Notifications about your stays",
+        "description": "Get useful details related to your trips."
+      },
+      {
+        "code": "PRTNR",
+        "label": "Offers from our partners",
+        "description": "Sometimes our partners have great offers they want to share with you."
+      },
+      {
+        "code": "SRVY",
+        "label": "Satisfaction surveys",
+        "description": "Satisfaction Surveys"
+      },
+      {
+        "code": "MRKT",
+        "label": "News, program information & travel specials",
+        "description": "Get account details and personalized offers."
+      },
+      {
+        "code": "RSRCH",
+        "label": "I’d like to participate in surveys, focus groups, etc.",
+        "description": "Help shape our future. Share your opinions on exciting new initiatives. (Excludes satisfaction surveys about hotel stays and events.)"
+      },
+      {
+        "code": "GNRL",
+        "label": "Special delivery",
+        "description": "Don’t miss the occasional offer, sent straight to your home."
+      }
+    ]
+  },
+  "lookups.purpose-types": {
+    "label": "Credit Card Purposes",
+    "data": [
+      {
+        "code": "B",
+        "label": "Business",
+        "description": "Business"
+      },
+      {
+        "code": "P",
+        "label": "Personal",
+        "description": "Personal"
+      },
+      {
+        "code": "O",
+        "label": "Other",
+        "description": "Other"
+      }
+    ]
+  },
+  "lookups.creditcard-types": {
+    "label": "Credit Card Types",
+    "data": [
+      {
+        "code": "CH",
+        "label": "Marriott Rewards Card (US)",
+        "description": "Marriott Rewards Card (US)",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": false
+      },
+      {
+        "code": "CC",
+        "label": "Marriott Rewards Card (Canada)",
+        "description": "Marriott Rewards Card (Canada)",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": false
+      },
+      {
+        "code": "CR",
+        "label": "Ritz Carlton Card",
+        "description": "Ritz Carlton Card",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": false
+      },
+      {
+        "code": "LS",
+        "label": "Marriott Rewards Card (UK)",
+        "description": "Marriott Rewards Card (UK)",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": false
+      },
+      {
+        "code": "A",
+        "label": "American Express",
+        "description": "American Express",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      },
+      {
+        "code": "C",
+        "label": "Carte Blanche",
+        "description": "Carte Blanche",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      },
+      {
+        "code": "D",
+        "label": "Diners Club",
+        "description": "Diners Club",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      },
+      {
+        "code": "E",
+        "label": "Enroute",
+        "description": "Enroute",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      },
+      {
+        "code": "J",
+        "label": "Japanese Credit Bureau",
+        "description": "Japanese Credit Bureau",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      },
+      {
+        "code": "M",
+        "label": "Mastercard",
+        "description": "Mastercard",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      },
+      {
+        "code": "P",
+        "label": "Air Plus",
+        "description": "Air Plus",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      },
+      {
+        "code": "R",
+        "label": "Discover",
+        "description": "Discover",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      },
+      {
+        "code": "V",
+        "label": "Visa",
+        "description": "Visa",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      },
+      {
+        "code": "UP",
+        "label": "UnionPay",
+        "description": "UnionPay",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      }
+    ]
+  },
+  "lookups.rewards-level-type-types": {
+    "label": "Rewards Level Type Types",
+    "data": [
+      {
+        "code": "MRD",
+        "label": "Basic",
+        "description": "Member",
+        "level": "R",
+        "nightsRequired": "0"
+      },
+      {
+        "code": "MGD",
+        "label": "Basic",
+        "description": "Member",
+        "level": "R",
+        "nightsRequired": "0"
+      },
+      {
+        "code": "GLR",
+        "label": "Gold Lifetime Elite",
+        "description": "Lifetime Gold Elite",
+        "level": "G",
+        "nightsRequired": "400"
+      },
+      {
+        "code": "GAR",
+        "label": "Gold Referral",
+        "description": "Gold Elite",
+        "level": "G"
+      },
+      {
+        "code": "GAC",
+        "label": "Gold Achiever",
+        "description": "Gold Elite",
+        "level": "G",
+        "nightsRequired": "25"
+      },
+      {
+        "code": "SAC",
+        "label": "Silver Achiever",
+        "description": "Silver Elite",
+        "level": "S",
+        "nightsRequired": "10"
+      },
+      {
+        "code": "SAR",
+        "label": "Silver Referral",
+        "description": "Silver Elite",
+        "level": "S"
+      },
+      {
+        "code": "SLR",
+        "label": "Silver Lifetime Elite",
+        "description": "Lifetime Silver Elite",
+        "level": "S",
+        "nightsRequired": "250"
+      },
+      {
+        "code": "PAC",
+        "label": "Platinum Achiever",
+        "description": "Platinum Elite",
+        "level": "P",
+        "nightsRequired": "50"
+      },
+      {
+        "code": "PAR",
+        "label": "Platinum Referral",
+        "description": "Platinum Elite",
+        "level": "P"
+      },
+      {
+        "code": "PLR",
+        "label": "Platinum Lifetime Elite",
+        "description": "Lifetime Platinum Elite",
+        "level": "P",
+        "nightsRequired": "600"
+      },
+      {
+        "code": "PFR",
+        "label": "Ambassador Referral",
+        "description": "Ambassador Elite",
+        "level": "P"
+      },
+      {
+        "code": "PFS",
+        "label": "Ambassador Achiever",
+        "description": "Ambassador Elite",
+        "level": "P",
+        "nightsRequired": "100"
+      },
+      {
+        "code": "PL7",
+        "label": "Titanium Lifetime Elite",
+        "description": "Lifetime Titanium Elite",
+        "level": "P"
+      },
+      {
+        "code": "PPR",
+        "label": "Titanium Referral",
+        "description": "Titanium Elite",
+        "level": "P"
+      },
+      {
+        "code": "PPC",
+        "label": "Titanium Achiever",
+        "description": "Titanium Elite",
+        "level": "P",
+        "nightsRequired": "75"
+      }
+    ]
+  },
+  "lookups.countryregion-types": {
+    "label": "Country Regions",
+    "data": [
+      {
+        "code": "RIX",
+        "label": "Riga",
+        "description": "Riga",
+        "country": "LV"
+      },
+      {
+        "code": "PRN",
+        "label": "Prishtina",
+        "description": "Prishtina",
+        "country": "XK"
+      },
+      {
+        "code": "XZ",
+        "label": "Xizang",
+        "description": "Xizang",
+        "country": "CN"
+      },
+      {
+        "code": "ANH",
+        "label": "Anhui",
+        "description": "Anhui",
+        "country": "CN"
+      },
+      {
+        "code": "BE",
+        "label": "Beijing",
+        "description": "Beijing",
+        "country": "CN"
+      },
+      {
+        "code": "CHO",
+        "label": "Chongqing",
+        "description": "Chongqing",
+        "country": "CN"
+      },
+      {
+        "code": "FU",
+        "label": "Fujian",
+        "description": "Fujian",
+        "country": "CN"
+      },
+      {
+        "code": "GAN",
+        "label": "Gansu",
+        "description": "Gansu",
+        "country": "CN"
+      },
+      {
+        "code": "GUA",
+        "label": "Guangdong",
+        "description": "Guangdong",
+        "country": "CN"
+      },
+      {
+        "code": "GUG",
+        "label": "Guangxi",
+        "description": "Guangxi",
+        "country": "CN"
+      },
+      {
+        "code": "GZ",
+        "label": "Guizhou",
+        "description": "Guizhou",
+        "country": "CN"
+      },
+      {
+        "code": "HA",
+        "label": "Hainan",
+        "description": "Hainan",
+        "country": "CN"
+      },
+      {
+        "code": "HE",
+        "label": "Hebei",
+        "description": "Hebei",
+        "country": "CN"
+      },
+      {
+        "code": "HL",
+        "label": "Heilongjiang",
+        "description": "Heilongjiang",
+        "country": "CN"
+      },
+      {
+        "code": "HN",
+        "label": "Henan",
+        "description": "Henan",
+        "country": "CN"
+      },
+      {
+        "code": "HU",
+        "label": "Hubei",
+        "description": "Hubei",
+        "country": "CN"
+      },
+      {
+        "code": "HUN",
+        "label": "Hunan",
+        "description": "Hunan",
+        "country": "CN"
+      },
+      {
+        "code": "JI",
+        "label": "Jiangsu",
+        "description": "Jiangsu",
+        "country": "CN"
+      },
+      {
+        "code": "JN",
+        "label": "Jiangxi",
+        "description": "Jiangxi",
+        "country": "CN"
+      },
+      {
+        "code": "JL",
+        "label": "Jilin",
+        "description": "Jilin",
+        "country": "CN"
+      },
+      {
+        "code": "LIA",
+        "label": "Liaoning",
+        "description": "Liaoning",
+        "country": "CN"
+      },
+      {
+        "code": "MON",
+        "label": "Nei Mongol",
+        "description": "Nei Mongol",
+        "country": "CN"
+      },
+      {
+        "code": "NG",
+        "label": "Ningxia",
+        "description": "Ningxia",
+        "country": "CN"
+      },
+      {
+        "code": "QI",
+        "label": "Qinghai",
+        "description": "Qinghai",
+        "country": "CN"
+      },
+      {
+        "code": "SX",
+        "label": "Shaanxi",
+        "description": "Shaanxi",
+        "country": "CN"
+      },
+      {
+        "code": "SH",
+        "label": "Shandong",
+        "description": "Shandong",
+        "country": "CN"
+      },
+      {
+        "code": "SG",
+        "label": "Shanghai",
+        "description": "Shanghai",
+        "country": "CN"
+      },
+      {
+        "code": "SHA",
+        "label": "Shanxi",
+        "description": "Shanxi",
+        "country": "CN"
+      },
+      {
+        "code": "SCH",
+        "label": "Sichuan",
+        "description": "Sichuan",
+        "country": "CN"
+      },
+      {
+        "code": "TI",
+        "label": "Tianjin",
+        "description": "Tianjin",
+        "country": "CN"
+      },
+      {
+        "code": "XI",
+        "label": "Xinjiang",
+        "description": "Xinjiang",
+        "country": "CN"
+      },
+      {
+        "code": "ZG",
+        "label": "Tibet",
+        "description": "Tibet",
+        "country": "CN"
+      },
+      {
+        "code": "YN",
+        "label": "Yunnan",
+        "description": "Yunnan",
+        "country": "CN"
+      },
+      {
+        "code": "ZH",
+        "label": "Zhejiang",
+        "description": "Zhejiang",
+        "country": "CN"
+      },
+      {
+        "code": "AT",
+        "label": "Acht",
+        "description": "Acht",
+        "country": "TJ"
+      },
+      {
+        "code": "AC",
+        "label": "Acre",
+        "description": "Acre",
+        "country": "BR"
+      },
+      {
+        "code": "AG",
+        "label": "Agrigento",
+        "description": "Agrigento",
+        "country": "IT"
+      },
+      {
+        "code": "AGS",
+        "label": "Aguas Calientes",
+        "description": "Aguas Calientes",
+        "country": "MX"
+      },
+      {
+        "code": "AN",
+        "label": "Aini",
+        "description": "Aini",
+        "country": "TJ"
+      },
+      {
+        "code": "AL",
+        "label": "Alabama",
+        "description": "Alabama",
+        "country": "US"
+      },
+      {
+        "code": "AK",
+        "label": "Alaska",
+        "description": "Alaska",
+        "country": "US"
+      },
+      {
+        "code": "AB",
+        "label": "Alberta",
+        "description": "Alberta",
+        "country": "CA"
+      },
+      {
+        "code": "AM",
+        "label": "Amazonas",
+        "description": "Amazonas",
+        "country": "BR"
+      },
+      {
+        "code": "AS",
+        "label": "American Samoa",
+        "description": "American Samoa",
+        "country": "US"
+      },
+      {
+        "code": "AN",
+        "label": "Ancona",
+        "description": "Ancona",
+        "country": "IT"
+      },
+      {
+        "code": "AO",
+        "label": "Aosta",
+        "description": "Aosta",
+        "country": "IT"
+      },
+      {
+        "code": "AA",
+        "label": "Apo/Fpo Americas",
+        "description": "Apo/Fpo Americas",
+        "country": "US"
+      },
+      {
+        "code": "AE",
+        "label": "Apo/Fpo Europe",
+        "description": "Apo/Fpo Europe",
+        "country": "US"
+      },
+      {
+        "code": "AP",
+        "label": "Apo/Fpo Pacific",
+        "description": "Apo/Fpo Pacific",
+        "country": "US"
+      },
+      {
+        "code": "AZ",
+        "label": "Arizona",
+        "description": "Arizona",
+        "country": "US"
+      },
+      {
+        "code": "AR",
+        "label": "Arkansas",
+        "description": "Arkansas",
+        "country": "US"
+      },
+      {
+        "code": "AT",
+        "label": "Asti",
+        "description": "Asti",
+        "country": "IT"
+      },
+      {
+        "code": "ACT",
+        "label": "Australian Capital Terr",
+        "description": "Australian Capital Terr",
+        "country": "AU"
+      },
+      {
+        "code": "AV",
+        "label": "Avellino",
+        "description": "Avellino",
+        "country": "IT"
+      },
+      {
+        "code": "BA",
+        "label": "Bahia",
+        "description": "Bahia",
+        "country": "BR"
+      },
+      {
+        "code": "BC",
+        "label": "Baja California",
+        "description": "Baja California",
+        "country": "MX"
+      },
+      {
+        "code": "BCS",
+        "label": "Baja California Sur",
+        "description": "Baja California Sur",
+        "country": "MX"
+      },
+      {
+        "code": "BA",
+        "label": "Bari",
+        "description": "Bari",
+        "country": "IT"
+      },
+      {
+        "code": "BL",
+        "label": "Belluno",
+        "description": "Belluno",
+        "country": "IT"
+      },
+      {
+        "code": "BN",
+        "label": "Benevento",
+        "description": "Benevento",
+        "country": "IT"
+      },
+      {
+        "code": "BG",
+        "label": "Bergano",
+        "description": "Bergano",
+        "country": "IT"
+      },
+      {
+        "code": "BI",
+        "label": "Biella",
+        "description": "Biella",
+        "country": "IT"
+      },
+      {
+        "code": "BH",
+        "label": "Bokhtarskii",
+        "description": "Bokhtarskii",
+        "country": "TJ"
+      },
+      {
+        "code": "BO",
+        "label": "Bologna",
+        "description": "Bologna",
+        "country": "IT"
+      },
+      {
+        "code": "BZ",
+        "label": "Bolzano",
+        "description": "Bolzano",
+        "country": "IT"
+      },
+      {
+        "code": "BS",
+        "label": "Brescia",
+        "description": "Brescia",
+        "country": "IT"
+      },
+      {
+        "code": "BR",
+        "label": "Brindisi",
+        "description": "Brindisi",
+        "country": "IT"
+      },
+      {
+        "code": "BC",
+        "label": "British Columbia",
+        "description": "British Columbia",
+        "country": "CA"
+      },
+      {
+        "code": "CA",
+        "label": "California",
+        "description": "California",
+        "country": "US"
+      },
+      {
+        "code": "CL",
+        "label": "Caltanissetta",
+        "description": "Caltanissetta",
+        "country": "IT"
+      },
+      {
+        "code": "CAM",
+        "label": "Campeche",
+        "description": "Campeche",
+        "country": "MX"
+      },
+      {
+        "code": "CB",
+        "label": "Campobasso",
+        "description": "Campobasso",
+        "country": "IT"
+      },
+      {
+        "code": "CE",
+        "label": "Caserta",
+        "description": "Caserta",
+        "country": "IT"
+      },
+      {
+        "code": "CTN",
+        "label": "Catania",
+        "description": "Catania",
+        "country": "IT"
+      },
+      {
+        "code": "CZ",
+        "label": "Catanzaro",
+        "description": "Catanzaro",
+        "country": "IT"
+      },
+      {
+        "code": "CE",
+        "label": "Ceara",
+        "description": "Ceara",
+        "country": "BR"
+      },
+      {
+        "code": "SZ",
+        "label": "Chaartouz",
+        "description": "Chaartouz",
+        "country": "TJ"
+      },
+      {
+        "code": "SN",
+        "label": "Chakhrina",
+        "description": "Chakhrina",
+        "country": "TJ"
+      },
+      {
+        "code": "ST",
+        "label": "Chakhristan",
+        "description": "Chakhristan",
+        "country": "TJ"
+      },
+      {
+        "code": "CH",
+        "label": "Chaklovsk",
+        "description": "Chaklovsk",
+        "country": "TJ"
+      },
+      {
+        "code": "CHIS",
+        "label": "Chiapis",
+        "description": "Chiapis",
+        "country": "MX"
+      },
+      {
+        "code": "CH",
+        "label": "Chieti",
+        "description": "Chieti",
+        "country": "IT"
+      },
+      {
+        "code": "CHIH",
+        "label": "Chihuahua",
+        "description": "Chihuahua",
+        "country": "MX"
+      },
+      {
+        "code": "COAH",
+        "label": "Coahuila",
+        "description": "Coahuila",
+        "country": "MX"
+      },
+      {
+        "code": "COL",
+        "label": "Colima",
+        "description": "Colima",
+        "country": "MX"
+      },
+      {
+        "code": "CO",
+        "label": "Colorado",
+        "description": "Colorado",
+        "country": "US"
+      },
+      {
+        "code": "CT",
+        "label": "Connecticut",
+        "description": "Connecticut",
+        "country": "US"
+      },
+      {
+        "code": "CS",
+        "label": "Cosenza",
+        "description": "Cosenza",
+        "country": "IT"
+      },
+      {
+        "code": "CR",
+        "label": "Cremona",
+        "description": "Cremona",
+        "country": "IT"
+      },
+      {
+        "code": "KR",
+        "label": "Crotone",
+        "description": "Crotone",
+        "country": "IT"
+      },
+      {
+        "code": "CN",
+        "label": "Cuneo",
+        "description": "Cuneo",
+        "country": "IT"
+      },
+      {
+        "code": "DG",
+        "label": "Dangera-Djirgatal",
+        "description": "Dangera-Djirgatal",
+        "country": "TJ"
+      },
+      {
+        "code": "DZ",
+        "label": "Darvoz",
+        "description": "Darvoz",
+        "country": "TJ"
+      },
+      {
+        "code": "DE",
+        "label": "Delaware",
+        "description": "Delaware",
+        "country": "US"
+      },
+      {
+        "code": "DC",
+        "label": "District Of Columbia",
+        "description": "District Of Columbia",
+        "country": "US"
+      },
+      {
+        "code": "DF",
+        "label": "Distrito Federal",
+        "description": "Distrito Federal",
+        "country": "BR"
+      },
+      {
+        "code": "DF",
+        "label": "Distrito Federal",
+        "description": "Distrito Federal",
+        "country": "MX"
+      },
+      {
+        "code": "JL",
+        "label": "Djilihoul",
+        "description": "Djilihoul",
+        "country": "TJ"
+      },
+      {
+        "code": "DGO",
+        "label": "Durango",
+        "description": "Durango",
+        "country": "MX"
+      },
+      {
+        "code": "DB",
+        "label": "Dushanbe",
+        "description": "Dushanbe",
+        "country": "TJ"
+      },
+      {
+        "code": "EN",
+        "label": "Enna",
+        "description": "Enna",
+        "country": "IT"
+      },
+      {
+        "code": "ES",
+        "label": "Espirito Santo",
+        "description": "Espirito Santo",
+        "country": "BR"
+      },
+      {
+        "code": "FZ",
+        "label": "Faizabad",
+        "description": "Faizabad",
+        "country": "TJ"
+      },
+      {
+        "code": "FM",
+        "label": "Fed States Of Micronesia",
+        "description": "Fed States Of Micronesia",
+        "country": "US"
+      },
+      {
+        "code": "FE",
+        "label": "Ferrara",
+        "description": "Ferrara",
+        "country": "IT"
+      },
+      {
+        "code": "FI",
+        "label": "Firenze",
+        "description": "Firenze",
+        "country": "IT"
+      },
+      {
+        "code": "FL",
+        "label": "Florida",
+        "description": "Florida",
+        "country": "US"
+      },
+      {
+        "code": "FG",
+        "label": "Foggia",
+        "description": "Foggia",
+        "country": "IT"
+      },
+      {
+        "code": "FC",
+        "label": "Forli-Cesena",
+        "description": "Forli-Cesena",
+        "country": "IT"
+      },
+      {
+        "code": "FR",
+        "label": "Frosinone",
+        "description": "Frosinone",
+        "country": "IT"
+      },
+      {
+        "code": "GM",
+        "label": "Garm",
+        "description": "Garm",
+        "country": "TJ"
+      },
+      {
+        "code": "GE",
+        "label": "Genova",
+        "description": "Genova",
+        "country": "IT"
+      },
+      {
+        "code": "GA",
+        "label": "Georgia",
+        "description": "Georgia",
+        "country": "US"
+      },
+      {
+        "code": "GN",
+        "label": "Ghantchi",
+        "description": "Ghantchi",
+        "country": "TJ"
+      },
+      {
+        "code": "GS",
+        "label": "Ghissar-Gozimalik",
+        "description": "Ghissar-Gozimalik",
+        "country": "TJ"
+      },
+      {
+        "code": "GO",
+        "label": "Goias",
+        "description": "Goias",
+        "country": "BR"
+      },
+      {
+        "code": "GO",
+        "label": "Gorizia",
+        "description": "Gorizia",
+        "country": "IT"
+      },
+      {
+        "code": "GR",
+        "label": "Grosetto",
+        "description": "Grosetto",
+        "country": "IT"
+      },
+      {
+        "code": "GU",
+        "label": "Guam",
+        "description": "Guam",
+        "country": "US"
+      },
+      {
+        "code": "GTO",
+        "label": "Guanajuato",
+        "description": "Guanajuato",
+        "country": "MX"
+      },
+      {
+        "code": "GRO",
+        "label": "Guerrero",
+        "description": "Guerrero",
+        "country": "MX"
+      },
+      {
+        "code": "HI",
+        "label": "Hawaii",
+        "description": "Hawaii",
+        "country": "US"
+      },
+      {
+        "code": "HGO",
+        "label": "Hidalgo",
+        "description": "Hidalgo",
+        "country": "MX"
+      },
+      {
+        "code": "IK",
+        "label": "Ichkamim",
+        "description": "Ichkamim",
+        "country": "TJ"
+      },
+      {
+        "code": "ID",
+        "label": "Idaho",
+        "description": "Idaho",
+        "country": "US"
+      },
+      {
+        "code": "IL",
+        "label": "Illinois",
+        "description": "Illinois",
+        "country": "US"
+      },
+      {
+        "code": "IM",
+        "label": "Imperia",
+        "description": "Imperia",
+        "country": "IT"
+      },
+      {
+        "code": "IN",
+        "label": "Indiana",
+        "description": "Indiana",
+        "country": "US"
+      },
+      {
+        "code": "IA",
+        "label": "Iowa",
+        "description": "Iowa",
+        "country": "US"
+      },
+      {
+        "code": "IS",
+        "label": "Isernia",
+        "description": "Isernia",
+        "country": "IT"
+      },
+      {
+        "code": "IS",
+        "label": "Isfara",
+        "description": "Isfara",
+        "country": "TJ"
+      },
+      {
+        "code": "JAL",
+        "label": "Jalisco",
+        "description": "Jalisco",
+        "country": "MX"
+      },
+      {
+        "code": "KD",
+        "label": "Kabodien",
+        "description": "Kabodien",
+        "country": "TJ"
+      },
+      {
+        "code": "KR",
+        "label": "Kairakkoum",
+        "description": "Kairakkoum",
+        "country": "TJ"
+      },
+      {
+        "code": "KN",
+        "label": "Kanibadam",
+        "description": "Kanibadam",
+        "country": "TJ"
+      },
+      {
+        "code": "KS",
+        "label": "Kansas",
+        "description": "Kansas",
+        "country": "US"
+      },
+      {
+        "code": "KY",
+        "label": "Kentucky",
+        "description": "Kentucky",
+        "country": "US"
+      },
+      {
+        "code": "HU",
+        "label": "Khovaling",
+        "description": "Khovaling",
+        "country": "TJ"
+      },
+      {
+        "code": "KF",
+        "label": "Kofarnikhon",
+        "description": "Kofarnikhon",
+        "country": "TJ"
+      },
+      {
+        "code": "KZ",
+        "label": "Kolkhozabad",
+        "description": "Kolkhozabad",
+        "country": "TJ"
+      },
+      {
+        "code": "KJ",
+        "label": "Koudjand",
+        "description": "Koudjand",
+        "country": "TJ"
+      },
+      {
+        "code": "KH",
+        "label": "Kouibychevsk",
+        "description": "Kouibychevsk",
+        "country": "TJ"
+      },
+      {
+        "code": "KL",
+        "label": "Kouliab",
+        "description": "Kouliab",
+        "country": "TJ"
+      },
+      {
+        "code": "KT",
+        "label": "Kourgan-Tioube",
+        "description": "Kourgan-Tioube",
+        "country": "TJ"
+      },
+      {
+        "code": "SP",
+        "label": "La Spezia",
+        "description": "La Spezia",
+        "country": "IT"
+      },
+      {
+        "code": "AQ",
+        "label": "L'Aquila",
+        "description": "L'Aquila",
+        "country": "IT"
+      },
+      {
+        "code": "LT",
+        "label": "Latina",
+        "description": "Latina",
+        "country": "IT"
+      },
+      {
+        "code": "LE",
+        "label": "Lecce",
+        "description": "Lecce",
+        "country": "IT"
+      },
+      {
+        "code": "LC",
+        "label": "Lecco",
+        "description": "Lecco",
+        "country": "IT"
+      },
+      {
+        "code": "LN",
+        "label": "Leninskii",
+        "description": "Leninskii",
+        "country": "TJ"
+      },
+      {
+        "code": "LI",
+        "label": "Livorno",
+        "description": "Livorno",
+        "country": "IT"
+      },
+      {
+        "code": "LO",
+        "label": "Lodi",
+        "description": "Lodi",
+        "country": "IT"
+      },
+      {
+        "code": "LA",
+        "label": "Louisiana",
+        "description": "Louisiana",
+        "country": "US"
+      },
+      {
+        "code": "LU",
+        "label": "Lucca",
+        "description": "Lucca",
+        "country": "IT"
+      },
+      {
+        "code": "MC",
+        "label": "Macerata",
+        "description": "Macerata",
+        "country": "IT"
+      },
+      {
+        "code": "ME",
+        "label": "Maine",
+        "description": "Maine",
+        "country": "US"
+      },
+      {
+        "code": "MB",
+        "label": "Manitoba",
+        "description": "Manitoba",
+        "country": "CA"
+      },
+      {
+        "code": "MH",
+        "label": "Marshall Islands",
+        "description": "Marshall Islands",
+        "country": "US"
+      },
+      {
+        "code": "MD",
+        "label": "Maryland",
+        "description": "Maryland",
+        "country": "US"
+      },
+      {
+        "code": "MA",
+        "label": "Massachusetts",
+        "description": "Massachusetts",
+        "country": "US"
+      },
+      {
+        "code": "MEX",
+        "label": "Mexico",
+        "description": "Mexico",
+        "country": "MX"
+      },
+      {
+        "code": "MI",
+        "label": "Michigan",
+        "description": "Michigan",
+        "country": "US"
+      },
+      {
+        "code": "MICH",
+        "label": "Michoacan",
+        "description": "Michoacan",
+        "country": "MX"
+      },
+      {
+        "code": "MG",
+        "label": "Minas Gerais",
+        "description": "Minas Gerais",
+        "country": "BR"
+      },
+      {
+        "code": "MN",
+        "label": "Minnesota",
+        "description": "Minnesota",
+        "country": "US"
+      },
+      {
+        "code": "MS",
+        "label": "Mississippi",
+        "description": "Mississippi",
+        "country": "US"
+      },
+      {
+        "code": "MO",
+        "label": "Missouri",
+        "description": "Missouri",
+        "country": "US"
+      },
+      {
+        "code": "MT",
+        "label": "Montana",
+        "description": "Montana",
+        "country": "US"
+      },
+      {
+        "code": "MOR",
+        "label": "Morelos",
+        "description": "Morelos",
+        "country": "MX"
+      },
+      {
+        "code": "MG",
+        "label": "Mourgab",
+        "description": "Mourgab",
+        "country": "TJ"
+      },
+      {
+        "code": "NU",
+        "label": "Naou",
+        "description": "Naou",
+        "country": "TJ"
+      },
+      {
+        "code": "NA",
+        "label": "Napoli",
+        "description": "Napoli",
+        "country": "IT"
+      },
+      {
+        "code": "NAY",
+        "label": "Nayarit",
+        "description": "Nayarit",
+        "country": "MX"
+      },
+      {
+        "code": "NE",
+        "label": "Nebraska",
+        "description": "Nebraska",
+        "country": "US"
+      },
+      {
+        "code": "NV",
+        "label": "Nevada",
+        "description": "Nevada",
+        "country": "US"
+      },
+      {
+        "code": "NB",
+        "label": "New Brunswick",
+        "description": "New Brunswick",
+        "country": "CA"
+      },
+      {
+        "code": "NH",
+        "label": "New Hampshire",
+        "description": "New Hampshire",
+        "country": "US"
+      },
+      {
+        "code": "NJ",
+        "label": "New Jersey",
+        "description": "New Jersey",
+        "country": "US"
+      },
+      {
+        "code": "NM",
+        "label": "New Mexico",
+        "description": "New Mexico",
+        "country": "US"
+      },
+      {
+        "code": "NSW",
+        "label": "New South Wales",
+        "description": "New South Wales",
+        "country": "AU"
+      },
+      {
+        "code": "NY",
+        "label": "New York",
+        "description": "New York",
+        "country": "US"
+      },
+      {
+        "code": "NL",
+        "label": "Newfoundland",
+        "description": "Newfoundland",
+        "country": "CA"
+      },
+      {
+        "code": "NC",
+        "label": "North Carolina",
+        "description": "North Carolina",
+        "country": "US"
+      },
+      {
+        "code": "ND",
+        "label": "North Dakota",
+        "description": "North Dakota",
+        "country": "US"
+      },
+      {
+        "code": "MP",
+        "label": "Northern Mariana Islands",
+        "description": "Northern Mariana Islands",
+        "country": "US"
+      },
+      {
+        "code": "NT",
+        "label": "Northern Territory",
+        "description": "Northern Territory",
+        "country": "AU"
+      },
+      {
+        "code": "NT",
+        "label": "Northwest Territories",
+        "description": "Northwest Territories",
+        "country": "CA"
+      },
+      {
+        "code": "NK",
+        "label": "Nourek",
+        "description": "Nourek",
+        "country": "TJ"
+      },
+      {
+        "code": "NS",
+        "label": "Nova Scotia",
+        "description": "Nova Scotia",
+        "country": "CA"
+      },
+      {
+        "code": "NO",
+        "label": "Novara",
+        "description": "Novara",
+        "country": "IT"
+      },
+      {
+        "code": "NL",
+        "label": "Nuevo Leon",
+        "description": "Nuevo Leon",
+        "country": "MX"
+      },
+      {
+        "code": "NU",
+        "label": "Nunavut",
+        "description": "Nunavut",
+        "country": "CA"
+      },
+      {
+        "code": "NU",
+        "label": "Nuoro",
+        "description": "Nuoro",
+        "country": "IT"
+      },
+      {
+        "code": "OAX",
+        "label": "Oaxaca",
+        "description": "Oaxaca",
+        "country": "MX"
+      },
+      {
+        "code": "OH",
+        "label": "Ohio",
+        "description": "Ohio",
+        "country": "US"
+      },
+      {
+        "code": "OK",
+        "label": "Oklahoma",
+        "description": "Oklahoma",
+        "country": "US"
+      },
+      {
+        "code": "ON",
+        "label": "Ontario",
+        "description": "Ontario",
+        "country": "CA"
+      },
+      {
+        "code": "OR",
+        "label": "Oregon",
+        "description": "Oregon",
+        "country": "US"
+      },
+      {
+        "code": "PD",
+        "label": "Padova",
+        "description": "Padova",
+        "country": "IT"
+      },
+      {
+        "code": "PB",
+        "label": "Paraiba",
+        "description": "Paraiba",
+        "country": "BR"
+      },
+      {
+        "code": "PH",
+        "label": "Parkhar",
+        "description": "Parkhar",
+        "country": "TJ"
+      },
+      {
+        "code": "PV",
+        "label": "Pavia",
+        "description": "Pavia",
+        "country": "IT"
+      },
+      {
+        "code": "PK",
+        "label": "Pendjikent",
+        "description": "Pendjikent",
+        "country": "TJ"
+      },
+      {
+        "code": "PA",
+        "label": "Pennsylvania",
+        "description": "Pennsylvania",
+        "country": "US"
+      },
+      {
+        "code": "PE",
+        "label": "Pernambuco",
+        "description": "Pernambuco",
+        "country": "BR"
+      },
+      {
+        "code": "PG",
+        "label": "Perugia",
+        "description": "Perugia",
+        "country": "IT"
+      },
+      {
+        "code": "PU",
+        "label": "Pesaro-Urbino",
+        "description": "Pesaro-Urbino",
+        "country": "IT"
+      },
+      {
+        "code": "PE",
+        "label": "Pescara",
+        "description": "Pescara",
+        "country": "IT"
+      },
+      {
+        "code": "PC",
+        "label": "Piacenza",
+        "description": "Piacenza",
+        "country": "IT"
+      },
+      {
+        "code": "PJ",
+        "label": "Piandj",
+        "description": "Piandj",
+        "country": "TJ"
+      },
+      {
+        "code": "PI",
+        "label": "Piaui",
+        "description": "Piaui",
+        "country": "BR"
+      },
+      {
+        "code": "PI",
+        "label": "Pisa",
+        "description": "Pisa",
+        "country": "IT"
+      },
+      {
+        "code": "PT",
+        "label": "Pistoia",
+        "description": "Pistoia",
+        "country": "IT"
+      },
+      {
+        "code": "PN",
+        "label": "Pordenone",
+        "description": "Pordenone",
+        "country": "IT"
+      },
+      {
+        "code": "PZ",
+        "label": "Potenza",
+        "description": "Potenza",
+        "country": "IT"
+      },
+      {
+        "code": "PO",
+        "label": "Prato",
+        "description": "Prato",
+        "country": "IT"
+      },
+      {
+        "code": "PE",
+        "label": "Prince Edward Island",
+        "description": "Prince Edward Island",
+        "country": "CA"
+      },
+      {
+        "code": "PL",
+        "label": "Proletarsk",
+        "description": "Proletarsk",
+        "country": "TJ"
+      },
+      {
+        "code": "PUE",
+        "label": "Puebla",
+        "description": "Puebla",
+        "country": "MX"
+      },
+      {
+        "code": "PR",
+        "label": "Puerto Rico",
+        "description": "Puerto Rico",
+        "country": "US"
+      },
+      {
+        "code": "QC",
+        "label": "Quebec",
+        "description": "Quebec",
+        "country": "CA"
+      },
+      {
+        "code": "QLD",
+        "label": "Queensland",
+        "description": "Queensland",
+        "country": "AU"
+      },
+      {
+        "code": "RO",
+        "label": "Queretaro",
+        "description": "Queretaro",
+        "country": "MX"
+      },
+      {
+        "code": "QROO",
+        "label": "Quintana Roo",
+        "description": "Quintana Roo",
+        "country": "MX"
+      },
+      {
+        "code": "RG",
+        "label": "Ragusa",
+        "description": "Ragusa",
+        "country": "IT"
+      },
+      {
+        "code": "RA",
+        "label": "Ravenna",
+        "description": "Ravenna",
+        "country": "IT"
+      },
+      {
+        "code": "RC",
+        "label": "Reggio Calabria",
+        "description": "Reggio Calabria",
+        "country": "IT"
+      },
+      {
+        "code": "RE",
+        "label": "Reggio Emilia",
+        "description": "Reggio Emilia",
+        "country": "IT"
+      },
+      {
+        "code": "PW",
+        "label": "Republic Of Palau",
+        "description": "Republic Of Palau",
+        "country": "US"
+      },
+      {
+        "code": "RI",
+        "label": "Rhode Island",
+        "description": "Rhode Island",
+        "country": "US"
+      },
+      {
+        "code": "RN",
+        "label": "Rimini",
+        "description": "Rimini",
+        "country": "IT"
+      },
+      {
+        "code": "RJ",
+        "label": "Rio De Janeiro",
+        "description": "Rio De Janeiro",
+        "country": "BR"
+      },
+      {
+        "code": "RN",
+        "label": "Rio Grande Do Norte",
+        "description": "Rio Grande Do Norte",
+        "country": "BR"
+      },
+      {
+        "code": "RS",
+        "label": "Rio Grande Do Sul",
+        "description": "Rio Grande Do Sul",
+        "country": "BR"
+      },
+      {
+        "code": "RK",
+        "label": "Rochtkala",
+        "description": "Rochtkala",
+        "country": "TJ"
+      },
+      {
+        "code": "RG",
+        "label": "Rogoun",
+        "description": "Rogoun",
+        "country": "TJ"
+      },
+      {
+        "code": "RM",
+        "label": "Roma",
+        "description": "Roma",
+        "country": "IT"
+      },
+      {
+        "code": "RO",
+        "label": "Rondonia",
+        "description": "Rondonia",
+        "country": "BR"
+      },
+      {
+        "code": "RR",
+        "label": "Roraima",
+        "description": "Roraima",
+        "country": "BR"
+      },
+      {
+        "code": "RO",
+        "label": "Rovigo",
+        "description": "Rovigo",
+        "country": "IT"
+      },
+      {
+        "code": "SA",
+        "label": "Salerno",
+        "description": "Salerno",
+        "country": "IT"
+      },
+      {
+        "code": "SLP",
+        "label": "San Luis Potosi",
+        "description": "San Luis Potosi",
+        "country": "MX"
+      },
+      {
+        "code": "SP",
+        "label": "Sao Paulo",
+        "description": "Sao Paulo",
+        "country": "BR"
+      },
+      {
+        "code": "SK",
+        "label": "Saskatchewan",
+        "description": "Saskatchewan",
+        "country": "CA"
+      },
+      {
+        "code": "SS",
+        "label": "Sassari",
+        "description": "Sassari",
+        "country": "IT"
+      },
+      {
+        "code": "SV",
+        "label": "Savona",
+        "description": "Savona",
+        "country": "IT"
+      },
+      {
+        "code": "SE",
+        "label": "Sergipe",
+        "description": "Sergipe",
+        "country": "BR"
+      },
+      {
+        "code": "SI",
+        "label": "Siena",
+        "description": "Siena",
+        "country": "IT"
+      },
+      {
+        "code": "SIN",
+        "label": "Sinaloa",
+        "description": "Sinaloa",
+        "country": "MX"
+      },
+      {
+        "code": "SR",
+        "label": "Siracusa",
+        "description": "Siracusa",
+        "country": "IT"
+      },
+      {
+        "code": "SO",
+        "label": "Sondrio",
+        "description": "Sondrio",
+        "country": "IT"
+      },
+      {
+        "code": "SON",
+        "label": "Sonora",
+        "description": "Sonora",
+        "country": "MX"
+      },
+      {
+        "code": "SA",
+        "label": "South Australia",
+        "description": "South Australia",
+        "country": "AU"
+      },
+      {
+        "code": "SC",
+        "label": "South Carolina",
+        "description": "South Carolina",
+        "country": "US"
+      },
+      {
+        "code": "SD",
+        "label": "South Dakota",
+        "description": "South Dakota",
+        "country": "US"
+      },
+      {
+        "code": "SU",
+        "label": "Sovetskii",
+        "description": "Sovetskii",
+        "country": "TJ"
+      },
+      {
+        "code": "TAB",
+        "label": "Tabasco",
+        "description": "Tabasco",
+        "country": "MX"
+      },
+      {
+        "code": "TB",
+        "label": "Tabomar-Tadjikabad",
+        "description": "Tabomar-Tadjikabad",
+        "country": "TJ"
+      },
+      {
+        "code": "TAM",
+        "label": "Tamaulipas",
+        "description": "Tamaulipas",
+        "country": "MX"
+      },
+      {
+        "code": "TA",
+        "label": "Taranto",
+        "description": "Taranto",
+        "country": "IT"
+      },
+      {
+        "code": "TAS",
+        "label": "Tasmania",
+        "description": "Tasmania",
+        "country": "AU"
+      },
+      {
+        "code": "TD",
+        "label": "Tavildara",
+        "description": "Tavildara",
+        "country": "TJ"
+      },
+      {
+        "code": "TN",
+        "label": "Tennessee",
+        "description": "Tennessee",
+        "country": "US"
+      },
+      {
+        "code": "TE",
+        "label": "Teramo",
+        "description": "Teramo",
+        "country": "IT"
+      },
+      {
+        "code": "TR",
+        "label": "Terni",
+        "description": "Terni",
+        "country": "IT"
+      },
+      {
+        "code": "TX",
+        "label": "Texas",
+        "description": "Texas",
+        "country": "US"
+      },
+      {
+        "code": "TLAX",
+        "label": "Tlaxcala",
+        "description": "Tlaxcala",
+        "country": "MX"
+      },
+      {
+        "code": "TO",
+        "label": "Tocantins",
+        "description": "Tocantins",
+        "country": "BR"
+      },
+      {
+        "code": "TO",
+        "label": "Torino",
+        "description": "Torino",
+        "country": "IT"
+      },
+      {
+        "code": "TZ",
+        "label": "Toursounzade",
+        "description": "Toursounzade",
+        "country": "TJ"
+      },
+      {
+        "code": "TP",
+        "label": "Trapani",
+        "description": "Trapani",
+        "country": "IT"
+      },
+      {
+        "code": "TV",
+        "label": "Treviso",
+        "description": "Treviso",
+        "country": "IT"
+      },
+      {
+        "code": "TS",
+        "label": "Trieste",
+        "description": "Trieste",
+        "country": "IT"
+      },
+      {
+        "code": "UD",
+        "label": "Udine",
+        "description": "Udine",
+        "country": "IT"
+      },
+      {
+        "code": "UT",
+        "label": "Utah",
+        "description": "Utah",
+        "country": "US"
+      },
+      {
+        "code": "VH",
+        "label": "Vakhm",
+        "description": "Vakhm",
+        "country": "TJ"
+      },
+      {
+        "code": "VC",
+        "label": "Vantch",
+        "description": "Vantch",
+        "country": "TJ"
+      },
+      {
+        "code": "VZ",
+        "label": "Varzob",
+        "description": "Varzob",
+        "country": "TJ"
+      },
+      {
+        "code": "VE",
+        "label": "Venezia",
+        "description": "Venezia",
+        "country": "IT"
+      },
+      {
+        "code": "VER",
+        "label": "Veracruz",
+        "description": "Veracruz",
+        "country": "MX"
+      },
+      {
+        "code": "VB",
+        "label": "Verbania",
+        "description": "Verbania",
+        "country": "IT"
+      },
+      {
+        "code": "VC",
+        "label": "Vercelli",
+        "description": "Vercelli",
+        "country": "IT"
+      },
+      {
+        "code": "VT",
+        "label": "Vermont",
+        "description": "Vermont",
+        "country": "US"
+      },
+      {
+        "code": "VR",
+        "label": "Verona",
+        "description": "Verona",
+        "country": "IT"
+      },
+      {
+        "code": "VV",
+        "label": "Vibo Valentia",
+        "description": "Vibo Valentia",
+        "country": "IT"
+      },
+      {
+        "code": "VIC",
+        "label": "Victoria",
+        "description": "Victoria",
+        "country": "AU"
+      },
+      {
+        "code": "VI",
+        "label": "Virgin Islands",
+        "description": "Virgin Islands",
+        "country": "US"
+      },
+      {
+        "code": "VA",
+        "label": "Virginia",
+        "description": "Virginia",
+        "country": "US"
+      },
+      {
+        "code": "VS",
+        "label": "Vosse",
+        "description": "Vosse",
+        "country": "TJ"
+      },
+      {
+        "code": "WA",
+        "label": "Washington",
+        "description": "Washington",
+        "country": "US"
+      },
+      {
+        "code": "WV",
+        "label": "West Virginia",
+        "description": "West Virginia",
+        "country": "US"
+      },
+      {
+        "code": "WI",
+        "label": "Wisconsin",
+        "description": "Wisconsin",
+        "country": "US"
+      },
+      {
+        "code": "WY",
+        "label": "Wyoming",
+        "description": "Wyoming",
+        "country": "US"
+      },
+      {
+        "code": "ZAC",
+        "label": "Xacatecas",
+        "description": "Xacatecas",
+        "country": "MX"
+      },
+      {
+        "code": "VU",
+        "label": "Yavan",
+        "description": "Yavan",
+        "country": "TJ"
+      },
+      {
+        "code": "YUC",
+        "label": "Yucatan",
+        "description": "Yucatan",
+        "country": "MX"
+      },
+      {
+        "code": "YT",
+        "label": "Yukon",
+        "description": "Yukon",
+        "country": "CA"
+      },
+      {
+        "code": "ZF",
+        "label": "Zafarabad",
+        "description": "Zafarabad",
+        "country": "TJ"
+      }
+    ]
+  },
+  "lookups.rewards-currency-types": {
+    "label": "Rewards Currency Types",
+    "data": [
+      {
+        "code": "HP",
+        "label": "Points",
+        "description": "points"
+      },
+      {
+        "code": "MI",
+        "label": "Miles",
+        "description": "miles"
+      }
+    ]
+  },
+  "lookups.language-types": {
+    "label": "Language Preference",
+    "data": [
+      {
+        "code": "pl",
+        "label": "Polish",
+        "description": "Polish"
+      },
+      {
+        "code": "gb",
+        "label": "British English",
+        "description": "British English"
+      },
+      {
+        "code": "ru",
+        "label": "Russian",
+        "description": "Russian"
+      },
+      {
+        "code": "pt",
+        "label": "Portuguese",
+        "description": "Portuguese"
+      },
+      {
+        "code": "tw",
+        "label": "(Traditional) Chinese",
+        "description": "Chinese (Traditional)"
+      },
+      {
+        "code": "ko",
+        "label": "Korean",
+        "description": "Korean"
+      },
+      {
+        "code": "it",
+        "label": "Italian",
+        "description": "Italian"
+      },
+      {
+        "code": "ar",
+        "label": "Arabic",
+        "description": "Arabic"
+      },
+      {
+        "code": "en",
+        "label": "English",
+        "description": "English"
+      },
+      {
+        "code": "zh",
+        "label": "Simplified Chinese",
+        "description": "Chinese Simplified"
+      },
+      {
+        "code": "fr",
+        "label": "French",
+        "description": "French"
+      },
+      {
+        "code": "de",
+        "label": "German",
+        "description": "German"
+      },
+      {
+        "code": "ja",
+        "label": "Japanese",
+        "description": "Japanese"
+      },
+      {
+        "code": "es",
+        "label": "Spanish",
+        "description": "Spanish"
+      }
+    ]
+  },
+  "lookups.country-dialing-code-types": {
+    "label": "Country Dialing Code Types",
+    "data": [
+      {
+        "code": "263",
+        "label": "ZW",
+        "description": "Zimbabwe"
+      },
+      {
+        "code": "260",
+        "label": "ZM",
+        "description": "Zambia"
+      },
+      {
+        "code": "27",
+        "label": "ZA",
+        "description": "South Africa"
+      },
+      {
+        "code": "33",
+        "label": "YT",
+        "description": "Mayotte"
+      },
+      {
+        "code": "967",
+        "label": "YE",
+        "description": "Yemen, Republic of"
+      },
+      {
+        "code": "61",
+        "label": "XI",
+        "description": "Indian Ocean Islands"
+      },
+      {
+        "code": "970",
+        "label": "XA",
+        "description": "Gaza"
+      },
+      {
+        "code": "685",
+        "label": "WS",
+        "description": "Samoa, Ind. State of"
+      },
+      {
+        "code": "681",
+        "label": "WF",
+        "description": "Wallis & Futuna"
+      },
+      {
+        "code": "678",
+        "label": "VU",
+        "description": "Vanuatu"
+      },
+      {
+        "code": "84",
+        "label": "VN",
+        "description": "Vietnam"
+      },
+      {
+        "code": "1",
+        "label": "VG",
+        "description": "British Virgin Islands"
+      },
+      {
+        "code": "58",
+        "label": "VE",
+        "description": "Venezuela"
+      },
+      {
+        "code": "1",
+        "label": "VC",
+        "description": "St Vincent & The Gre"
+      },
+      {
+        "code": "379",
+        "label": "VA",
+        "description": "Vatican City"
+      },
+      {
+        "code": "998",
+        "label": "UZ",
+        "description": "Uzbekistan"
+      },
+      {
+        "code": "598",
+        "label": "UY",
+        "description": "Uruguay"
+      },
+      {
+        "code": "226",
+        "label": "UV",
+        "description": "Upper Volta"
+      },
+      {
+        "code": "1",
+        "label": "US",
+        "description": "USA"
+      },
+      {
+        "code": "256",
+        "label": "UG",
+        "description": "Uganda"
+      },
+      {
+        "code": "380",
+        "label": "UA",
+        "description": "Ukraine"
+      },
+      {
+        "code": "255",
+        "label": "TZ",
+        "description": "Tanzania"
+      },
+      {
+        "code": "886",
+        "label": "TW",
+        "description": "Taiwan"
+      },
+      {
+        "code": "688",
+        "label": "TV",
+        "description": "Tuvalu"
+      },
+      {
+        "code": "1",
+        "label": "TT",
+        "description": "Trinidad & Tobago"
+      },
+      {
+        "code": "90",
+        "label": "TR",
+        "description": "Turkey"
+      },
+      {
+        "code": "676",
+        "label": "TO",
+        "description": "Tonga"
+      },
+      {
+        "code": "216",
+        "label": "TN",
+        "description": "Tunisia"
+      },
+      {
+        "code": "993",
+        "label": "TM",
+        "description": "Turkmenistan"
+      },
+      {
+        "code": "670",
+        "label": "TL",
+        "description": "Timor-Leste"
+      },
+      {
+        "code": "690",
+        "label": "TK",
+        "description": "Tokelau"
+      },
+      {
+        "code": "992",
+        "label": "TJ",
+        "description": "Tajikstan"
+      },
+      {
+        "code": "66",
+        "label": "TH",
+        "description": "Thailand"
+      },
+      {
+        "code": "228",
+        "label": "TG",
+        "description": "Togo"
+      },
+      {
+        "code": "262",
+        "label": "TF",
+        "description": "French Southern Terr"
+      },
+      {
+        "code": "235",
+        "label": "TD",
+        "description": "Chad"
+      },
+      {
+        "code": "1",
+        "label": "TC",
+        "description": "Turks & Caicos"
+      },
+      {
+        "code": "268",
+        "label": "SZ",
+        "description": "Swaziland"
+      },
+      {
+        "code": "963",
+        "label": "SY",
+        "description": "Syrian Arab Republic"
+      },
+      {
+        "code": "599",
+        "label": "SX",
+        "description": "St Maarten"
+      },
+      {
+        "code": "503",
+        "label": "SV",
+        "description": "El Salvador"
+      },
+      {
+        "code": "239",
+        "label": "ST",
+        "description": "Sao Tome-Principe"
+      },
+      {
+        "code": "211",
+        "label": "SS",
+        "description": "South Sudan"
+      },
+      {
+        "code": "597",
+        "label": "SR",
+        "description": "Suriname"
+      },
+      {
+        "code": "252",
+        "label": "SO",
+        "description": "Somalia"
+      },
+      {
+        "code": "221",
+        "label": "SN",
+        "description": "Senegal"
+      },
+      {
+        "code": "378",
+        "label": "SM",
+        "description": "San Marino"
+      },
+      {
+        "code": "232",
+        "label": "SL",
+        "description": "Sierra Leone"
+      },
+      {
+        "code": "421",
+        "label": "SK",
+        "description": "Slovakia"
+      },
+      {
+        "code": "47",
+        "label": "SJ",
+        "description": "Svalbard & Jan Mayen"
+      },
+      {
+        "code": "386",
+        "label": "SI",
+        "description": "Slovenia"
+      },
+      {
+        "code": "247",
+        "label": "SH",
+        "description": "St Helena"
+      },
+      {
+        "code": "65",
+        "label": "SG",
+        "description": "Singapore"
+      },
+      {
+        "code": "46",
+        "label": "SE",
+        "description": "Sweden"
+      },
+      {
+        "code": "249",
+        "label": "SD",
+        "description": "Sudan"
+      },
+      {
+        "code": "248",
+        "label": "SC",
+        "description": "Seychelles"
+      },
+      {
+        "code": "677",
+        "label": "SB",
+        "description": "Solomon Islands"
+      },
+      {
+        "code": "966",
+        "label": "SA",
+        "description": "Saudi Arabia"
+      },
+      {
+        "code": "250",
+        "label": "RW",
+        "description": "Rwanda"
+      },
+      {
+        "code": "7",
+        "label": "RU",
+        "description": "Russia"
+      },
+      {
+        "code": "381",
+        "label": "RS",
+        "description": "Serbia"
+      },
+      {
+        "code": "40",
+        "label": "RO",
+        "description": "Romania"
+      },
+      {
+        "code": "262",
+        "label": "RE",
+        "description": "Reunion"
+      },
+      {
+        "code": "974",
+        "label": "QA",
+        "description": "Qatar"
+      },
+      {
+        "code": "595",
+        "label": "PY",
+        "description": "Paraguay"
+      },
+      {
+        "code": "351",
+        "label": "PT",
+        "description": "Portugal"
+      },
+      {
+        "code": "970",
+        "label": "PS",
+        "description": "West Bank"
+      },
+      {
+        "code": "64",
+        "label": "PN",
+        "description": "Pitcairn Island"
+      },
+      {
+        "code": "508",
+        "label": "PM",
+        "description": "St Pierre & Miquelon"
+      },
+      {
+        "code": "48",
+        "label": "PL",
+        "description": "Poland"
+      },
+      {
+        "code": "92",
+        "label": "PK",
+        "description": "Pakistan"
+      },
+      {
+        "code": "63",
+        "label": "PH",
+        "description": "Philippines"
+      },
+      {
+        "code": "675",
+        "label": "PG",
+        "description": "Papua New Guinea"
+      },
+      {
+        "code": "689",
+        "label": "PF",
+        "description": "French Polynesia"
+      },
+      {
+        "code": "51",
+        "label": "PE",
+        "description": "Peru"
+      },
+      {
+        "code": "507",
+        "label": "PA",
+        "description": "Panama"
+      },
+      {
+        "code": "968",
+        "label": "OM",
+        "description": "Oman"
+      },
+      {
+        "code": "64",
+        "label": "NZ",
+        "description": "New Zealand"
+      },
+      {
+        "code": "683",
+        "label": "NU",
+        "description": "Niue"
+      },
+      {
+        "code": "674",
+        "label": "NR",
+        "description": "Nauru"
+      },
+      {
+        "code": "977",
+        "label": "NP",
+        "description": "Nepal"
+      },
+      {
+        "code": "47",
+        "label": "NO",
+        "description": "Norway"
+      },
+      {
+        "code": "31",
+        "label": "NL",
+        "description": "Netherlands"
+      },
+      {
+        "code": "505",
+        "label": "NI",
+        "description": "Nicaragua"
+      },
+      {
+        "code": "234",
+        "label": "NG",
+        "description": "Nigeria"
+      },
+      {
+        "code": "672",
+        "label": "NF",
+        "description": "Norfolk Island"
+      },
+      {
+        "code": "227",
+        "label": "NE",
+        "description": "Niger"
+      },
+      {
+        "code": "687",
+        "label": "NC",
+        "description": "New Caledonia"
+      },
+      {
+        "code": "264",
+        "label": "NA",
+        "description": "Namibia"
+      },
+      {
+        "code": "258",
+        "label": "MZ",
+        "description": "Mozambique"
+      },
+      {
+        "code": "60",
+        "label": "MY",
+        "description": "Malaysia"
+      },
+      {
+        "code": "52",
+        "label": "MX",
+        "description": "Mexico"
+      },
+      {
+        "code": "265",
+        "label": "MW",
+        "description": "Malawi"
+      },
+      {
+        "code": "960",
+        "label": "MV",
+        "description": "Maldives"
+      },
+      {
+        "code": "230",
+        "label": "MU",
+        "description": "Mauritius"
+      },
+      {
+        "code": "356",
+        "label": "MT",
+        "description": "Malta"
+      },
+      {
+        "code": "1",
+        "label": "MS",
+        "description": "Montserrat"
+      },
+      {
+        "code": "222",
+        "label": "MR",
+        "description": "Mauritania"
+      },
+      {
+        "code": "596",
+        "label": "MQ",
+        "description": "Martinique"
+      },
+      {
+        "code": "853",
+        "label": "MO",
+        "description": "Macau"
+      },
+      {
+        "code": "976",
+        "label": "MN",
+        "description": "Mongolia"
+      },
+      {
+        "code": "95",
+        "label": "MM",
+        "description": "Myanmar"
+      },
+      {
+        "code": "223",
+        "label": "ML",
+        "description": "Mali"
+      },
+      {
+        "code": "389",
+        "label": "MK",
+        "description": "Macedonia"
+      },
+      {
+        "code": "261",
+        "label": "MG",
+        "description": "Madagascar"
+      },
+      {
+        "code": "590",
+        "label": "MF",
+        "description": "Saint Martin"
+      },
+      {
+        "code": "382",
+        "label": "ME",
+        "description": "Montenegro"
+      },
+      {
+        "code": "373",
+        "label": "MD",
+        "description": "Moldova, Republic of"
+      },
+      {
+        "code": "377",
+        "label": "MC",
+        "description": "Monaco"
+      },
+      {
+        "code": "212",
+        "label": "MA",
+        "description": "Morocco"
+      },
+      {
+        "code": "218",
+        "label": "LY",
+        "description": "Libya"
+      },
+      {
+        "code": "1",
+        "label": "LW",
+        "description": "Leeward Islands"
+      },
+      {
+        "code": "371",
+        "label": "LV",
+        "description": "Latvia"
+      },
+      {
+        "code": "352",
+        "label": "LU",
+        "description": "Luxembourg"
+      },
+      {
+        "code": "370",
+        "label": "LT",
+        "description": "Lithuania"
+      },
+      {
+        "code": "266",
+        "label": "LS",
+        "description": "Lesotho"
+      },
+      {
+        "code": "231",
+        "label": "LR",
+        "description": "Liberia"
+      },
+      {
+        "code": "856",
+        "label": "LP",
+        "description": "Lao P D R"
+      },
+      {
+        "code": "94",
+        "label": "LK",
+        "description": "Sri Lanka"
+      },
+      {
+        "code": "423",
+        "label": "LI",
+        "description": "Liechtenstein"
+      },
+      {
+        "code": "1",
+        "label": "LC",
+        "description": "Saint Lucia"
+      },
+      {
+        "code": "961",
+        "label": "LB",
+        "description": "Lebanon"
+      },
+      {
+        "code": "856",
+        "label": "LA",
+        "description": "Laos"
+      },
+      {
+        "code": "7",
+        "label": "KZ",
+        "description": "Kazakhstan"
+      },
+      {
+        "code": "1",
+        "label": "KY",
+        "description": "Cayman Islands"
+      },
+      {
+        "code": "965",
+        "label": "KW",
+        "description": "Kuwait"
+      },
+      {
+        "code": "82",
+        "label": "KR",
+        "description": "Korea, Republic of"
+      },
+      {
+        "code": "850",
+        "label": "KP",
+        "description": "Korea, Dem. Peoples"
+      },
+      {
+        "code": "1",
+        "label": "KN",
+        "description": "St Kitts-Nevis"
+      },
+      {
+        "code": "269",
+        "label": "KM",
+        "description": "Comoro Islands"
+      },
+      {
+        "code": "686",
+        "label": "KI",
+        "description": "Kiribati"
+      },
+      {
+        "code": "996",
+        "label": "KG",
+        "description": "Kyrgyzstan"
+      },
+      {
+        "code": "254",
+        "label": "KE",
+        "description": "Kenya"
+      },
+      {
+        "code": "81",
+        "label": "JP",
+        "description": "Japan"
+      },
+      {
+        "code": "962",
+        "label": "JO",
+        "description": "Jordan"
+      },
+      {
+        "code": "1",
+        "label": "JM",
+        "description": "Jamaica"
+      },
+      {
+        "code": "44",
+        "label": "JE",
+        "description": "Jersey"
+      },
+      {
+        "code": "39",
+        "label": "IT",
+        "description": "Italy"
+      },
+      {
+        "code": "354",
+        "label": "IS",
+        "description": "Iceland"
+      },
+      {
+        "code": "98",
+        "label": "IR",
+        "description": "Iran"
+      },
+      {
+        "code": "964",
+        "label": "IQ",
+        "description": "Iraq"
+      },
+      {
+        "code": "246",
+        "label": "IO",
+        "description": "Br Indian Ocean Terr"
+      },
+      {
+        "code": "91",
+        "label": "IN",
+        "description": "India"
+      },
+      {
+        "code": "44",
+        "label": "IM",
+        "description": "Isle of Man"
+      },
+      {
+        "code": "972",
+        "label": "IL",
+        "description": "Israel"
+      },
+      {
+        "code": "353",
+        "label": "IE",
+        "description": "Ireland"
+      },
+      {
+        "code": "62",
+        "label": "ID",
+        "description": "Indonesia"
+      },
+      {
+        "code": "36",
+        "label": "HU",
+        "description": "Hungary"
+      },
+      {
+        "code": "509",
+        "label": "HT",
+        "description": "Haiti"
+      },
+      {
+        "code": "385",
+        "label": "HR",
+        "description": "Croatia"
+      },
+      {
+        "code": "504",
+        "label": "HN",
+        "description": "Honduras"
+      },
+      {
+        "code": "+0",
+        "label": "HM",
+        "description": "Heard & McDonald Island"
+      },
+      {
+        "code": "852",
+        "label": "HK",
+        "description": "Hong Kong"
+      },
+      {
+        "code": "592",
+        "label": "GY",
+        "description": "Guyana"
+      },
+      {
+        "code": "245",
+        "label": "GW",
+        "description": "Guinea-Bissau"
+      },
+      {
+        "code": "502",
+        "label": "GT",
+        "description": "Guatemala"
+      },
+      {
+        "code": "500",
+        "label": "GS",
+        "description": "S Georgia-S Sandwich"
+      },
+      {
+        "code": "30",
+        "label": "GR",
+        "description": "Greece"
+      },
+      {
+        "code": "240",
+        "label": "GQ",
+        "description": "Equatorial Guinea"
+      },
+      {
+        "code": "33",
+        "label": "GP",
+        "description": "Guadeloupe"
+      },
+      {
+        "code": "224",
+        "label": "GN",
+        "description": "Guinea"
+      },
+      {
+        "code": "220",
+        "label": "GM",
+        "description": "Gambia"
+      },
+      {
+        "code": "299",
+        "label": "GL",
+        "description": "Greenland"
+      },
+      {
+        "code": "350",
+        "label": "GI",
+        "description": "Gibraltar"
+      },
+      {
+        "code": "233",
+        "label": "GH",
+        "description": "Ghana"
+      },
+      {
+        "code": "44",
+        "label": "GG",
+        "description": "Guernsey"
+      },
+      {
+        "code": "594",
+        "label": "GF",
+        "description": "French Guiana"
+      },
+      {
+        "code": "995",
+        "label": "GE",
+        "description": "Georgia"
+      },
+      {
+        "code": "1",
+        "label": "GD",
+        "description": "Grenada"
+      },
+      {
+        "code": "44",
+        "label": "GB",
+        "description": "United Kingdom"
+      },
+      {
+        "code": "241",
+        "label": "GA",
+        "description": "Gabon"
+      },
+      {
+        "code": "33",
+        "label": "FR",
+        "description": "France"
+      },
+      {
+        "code": "298",
+        "label": "FO",
+        "description": "Faeroe Islands"
+      },
+      {
+        "code": "500",
+        "label": "FK",
+        "description": "Falkland Islands"
+      },
+      {
+        "code": "679",
+        "label": "FJ",
+        "description": "Fiji"
+      },
+      {
+        "code": "358",
+        "label": "FI",
+        "description": "Finland"
+      },
+      {
+        "code": "251",
+        "label": "ET",
+        "description": "Ethiopia"
+      },
+      {
+        "code": "34",
+        "label": "ES",
+        "description": "Spain"
+      },
+      {
+        "code": "291",
+        "label": "ER",
+        "description": "Eritrea"
+      },
+      {
+        "code": "212",
+        "label": "EH",
+        "description": "Western Sahara"
+      },
+      {
+        "code": "20",
+        "label": "EG",
+        "description": "Egypt"
+      },
+      {
+        "code": "372",
+        "label": "EE",
+        "description": "Estonia"
+      },
+      {
+        "code": "593",
+        "label": "EC",
+        "description": "Ecuador"
+      },
+      {
+        "code": "213",
+        "label": "DZ",
+        "description": "Algeria"
+      },
+      {
+        "code": "1",
+        "label": "DO",
+        "description": "Dominican Republic"
+      },
+      {
+        "code": "1",
+        "label": "DM",
+        "description": "Dominica"
+      },
+      {
+        "code": "45",
+        "label": "DK",
+        "description": "Denmark"
+      },
+      {
+        "code": "253",
+        "label": "DJ",
+        "description": "Djibouti"
+      },
+      {
+        "code": "49",
+        "label": "DE",
+        "description": "Germany"
+      },
+      {
+        "code": "420",
+        "label": "CZ",
+        "description": "Czech Republic"
+      },
+      {
+        "code": "357",
+        "label": "CY",
+        "description": "Cyprus"
+      },
+      {
+        "code": "61",
+        "label": "CX",
+        "description": "Christmas Island"
+      },
+      {
+        "code": "599",
+        "label": "CW",
+        "description": "Curacao"
+      },
+      {
+        "code": "238",
+        "label": "CV",
+        "description": "Cape Verde"
+      },
+      {
+        "code": "53",
+        "label": "CU",
+        "description": "Cuba"
+      },
+      {
+        "code": "383",
+        "label": "CS",
+        "description": "Kosovo"
+      },
+      {
+        "code": "506",
+        "label": "CR",
+        "description": "Costa Rica"
+      },
+      {
+        "code": "57",
+        "label": "CO",
+        "description": "Colombia"
+      },
+      {
+        "code": "86",
+        "label": "CN",
+        "description": "China"
+      },
+      {
+        "code": "237",
+        "label": "CM",
+        "description": "Cameroon"
+      },
+      {
+        "code": "56",
+        "label": "CL",
+        "description": "Chile"
+      },
+      {
+        "code": "682",
+        "label": "CK",
+        "description": "Cook Islands"
+      },
+      {
+        "code": "225",
+        "label": "CI",
+        "description": "Ivory Coast"
+      },
+      {
+        "code": "41",
+        "label": "CH",
+        "description": "Switzerland"
+      },
+      {
+        "code": "242",
+        "label": "CG",
+        "description": "Congo"
+      },
+      {
+        "code": "236",
+        "label": "CF",
+        "description": "Cent Africa Republic"
+      },
+      {
+        "code": "243",
+        "label": "CD",
+        "description": "Congo, Dem. Republic"
+      },
+      {
+        "code": "891",
+        "label": "CC",
+        "description": "Cocos Islands"
+      },
+      {
+        "code": "1",
+        "label": "CA",
+        "description": "Canada"
+      },
+      {
+        "code": "501",
+        "label": "BZ",
+        "description": "Belize"
+      },
+      {
+        "code": "375",
+        "label": "BY",
+        "description": "Belarus"
+      },
+      {
+        "code": "267",
+        "label": "BW",
+        "description": "Botswana"
+      },
+      {
+        "code": "55",
+        "label": "BV",
+        "description": "Bouvet Island"
+      },
+      {
+        "code": "975",
+        "label": "BT",
+        "description": "Bhutan"
+      },
+      {
+        "code": "1",
+        "label": "BS",
+        "description": "Bahamas"
+      },
+      {
+        "code": "55",
+        "label": "BR",
+        "description": "Brazil"
+      },
+      {
+        "code": "599",
+        "label": "BQ",
+        "description": "Bonaire"
+      },
+      {
+        "code": "591",
+        "label": "BO",
+        "description": "Bolivia"
+      },
+      {
+        "code": "673",
+        "label": "BN",
+        "description": "Brunei Darussalam"
+      },
+      {
+        "code": "1",
+        "label": "BM",
+        "description": "Bermuda"
+      },
+      {
+        "code": "590",
+        "label": "BL",
+        "description": "Saint Barthelemy"
+      },
+      {
+        "code": "229",
+        "label": "BJ",
+        "description": "Benin"
+      },
+      {
+        "code": "257",
+        "label": "BI",
+        "description": "Burundi"
+      },
+      {
+        "code": "973",
+        "label": "BH",
+        "description": "Bahrain"
+      },
+      {
+        "code": "359",
+        "label": "BG",
+        "description": "Bulgaria"
+      },
+      {
+        "code": "226",
+        "label": "BF",
+        "description": "Burkina Faso"
+      },
+      {
+        "code": "32",
+        "label": "BE",
+        "description": "Belgium"
+      },
+      {
+        "code": "880",
+        "label": "BD",
+        "description": "Bangladesh"
+      },
+      {
+        "code": "1",
+        "label": "BB",
+        "description": "Barbados"
+      },
+      {
+        "code": "387",
+        "label": "BA",
+        "description": "Bosnia Hercegovina"
+      },
+      {
+        "code": "994",
+        "label": "AZ",
+        "description": "Azerbaijan"
+      },
+      {
+        "code": "358",
+        "label": "AX",
+        "description": "Aland Islands"
+      },
+      {
+        "code": "297",
+        "label": "AW",
+        "description": "Aruba"
+      },
+      {
+        "code": "61",
+        "label": "AU",
+        "description": "Australia"
+      },
+      {
+        "code": "43",
+        "label": "AT",
+        "description": "Austria"
+      },
+      {
+        "code": "54",
+        "label": "AR",
+        "description": "Argentina"
+      },
+      {
+        "code": "672",
+        "label": "AQ",
+        "description": "Antarctica"
+      },
+      {
+        "code": "244",
+        "label": "AO",
+        "description": "Angola"
+      },
+      {
+        "code": "599",
+        "label": "AN",
+        "description": "Netherland Antilles"
+      },
+      {
+        "code": "374",
+        "label": "AM",
+        "description": "Armenia"
+      },
+      {
+        "code": "355",
+        "label": "AL",
+        "description": "Albania"
+      },
+      {
+        "code": "1",
+        "label": "AI",
+        "description": "Anguilla"
+      },
+      {
+        "code": "1",
+        "label": "AG",
+        "description": "Antigua"
+      },
+      {
+        "code": "93",
+        "label": "AF",
+        "description": "Afghanistan"
+      },
+      {
+        "code": "971",
+        "label": "AE",
+        "description": "United Arab Emirates"
+      },
+      {
+        "code": "376",
+        "label": "AD",
+        "description": "Andorra"
+      }
+    ]
+  },
+  "lookups.country-types": {
+    "label": "Countries",
+    "data": [
+      {
+        "code": "PR",
+        "label": "Puerto Rico",
+        "description": "Puerto Rico"
+      },
+      {
+        "code": "GU",
+        "label": "Guam",
+        "description": "Guam"
+      },
+      {
+        "code": "NP",
+        "label": "Nepal",
+        "description": "Nepal"
+      },
+      {
+        "code": "HK",
+        "label": "Hong Kong",
+        "description": "Hong Kong"
+      },
+      {
+        "code": "TW",
+        "label": "Taiwan",
+        "description": "Taiwan"
+      },
+      {
+        "code": "VI",
+        "label": "Virgin Islands (US)",
+        "description": "Virgin Islands (US)"
+      },
+      {
+        "code": "TZ",
+        "label": "United Republic of Tanzania",
+        "description": "United Republic of Tanzania"
+      },
+      {
+        "code": "HZ",
+        "label": "Bosnia Herzegovina",
+        "description": "Bosnia Herzegovina"
+      },
+      {
+        "code": "KN",
+        "label": "Saint Kitts and Nevis",
+        "description": "Saint Kitts and Nevis"
+      },
+      {
+        "code": "KR",
+        "label": "South Korea",
+        "description": "South Korea"
+      },
+      {
+        "code": "BQ",
+        "label": "Bonaire, Saint Eustatius and Saba",
+        "description": "Bonaire, Saint Eustatius and Saba"
+      },
+      {
+        "code": "CW",
+        "label": "Curacao",
+        "description": "Curacao"
+      },
+      {
+        "code": "AD",
+        "label": "Andorra",
+        "description": "Andorra"
+      },
+      {
+        "code": "AE",
+        "label": "United Arab Emirates",
+        "description": "United Arab Emirates"
+      },
+      {
+        "code": "AF",
+        "label": "Afghanistan",
+        "description": "Afghanistan"
+      },
+      {
+        "code": "AG",
+        "label": "Antigua and Barbuda",
+        "description": "Antigua and Barbuda"
+      },
+      {
+        "code": "AI",
+        "label": "Anguilla",
+        "description": "Anguilla"
+      },
+      {
+        "code": "AL",
+        "label": "Albania",
+        "description": "Albania"
+      },
+      {
+        "code": "AM",
+        "label": "Armenia",
+        "description": "Armenia"
+      },
+      {
+        "code": "AO",
+        "label": "Angola",
+        "description": "Angola"
+      },
+      {
+        "code": "AQ",
+        "label": "Antarctica",
+        "description": "Antarctica"
+      },
+      {
+        "code": "AR",
+        "label": "Argentina",
+        "description": "Argentina"
+      },
+      {
+        "code": "AT",
+        "label": "Austria",
+        "description": "Austria"
+      },
+      {
+        "code": "AU",
+        "label": "Australia",
+        "description": "Australia"
+      },
+      {
+        "code": "AW",
+        "label": "Aruba",
+        "description": "Aruba"
+      },
+      {
+        "code": "AZ",
+        "label": "Azerbaijan",
+        "description": "Azerbaijan"
+      },
+      {
+        "code": "BA",
+        "label": "Bosnia and Herzegovina",
+        "description": "Bosnia and Herzegovina"
+      },
+      {
+        "code": "BB",
+        "label": "Barbados",
+        "description": "Barbados"
+      },
+      {
+        "code": "BD",
+        "label": "Bangladesh",
+        "description": "Bangladesh"
+      },
+      {
+        "code": "BE",
+        "label": "Belgium",
+        "description": "Belgium"
+      },
+      {
+        "code": "BF",
+        "label": "Burkina Faso",
+        "description": "Burkina Faso"
+      },
+      {
+        "code": "BG",
+        "label": "Bulgaria",
+        "description": "Bulgaria"
+      },
+      {
+        "code": "BH",
+        "label": "Bahrain",
+        "description": "Bahrain"
+      },
+      {
+        "code": "BI",
+        "label": "Burundi",
+        "description": "Burundi"
+      },
+      {
+        "code": "BJ",
+        "label": "Benin",
+        "description": "Benin"
+      },
+      {
+        "code": "BM",
+        "label": "Bermuda",
+        "description": "Bermuda"
+      },
+      {
+        "code": "BN",
+        "label": "Brunei Darussalam",
+        "description": "Brunei Darussalam"
+      },
+      {
+        "code": "BO",
+        "label": "Bolivia",
+        "description": "Bolivia"
+      },
+      {
+        "code": "BR",
+        "label": "Brazil",
+        "description": "Brazil"
+      },
+      {
+        "code": "BS",
+        "label": "Bahamas",
+        "description": "Bahamas"
+      },
+      {
+        "code": "BT",
+        "label": "Bhutan",
+        "description": "Bhutan"
+      },
+      {
+        "code": "BV",
+        "label": "Bouvet Island",
+        "description": "Bouvet Island"
+      },
+      {
+        "code": "BW",
+        "label": "Botswana",
+        "description": "Botswana"
+      },
+      {
+        "code": "BY",
+        "label": "Belarus",
+        "description": "Belarus"
+      },
+      {
+        "code": "BZ",
+        "label": "Belize",
+        "description": "Belize"
+      },
+      {
+        "code": "CA",
+        "label": "Canada",
+        "description": "Canada"
+      },
+      {
+        "code": "CC",
+        "label": "Cocos Islands",
+        "description": "Cocos Islands"
+      },
+      {
+        "code": "CD",
+        "label": "Congo, Dem. Republic",
+        "description": "Congo, Dem. Republic"
+      },
+      {
+        "code": "CF",
+        "label": "Cent Africa Republic",
+        "description": "Cent Africa Republic"
+      },
+      {
+        "code": "CG",
+        "label": "Congo",
+        "description": "Congo"
+      },
+      {
+        "code": "CH",
+        "label": "Switzerland",
+        "description": "Switzerland"
+      },
+      {
+        "code": "CI",
+        "label": "Ivory Coast",
+        "description": "Ivory Coast"
+      },
+      {
+        "code": "CK",
+        "label": "Cook Islands",
+        "description": "Cook Islands"
+      },
+      {
+        "code": "CL",
+        "label": "Chile",
+        "description": "Chile"
+      },
+      {
+        "code": "CM",
+        "label": "Cameroon",
+        "description": "Cameroon"
+      },
+      {
+        "code": "CN",
+        "label": "China",
+        "description": "China"
+      },
+      {
+        "code": "CO",
+        "label": "Colombia",
+        "description": "Colombia"
+      },
+      {
+        "code": "CR",
+        "label": "Costa Rica",
+        "description": "Costa Rica"
+      },
+      {
+        "code": "XK",
+        "label": "Kosovo",
+        "description": "Kosovo"
+      },
+      {
+        "code": "CU",
+        "label": "Cuba",
+        "description": "Cuba"
+      },
+      {
+        "code": "CV",
+        "label": "Cape Verde",
+        "description": "Cape Verde"
+      },
+      {
+        "code": "CX",
+        "label": "Christmas Island",
+        "description": "Christmas Island"
+      },
+      {
+        "code": "CY",
+        "label": "Cyprus",
+        "description": "Cyprus"
+      },
+      {
+        "code": "CZ",
+        "label": "Czech Republic",
+        "description": "Czech Republic"
+      },
+      {
+        "code": "DE",
+        "label": "Germany",
+        "description": "Germany"
+      },
+      {
+        "code": "DJ",
+        "label": "Djibouti",
+        "description": "Djibouti"
+      },
+      {
+        "code": "DK",
+        "label": "Denmark",
+        "description": "Denmark"
+      },
+      {
+        "code": "DM",
+        "label": "Dominica",
+        "description": "Dominica"
+      },
+      {
+        "code": "DO",
+        "label": "Dominican Republic",
+        "description": "Dominican Republic"
+      },
+      {
+        "code": "DZ",
+        "label": "Algeria",
+        "description": "Algeria"
+      },
+      {
+        "code": "EC",
+        "label": "Ecuador",
+        "description": "Ecuador"
+      },
+      {
+        "code": "EE",
+        "label": "Estonia",
+        "description": "Estonia"
+      },
+      {
+        "code": "EG",
+        "label": "Egypt",
+        "description": "Egypt"
+      },
+      {
+        "code": "EH",
+        "label": "Western Sahara",
+        "description": "Western Sahara"
+      },
+      {
+        "code": "ER",
+        "label": "Eritrea",
+        "description": "Eritrea"
+      },
+      {
+        "code": "ES",
+        "label": "Spain",
+        "description": "Spain"
+      },
+      {
+        "code": "ET",
+        "label": "Ethiopia",
+        "description": "Ethiopia"
+      },
+      {
+        "code": "FI",
+        "label": "Finland",
+        "description": "Finland"
+      },
+      {
+        "code": "FJ",
+        "label": "Fiji",
+        "description": "Fiji"
+      },
+      {
+        "code": "FK",
+        "label": "Falkland Islands",
+        "description": "Falkland Islands"
+      },
+      {
+        "code": "FO",
+        "label": "Faeroe Islands",
+        "description": "Faeroe Islands"
+      },
+      {
+        "code": "FR",
+        "label": "France",
+        "description": "France"
+      },
+      {
+        "code": "GA",
+        "label": "Gabon",
+        "description": "Gabon"
+      },
+      {
+        "code": "GB",
+        "label": "United Kingdom",
+        "description": "United Kingdom"
+      },
+      {
+        "code": "GD",
+        "label": "Grenada",
+        "description": "Grenada"
+      },
+      {
+        "code": "GE",
+        "label": "Georgia",
+        "description": "Georgia"
+      },
+      {
+        "code": "GF",
+        "label": "French Guiana",
+        "description": "French Guiana"
+      },
+      {
+        "code": "GH",
+        "label": "Ghana",
+        "description": "Ghana"
+      },
+      {
+        "code": "GI",
+        "label": "Gibraltar",
+        "description": "Gibraltar"
+      },
+      {
+        "code": "GL",
+        "label": "Greenland",
+        "description": "Greenland"
+      },
+      {
+        "code": "GM",
+        "label": "Gambia",
+        "description": "Gambia"
+      },
+      {
+        "code": "GN",
+        "label": "Guinea",
+        "description": "Guinea"
+      },
+      {
+        "code": "GP",
+        "label": "Guadeloupe",
+        "description": "Guadeloupe"
+      },
+      {
+        "code": "GQ",
+        "label": "Equatorial Guinea",
+        "description": "Equatorial Guinea"
+      },
+      {
+        "code": "GR",
+        "label": "Greece",
+        "description": "Greece"
+      },
+      {
+        "code": "GS",
+        "label": "S Georgia-s Sandwich",
+        "description": "S Georgia-s Sandwich"
+      },
+      {
+        "code": "GT",
+        "label": "Guatemala",
+        "description": "Guatemala"
+      },
+      {
+        "code": "GW",
+        "label": "Guinea-bissau",
+        "description": "Guinea-bissau"
+      },
+      {
+        "code": "GY",
+        "label": "Guyana",
+        "description": "Guyana"
+      },
+      {
+        "code": "HM",
+        "label": "Heard & Mcdonald Isl",
+        "description": "Heard & Mcdonald Isl"
+      },
+      {
+        "code": "HN",
+        "label": "Honduras",
+        "description": "Honduras"
+      },
+      {
+        "code": "HR",
+        "label": "Croatia",
+        "description": "Croatia"
+      },
+      {
+        "code": "HT",
+        "label": "Haiti",
+        "description": "Haiti"
+      },
+      {
+        "code": "HU",
+        "label": "Hungary",
+        "description": "Hungary"
+      },
+      {
+        "code": "ID",
+        "label": "Indonesia",
+        "description": "Indonesia"
+      },
+      {
+        "code": "IE",
+        "label": "Ireland",
+        "description": "Ireland"
+      },
+      {
+        "code": "IL",
+        "label": "Israel",
+        "description": "Israel"
+      },
+      {
+        "code": "IN",
+        "label": "India",
+        "description": "India"
+      },
+      {
+        "code": "IO",
+        "label": "Br Indian Ocean Terr",
+        "description": "Br Indian Ocean Terr"
+      },
+      {
+        "code": "IQ",
+        "label": "Iraq",
+        "description": "Iraq"
+      },
+      {
+        "code": "IR",
+        "label": "Iran",
+        "description": "Iran"
+      },
+      {
+        "code": "IS",
+        "label": "Iceland",
+        "description": "Iceland"
+      },
+      {
+        "code": "IT",
+        "label": "Italy",
+        "description": "Italy"
+      },
+      {
+        "code": "JM",
+        "label": "Jamaica",
+        "description": "Jamaica"
+      },
+      {
+        "code": "JO",
+        "label": "Jordan",
+        "description": "Jordan"
+      },
+      {
+        "code": "JP",
+        "label": "Japan",
+        "description": "Japan"
+      },
+      {
+        "code": "KE",
+        "label": "Kenya",
+        "description": "Kenya"
+      },
+      {
+        "code": "KG",
+        "label": "Kyrgyzstan",
+        "description": "Kyrgyzstan"
+      },
+      {
+        "code": "KH",
+        "label": "Cambodia",
+        "description": "Cambodia"
+      },
+      {
+        "code": "KI",
+        "label": "Kiribati",
+        "description": "Kiribati"
+      },
+      {
+        "code": "KM",
+        "label": "Comoro Islands",
+        "description": "Comoro Islands"
+      },
+      {
+        "code": "KN",
+        "label": "St Kitts-nevis",
+        "description": "St Kitts-nevis"
+      },
+      {
+        "code": "KP",
+        "label": "Korea, Dem. Peoples",
+        "description": "Korea, Dem. Peoples"
+      },
+      {
+        "code": "KR",
+        "label": "Republic Of Korea",
+        "description": "Republic Of Korea"
+      },
+      {
+        "code": "KW",
+        "label": "Kuwait",
+        "description": "Kuwait"
+      },
+      {
+        "code": "KY",
+        "label": "Cayman Islands",
+        "description": "Cayman Islands"
+      },
+      {
+        "code": "KZ",
+        "label": "Kazakhstan",
+        "description": "Kazakhstan"
+      },
+      {
+        "code": "LA",
+        "label": "Laos",
+        "description": "Laos"
+      },
+      {
+        "code": "LB",
+        "label": "Lebanon",
+        "description": "Lebanon"
+      },
+      {
+        "code": "LC",
+        "label": "Saint Lucia",
+        "description": "Saint Lucia"
+      },
+      {
+        "code": "LI",
+        "label": "Liechtenstein",
+        "description": "Liechtenstein"
+      },
+      {
+        "code": "LK",
+        "label": "Sri Lanka",
+        "description": "Sri Lanka"
+      },
+      {
+        "code": "LP",
+        "label": "Lao P D R",
+        "description": "Lao P D R"
+      },
+      {
+        "code": "LR",
+        "label": "Liberia",
+        "description": "Liberia"
+      },
+      {
+        "code": "LS",
+        "label": "Lesotho",
+        "description": "Lesotho"
+      },
+      {
+        "code": "LT",
+        "label": "Lithuania",
+        "description": "Lithuania"
+      },
+      {
+        "code": "LU",
+        "label": "Luxembourg",
+        "description": "Luxembourg"
+      },
+      {
+        "code": "LV",
+        "label": "Latvia",
+        "description": "Latvia"
+      },
+      {
+        "code": "LW",
+        "label": "Leeward Islands",
+        "description": "Leeward Islands"
+      },
+      {
+        "code": "LY",
+        "label": "Libya",
+        "description": "Libya"
+      },
+      {
+        "code": "MA",
+        "label": "Morocco",
+        "description": "Morocco"
+      },
+      {
+        "code": "MC",
+        "label": "Monaco",
+        "description": "Monaco"
+      },
+      {
+        "code": "MD",
+        "label": "Moldova, Republic Of",
+        "description": "Moldova, Republic Of"
+      },
+      {
+        "code": "ME",
+        "label": "Montenegro",
+        "description": "Montenegro"
+      },
+      {
+        "code": "MG",
+        "label": "Madagascar",
+        "description": "Madagascar"
+      },
+      {
+        "code": "MK",
+        "label": "Macedonia",
+        "description": "Macedonia"
+      },
+      {
+        "code": "ML",
+        "label": "Mali",
+        "description": "Mali"
+      },
+      {
+        "code": "MM",
+        "label": "Myanmar",
+        "description": "Myanmar"
+      },
+      {
+        "code": "MN",
+        "label": "Mongolia",
+        "description": "Mongolia"
+      },
+      {
+        "code": "MO",
+        "label": "Macau",
+        "description": "Macau"
+      },
+      {
+        "code": "MQ",
+        "label": "Martinique",
+        "description": "Martinique"
+      },
+      {
+        "code": "MR",
+        "label": "Mauritania",
+        "description": "Mauritania"
+      },
+      {
+        "code": "MS",
+        "label": "Montserrat",
+        "description": "Montserrat"
+      },
+      {
+        "code": "MT",
+        "label": "Malta",
+        "description": "Malta"
+      },
+      {
+        "code": "MU",
+        "label": "Mauritius",
+        "description": "Mauritius"
+      },
+      {
+        "code": "MV",
+        "label": "Maldives",
+        "description": "Maldives"
+      },
+      {
+        "code": "MW",
+        "label": "Malawi",
+        "description": "Malawi"
+      },
+      {
+        "code": "MX",
+        "label": "Mexico",
+        "description": "Mexico"
+      },
+      {
+        "code": "MY",
+        "label": "Malaysia",
+        "description": "Malaysia"
+      },
+      {
+        "code": "MZ",
+        "label": "Mozambique",
+        "description": "Mozambique"
+      },
+      {
+        "code": "NA",
+        "label": "Namibia",
+        "description": "Namibia"
+      },
+      {
+        "code": "NC",
+        "label": "New Caledonia",
+        "description": "New Caledonia"
+      },
+      {
+        "code": "NE",
+        "label": "Niger",
+        "description": "Niger"
+      },
+      {
+        "code": "NF",
+        "label": "Norfolk Island",
+        "description": "Norfolk Island"
+      },
+      {
+        "code": "NG",
+        "label": "Nigeria",
+        "description": "Nigeria"
+      },
+      {
+        "code": "NI",
+        "label": "Nicaragua",
+        "description": "Nicaragua"
+      },
+      {
+        "code": "NL",
+        "label": "Netherlands",
+        "description": "Netherlands"
+      },
+      {
+        "code": "NO",
+        "label": "Norway",
+        "description": "Norway"
+      },
+      {
+        "code": "NR",
+        "label": "Nauru",
+        "description": "Nauru"
+      },
+      {
+        "code": "NU",
+        "label": "Niue",
+        "description": "Niue"
+      },
+      {
+        "code": "NZ",
+        "label": "New Zealand",
+        "description": "New Zealand"
+      },
+      {
+        "code": "OM",
+        "label": "Oman",
+        "description": "Oman"
+      },
+      {
+        "code": "PA",
+        "label": "Panama",
+        "description": "Panama"
+      },
+      {
+        "code": "PE",
+        "label": "Peru",
+        "description": "Peru"
+      },
+      {
+        "code": "PF",
+        "label": "French Polynesia",
+        "description": "French Polynesia"
+      },
+      {
+        "code": "PG",
+        "label": "Papua New Guinea",
+        "description": "Papua New Guinea"
+      },
+      {
+        "code": "PH",
+        "label": "Philippines",
+        "description": "Philippines"
+      },
+      {
+        "code": "PK",
+        "label": "Pakistan",
+        "description": "Pakistan"
+      },
+      {
+        "code": "PL",
+        "label": "Poland",
+        "description": "Poland"
+      },
+      {
+        "code": "PM",
+        "label": "St Pierre & Miquelon",
+        "description": "St Pierre & Miquelon"
+      },
+      {
+        "code": "PN",
+        "label": "Pitcairn Island",
+        "description": "Pitcairn Island"
+      },
+      {
+        "code": "PS",
+        "label": "West Bank",
+        "description": "West Bank"
+      },
+      {
+        "code": "PT",
+        "label": "Portugal",
+        "description": "Portugal"
+      },
+      {
+        "code": "PY",
+        "label": "Paraguay",
+        "description": "Paraguay"
+      },
+      {
+        "code": "QA",
+        "label": "Qatar",
+        "description": "Qatar"
+      },
+      {
+        "code": "RE",
+        "label": "Reunion",
+        "description": "Reunion"
+      },
+      {
+        "code": "RO",
+        "label": "Romania",
+        "description": "Romania"
+      },
+      {
+        "code": "RS",
+        "label": "Serbia",
+        "description": "Serbia"
+      },
+      {
+        "code": "RU",
+        "label": "Russia",
+        "description": "Russian Federation"
+      },
+      {
+        "code": "RW",
+        "label": "Rwanda",
+        "description": "Rwanda"
+      },
+      {
+        "code": "SA",
+        "label": "Saudi Arabia",
+        "description": "Saudi Arabia"
+      },
+      {
+        "code": "SB",
+        "label": "Solomon Islands",
+        "description": "Solomon Islands"
+      },
+      {
+        "code": "SC",
+        "label": "Seychelles",
+        "description": "Seychelles"
+      },
+      {
+        "code": "SD",
+        "label": "Sudan",
+        "description": "Sudan"
+      },
+      {
+        "code": "SE",
+        "label": "Sweden",
+        "description": "Sweden"
+      },
+      {
+        "code": "SG",
+        "label": "Singapore",
+        "description": "Singapore"
+      },
+      {
+        "code": "SH",
+        "label": "St Helena",
+        "description": "St Helena"
+      },
+      {
+        "code": "SI",
+        "label": "Slovenia",
+        "description": "Slovenia"
+      },
+      {
+        "code": "SJ",
+        "label": "Svalbard & Jan Mayen",
+        "description": "Svalbard & Jan Mayen"
+      },
+      {
+        "code": "SK",
+        "label": "Slovak Republic",
+        "description": "Slovak Republic"
+      },
+      {
+        "code": "SL",
+        "label": "Sierra Leone",
+        "description": "Sierra Leone"
+      },
+      {
+        "code": "SM",
+        "label": "San Marino",
+        "description": "San Marino"
+      },
+      {
+        "code": "SN",
+        "label": "Senegal",
+        "description": "Senegal"
+      },
+      {
+        "code": "SO",
+        "label": "Somalia",
+        "description": "Somalia"
+      },
+      {
+        "code": "SR",
+        "label": "Suriname",
+        "description": "Suriname"
+      },
+      {
+        "code": "ST",
+        "label": "Sao Tome-principe",
+        "description": "Sao Tome-principe"
+      },
+      {
+        "code": "SV",
+        "label": "El Salvador",
+        "description": "El Salvador"
+      },
+      {
+        "code": "SX",
+        "label": "Sint Maarten",
+        "description": "Sint Maarten"
+      },
+      {
+        "code": "SY",
+        "label": "Syrian Arab Republic",
+        "description": "Syrian Arab Republic"
+      },
+      {
+        "code": "SZ",
+        "label": "Swaziland",
+        "description": "Swaziland"
+      },
+      {
+        "code": "TC",
+        "label": "Turks & Caicos",
+        "description": "Turks and Caicos Islands"
+      },
+      {
+        "code": "TD",
+        "label": "Chad",
+        "description": "Chad"
+      },
+      {
+        "code": "TF",
+        "label": "French Southern Terr",
+        "description": "French Southern Terr"
+      },
+      {
+        "code": "TG",
+        "label": "Togo",
+        "description": "Togo"
+      },
+      {
+        "code": "TH",
+        "label": "Thailand",
+        "description": "Thailand"
+      },
+      {
+        "code": "TJ",
+        "label": "Tajikstan",
+        "description": "Tajikstan"
+      },
+      {
+        "code": "TK",
+        "label": "Tokelau",
+        "description": "Tokelau"
+      },
+      {
+        "code": "TL",
+        "label": "Timor-leste",
+        "description": "Timor-leste"
+      },
+      {
+        "code": "TM",
+        "label": "Turkmenistan",
+        "description": "Turkmenistan"
+      },
+      {
+        "code": "TN",
+        "label": "Tunisia",
+        "description": "Tunisia"
+      },
+      {
+        "code": "TO",
+        "label": "Tonga",
+        "description": "Tonga"
+      },
+      {
+        "code": "TR",
+        "label": "Turkey",
+        "description": "Turkey"
+      },
+      {
+        "code": "TT",
+        "label": "Trinidad and Tobago",
+        "description": "Trinidad and Tobago"
+      },
+      {
+        "code": "TV",
+        "label": "Tuvalu",
+        "description": "Tuvalu"
+      },
+      {
+        "code": "UA",
+        "label": "Ukraine",
+        "description": "Ukraine"
+      },
+      {
+        "code": "UG",
+        "label": "Uganda",
+        "description": "Uganda"
+      },
+      {
+        "code": "US",
+        "label": "USA",
+        "description": "USA"
+      },
+      {
+        "code": "UV",
+        "label": "Upper Volta",
+        "description": "Upper Volta"
+      },
+      {
+        "code": "UY",
+        "label": "Uruguay",
+        "description": "Uruguay"
+      },
+      {
+        "code": "UZ",
+        "label": "Uzbekistan",
+        "description": "Uzbekistan"
+      },
+      {
+        "code": "VA",
+        "label": "Vatican City",
+        "description": "Vatican City"
+      },
+      {
+        "code": "VC",
+        "label": "St Vincent & The Gre",
+        "description": "St Vincent & The Gre"
+      },
+      {
+        "code": "VE",
+        "label": "Venezuela",
+        "description": "Venezuela"
+      },
+      {
+        "code": "VG",
+        "label": "Virgin Islands (British)",
+        "description": "Virgin Islands (British)"
+      },
+      {
+        "code": "VN",
+        "label": "Vietnam",
+        "description": "Vietnam"
+      },
+      {
+        "code": "VU",
+        "label": "Vanuatu",
+        "description": "Vanuatu"
+      },
+      {
+        "code": "WF",
+        "label": "Wallis & Futuna",
+        "description": "Wallis & Futuna"
+      },
+      {
+        "code": "WS",
+        "label": "Samoa",
+        "description": "Samoa"
+      },
+      {
+        "code": "XA",
+        "label": "Gaza",
+        "description": "Gaza"
+      },
+      {
+        "code": "XB",
+        "label": "Northern Ireland",
+        "description": "Northern Ireland"
+      },
+      {
+        "code": "XI",
+        "label": "Indian Ocean Islands",
+        "description": "Indian Ocean Islands"
+      },
+      {
+        "code": "YE",
+        "label": "Republic of Yemen",
+        "description": "Republic of Yemen"
+      },
+      {
+        "code": "YT",
+        "label": "Mayotte",
+        "description": "Mayotte"
+      },
+      {
+        "code": "ZA",
+        "label": "South Africa",
+        "description": "South Africa"
+      },
+      {
+        "code": "ZM",
+        "label": "Zambia",
+        "description": "Zambia"
+      },
+      {
+        "code": "ZW",
+        "label": "Zimbabwe",
+        "description": "Zimbabwe"
+      }
+    ]
+  },
+  "lookups.room-preference-priority-types": {
+    "label": "Room Preference Priority Types",
+    "data": [
+      {
+        "code": "SM",
+        "label": "Room Type",
+        "description": "Room Type"
+      },
+      {
+        "code": "BT",
+        "label": "Bed Type",
+        "description": "Bed Type"
+      },
+      {
+        "code": "NP",
+        "label": "No preference",
+        "description": "No preference"
+      }
+    ]
+  },
+  "lookups.room-amenity-types": {
+    "label": "Room Amenity Types",
+    "data": [
+      {
+        "code": "B5",
+        "label": "Feather free",
+        "description": "Feather free Room"
+      },
+      {
+        "code": "R4",
+        "label": "Refrigerator",
+        "description": "Refrigerator"
+      },
+      {
+        "code": "E6",
+        "label": "Extra Towels",
+        "description": "Extra Towels"
+      },
+      {
+        "code": "C2",
+        "label": "Crib",
+        "description": "Crib"
+      },
+      {
+        "code": "R1",
+        "label": "Rollaway Bed",
+        "description": "Rollaway Bed"
+      }
+    ]
+  },
+  "lookups.room-attribute-accessibility-types": {
+    "label": "Accessibility Types",
+    "data": [
+      {
+        "code": "A5",
+        "label": "Wheelchair-accessible room",
+        "description": "Mobility Accessible Room, Tub"
+      }
+    ]
+  },
+  "lookups.partner-types": {
+    "label": "Airline Partners",
+    "data": [
+      {
+        "code": "A3",
+        "label": "AEGEAN Miles+Bonus",
+        "description": "AEGEAN Miles+Bonus"
+      },
+      {
+        "code": "EI",
+        "label": "Aer Lingus AerClub",
+        "description": "Aer Lingus AerClub"
+      },
+      {
+        "code": "AM",
+        "label": "Aeromexico Rewards",
+        "description": "Aeromexico Rewards"
+      },
+      {
+        "code": "AC",
+        "label": "Air Canada Aeroplan",
+        "description": "Air Canada Aeroplan"
+      },
+      {
+        "code": "AF",
+        "label": "Air France-KLM Flying Blue",
+        "description": "Air France-KLM Flying Blue"
+      },
+      {
+        "code": "NZ"
+      },
+      {
+        "code": "AS",
+        "label": "Alaska Airlines Mileage Plan™",
+        "description": "Alaska Airlines Mileage Plan™"
+      },
+      {
+        "code": "AZ",
+        "label": "Alitalia MilleMiglia",
+        "description": "Alitalia MilleMiglia"
+      },
+      {
+        "code": "AA",
+        "label": "American Airlines AAdvantage®",
+        "description": "American Airlines AAdvantage®"
+      },
+      {
+        "code": "AN",
+        "label": "ANA Mileage Club",
+        "description": "ANA Mileage Club"
+      },
+      {
+        "code": "OZ",
+        "label": "Asiana Airlines Asiana Club",
+        "description": "Asiana Airlines Asiana Club"
+      },
+      {
+        "code": "AV",
+        "label": "Avianca LifeMiles",
+        "description": "Avianca LifeMiles"
+      },
+      {
+        "code": "BA",
+        "label": "British Airways Executive Club",
+        "description": "British Airways Executive Club"
+      },
+      {
+        "code": "CX",
+        "label": "Cathay Pacific Asia Miles",
+        "description": "Cathay Pacific Asia Miles"
+      },
+      {
+        "code": "CM",
+        "label": "Copa Airlines ConnectMiles",
+        "description": "Copa Airlines ConnectMiles"
+      },
+      {
+        "code": "DE",
+        "label": "Delta SkyMiles®",
+        "description": "Delta SkyMiles®"
+      },
+      {
+        "code": "EK",
+        "label": "Emirates Skywards®",
+        "description": "Emirates Skywards®"
+      },
+      {
+        "code": "EY",
+        "label": "Etihad Guest",
+        "description": "Etihad Guest"
+      },
+      {
+        "code": "F9",
+        "label": "FRONTIER Miles",
+        "description": "FRONTIER Miles"
+      },
+      {
+        "code": "HU",
+        "label": "Hainan Airlines Fortune Wings Club",
+        "description": "Hainan Airlines Fortune Wings Club"
+      },
+      {
+        "code": "HA",
+        "label": "Hawaiian Airlines HawaiianMiles®",
+        "description": "Hawaiian Airlines HawaiianMiles®"
+      },
+      {
+        "code": "IB",
+        "label": "Iberia Plus",
+        "description": "Iberia Plus"
+      },
+      {
+        "code": "9W",
+        "label": "InterMiles",
+        "description": "InterMiles"
+      },
+      {
+        "code": "JL",
+        "label": "Japan Airlines JAL Mileage Bank",
+        "description": "Japan Airlines JAL Mileage Bank"
+      },
+      {
+        "code": "B6",
+        "label": "JetBlue TrueBlue",
+        "description": "JetBlue TrueBlue"
+      },
+      {
+        "code": "KE",
+        "label": "Korean Air SKYPASS",
+        "description": "Korean Air SKYPASS"
+      },
+      {
+        "code": "LA",
+        "label": "LATAM Airlines LATAM Pass",
+        "description": "LATAM Airlines LATAM Pass"
+      },
+      {
+        "code": "LH",
+        "label": "Lufthansa Miles & More",
+        "description": "Lufthansa Miles & More"
+      },
+      {
+        "code": "J1",
+        "label": "Multiplus Fidelidade",
+        "description": "Multiplus Fidelidade"
+      },
+      {
+        "code": "QA",
+        "label": "Qantas Frequent Flyer",
+        "description": "Qantas Frequent Flyer"
+      },
+      {
+        "code": "QR",
+        "label": "Qatar Airways Privilege Club",
+        "description": "Qatar Airways Privilege Club"
+      },
+      {
+        "code": "SV",
+        "label": "Saudia Alfursan",
+        "description": "Saudia Alfursan"
+      },
+      {
+        "code": "SQ",
+        "label": "Singapore Airlines KrisFlyer®",
+        "description": "Singapore Airlines KrisFlyer®"
+      },
+      {
+        "code": "WN",
+        "label": "Southwest Rapid Rewards®",
+        "description": "Southwest Rapid Rewards®"
+      },
+      {
+        "code": "TP",
+        "label": "TAP Air Portugal Miles&Go",
+        "description": "TAP Air Portugal Miles&Go"
+      },
+      {
+        "code": "TG",
+        "label": "Thai Airways Royal Orchid Plus",
+        "description": "Thai Airways Royal Orchid Plus"
+      },
+      {
+        "code": "TK",
+        "label": "Turkish Airlines Miles&Smiles",
+        "description": "Turkish Airlines Miles&Smiles"
+      },
+      {
+        "code": "UA",
+        "label": "United MileagePlus®",
+        "description": "United MileagePlus®"
+      },
+      {
+        "code": "VS",
+        "label": "Virgin Atlantic Flying Club",
+        "description": "Virgin Atlantic Flying Club"
+      },
+      {
+        "code": "DJ",
+        "label": "Virgin Australia Velocity Frequent Flyer",
+        "description": "Virgin Australia Velocity Frequent Flyer"
+      },
+      {
+        "code": "VY",
+        "label": "Vueling Club",
+        "description": "Vueling Club"
+      }
+    ]
+  },
+  "lookups.pillow-types": {
+    "label": "Pillow Types",
+    "data": [
+      {
+        "code": "F2",
+        "label": "Foam pillows",
+        "description": "Foam pillows"
+      },
+      {
+        "code": "Y2",
+        "label": "Extra foam pillows",
+        "description": "Extra foam pillows"
+      },
+      {
+        "code": "V9",
+        "label": "Extra feather pillows",
+        "description": "Extra feather pillows"
+      },
+      {
+        "code": "NP",
+        "label": "No preference (feather pillows standard)",
+        "description": "No preference"
+      }
+    ]
+  },
+  "lookups.room-attribute-bedtype-types": {
+    "label": "Bed types",
+    "data": [
+      {
+        "code": "K1",
+        "label": "King/queen",
+        "description": "King Bed"
+      },
+      {
+        "code": "D4",
+        "label": "2 Double beds",
+        "description": "2 Double beds"
+      },
+      {
+        "code": "NP",
+        "label": "No preference",
+        "description": "No preference"
+      }
+    ]
+  },
+  "lookups.room-attribute-smoking-types": {
+    "label": "Smoking Types",
+    "data": [
+      {
+        "code": "N3",
+        "label": "Non-smoking",
+        "description": "Non-smoking"
+      },
+      {
+        "code": "S7",
+        "label": "Smoking",
+        "description": "Smoking"
+      },
+      {
+        "code": "NP",
+        "label": "No preference",
+        "description": "No preference"
+      }
+    ]
+  },
+  "lookups.room-attribute-location-types": {
+    "label": "Location Types",
+    "data": [
+      {
+        "code": "H1",
+        "label": "High floor",
+        "description": "High floor"
+      },
+      {
+        "code": "L2",
+        "label": "Low floor",
+        "description": "Low floor"
+      },
+      {
+        "code": "N1",
+        "label": "Near elevator",
+        "description": "Near elevator"
+      },
+      {
+        "code": "NP",
+        "label": "No preference",
+        "description": "No preference"
+      }
+    ]
+  },
+  "lookups.gender-types": {
+    "label": "Gender Types",
+    "data": [
+      {
+        "code": "F",
+        "label": "Female",
+        "description": "Female"
+      },
+      {
+        "code": "M",
+        "label": "Male",
+        "description": "Male"
+      }
+    ]
+  }
+}

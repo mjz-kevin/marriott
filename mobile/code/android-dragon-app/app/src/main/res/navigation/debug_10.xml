@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/debug"
+    app:startDestination="@id/debugMenuFragment">
+
+    <fragment
+        android:id="@+id/debugMenuFragment"
+        android:name="com.marriott.mrt.v10.features.common.debug.sub_features.debug_menu.view.DebugMenuFragment"
+        android:label="DebugMenuFragment"
+        tools:layout="@layout/platform_fragment_debug_menu_10">
+        <action
+            android:id="@+id/action_debugMenuFragment_to_featureFlagsFragment"
+            app:destination="@id/featureFlagsFragment" />
+
+        <action
+            android:id="@+id/action_debugMenuFragment_to_adobeOverridesFragment"
+            app:destination="@id/adobeOverridesFragment" />
+
+        <action
+            android:id="@+id/action_debugMenuFragment_to_websiteOverridesFragment"
+            app:destination="@id/websiteOverridesFragment" />
+
+        <action
+            android:id="@+id/action_debugMenuFragment_to_configOverridesFragment"
+            app:destination="@id/configOverridesFragment" />
+
+        <action
+            android:id="@+id/action_debugMenuFragment_to_clearRoomDBFragment"
+            app:destination="@id/clearRoomDBFragment" />
+
+        <action
+            android:id="@+id/action_debugMenuFragment_to_virtualizedServicesFragment"
+            app:destination="@id/virtualizedServicesFragment" />
+
+        <action
+            android:id="@+id/action_debugMenuFragment_to_demoVideoFragment"
+            app:destination="@id/demoVideoFragment" />
+
+        <action
+            android:id="@+id/action_debugMenuFragment_to_webViewTestFragment"
+            app:destination="@id/webViewTestFragment" />
+
+        <action
+            android:id="@+id/action_debugMenuFragment_to_pushNotificationConsoleFragment"
+            app:destination="@id/pushNotificationConsoleFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/featureFlagsFragment"
+        android:name="com.marriott.mrt.v10.features.common.debug.sub_features.feature_flags.view.FeatureFlagsFragment"
+        android:label="FeatureFlagsFragment"
+        tools:layout="@layout/platform_fragment_feature_flags_10" />
+
+    <fragment
+        android:id="@+id/pushNotificationConsoleFragment"
+        android:name="com.marriott.mrt.v10.features.common.debug.sub_features.push_notification.PushNotificationConsoleFragment"
+        android:label="PushNotificationConsoleFragment" />
+
+    <fragment
+        android:id="@+id/adobeOverridesFragment"
+        android:name="com.marriott.mrt.v10.features.common.debug.sub_features.adobe_overrides.AdobeOverridesFragment"
+        android:label="AdobeOverridesFragment"
+        tools:layout="@layout/fragment_adobe_override_menu_10" />
+
+    <fragment
+        android:id="@+id/virtualizedServicesFragment"
+        android:name="com.marriott.mrt.v10.features.common.debug.sub_features.virtualized.VirtualizedServicesFragment"
+        android:label="VirtualizedServicesFragment"
+        tools:layout="@layout/fragment_virtualized_services_menu_10" />
+
+    <fragment
+        android:id="@+id/demoVideoFragment"
+        android:name="com.marriott.mrt.v10.features.common.debug.sub_features.demo_video.DemoVideoFragment"
+        android:label="DemoVideoFragment"
+        tools:layout="@layout/platform_fragment_demo_video_menu_10" />
+
+    <fragment
+        android:id="@+id/websiteOverridesFragment"
+        android:name="com.marriott.mrt.v10.features.common.debug.sub_features.website_overrides.view.WebsiteOverridesFragment"
+        android:label="WebsiteOverridesFragment"
+        tools:layout="@layout/fragment_website_overrides_10">
+        <deepLink
+            android:id="@+id/createWebsiteOverridesDeepLink"
+            app:uri="marriottDebug://mobile?fid=cwo" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/configOverridesFragment"
+        android:name="com.marriott.mrt.v10.features.common.debug.sub_features.config_overrides.sub_features.overrides.view.ConfigOverridesFragment"
+        android:label="ConfigOverridesFragment"
+        tools:layout="@layout/fragment_config_overrides_10">
+        <argument
+            android:name="configKeyMapping"
+            android:defaultValue=""
+            app:argType="string"
+            app:nullable="false" />
+    </fragment>
+    <fragment
+        android:id="@+id/webViewTestFragment"
+        android:name="com.marriott.mrt.v10.features.common.debug.sub_features.jsbridge.WebViewTestFragment"
+        android:label="WebViewTestFragment"
+        tools:layout="@layout/fragment_webview_10">
+        <argument
+            android:name="url"
+            android:defaultValue=""
+            app:argType="string"
+            app:nullable="false" />
+        <argument
+            android:name="title"
+            android:defaultValue=""
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/clearRoomDBFragment"
+        android:name="com.marriott.mrt.v10.features.common.debug.sub_features.clear_room_db.view.ClearRoomDBFragment"
+        android:label="ClearRoomDBFragment"
+        tools:layout="@layout/platform_fragment_clear_room_db_10">
+        <action
+            android:id="@+id/action_clearRoomDBFragment_to_roomDBTableFragment"
+            app:destination="@id/roomDBTableFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/roomDBTableFragment"
+        android:name="com.marriott.mrt.v10.features.common.debug.sub_features.clear_room_db.sub_features.table.view.RoomDBTableFragment"
+        android:label="RoomDBTableFragment"
+        tools:layout="@layout/platform_fragment_room_db_table_10">
+        <argument
+            android:name="roomDBTable"
+            app:argType="com.marriott.mrt.v10.features.common.debug.sub_features.clear_room_db.view_model.RoomDBTable" />
+    </fragment>
+
+</navigation>

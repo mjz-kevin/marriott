@@ -1,0 +1,28 @@
+fragment HotelRoomTotalPricing on HotelRoomTotalPricing {
+    rateModes {
+        cancelFee {
+            ...AndroidRateAmountCash
+        }
+        grandTotal {
+            ...AndroidRateAmountCash
+        }
+        pointsPerQuantity {
+            ...AndroidRateAmountPoints
+        }
+        subtotalPerQuantity {
+            ...AndroidRateAmountCash
+        }
+        subtotalPlusFeesPerQuantity {
+            ...AndroidRateAmountCash
+        }
+        subtotalPlusMandatoryFeesPerQuantity {
+            ...AndroidRateAmountCash
+        }
+        totalMandatoryFeesPerQuantity {
+            ...AndroidRateAmountCash
+        }
+        totalTaxesPerQuantity {
+            ...AndroidRateAmountCash
+        }
+    }
+}

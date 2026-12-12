@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.guest_experience.view_model.nested_view_model.stay_info.adapter_model.GuestExperienceQuickActionItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.guest_experience.view_model.nested_view_model.stay_info.adapter_model.GuestExperienceQuickAction" />
+    </data>
+
+    <com.marriott.mrt.v10.ui.common.views.MQuickActionCard
+        android:id="@+id/m_quick_action_card"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:actionBrandCode="@{item.brandCode}"
+        app:actionIcon="@{item.actionImage}"
+        app:actionTitle="@{item.actionTitle}"
+        app:actionPrimary="@{item.primaryAction}"
+        app:onClickQuickActionCard="@{() -> adapterAction.onQuickActionClicked(item.actionType)}"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</layout>

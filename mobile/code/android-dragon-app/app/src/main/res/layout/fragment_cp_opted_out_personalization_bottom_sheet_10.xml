@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.communication_preferences.viewmodel.CPOptedOutPersonalizationViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/space_large">
+
+        <ImageView
+            android:id="@+id/opt_out_personalization_grab_bar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:importantForAccessibility="no"
+            android:src="@drawable/drag_bar_image"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/opt_out_personalization_close_imageview"
+            style="@style/ImageView.Close"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            android:contentDescription="@string/CLOSE_ADA"
+            android:onClick="@{()->viewModel.onCloseClicked()}"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/opt_out_personalization_grab_bar"
+            app:touchPadding="@{@dimen/space_medium}" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/opt_out_personalization_header_title_text_view"
+            style="@style/Text.Title.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingEnd="@dimen/space_xlarge"
+            android:text="@string/COMMUNICATION_PREFERENCES_SHARE_YOUR_PREFERENCE_TITLE"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/opt_out_personalization_close_imageview" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/opt_out_personalization_header_description_text_view"
+            style="@style/Text.Body.Medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingEnd="@dimen/space_xlarge"
+            android:text="@string/COMMUNICATION_PREFERENCES_SHARE_YOUR_PREFERENCE_DESCRIPTION"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/opt_out_personalization_header_title_text_view" />
+
+        <com.marriott.mrt.v10.ui.common.views.MListSwitchView
+            android:id="@+id/opt_out_personalization_switch"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xlarge"
+            android:contentDescription="@{viewModel.viewState.switchAdaContentDescription}"
+            android:paddingHorizontal="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_large"
+            android:visibility="visible"
+            app:bodyText="@string/COMMUNICATION_PREFERENCES_SHARE_YOUR_PREFERENCE_TOGGLE_DESCRIPTION"
+            app:contentDescriptionSwitch="@string/COMMUNICATION_PREFERENCES_TOGGLE_OPTED_OUT_PERSONALISATION_TITLE"
+            app:controlSwitchChecked="@{viewModel.viewState.isOptedOut}"
+            app:headingText="@string/COMMUNICATION_PREFERENCES_TOGGLE_OPTED_OUT_PERSONALISATION_TITLE"
+            app:horizontalDividerVisible="false"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/opt_out_personalization_header_description_text_view"
+            app:mListSwitchViewOnCheckedChangeListener="@{(switch, isChecked) -> viewModel.onOptedOutPersonalizationSwitchChange(isChecked)}"
+            tools:bodyText="Option description"
+            tools:headingText="Option Title" />
+
+        <View
+            android:id="@+id/divider"
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/border_width_thin"
+            android:layout_marginTop="@dimen/space_xlarge"
+            android:tag="@string/tag_snackbar_anchor"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/opt_out_personalization_switch" />
+
+        <com.marriott.mrt.v10.ui.common.views.MProgressButton
+            android:id="@+id/opt_out_personalization_save_button"
+            style="@style/Button.Primary.Group"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_large"
+            android:onClick="@{() -> viewModel.saveOptedOutPersonalizationConsentToggle()}"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:buttonText="@string/GENERAL_SAVE_BUTTON"
+            app:isLoading="@{viewModel.viewState.loading}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/divider"
+            app:loadingText="@string/GENERAL_SAVING_BUTTON" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

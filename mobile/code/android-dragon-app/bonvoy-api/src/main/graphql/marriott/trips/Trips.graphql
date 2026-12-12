@@ -1,0 +1,21 @@
+query androidTrips($customerId: ID!, $status: OrderStatus, $limit: Int, $offset: Int) {
+    customer(id: $customerId) {
+        orders(status: $status, limit: $limit, offset: $offset) {
+            total
+            edges {
+                node {
+                    items {
+                        id
+                        basicInformation {
+                            confirmationNumber
+                            ...tripsBasicInformationFields
+                        }
+                        property {
+                            id
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

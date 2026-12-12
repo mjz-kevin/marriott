@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.common.adapter_model.BorderedMessageTileItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.common.adapter_model.BorderedMessageTileItemActions" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/start_header_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_begin="@dimen/space_xlarge" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/end_header_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_end="@dimen/space_xlarge" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/bordered_message_card_view"
+            style="@style/MessageInline.Informative"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@{item.topMargin}"
+            android:layout_marginBottom="@{item.bottomMargin}"
+            android:paddingVertical="@dimen/space_large"
+            app:cardCornerRadius="@dimen/border_radius_lg"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@id/end_header_guideline"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:id="@+id/bordered_message_icon"
+                    android:layout_width="19dp"
+                    android:layout_height="18dp"
+                    android:importantForAccessibility="no"
+                    android:src="@{item.iconRes}"
+                    app:brandCodeForIcon="@{item.brandCode}"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:tint="@color/icon_default"
+                    tools:src="@drawable/ic_mobile_key_10" />
+
+                <TextView
+                    android:id="@+id/bordered_message_title_textview"
+                    style="@style/Text.SubTitle.Small"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_large"
+                    android:text="@{item.titleRes}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/bordered_message_icon"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:text="You requested access to a Mobile Key." />
+
+                <TextView
+                    android:id="@+id/bordered_message_body_textview"
+                    style="@style/Text.Body.XSmall.Alternate"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="@dimen/space_small"
+                    android:text="@{item.bodyRes}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="@id/bordered_message_title_textview"
+                    app:layout_constraintTop_toBottomOf="@id/bordered_message_title_textview"
+                    tools:text="You'll be notified if the sender approves your request." />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/bordered_message_link_button"
+                    style="@style/Button.Text.Arrow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="-4dp"
+                    android:onClick="@{() -> adapterAction.onBorderedMessageTileLinkClicked(item)}"
+                    app:applyMinTouchTarget="@{true}"
+                    app:layout_constraintStart_toStartOf="@id/bordered_message_title_textview"
+                    app:layout_constraintTop_toBottomOf="@id/bordered_message_body_textview"
+                    app:textResIdWithVisibility="@{item.linkRes}"
+                    tools:text="@string/VIEW_MORE_TITLE" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

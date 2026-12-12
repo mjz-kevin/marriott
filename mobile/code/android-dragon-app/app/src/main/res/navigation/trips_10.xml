@@ -1,0 +1,890 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/trips"
+    app:startDestination="@id/tripsFragment">
+
+    <fragment
+        android:id="@+id/tripsFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.home.view.TripsFragment"
+        android:label="TripsFragment"
+        tools:layout="@layout/trips_fragment_trips_home_10">
+        <deepLink
+            android:id="@+id/tripsDeepLink"
+            app:uri="marriott://mobile?fid=yr" />
+        <deepLink
+            android:id="@+id/tripsDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=yr" />
+    
+        <deepLink
+            android:id="@+id/sharedMobileKeyIdRequestDeepLink"
+            app:uri="marriott://mobile?fid=sks&amp;confirmationno={tripId}&amp;sharetoken={shareToken}&amp;isfrompush={isFromPush}" />
+        <deepLink
+            android:id="@+id/sharedMobileKeyIdRequestDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=sks&amp;confirmationno={tripId}&amp;sharetoken={shareToken}&amp;isfrompush={isFromPush}" />
+    
+        <deepLink
+            android:id="@+id/sharedMobileKeyRequestedDeepLink"
+            app:uri="marriott://mobile?fid=skr&amp;confirmationno={tripId}&amp;sharetoken={shareToken}&amp;isfrompush={isFromPush}" />
+        <deepLink
+            android:id="@+id/sharedMobileKeyRequestedDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=skr&amp;confirmationno={tripId}&amp;sharetoken={shareToken}&amp;isfrompush={isFromPush}" />
+    
+        <argument
+            android:name="orderAdded"
+            android:defaultValue="NONE"
+            app:argType="com.marriott.mrt.v10.core.persistence.models.booking.OrderAddedToProfile" />
+        <argument
+            android:name="tripsPage"
+            android:defaultValue="-1"
+            app:argType="integer" />
+        <argument
+            android:name="isFromPush"
+            android:defaultValue="false"
+            app:argType="boolean" />
+        <argument
+            android:name="shareToken"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="tripId"
+            android:defaultValue="-1"
+            app:argType="string"
+            app:nullable="true" />
+        <action
+            android:id="@+id/action_currentTripsCard_to_guestExperienceFragment"
+            app:destination="@id/guestExperienceFragment" />
+        <action
+            android:id="@+id/action_tripsFragment_to_legacyCheckInFragment"
+            app:destination="@id/legacyCheckInFragment" />
+        <action
+            android:id="@+id/action_tripsFragment_to_checkInFragment"
+            app:destination="@id/checkInFragment" />
+        <action
+            android:id="@+id/action_tripsFragment_to_findReservationFragment"
+            app:destination="@id/findReservationDialogFragment" />
+        <action
+            android:id="@+id/action_tripsFragment_to_checkoutFragment"
+            app:destination="@id/checkoutFragment" />
+        <action
+            android:id="@+id/action_currentTripsCardQuickAction_to_serviceRequest"
+            app:destination="@id/serviceRequestsFragment" />
+        <action
+            android:id="@+id/action_tripsFragment_to_webFragment"
+            app:destination="@id/webViewFragment" />
+        <action
+            android:id="@+id/action_tripsFragment_to_hotelBillFragment"
+            app:destination="@+id/accountActivityHotelBillFragment" />
+        <action
+            android:id="@+id/action_tripsFragment_to_chatConversation"
+            app:destination="@id/chatConversationFragment" />
+        <action
+            android:id="@+id/action_tripsFragment_to_chatMessage"
+            app:destination="@id/chatMessageFragment" />
+        <action
+            android:id="@+id/action_currentTripsCard_to_mobileKeyBottomSheetFragment"
+            app:destination="@id/mobileKeyBottomSheetFragment" />
+        <action
+            android:id="@+id/action_tripsFragment_to_actionDialogFragment"
+            app:destination="@id/actionDialogFragment" />
+        <action
+            android:id="@+id/action_tripsFragment_to_createNewWishListFragment"
+            app:destination="@+id/createNewWishListFragment" />
+        <action
+            android:id="@+id/action_tripsFragment_to_hotelBillUnavailableFragment"
+            app:destination="@+id/hotelBillUnavailableFragment" />
+        <action
+            android:id="@+id/action_currentTripsCard_to_tripUpdatesFragment"
+            app:destination="@id/tripUpdatesFragment" />
+        <action
+            android:id="@+id/action_tripsFragment_to_tripsSonderPreArrivalBottomSheet"
+            app:destination="@id/tripsSonderPreArrivalBottomSheet" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/guestExperienceFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.guest_experience.view.GuestExperienceFragment"
+        android:label="GuestExperienceFragment"
+        tools:layout="@layout/trips_fragment_guest_experience_10">
+        <deepLink
+            android:id="@+id/guestExperienceDeepLink"
+            app:uri="marriott://mobile?fid=ge&amp;confirmationno={tripId}" />
+        <deepLink
+            android:id="@+id/guestExperienceDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=ge&amp;confirmationno={tripId}" />
+    
+        <argument
+            android:name="tripId"
+            app:argType="string"
+            app:nullable="false" />
+        <argument
+            android:name="enableFadeItems"
+            android:defaultValue="false"
+            app:argType="boolean" />
+        <argument
+            android:name="navActionId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="surveyId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <action
+            android:id="@+id/action_guestExperienceFragment_to_tripUpdatesFragment"
+            app:destination="@id/tripUpdatesFragment" />
+        <action
+            android:id="@+id/action_guestExperienceFragment_to_webViewFragment"
+            app:destination="@id/webViewFragment" />
+        <action
+            android:id="@+id/action_guestExperienceFragment_to_reservationDetailsFragment"
+            app:destination="@id/reservationDetailsFragment" />
+        <action
+            android:id="@+id/action_guestExperienceFragment_to_legacyReservationDetailsFragment"
+            app:destination="@id/legacyReservationDetailsFragment" />
+        <action
+            android:id="@+id/action_guestExperienceFragment_to_hotelDiningWebFragment"
+            app:destination="@id/hotelDiningWebViewFragment" />
+        <action
+            android:id="@+id/action_guestExperienceFragment_to_shuttleTrackerWebFragment"
+            app:destination="@id/shuttleTrackerWebViewFragment" />
+        <action
+            android:id="@+id/action_guestExperienceFragment_to_coBrandWebFragment"
+            app:destination="@id/coBrandWebFragment" />
+        <action
+            android:id="@+id/action_guestExperienceFragment_to_chatMessage"
+            app:destination="@id/chatMessageFragment" />
+        <action
+            android:id="@+id/action_guestExperienceFragment_to_checkOutFragment"
+            app:destination="@id/checkoutFragment" />
+        <action
+            android:id="@+id/action_guestExperienceFragment_to_serviceRequestsFragment"
+            app:destination="@id/serviceRequestsFragment" />
+        <action
+            android:id="@+id/action_guestExperienceFragment_to_legacyCheckInFragment"
+            app:destination="@id/legacyCheckInFragment"
+            app:popUpTo="@id/guestExperienceFragment"
+            app:popUpToInclusive="false" />
+        <action
+            android:id="@+id/action_guestExperienceFragment_to_checkInFragment"
+            app:destination="@id/checkInFragment"
+            app:popUpTo="@id/guestExperienceFragment"
+            app:popUpToInclusive="false" />
+        <action
+            android:id="@+id/action_guestExperienceFragment_to_stayDetailsRequestMobileKeyViewModelFragment"
+            app:destination="@id/stayDetailsRequestMobileKeyViewModelFragment" />
+        <action
+            android:id="@+id/action_guestExperienceFragment_to_actionDialogFragment"
+            app:destination="@id/actionDialogFragment" />
+        <action
+            android:id="@+id/action_guestExperienceFragment_to_hotelSpaFragment"
+            app:destination="@id/hotelSpaFragment" />
+        <action
+            android:id="@+id/action_guestExperienceFragment_to_hotelFitnessFragment"
+            app:destination="@id/hotelFitnessFragment" />
+        <action
+            android:id="@+id/action_guestExperienceFragment_to_mobileKeyBottomSheetFragment"
+            app:destination="@id/mobileKeyBottomSheetFragment" />
+        <action
+            android:id="@+id/action_guestExperienceFragment_to_reserveRideBottomSheetFragment"
+            app:destination="@id/reserveRideBottomSheetFragment" />
+        <action
+            android:id="@+id/action_guestExperienceFragment_to_roomUpgradeFragment"
+            app:destination="@id/roomUpgradeFragment" />
+        <action
+            android:id="@+id/action_guestExperienceFragment_to_customizeYourStayFragment"
+            app:destination="@id/customizeYourStayFragment" />
+        <action
+            android:id="@+id/action_guestExperienceFragment_to_tripsSonderPreArrivalBottomSheetFragment"
+            app:destination="@id/tripsSonderPreArrivalBottomSheet" />
+    </fragment>
+
+    <dialog
+        android:id="@+id/tripsSonderPreArrivalBottomSheet"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.sonder_prearrival.view.TripsSonderPreArrivalBottomSheetFragment"
+        android:label="TripsSonderPreArrivalBottomSheet">
+
+        <argument
+            android:name="confirmationNumber"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_tripsSonderPreArrivalBottomSheet_to_webViewFragment"
+            app:destination="@id/webViewFragment" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/reserveRideBottomSheetFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.reserve_ride.view.ReserveRideBottomSheetFragment"
+        android:label="ReserveRideBottomSheetFragment">
+        <argument
+            android:name="latitude"
+            app:argType="string" />
+        <argument
+            android:name="longitude"
+            app:argType="string" />
+        <argument
+            android:name="address"
+            app:argType="string" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/chargeSummaryFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.charge_summary.view.ChargeSummaryFragment"
+        android:label="ChargeSummaryFragment"
+        tools:layout="@layout/trips_fragment_charge_summary_dialog_10">
+        <argument
+            android:name="tripId"
+            app:argType="string" />
+    </dialog>
+
+    <fragment
+        android:id="@+id/checkoutFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.checkout.view.CheckoutFragment"
+        android:label="CheckoutFragment"
+        tools:layout="@layout/nomad_fragment_checkout_10">
+        <deepLink
+            android:id="@+id/checkOutDeepLink"
+            app:uri="marriott://mobile?fid=co&amp;confirmationno={tripId}" />
+        <deepLink
+            android:id="@+id/checkOutDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=co&amp;confirmationno={tripId}" />
+    
+        <deepLink
+            android:id="@+id/checkOutActionDeepLink"
+            app:uri="marriott://mobile?fid=coe&amp;confirmationno={tripId}" />
+        <deepLink
+            android:id="@+id/checkOutActionDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=coe&amp;confirmationno={tripId}" />
+    
+        <argument
+            android:name="tripId"
+            app:argType="string"
+            app:nullable="false" />
+        <action
+            android:id="@+id/action_checkOutFragment_to_guestExperienceFragment"
+            app:destination="@id/guestExperienceFragment"
+            app:popUpTo="@id/tripsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/legacyCheckInFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.check_in_legacy.view.CheckInFragment"
+        android:label="LegacyCheckInFragment"
+        tools:layout="@layout/nomad_layout_check_in_old_10">
+        <!-- TODO: Move to Check-In refresh fragment after the feature flag is removed. Until then,
+                   Check In deep links and push notifications will be resolved by MainViewModel.-->
+        <!--        <deepLink-->
+        <!--            android:id="@+id/checkInDeepLink"-->
+        <!--            app:uri="marriott://mobile?fid=ci&amp;confirmationno={tripId}&amp;isfrompush={isFromPush}" />-->
+        <!--        <deepLink-->
+        <!--            android:id="@+id/checkInActionDeepLink"-->
+        <!--            app:uri="marriott://mobile?fid=cie&amp;confirmationno={tripId}&amp;isfrompush={isFromPush}" />-->
+        <argument
+            android:name="tripId"
+            app:argType="string"
+            app:nullable="false" />
+        <argument
+            android:name="originPageName"
+            android:defaultValue=""
+            app:argType="string"
+            app:nullable="false" />
+        <argument
+            android:name="isFromPush"
+            android:defaultValue="false"
+            app:argType="boolean" />
+        <action
+            android:id="@+id/action_legacyCheckInFragment_to_guestExperienceFragment"
+            app:destination="@id/guestExperienceFragment"
+            app:popUpTo="@id/tripsFragment"
+            app:popUpToInclusive="false" />
+        <action
+            android:id="@+id/action_legacyCheckInFragment_to_coBrandWebFragment"
+            app:destination="@+id/coBrandWebFragment" />
+        <action
+            android:id="@+id/action_legacyCheckInFragment_to_actionDialogFragment"
+            app:destination="@id/actionDialogFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/checkInFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.check_in.view.CheckInFragment"
+        android:label="CheckInFragment"
+        tools:layout="@layout/nomad_fragment_check_in_10">
+        <argument
+            android:name="confirmationNumber"
+            app:argType="string"
+            app:nullable="false" />
+        <argument
+            android:name="originPageName"
+            android:defaultValue=""
+            app:argType="string"
+            app:nullable="false" />
+        <argument
+            android:name="isFromPush"
+            android:defaultValue="false"
+            app:argType="boolean" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/findReservationDialogFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.find_reservation.view.FindReservationDialogFragment"
+        android:label="FindReservationDialogFragment">
+
+        <action
+            android:id="@+id/action_findReservationFragment_to_confirmationNumberInfoFragment"
+            app:destination="@id/confirmationNumberInfoFragment" />
+
+        <action
+            android:id="@+id/action_findReservationFragment_to_legacyReservationDetailsFragment"
+            app:destination="@id/legacyReservationDetailsFragment" />
+        <action
+            android:id="@+id/action_findReservationFragment_to_reservationDetailsFragment"
+            app:destination="@id/reservationDetailsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/hotelBillUnavailableFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.hotel_bill_unavailable.view.HotelBillUnavailableFragment"
+        android:label="HotelBillUnavailableFragment">
+
+        <argument
+            android:name="propertyName"
+            app:argType="string"
+            app:nullable="false" />
+        <argument
+            android:name="phoneNumber"
+            app:argType="string"
+            app:nullable="false" />
+        <argument
+            android:name="brandCode"
+            app:argType="string"
+            app:nullable="false" />
+        <argument
+            android:name="endDate"
+            app:argType="string"
+            app:nullable="false" />
+
+    </fragment>
+
+    <dialog
+        android:id="@+id/confirmationNumberInfoFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.find_reservation.view.ConfirmationNumberInfoFragment"
+        android:label="ConfirmationNumberInfoFragment"/>
+
+    <fragment
+        android:id="@+id/reservationDetailsFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.reservation_details.view.ReservationDetailsFragment"
+        android:label="ReservationDetailsFragment"
+        tools:layout="@layout/trips_fragment_reservation_details_10">
+
+        <!-- TODO: Switch Deeplink from legacy once this goes live. RD not currently used via push. -->
+        <argument
+            android:name="orderId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="tripId"
+            app:argType="string"
+            app:nullable="false" />
+        <argument
+            android:name="startDate"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="endDate"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="itemId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="propertyCode"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <action
+            android:id="@+id/action_reservationDetailsFragment_to_tripsFragment"
+            app:destination="@id/tripsFragment"
+            app:popUpTo="@+id/tripsFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_launch_web"
+            app:destination="@+id/webViewFragment" />
+        <action
+            android:id="@+id/action_reservationDetailsFragment_to_coBrandWebFragment"
+            app:destination="@id/coBrandWebFragment" />
+        <action
+            android:id="@+id/action_reservationDetailsFragment_to_roomUpgradeFragment"
+            app:destination="@id/roomUpgradeFragment" />
+        <action
+            android:id="@+id/action_reservationDetailsFragment_to_chargeSummaryFragment"
+            app:destination="@id/chargeSummaryFragment" />
+        <action
+            android:id="@+id/action_reservationDetailsFragment_to_customizeYourStayFragment"
+            app:destination="@id/customizeYourStayFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/legacyReservationDetailsFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.reservation_details_legacy.view.ReservationDetailsFragment"
+        android:label="LegacyReservationDetailsFragment"
+        tools:layout="@layout/trips_fragment_reservation_details_old_10">
+
+        <deepLink
+            android:id="@+id/reservationDetailsDeepLink"
+            app:uri="marriott://mobile?fid=rd&amp;confirmationno={tripId}" />
+        <deepLink
+            android:id="@+id/reservationDetailsDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=rd&amp;confirmationno={tripId}" />
+    
+
+        <argument
+            android:name="orderId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="tripId"
+            app:argType="string"
+            app:nullable="false" />
+        <argument
+            android:name="startDate"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="endDate"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="itemId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="propertyCode"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <action
+            android:id="@+id/action_reviewReservationFragment_to_rateDetailsFragment"
+            app:destination="@id/rateDetailsFragment" />
+        <action
+            android:id="@+id/action_launch_web"
+            app:destination="@+id/webViewFragment" />
+        <action
+            android:id="@+id/action_reservationDetailsFragment_to_tripsFragment"
+            app:destination="@id/tripsFragment"
+            app:popUpTo="@+id/tripsFragment"
+            app:popUpToInclusive="true" />
+
+        <action
+            android:id="@+id/action_reservationDetailsFragment_to_coBrandWebFragment"
+            app:destination="@+id/coBrandWebFragment" />
+        <action
+            android:id="@+id/action_reservationDetailsFragment_to_petPolicyInfoFragment"
+            app:destination="@id/petPolicyFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/tripsSignedOutFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.trips_signed_out_state.view.TripsSignedOutFragment"
+        android:label="TripsSignedOutFragment">
+        <action
+            android:id="@+id/action_tripsSignedOutFragment_to_findReservationFragment"
+            app:destination="@id/findReservationDialogFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/serviceRequestsFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.service_requests.view.ServiceRequestsFragment"
+        android:label="ServiceRequestsFragment">
+
+        <deepLink
+            android:id="@+id/serviceRequestDeepLink"
+            app:uri="marriott://mobile?fid=sq&amp;confirmationno={tripId}" />
+        <deepLink
+            android:id="@+id/serviceRequestDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=sq&amp;confirmationno={tripId}" />
+    
+
+        <argument
+            android:name="tripId"
+            app:argType="string"
+            app:nullable="false" />
+        <action
+            android:id="@+id/action_serviceRequest_to_serviceOptions"
+            app:destination="@id/serviceOptionsFragment"
+            app:launchSingleTop="false" />
+        <action
+            android:id="@+id/action_serviceRequest_to_myRequests"
+            app:destination="@id/myRequestsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/myRequestsFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.my_requests.view.MyRequestsFragment"
+        android:label="MyRequestsFragment">
+        <argument
+            android:name="tripId"
+            app:argType="string"
+            app:nullable="false" />
+        <action
+            android:id="@+id/action_myRequestsFragment_to_chatMessage"
+            app:destination="@id/chatMessageFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/serviceOptionsFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.service_options.view.ServiceOptionsFragment"
+        android:label="ServiceOptionsFragment">
+        <argument
+            android:name="tripId"
+            app:argType="string"
+            app:nullable="false" />
+        <argument
+            android:name="categoryId"
+            app:argType="string"
+            app:nullable="false" />
+    </fragment>
+    <fragment
+        android:id="@+id/roomUpgradeFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.room_upgrade.view.RoomUpgradeFragment"
+        android:label="RoomUpgradeFragment"
+        tools:layout="@layout/trips_fragment_room_upgrade_10">
+        <argument
+            android:name="tripId"
+            app:argType="string"
+            app:nullable="false" />
+        <argument
+            android:name="propertyCode"
+            app:argType="string"
+            app:nullable="false" />
+    </fragment>
+    <dialog
+        android:id="@+id/customizeYourStayFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.customize_your_stay.view.CustomizeYourStayDialogFragment"
+        android:label="CustomizeYourStayFragment">
+        <argument
+            android:name="tripId"
+            app:argType="string"
+            app:nullable="false" />
+        <argument
+            android:name="propertyCode"
+            app:argType="string"
+            app:nullable="false" />
+        <argument
+            android:name="brandCode"
+            app:argType="string"
+            app:nullable="false" />
+        <action
+            android:id="@+id/action_launch_web"
+            app:destination="@+id/webViewFragment" />
+    </dialog>
+    <fragment
+        android:id="@+id/webViewFragment"
+        android:name="com.marriott.mrt.v10.features.web.standard.view.StandardWebViewFragment"
+        android:label="StandardWebViewFragment">
+        <argument
+            android:name="url"
+            app:argType="string" />
+
+        <argument
+            android:name="title"
+            android:defaultValue=""
+            app:argType="string"
+            app:nullable="false" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/shuttleTrackerWebViewFragment"
+        android:name="com.marriott.mrt.v10.features.web.shuttle_tracker.view.ShuttleTrackerWebViewFragment"
+        android:label="ShuttleTrackerWebViewFragment">
+
+        <deepLink
+            android:id="@+id/guestExperienceShuttleTrackerDeepLink"
+            app:uri="marriott://mobile?fid=as&amp;confirmationno={tripId}" />
+        <deepLink
+            android:id="@+id/guestExperienceShuttleTrackerDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=as&amp;confirmationno={tripId}" />
+    
+        <argument
+            android:name="url"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="tripId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/hotelDiningWebViewFragment"
+        android:name="com.marriott.mrt.v10.features.web.hotel_dining.view.HotelDiningWebViewFragment"
+        android:label="hotelDiningWebViewFragment">
+        <deepLink
+            android:id="@+id/guestExperienceMobileDiningDeepLink"
+            app:uri="marriott://mobile?fid=md&amp;confirmationno={tripId}" />
+        <deepLink
+            android:id="@+id/guestExperienceMobileDiningDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=md&amp;confirmationno={tripId}" />
+    
+        <argument
+            android:name="url"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="token"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="tripId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/accountActivityHotelBillFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sub_features.account_activity.hotel_bill.view.AccountActivityHotelBillFragment"
+        android:label="AccountActivityHotelBillFragment">
+
+        <argument
+            android:name="startDate"
+            app:argType="string" />
+
+        <argument
+            android:name="endDate"
+            app:argType="string" />
+
+        <argument
+            android:name="folioId"
+            android:defaultValue=""
+            app:argType="string" />
+
+        <argument
+            android:name="propertyId"
+            app:argType="string" />
+
+    </fragment>
+    <fragment
+        android:id="@+id/chatConversationFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.chat.conversation.view.ChatConversationFragment"
+        android:label="ChatConversationFragment">
+
+        <action
+            android:id="@+id/action_conversation_to_message"
+            app:destination="@id/chatMessageFragment" />
+    </fragment>
+
+    <dialog
+        android:id="@+id/chatMessageFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.chat.message.view.ChatMessageFragment"
+        android:label="ChatMessageFragment">
+
+        <deepLink
+            android:id="@+id/chatMessageDeepLink"
+            app:uri="marriott://mobile?fid=sfc&amp;confirmationno={confirmationCode}" />
+        <deepLink
+            android:id="@+id/chatMessageDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=sfc&amp;confirmationno={confirmationCode}" />
+    
+        <deepLink
+            android:id="@+id/chatWindowDeepLink"
+            app:uri="marriott://mobile?fid=cht&amp;confirmationno={confirmationCode}" />
+        <deepLink
+            android:id="@+id/chatWindowDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=cht&amp;confirmationno={confirmationCode}" />
+    
+
+        <argument
+            android:name="confirmationCode"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+
+    </dialog>
+
+    <dialog
+        android:id="@+id/roomNotificationsFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.room_notification.view.RoomNotificationFragment"
+        android:label="RoomNotificationsFragment"
+        tools:layout="@layout/trips_fragment_room_notification_10">
+
+        <deepLink
+            android:id="@+id/roomNotificationDeepLink"
+            app:uri="marriott://mobile?fid=rrn&amp;confirmationno={tripId}" />
+        <deepLink
+            android:id="@+id/roomNotificationDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=rrn&amp;confirmationno={tripId}" />
+    
+        <deepLink
+            android:id="@+id/roomNotificationMKReadyRequireFrontDeskDeepLink"
+            app:uri="marriott://mobile?fid=mrn&amp;confirmationno={tripId}" />
+        <deepLink
+            android:id="@+id/roomNotificationMKReadyRequireFrontDeskDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=mrn&amp;confirmationno={tripId}" />
+    
+        <deepLink
+            android:id="@+id/roomNotificationMKReadyPhysicalCheckinDeepLink"
+            app:uri="marriott://mobile?fid=mrs&amp;confirmationno={tripId}" />
+        <deepLink
+            android:id="@+id/roomNotificationMKReadyPhysicalCheckinDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=mrs&amp;confirmationno={tripId}" />
+    
+        <deepLink
+            android:id="@+id/roomNotificationMKReadyFrontDeskDeepLink"
+            app:uri="marriott://mobile?fid=rmn&amp;confirmationno={tripId}" />
+        <deepLink
+            android:id="@+id/roomNotificationMKReadyFrontDeskDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=rmn&amp;confirmationno={tripId}" />
+    
+        <deepLink
+            android:id="@+id/roomNotificationMKReadySkipDeskDeepLink"
+            app:uri="marriott://mobile?fid=rms&amp;confirmationno={tripId}" />
+        <deepLink
+            android:id="@+id/roomNotificationMKReadySkipDeskDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=rms&amp;confirmationno={tripId}" />
+    
+        <deepLink
+            android:id="@+id/roomNotificationCompUpgradeDeepLink"
+            app:uri="marriott://mobile?fid=rru&amp;confirmationno={tripId}" />
+        <deepLink
+            android:id="@+id/roomNotificationCompUpgradeDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=rru&amp;confirmationno={tripId}" />
+    
+        <deepLink
+            android:id="@+id/roomNotificationCompUpgradeFrontDeskDeepLink"
+            app:uri="marriott://mobile?fid=run&amp;confirmationno={tripId}" />
+        <deepLink
+            android:id="@+id/roomNotificationCompUpgradeFrontDeskDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=run&amp;confirmationno={tripId}" />
+    
+        <deepLink
+            android:id="@+id/roomNotificationCompUpgradeMobileKeyDeepLink"
+            app:uri="marriott://mobile?fid=rus&amp;confirmationno={tripId}" />
+        <deepLink
+            android:id="@+id/roomNotificationCompUpgradeMobileKeyDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=rus&amp;confirmationno={tripId}" />
+    
+        <deepLink
+            android:id="@+id/roomNotificationRoomReadyFrontDeskDeepLink"
+            app:uri="marriott://mobile?fid=sfd&amp;confirmationno={tripId}" />
+        <deepLink
+            android:id="@+id/roomNotificationRoomReadyFrontDeskDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=sfd&amp;confirmationno={tripId}" />
+    
+
+        <argument
+            android:name="tripId"
+            app:argType="string"
+            app:nullable="false" />
+    </dialog>
+    <dialog
+        android:id="@+id/stayDetailsRequestMobileKeyViewModelFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.guest_experience.request_mobile_key.view.RequestMobileKeyDialogFragment"
+        android:label="StayDetailsRequestMobileKeyViewModelFragment"
+        tools:layout="@layout/nomad_fragment_request_mobile_key_10">
+        <action
+            android:id="@+id/action_stayDetailsRequestMobileKeyViewModelFragment_to_webView"
+            app:destination="@+id/webViewFragment" />
+        <argument android:name="tripId" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/mobileKeyDebugFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.mobile_key.debug.view.MobileKeyDebugFragment"
+        android:label="MobileKeyDebugFragment"
+        tools:layout="@layout/nomad_fragment_mobile_key_debug_10" />
+    <fragment
+        android:id="@+id/housekeepingFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.housekeeping.HousekeepingFragment"
+        android:label="HousekeepingFragment" />
+
+    <fragment
+        android:id="@+id/coBrandWebFragment"
+        android:name="com.marriott.mrt.v10.features.web.cobrand.view.CoBrandWebFragment"
+        android:label="CoBrandWebFragment">
+        <argument
+            android:name="cartId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="webUrl"
+            app:argType="string" />
+    </fragment>
+
+    <dialog
+        android:id="@+id/petPolicyFragment"
+        android:name="com.marriott.mrt.v10.features.booking.sub_features.pet_policy.view.PetPolicyInfoFragment"
+        android:label="PetPolicyFragment"
+        tools:layout="@layout/commerce_fragment_pet_policy_info_10">
+        <argument
+            android:name="propertyId"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_petPolicyInfoFragment_to_webFragment"
+            app:destination="@+id/webViewFragment" />
+    </dialog>
+    <fragment
+        android:id="@+id/tripUpdatesFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.trip_updates.view.TripUpdatesFragment"
+        android:label="TripUpdatesFragment">
+        <argument
+            android:name="tripId"
+            app:argType="string" />
+        <argument
+            android:name="isFromPush"
+            android:defaultValue="false"
+            app:argType="boolean" />
+        <deepLink
+            android:id="@+id/tripUpdatesDeepLink"
+            app:uri="marriott://mobile?fid=tu&amp;confirmationno={tripId}&amp;isfrompush={isFromPush}" />
+        <deepLink
+            android:id="@+id/tripUpdatesDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=tu&amp;confirmationno={tripId}&amp;isfrompush={isFromPush}" />
+    
+        <deepLink
+            android:id="@+id/tripUpdatesSNAGDeepLink"
+            app:uri="marriott://mobile?fid=snag&amp;confirmationno={tripId}&amp;isfrompush={isFromPush}" />
+        <deepLink
+            android:id="@+id/tripUpdatesSNAGDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=snag&amp;confirmationno={tripId}&amp;isfrompush={isFromPush}" />
+    
+        <deepLink
+            android:id="@+id/tripUpdatesSNADDeepLink"
+            app:uri="marriott://mobile?fid=snad&amp;confirmationno={tripId}&amp;isfrompush={isFromPush}" />
+        <deepLink
+            android:id="@+id/tripUpdatesSNADDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=snad&amp;confirmationno={tripId}&amp;isfrompush={isFromPush}" />
+    
+        <action
+            android:id="@+id/action_tripUpdatesFragment_to_actionDialogFragment"
+            app:destination="@id/actionDialogFragment" />
+        <action
+            android:id="@+id/action_tripUpdatesFragment_to_stayDetailsRequestMobileKeyViewModelFragment"
+            app:destination="@id/stayDetailsRequestMobileKeyViewModelFragment" />
+    </fragment>
+
+    <include app:graph="@navigation/shared_booking_10" />
+    <include app:graph="@navigation/shared_components_10" />
+    <include app:graph="@navigation/mobile_key_10" />
+    <include app:graph="@navigation/loyalty_mfa_10" />
+    <include app:graph="@navigation/loyalty_shared_wishlist_10" />
+    <include app:graph="@navigation/loyalty_sign_in_10" />
+    <include app:graph="@navigation/booking_location_selections_10" />
+
+</navigation>

@@ -1,0 +1,356 @@
+.loginLanding {
+  --login-landing-bg: #171614;
+  --login-landing-panel: #ffffff;
+  --login-landing-ink: #161719;
+  --login-landing-muted: #6f766f;
+  --login-landing-button: #ec5b24;
+  --login-landing-button-hover: #d44f1e;
+
+  position: relative;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 31vw);
+  background: var(--login-landing-bg);
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+.loginLanding::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: rgb(0 0 0 / 0.22);
+  pointer-events: none;
+}
+
+.slides {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--login-landing-bg);
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  z-index: 1;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  transition: opacity 800ms ease-in-out;
+}
+
+/* Outgoing slide stays fully opaque beneath the incoming one as it fades in, so
+   on-screen coverage never drops (no black flash, no mid-fade dip). It sits above
+   the plain layer so it always covers a slide still fading out from the prior step
+   — on wrap-around that older slide has a higher DOM index and would otherwise
+   paint on top at an equal z-index, flashing the previous round's image. */
+.slide.prev {
+  opacity: 1;
+  z-index: 2;
+}
+
+.slide.active {
+  opacity: 1;
+  z-index: 3;
+}
+
+.story {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 4vw, 64px);
+  pointer-events: none;
+}
+
+.brand {
+  width: clamp(128px, 10vw, 172px);
+  color: #ffffff;
+  display: block;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.brandMark {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.carouselControls {
+  max-width: 620px;
+  margin-top: auto;
+  pointer-events: none;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.pagerItem {
+  width: 34px;
+  height: 3px;
+  position: relative;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.3);
+}
+
+.pagerFill,
+.pagerFillFull {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #ffffff;
+  transform-origin: left center;
+}
+
+.pagerFillFull {
+  transform: scaleX(1);
+}
+
+/* Duration is set inline to the slide dwell. `forwards` holds the bar full while
+   the carousel waits for the next image to decode. */
+.pagerFill {
+  transform: scaleX(0);
+  animation: login-pager-fill linear forwards;
+}
+
+.panel {
+  grid-column: 2;
+  min-height: 100dvh;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: clamp(20px, 2.6vw, 40px);
+}
+
+.card {
+  width: 360px;
+  height: 400px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 28px 24px 24px;
+  background: var(--login-landing-panel);
+  color: var(--login-landing-ink);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.14);
+  overflow: clip;
+}
+
+.loginPanel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+}
+
+.loginPanelHeader {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  margin-bottom: 8px;
+}
+
+.loginPanelSquiggle {
+  position: absolute;
+  top: 65px;
+  left: calc(50% - 180px);
+  width: 190px;
+  height: auto;
+  pointer-events: none;
+}
+
+.loginPanelBrand {
+  position: relative;
+  top: 10px;
+  z-index: 1;
+  width: 130px;
+  height: auto;
+  color: #1c1c1c;
+}
+
+.loginPanelBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.loginPanel h1 {
+  margin: 0;
+  color: var(--login-landing-ink);
+  font-size: 26px;
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: 0;
+}
+
+.loginPanelWelcome {
+  max-width: 280px;
+  margin: 0;
+  color: var(--login-landing-ink);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.loginPanelFooter {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.loginPanelStatus {
+  margin: 0;
+  color: #8a939b;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.loginPanelButton {
+  width: 100%;
+  min-height: clamp(44px, 3.4vw, 46px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--login-landing-button);
+  color: #ffffff;
+  font-size: clamp(14px, 1vw, 15px);
+  font-weight: 650;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    background-color 140ms ease,
+    opacity 140ms ease;
+}
+
+.loginPanelButton:hover,
+.loginPanelButton:focus-visible {
+  background: var(--login-landing-button-hover);
+  color: #ffffff;
+  opacity: 1;
+}
+
+.loginPanelButton:focus-visible {
+  outline: 3px solid rgb(236 91 36 / 0.32);
+  outline-offset: 4px;
+}
+
+.loginPanelLoading {
+  cursor: progress;
+  opacity: 0.88;
+  pointer-events: none;
+}
+
+.loginPanelSpinner {
+  width: 1em;
+  height: 1em;
+  flex: 0 0 auto;
+  border: 2px solid rgb(255 255 255 / 0.45);
+  border-top-color: #ffffff;
+  border-radius: 999px;
+  animation: login-panel-spin 800ms linear infinite;
+}
+
+@media (max-width: 1080px) {
+  .loginLanding {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    grid-column: 1;
+    min-height: 100dvh;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card {
+    width: 360px;
+    height: 400px;
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 640px) {
+  .story,
+  .panel {
+    padding: 24px;
+  }
+
+  .card {
+    width: 360px;
+    height: 400px;
+    min-height: 400px;
+    padding: 28px 24px 24px;
+  }
+
+  .loginPanel h1 {
+    font-size: 22px;
+  }
+
+  .loginPanelWelcome {
+    font-size: 13px;
+  }
+
+  .loginPanelStatus {
+    font-size: 12px;
+  }
+
+  .loginPanelButton {
+    min-height: 40px;
+    font-size: 13px;
+  }
+}
+
+@keyframes login-pager-fill {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes login-panel-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* The carousel does not auto-advance under reduced motion (guarded in JS), so the
+   first slide stays put; drop the transition/animation for safety. */
+@media (prefers-reduced-motion: reduce) {
+  .slide {
+    transition: none;
+  }
+
+  .pagerFill {
+    animation: none;
+    transform: scaleX(1);
+  }
+
+  .loginPanelSpinner {
+    animation: none;
+  }
+}

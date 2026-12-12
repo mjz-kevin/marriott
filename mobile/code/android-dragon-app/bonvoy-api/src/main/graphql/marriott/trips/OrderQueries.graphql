@@ -1,0 +1,39 @@
+query androidTripDetails($orderId: ID!, $deviceId: String, $includeDeviceId: Boolean = true) {
+    order(id: $orderId) {
+        ... TripOrder
+    }
+}
+
+query androidFindMyReservation($input: orderByOrderIdInput!, $deviceId: String, $includeDeviceId: Boolean = false) {
+    orderByOrderId(input: $input) {
+        ... TripOrder
+    }
+}
+
+
+# Trip Order fragment must be in the same file as the query that has the parameter
+# In this case, it would be $deviceId from the AndroidTripDetails query needs to be visible to stay.
+# This is due to poor parameterization support for fragment. https://github.com/graphql/graphql-spec/issues/204
+fragment TripOrder on Order {
+    id
+    items {
+        id
+        requestedBy
+        accertifyTransactionId
+        stay @skip(if: $includeDeviceId) {
+            ...stayFields
+        }
+        stayWithDeviceId: stay(deviceId: $deviceId) @include(if: $includeDeviceId){
+            ...stayFields
+        }
+        ...TripItemFields
+    }
+    ...TripOrderRates
+}
+
+fragment TripOrderRates on Order {
+    rateAmounts {
+        points
+        freeNightsPoints
+    }
+}

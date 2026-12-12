@@ -1,0 +1,25 @@
+query iOSChinaHrtGiftCardInfoQuery($input: HrtCommercePaymentGiftCardInfoInput!) {
+  commerce {
+    payment {
+      giftcard {
+        hrtGiftCardInfo(input: $input) @contentError(
+          options: {
+            overrides: [
+              {
+                codesToReplace: ["fallback"]
+                replaceWithCode: "LOY-MOB-GC-404"
+              }
+            ]
+          }
+        ) {
+          ... on HrtCommercePaymentGiftCardInfoSuccess {
+            cardNumber
+            securityCode
+          }
+          ...iOSChinaElevatedTokenRequiredErrorFragment
+          ...iOSChinaStatusFragment
+        }
+      }
+    }
+  }
+}

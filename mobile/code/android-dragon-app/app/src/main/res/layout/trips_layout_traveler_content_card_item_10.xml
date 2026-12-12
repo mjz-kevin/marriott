@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.guest_experience.view_model.nested_view_model.travel_info.adapter_model.GuestExperienceTravelerCardItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.guest_experience.view_model.nested_view_model.travel_info.adapter_model.GuestExperienceTravelerActions" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/guest_experience_traveler_content_card_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <include
+            android:id="@+id/guest_experience_header_divider"
+            layout="@layout/platform_item_divider_section_header_10"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toTopOf="@+id/guest_experience_traveler_content_card_view"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/guest_experience_traveler_content_card_view"
+            style="@style/Card.Type4"
+            android:layout_width="match_parent"
+            android:layout_height="160dp"
+            android:layout_margin="@dimen/space_xlarge"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/guest_experience_header_divider">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <ImageView
+                    android:id="@+id/guest_experience_traveler_content_imageview"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:foreground="@color/overlay_solid"
+                    android:importantForAccessibility="no"
+                    android:scaleType="centerCrop"
+                    app:errorDrawableRes="@{R.drawable.default_image_blank_10}"
+                    app:glideImageUrl="@{item.imageUrl}"
+                    app:skeletonLoader="@{guestExperienceTravelerCardSkeletonView}"
+                    tools:src="@drawable/bookbrands_ar" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/guest_experience_traveler_content_textview"
+                    style="@style/Text.SubTitle.Large.Inverse"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_xlarge"
+                    android:layout_marginTop="@dimen/space_xlarge"
+                    android:layout_marginEnd="@dimen/space_xlarge"
+                    android:text="@string/TRAVELER_CONTENT_CARD_TITLE"
+                    android:textAlignment="center"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/guest_experience_traveler_content_imageview" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/guest_experience_traveler_content_button"
+                    style="@style/Button.Primary.Small.Inverse"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_marginBottom="@dimen/space_demi_xlarge"
+                    android:onClick="@{() -> adapterAction.onTravelerCardClicked(item.webUrl)}"
+                    android:text="@{item.locationText}"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="@+id/guest_experience_traveler_content_imageview"
+                    app:layout_constraintStart_toStartOf="parent"
+                    tools:text="Explore Location" />
+
+                <com.marriott.components.skeleton.SkeletonComponent
+                    android:id="@+id/guest_experience_traveler_card_skeleton_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    app:cardCornerRadius="@dimen/border_radius_card_sharp"
+                    app:skeleton_background="@color/card_border_default" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

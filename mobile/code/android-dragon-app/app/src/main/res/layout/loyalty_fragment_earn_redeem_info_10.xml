@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.loyalty.account_hub.earn_redeem_pages.earn_redeem_stay.view_model.EarnRedeemInfoDialogViewModel" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/space_xlarge"
+        android:paddingBottom="@dimen/space_demi_xlarge">
+
+        <ImageView
+            android:id="@+id/earn_redeem_stay_points_grab_bar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:importantForAccessibility="no"
+            android:src="@drawable/drag_bar_image" />
+
+        <ImageView
+            android:id="@+id/earn_redeem_stay_points_close_button_image_view"
+            style="@style/ImageView.Close.Inverse"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginTop="@dimen/space_medium"
+            android:contentDescription="@string/CLOSE_ADA"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:onClick="@{() -> viewModel.onCloseClicked()}"
+            android:src="@drawable/ic_close_10"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:tint="@color/icon_default" />
+
+        <ImageView
+            android:id="@+id/earn_redeem_stay_points_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:importantForAccessibility="no"
+            android:src="@{viewModel.viewState.earnRedeemInfoType.iconRes}"
+            app:tint="@color/icon_action" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/earn_redeem_stay_title_text_view"
+            style="@style/Text.Title.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            android:gravity="center"
+            android:text="@{viewModel.viewState.earnRedeemInfoType.title}"
+            tools:text="Cash + Points" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/earn_redeem_stay_points_body_text_view"
+            style="@style/Text.Body.Medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            android:gravity="center"
+            android:text="@{viewModel.viewState.earnRedeemInfoType.subtitle}"
+            tools:text="You and your points can go further when you use cash + points." />
+
+        <com.google.android.material.divider.MaterialDivider
+            android:id="@+id/divider"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:importantForAccessibility="no"
+            app:dividerColor="@color/divider" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/how_to_book_title_text_view"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_gravity="start"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:text="@string/EARN_STAY_CASH_POINTS_HOW_TO_BOOK"
+            tools:text="How to book" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/how_to_book_recycler_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="@dimen/space_medium"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:setTileItems="@{viewModel.viewState.earnRedeemInfoType.howToBookItems}"
+            tools:itemCount="3"
+            tools:listitem="@layout/platform_item_bullet_tile_10" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/terms_and_conditions_text_view"
+                style="@style/Text.Body.XSmall"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_demi_xlarge"
+                android:onClick="@{()->viewModel.onTermsConditionsClicked()}"
+                android:text="@string/TERMS_AND_CONDITIONS_TITLE"
+                app:layout_constraintBottom_toTopOf="@id/terms_condition_divider_bottom"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <View
+                android:id="@+id/terms_condition_divider_bottom"
+                style="@style/Divider.Horizontal"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/border_width_thin"
+                android:background="@color/icon_default"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="@id/terms_and_conditions_text_view"
+                app:layout_constraintStart_toStartOf="@id/terms_and_conditions_text_view"
+                app:layout_constraintTop_toBottomOf="@id/terms_and_conditions_text_view" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </LinearLayout>
+</layout>

@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/content_background"
+        app:applyStatusInsetPadding="@{true}">
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/member_name_skeleton_component"
+            android:layout_width="78dp"
+            android:layout_height="@dimen/space_medium"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_xlarge"
+            app:cardCornerRadius="6dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/member_text_skeleton_component"
+            android:layout_width="156dp"
+            android:layout_height="12dp"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_large"
+            app:cardCornerRadius="100dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/member_name_skeleton_component"
+            app:skeleton_background="@color/card_border_default" />
+
+        <ImageView
+            android:id="@+id/arc_skeleton_component"
+            android:layout_width="match_parent"
+            android:layout_height="140dp"
+            android:layout_marginStart="58dp"
+            android:layout_marginTop="50dp"
+            android:layout_marginEnd="58dp"
+            android:src="@drawable/ic_member_level_arc_skeleton_image_10"
+            app:layout_constraintTop_toBottomOf="@+id/member_text_skeleton_component"
+            app:tint="@color/card_border_default" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/nights_stayed_skeleton_component"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/space_medium"
+            android:layout_marginStart="110dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="110dp"
+            app:cardCornerRadius="@dimen/space_large"
+            app:layout_constraintTop_toBottomOf="@+id/arc_skeleton_component"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/benefits_tile_skeleton_component"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_xlarge"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            app:cardCornerRadius="@dimen/space_large"
+            app:layout_constraintTop_toBottomOf="@+id/nights_stayed_skeleton_component"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/lifetime_status_tile_skeleton_component"
+            android:layout_width="156dp"
+            android:layout_height="12dp"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginTop="53dp"
+            app:cardCornerRadius="100dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/benefits_tile_skeleton_component"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/view_progress_tile_skeleton_component"
+            android:layout_width="78dp"
+            android:layout_height="12dp"
+            android:layout_marginTop="53dp"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            app:cardCornerRadius="100dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/benefits_tile_skeleton_component"
+            app:skeleton_background="@color/card_border_default" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/content_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:background="@color/base_background"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/lifetime_status_tile_skeleton_component">
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/total_points_skeleton_component"
+                android:layout_width="78dp"
+                android:layout_height="12dp"
+                android:layout_marginStart="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_xlarge"
+                app:cardCornerRadius="100dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/content_layout"
+                app:skeleton_background="@color/card_border_default" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:layout_width="156dp"
+                android:layout_height="12dp"
+                android:layout_marginTop="@dimen/space_xlarge"
+                android:layout_marginEnd="@dimen/space_xlarge"
+                app:cardCornerRadius="100dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/content_layout"
+                app:skeleton_background="@color/card_border_default" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/total_points_value_skeleton_view"
+                android:layout_width="156dp"
+                android:layout_height="@dimen/space_demi_xlarge"
+                android:layout_marginStart="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_large"
+                app:cardCornerRadius="@dimen/space_large"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/total_points_skeleton_component"
+                app:skeleton_background="@color/card_border_default" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/promotions_text_skeleton_view"
+                android:layout_width="156dp"
+                android:layout_height="12dp"
+                android:layout_marginStart="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_xlarge"
+                app:cardCornerRadius="100dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/total_points_value_skeleton_view"
+                app:skeleton_background="@color/card_border_default" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/promotion_view_all_skeleton_view"
+                android:layout_width="78dp"
+                android:layout_height="12dp"
+                android:layout_marginTop="@dimen/space_xlarge"
+                android:layout_marginEnd="@dimen/space_xlarge"
+                app:cardCornerRadius="100dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/total_points_value_skeleton_view"
+                app:skeleton_background="@color/card_border_default" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/promotions_value_skeleton_view"
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:layout_marginStart="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_large"
+                android:layout_marginEnd="@dimen/space_xlarge"
+                app:cardCornerRadius="@dimen/space_large"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/promotions_text_skeleton_view"
+                app:skeleton_background="@color/card_border_default" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

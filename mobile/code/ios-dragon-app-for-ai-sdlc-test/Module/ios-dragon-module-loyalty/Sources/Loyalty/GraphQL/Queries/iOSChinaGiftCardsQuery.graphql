@@ -1,0 +1,37 @@
+query iOSChinaGiftCardsQuery($input: CommercePaymentGiftCardViewGiftCardsInput!) {
+  commerce {
+    payment {
+      giftcard {
+        viewGiftCards(input: $input) @contentError(
+          options: {
+            overrides: [
+              {
+                codesToReplace: ["fallback"]
+                replaceWithCode: "LOY-MOB-GC-404"
+              }
+            ]
+          }
+        ) {
+          ... on CommercePaymentGiftCardViewGiftCardsSuccess {
+            cards {
+              edges {
+                node {
+                  cardCurrency
+                  cardCurrencyCode
+                  cardISO
+                  cardStatus
+                  certificateBalance
+                  certificateExpirationDate
+                  hasHoldNotLost
+                  isStoredValue
+                  serialNumber
+                }
+              }
+            }
+          }
+          ...iOSChinaStatusFragment
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/list_item_room_upgrade_card_root_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/space_demi_xlarge">
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/item_room_upgrade_overline_text_skeleton"
+            android:layout_width="125dp"
+            android:layout_height="@dimen/space_large"
+            android:layout_marginVertical="@dimen/space_xlarge"
+            android:layout_marginStart="@dimen/space_demi_xlarge"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/list_item_room_upgrade_card_view"
+            style="@style/Card.Type1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_demi_xlarge"
+            android:layout_marginTop="@dimen/space_large"
+            android:layout_marginBottom="@dimen/space_medium"
+            android:clipToPadding="false"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/item_room_upgrade_overline_text_skeleton">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/list_item_room_upgrade_card_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingBottom="@dimen/space_demi_xlarge">
+
+                <com.marriott.components.skeleton.SkeletonComponent
+                    android:id="@+id/list_item_room_upgrade_card_room_image_skeleton"
+                    android:layout_width="match_parent"
+                    android:layout_height="148dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:skeleton_background="@color/card_border_default" />
+
+                <com.marriott.components.skeleton.SkeletonComponent
+                    android:id="@+id/list_item_room_upgrade_card_room_description_skeleton"
+                    android:layout_width="250dp"
+                    android:layout_height="@dimen/space_medium"
+                    android:layout_marginStart="@dimen/space_demi_xlarge"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/list_item_room_upgrade_card_room_image_skeleton"
+                    app:skeleton_background="@color/card_border_default" />
+
+                <com.marriott.components.skeleton.SkeletonComponent
+                    android:id="@+id/list_item_room_upgrade_card_room_details_text_skeleton"
+                    android:layout_width="80dp"
+                    android:layout_height="@dimen/space_medium"
+                    android:layout_marginStart="@dimen/space_demi_xlarge"
+                    android:layout_marginTop="@dimen/space_medium"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/list_item_room_upgrade_card_room_description_skeleton"
+                    app:skeleton_background="@color/card_border_default" />
+
+                <View
+                    android:id="@+id/list_item_room_upgrade_card_skeleton_divider"
+                    style="@style/Divider.Horizontal"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/border_width_thin"
+                    android:layout_marginStart="@dimen/space_demi_xlarge"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:layout_marginEnd="@dimen/space_demi_xlarge"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/list_item_room_upgrade_card_room_details_text_skeleton" />
+
+                <com.marriott.components.skeleton.SkeletonComponent
+                    android:id="@+id/item_room_upgrade_price_currency_text_skeleton"
+                    android:layout_width="110dp"
+                    android:layout_height="@dimen/space_medium"
+                    android:layout_marginStart="@dimen/space_demi_xlarge"
+                    android:layout_marginTop="@dimen/space_large"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/list_item_room_upgrade_card_skeleton_divider"
+                    app:skeleton_background="@color/card_border_default" />
+
+                <com.marriott.components.skeleton.SkeletonComponent
+                    android:id="@+id/item_room_price_select_room_button_skeleton"
+                    android:layout_width="106dp"
+                    android:layout_height="@dimen/space_xlarge"
+                    android:layout_marginTop="@dimen/space_large"
+                    android:layout_marginEnd="@dimen/space_demi_xlarge"
+                    app:cardCornerRadius="@dimen/border_radius_card_default"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/list_item_room_upgrade_card_skeleton_divider"
+                    app:skeleton_background="@color/card_border_default" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

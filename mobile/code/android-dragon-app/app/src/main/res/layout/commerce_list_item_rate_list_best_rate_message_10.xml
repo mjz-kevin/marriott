@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/item_best_rate_root"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/divider"
+        android:paddingStart="@dimen/space_xlarge"
+        android:layout_marginTop="@dimen/space_xlarge"
+        android:paddingVertical="@dimen/space_xlarge">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/item_best_rate_title_textview"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/BEST_RATE_GUARANTEED_TITLE"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/item_best_rate_icon_imageview"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/space_large"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_book_direct_shield_10"
+            app:layout_constraintEnd_toStartOf="@id/item_best_rate_title_textview"
+            app:layout_constraintTop_toTopOf="@id/item_best_rate_title_textview"
+            app:tint="@color/icon_default" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/item_best_rate_body_textview"
+            style="@style/Text.Body.XSmall.Alternate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/BEST_RATE_GUARANTEED_BODY"
+            app:layout_constraintStart_toStartOf="@id/item_best_rate_title_textview"
+            app:layout_constraintTop_toBottomOf="@id/item_best_rate_title_textview" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/space_demi_xlarge"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/item_best_rate_body_textview" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

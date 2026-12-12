@@ -1,0 +1,19 @@
+mutation androidCancelOrderLineItem($input: CommerceCancelOrderItemInput!) {
+    commerce {
+        order {
+            cancelOrderLineItem(input: $input) {
+                ... on CommerceCancelOrderItemConfirmationRequiredResponse {
+                    item {
+                        cost {
+                            ...AndroidDttMonetaryAmount
+                        }
+                    }
+                }
+                ... on CommerceCancelOrderItemSuccessResponse {
+                    id
+                }
+                ...AndroidDttResponseStatus
+            }
+        }
+    }
+}

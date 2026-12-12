@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.common.BrandContentTileItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.DEMTileAction" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/space_xlarge">
+
+        <com.marriott.mrt.v10.ui.common.views.MImageListLinkView
+            android:id="@+id/smb_res_mbox_image_list_link_view"
+            style="@style/MImageListLink.Small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:descriptionText="@{item.bodyText}"
+            app:headerClickable="true"
+            app:headerText="@{item.headlineText}"
+            app:horizontalDividerVisible="false"
+            app:imageSize="72dp"
+            app:imageUrl="@{item.imageUrl}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:onClickImageListLink="@{()-> adapterAction.onItemClicked()}"
+            app:topMargin="@{item.marginTop}" />
+
+        <View
+            android:id="@+id/smb_res_mbox_bottom_divider_view"
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/border_width_thin"
+            android:importantForAccessibility="no"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/smb_res_mbox_image_list_link_view"
+            app:topMargin="@{item.marginTop}"
+            tools:visibility="visible" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

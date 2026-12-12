@@ -1,0 +1,18 @@
+connector:
+  name: mi-lz-ack-shared-prod-b-cnsz
+  identifier: mi_lz_ack_shared_prod_b_cnsz
+  description: ""
+  accountIdentifier: v9v9EP_lQrehegNHrzmF9Q
+  orgIdentifier: cnexperience
+  projectIdentifier: cncms
+  type: K8sCluster
+  spec:
+    credential:
+      type: ManualConfig
+      spec:
+        masterUrl: https://10.88.111.232:443
+        auth:
+          type: ServiceAccount
+          spec:
+            serviceAccountTokenRef: mi-lz-ack-shared-prod-b-cnsz-cnexperience-cncms-cicd
+    ignoreTestConnection: false

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="phoneNumber"
+            type="String" />
+
+        <variable
+            name="emailAddress"
+            type="String" />
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.common.mfa.view_model.MFAViewModel" />
+
+    </data>
+
+    <merge>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/mfa_email_layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/content_background"
+            android:visibility="@{!viewModel.viewState.noneVisible &amp;&amp; !viewModel.viewState.OTPViewEnabled}">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/temp_verification_info_text_view"
+                style="@style/Text.Body.Medium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_large"
+                android:layout_marginEnd="@dimen/space_xlarge"
+                android:text="@string/OTP_OPTIONS_CONFIRM_IDENTITY_SUBTITLE_TEXT"
+                app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/otp_cant_access_code_info_text_view"
+                style="@style/Text.Body.XSmall.Alternate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:foreground="?android:attr/selectableItemBackground"
+                android:onClick="@{() -> viewModel.onCantAccessCodeInfoPressed()}"
+                android:paddingHorizontal="@dimen/space_xlarge"
+                android:paddingTop="@dimen/space_large"
+                android:paddingBottom="@dimen/space_demi_xlarge"
+                app:drawableEnd="@{R.drawable.ic_info_10}"
+                app:drawableTint="@{R.color.action_disabled_alternate}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/temp_verification_info_text_view"
+                app:stringRes="@{@string/OTP_CANT_ACCESS_CODE_TITLE}"
+                tools:text="@string/OTP_CANT_ACCESS_CODE_TITLE" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/mfa_phone_email_radio_list_item"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginStart="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_medium"
+                android:orientation="vertical"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintTop_toBottomOf="@+id/otp_cant_access_code_info_text_view"
+                app:setTileItems="@{viewModel.viewState.otpViaTypeList}"
+                tools:itemCount="5"
+                tools:listitem="@layout/loyalty_list_item_mfa_edit_personal_info_change_password_10" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/terms_and_conditions_text_view"
+                style="@style/Button.Text.Arrow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_xlarge"
+                android:paddingTop="@dimen/space_medium"
+                android:layout_marginEnd="@dimen/space_xlarge"
+                android:gravity="center_horizontal|center_vertical"
+                android:onClick="@{() -> viewModel.onClickTermsAndConditions()}"
+                android:paddingStart="0dp"
+                android:paddingEnd="0dp"
+                android:text="@string/JOIN_NOW_TERMS_OF_USE"
+                app:accessibilityRole="@{@string/LINK_ROLE_ADA}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/mfa_phone_email_radio_list_item" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </merge>
+
+</layout>

@@ -1,0 +1,13 @@
+// @generated
+// This file was automatically generated and should not be edited.
+
+import ApolloAPI
+
+public extension UXLGraph.Objects {
+  /// This error occurs when any invalid country information is passed by the user
+  nonisolated static let InvalidCountryInformationError = ApolloAPI.Object(
+    typename: "InvalidCountryInformationError",
+    implementedInterfaces: [UXLGraph.Interfaces.ResponseStatus.self],
+    keyFields: nil
+  )
+}

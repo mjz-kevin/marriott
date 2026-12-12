@@ -1,0 +1,119 @@
+query iOSChinaGetRoomUpgradeQuery($orderId: ID!, $membersOnly: Boolean, $limit: Int, $offset: Int, $sort: OrderLineItemUpsellSort) {
+    order(id: $orderId) {
+        items {
+            property {
+                ... on Hotel {
+                    id
+                    basicInformation {
+                        ... on HotelBasicInformation {
+                            name
+                        }
+                    }
+                }
+            }
+            upsellConnection(membersOnly: $membersOnly, limit: $limit, offset: $offset, sort: $sort) {
+                edges {
+                    node {
+                        roomType {
+                            photoGallery {
+                                ... on HotelRoomProductImageConnection {
+                                    edges {
+                                        node {
+                                            imageUrls {
+                                                classicHorizontal
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        basicInformation {
+                            type {
+                                id
+                            }
+                            description
+                            name
+                            representativeRoom
+                            membersOnly
+                            freeCancellationUntil
+                            oldRates
+                        }
+                        productId
+                        rates {
+                            rateAmountsByMode {
+                                averageNightlyRatePerUnit {
+                                    amount {
+                                        ...iOSChinaAmountFieldsFragment
+                                    }
+                                }
+                            }
+                            rateName
+                        }
+                        totalPricing {
+                            rateAmountsByMode {
+                                grandTotal {
+                                    amount {
+                                        ...iOSChinaAmountFieldsFragment
+                                    }
+                                }
+                                subTotalPerQuantity {
+                                    amount {
+                                        ...iOSChinaAmountFieldsFragment
+                                    }
+                                }
+                                totalTaxesPerQuantity {
+                                    amount {
+                                        ...iOSChinaAmountFieldsFragment
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            product {
+                ... on HotelRoom {
+                    rates {
+                        rateAmountsByMode {
+                            averageNightlyRatePerUnit {
+                                amount {
+                                    ...iOSChinaAmountFieldsFragment
+                                }
+                            }
+                        }
+                    }
+                    basicInformation {
+                        oldRates
+                        roomsAvailable
+                        actualRoomsAvailable
+                    }
+                    availableAddOns {
+                        addOns {
+                            category {
+                                ...iOSChinaCodeDescriptionFieldsFragment
+                            }
+                            description
+                            id
+                            status {
+                                ...iOSChinaCodeDescriptionFieldsFragment
+                            }
+                        }
+                    }
+                }
+            }
+            addOns {
+                description
+                id
+                category {
+                    ...iOSChinaCodeDescriptionFieldsFragment
+                }
+                startDate
+                endDate
+                status {
+                    ...iOSChinaCodeDescriptionFieldsFragment
+                }
+                ordinal
+            }
+        }
+    }
+}

@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.booking.sub_features.dining_details.adapter.AmenityDetailsTileItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.booking.sub_features.dining_details.adapter.AmenityDetailsTileActions" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/space_large">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/amenity_details_description_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_demi_xlarge"
+            android:importantForAccessibility="no"
+            android:paddingTop="@dimen/space_demi_xlarge"
+            android:paddingBottom="@dimen/space_demi_xlarge"
+            app:layout_constraintBottom_toTopOf="@id/action_barrier"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/amenity_details_card_title_text_view"
+                style="@style/Text.SubTitle.XLarge"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_medium"
+                android:text="@{item.title}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="Bar Moxy" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/amenity_details_subtitle_text_view"
+                style="@style/Text.Label.Small"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_medium"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/amenity_details_card_title_text_view"
+                app:textWithVisibility="@{item.subtitle}"
+                tools:text="International • Casual • On Property" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/amenity_details_card_description_text_view"
+                style="@style/Text.Body.Small"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_large"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/amenity_details_subtitle_text_view"
+                app:textWithVisibility="@{item.description}"
+                tools:text="Plug in and get to work or unplug and start socializing at Bar Moxy, a meeting place for all in NYC—am to pm. Part bar, part lounge, and part office space, this bar sits at the center of our modern Times Square hotel."
+                tools:visibility="visible" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/amenity_details_card_info_title_text_view"
+                style="@style/Text.Label.XSmall"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_large"
+                android:text="@{item.infoHeader}"
+                android:visibility="@{item.info != null}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/amenity_details_card_description_text_view"
+                tools:text="@string/DRESS_CODE" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/amenity_details_card_info_text_view"
+                style="@style/Text.Body.Small"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_medium"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/amenity_details_card_info_title_text_view"
+                app:textWithVisibility="@{item.info}"
+                tools:text="Casual" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/amenity_details_card_secondary_info_title_text_view"
+                style="@style/Text.Label.XSmall"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_large"
+                android:text="@{item.secondaryInfoHeader}"
+                android:visibility="@{item.secondaryInfo != null}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/amenity_details_card_info_text_view"
+                tools:text="Features"
+                tools:visibility="visible" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/amenity_details_card_secondary_info_text_view"
+                style="@style/Text.Body.Small"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_medium"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/amenity_details_card_secondary_info_title_text_view"
+                app:textWithVisibility="@{item.secondaryInfo}"
+                tools:text="State-of-the-art equipment by Technogym"
+                tools:visibility="visible" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/amenity_details_card_hours_title_text_view"
+                style="@style/Text.Label.XSmall"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_large"
+                android:text="@string/SPA_LANDING_OPERATING_HOURS_TITLE"
+                android:visibility="@{item.hours != null}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/amenity_details_card_secondary_info_text_view" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/amenity_details_card_hours_text_view"
+                style="@style/Text.Body.Small"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_medium"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/amenity_details_card_hours_title_text_view"
+                app:textWithVisibility="@{item.hours}"
+                tools:text="Open for breakfast, lunch and dinner" />
+
+            <ImageView
+                android:id="@+id/amenity_details_image_view"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginTop="@dimen/space_demi_xlarge"
+                android:layout_marginEnd="@dimen/space_large"
+                android:src="@drawable/ic_clock_10"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/amenity_details_card_hours_text_view"
+                app:tint="@color/icon_alt"
+                tools:visibility="visible" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/amenity_details_operation_hours_rv"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_large"
+                android:orientation="vertical"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/amenity_details_image_view"
+                app:layout_constraintTop_toTopOf="@id/amenity_details_image_view"
+                app:setTileItems="@{item.operationHours}"
+                tools:itemCount="2"
+                tools:listitem="@layout/list_item_operation_hours_10" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/action_barrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="top"
+            app:constraint_referenced_ids="included_call_restaurant_action_tile, included_visit_website_action_tile, included_make_reservation_action_tile" />
+
+        <include
+            android:id="@+id/included_call_restaurant_action_tile"
+            layout="@layout/list_item_hotel_details_amenity_action_10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> adapterAction.onAmenityActionClicked(item.phoneTextRes)}"
+            android:visibility="@{item.phoneTextRes != null}"
+            app:brandCode="@{item.brandCode}"
+            app:iconDrawable="@{@drawable/ic_call_10}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/amenity_details_description_layout"
+            app:titleRes="@{item.phoneTextRes}"
+            tools:visibility="visible" />
+
+        <include
+            android:id="@+id/included_visit_website_action_tile"
+            layout="@layout/list_item_hotel_details_amenity_action_10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> adapterAction.onAmenityActionClicked(item.websiteTextRes)}"
+            android:visibility="@{item.websiteTextRes != null}"
+            app:brandCode="@{item.brandCode}"
+            app:iconDrawable="@{@drawable/ic_globe_10}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/included_call_restaurant_action_tile"
+            app:titleRes="@{item.websiteTextRes}"
+            tools:visibility="visible" />
+
+        <include
+            android:id="@+id/included_make_reservation_action_tile"
+            layout="@layout/list_item_hotel_details_amenity_action_10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> adapterAction.onAmenityActionClicked(item.reservationTextRes)}"
+            android:visibility="@{item.reservationTextRes != null}"
+            app:brandCode="@{item.brandCode}"
+            app:iconDrawable="@{@drawable/ic_dining_10}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/included_visit_website_action_tile"
+            app:titleRes="@{item.reservationTextRes}"
+            tools:visibility="visible" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

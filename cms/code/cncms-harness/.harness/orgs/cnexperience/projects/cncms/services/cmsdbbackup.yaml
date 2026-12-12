@@ -1,0 +1,35 @@
+service:
+  name: cms-db-backup
+  identifier: cmsdbbackup
+  orgIdentifier: cnexperience
+  projectIdentifier: cncms
+  serviceDefinition:
+    spec:
+      artifacts:
+        primary:
+          primaryArtifactRef: didi_renderer
+          sources:
+            - spec:
+                connectorRef: org.artifactoryDocker
+                imagePath: cnexperience-docker-local/alpine
+                tag: edge
+                digest: ""
+              identifier: didi_renderer
+              type: DockerRegistry
+      manifests:
+        - manifest:
+            identifier: manifest1
+            type: K8sManifest
+            spec:
+              store:
+                type: Github
+                spec:
+                  connectorRef: org.git
+                  gitFetchType: Branch
+                  paths:
+                    - manifests/db-jobs/<+env.name>/cms-db-backup.yaml
+                  repoName: cncms-harness
+                  branch: <+input>
+              skipResourceVersioning: false
+              enableDeclarativeRollback: false
+    type: Kubernetes

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/carousel_indicator_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:importantForAccessibility="no">
+
+        <ImageView
+            android:id="@+id/indicator_one_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="1dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/carousel_indicator_dot_10"
+            app:layout_constraintEnd_toStartOf="@id/indicator_two_image_view"
+            app:layout_constraintHorizontal_chainStyle="packed"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:tint="@color/accent_10" />
+
+        <ImageView
+            android:id="@+id/indicator_two_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="1dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/carousel_indicator_dot_10"
+            app:layout_constraintEnd_toStartOf="@id/indicator_three_image_view"
+            app:layout_constraintStart_toEndOf="@id/indicator_one_image_view"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:tint="@color/accent_10" />
+
+        <ImageView
+            android:id="@+id/indicator_three_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="1dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/carousel_indicator_dot_10"
+            app:layout_constraintEnd_toStartOf="@id/indicator_four_image_view"
+            app:layout_constraintStart_toEndOf="@id/indicator_two_image_view"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:tint="@color/accent_10" />
+
+        <ImageView
+            android:id="@+id/indicator_four_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="1dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/carousel_indicator_dot_10"
+            app:layout_constraintEnd_toStartOf="@id/indicator_five_image_view"
+            app:layout_constraintStart_toEndOf="@id/indicator_three_image_view"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:tint="@color/accent_10" />
+
+        <ImageView
+            android:id="@+id/indicator_five_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="1dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/carousel_indicator_dot_10"
+            app:layout_constraintEnd_toStartOf="@id/indicator_six_image_view"
+            app:layout_constraintStart_toEndOf="@id/indicator_four_image_view"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:tint="@color/accent_10" />
+
+        <ImageView
+            android:id="@+id/indicator_six_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="1dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/carousel_indicator_dot_10"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/indicator_five_image_view"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:tint="@color/accent_10" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

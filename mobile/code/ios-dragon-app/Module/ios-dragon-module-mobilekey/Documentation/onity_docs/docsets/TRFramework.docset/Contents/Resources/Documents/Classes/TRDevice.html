@@ -1,0 +1,3563 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>TRDevice Class Reference</title>
+    <link rel="stylesheet" type="text/css" href="../css/jazzy.css" />
+    <link rel="stylesheet" type="text/css" href="../css/highlight.css" />
+    <meta charset='utf-8'>
+    <script src="../js/jquery.min.js" defer></script>
+    <script src="../js/jazzy.js" defer></script>
+    
+  </head>
+  <body>
+    <a name="//apple_ref/objc/Class/TRDevice" class="dashAnchor"></a>
+    <a title="TRDevice Class Reference"></a>
+    <header>
+      <div class="content-wrapper">
+        <p><a href="../index.html">TRFramework 4.5.1</a> (100% documented)</p>
+      </div>
+    </header>
+    <div class="content-wrapper">
+      <p id="breadcrumbs">
+        <a href="../index.html">TRFramework Reference</a>
+        <img id="carat" src="../img/carat.png" alt=""/>
+        TRDevice Class Reference
+      </p>
+    </div>
+    <div class="content-wrapper">
+      <nav class="sidebar">
+        <ul class="nav-groups">
+          <li class="nav-group-name">
+            <a href="../Categories.html">Categories</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Categories/NSData%28DKFrameworkNSDataExtensions%29.html">NSData(DKFrameworkNSDataExtensions)</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Categories/NSError%28TRFramework%29.html">NSError(TRFramework)</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Classes.html">Classes</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Classes/DKAuditLogRecord.html">DKAuditLogRecord</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKClaimModuleRequest.html">DKClaimModuleRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKClaimModuleResponse">DKClaimModuleResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKCoreData.html">DKCoreData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKFrameworkConfig.html">DKFrameworkConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKKeychain.html">DKKeychain</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKModuleAccessHours.html">DKModuleAccessHours</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKModuleAdvertisement.html">DKModuleAdvertisement</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKModuleClaimProfile.html">DKModuleClaimProfile</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKModuleSession.html">DKModuleSession</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKModuleTimeWindow.html">DKModuleTimeWindow</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKOperationAuthentication.html">DKOperationAuthentication</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKOperationRequest.html">DKOperationRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKOperationResponse.html">DKOperationResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKOwnerPermission.html">DKOwnerPermission</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKPrimaryOpenRequest.html">DKPrimaryOpenRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKPrimaryOpenResponse">DKPrimaryOpenResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKReadAuditLogRequest.html">DKReadAuditLogRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKReadAuditLogResponse.html">DKReadAuditLogResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKReadConfigRequest">DKReadConfigRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKReadConfigResponse.html">DKReadConfigResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKRemoteRebootRequest.html">DKRemoteRebootRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKRemoteRebootResponse">DKRemoteRebootResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKReturnModuleRequest.html">DKReturnModuleRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKReturnModuleResponse">DKReturnModuleResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKSecondaryOpenRequest.html">DKSecondaryOpenRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKSecondaryOpenResponse.html">DKSecondaryOpenResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKStringPair.html">DKStringPair</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKTimedAccess.html">DKTimedAccess</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKTracking.html">DKTracking</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKWriteConfigRequest.html">DKWriteConfigRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKWriteConfigResponse">DKWriteConfigResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRBeacon.html">TRBeacon</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRBrokerConfig.html">TRBrokerConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRComponentVersion.html">TRComponentVersion</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRDevice.html">TRDevice</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRDeviceFlashRequest.html">TRDeviceFlashRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRDeviceInstallRequest.html">TRDeviceInstallRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRDeviceName.html">TRDeviceName</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRDiscoveryRequest.html">TRDiscoveryRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRFirmwareImage.html">TRFirmwareImage</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRFirmwareSet.html">TRFirmwareSet</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRFlashImageProgress.html">TRFlashImageProgress</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRFramework.html">TRFramework</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRHostSession.html">TRHostSession</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRLogEntry.html">TRLogEntry</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRMetering.html">TRMetering</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TROwner.html">TROwner</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRPayloadRequest.html">TRPayloadRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRSyncRequest.html">TRSyncRequest</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Constants.html">Constants</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@DKFrameworkConfigKeyBleCommSetupTimeout">DKFrameworkConfigKeyBleCommSetupTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@DKFrameworkConfigKeyBleConnectAttempts">DKFrameworkConfigKeyBleConnectAttempts</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@DKFrameworkConfigKeyBleConnectTimeout">DKFrameworkConfigKeyBleConnectTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@DKFrameworkConfigKeyBleMessageTimeout">DKFrameworkConfigKeyBleMessageTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@DKFrameworkConfigKeyServerCommTimeout">DKFrameworkConfigKeyServerCommTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkAutoSyncEndedNotification">TRFrameworkAutoSyncEndedNotification</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkBluetoothStateChangedNotification">TRFrameworkBluetoothStateChangedNotification</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigAutosyncEnabled">TRFrameworkConfigAutosyncEnabled</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigBrokerCommSetupTimeout">TRFrameworkConfigBrokerCommSetupTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigBrokerConnectAttempts">TRFrameworkConfigBrokerConnectAttempts</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigBrokerConnectTimeout">TRFrameworkConfigBrokerConnectTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigBrokerMessageTimeout">TRFrameworkConfigBrokerMessageTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigKeychainAccessLevel">TRFrameworkConfigKeychainAccessLevel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigPassiveScanningEnabled">TRFrameworkConfigPassiveScanningEnabled</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigServerCommTimeout">TRFrameworkConfigServerCommTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkVersionNumber">TRFrameworkVersionNumber</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkVersionString">TRFrameworkVersionString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRSyncNotificationKeySyncRequest">TRSyncNotificationKeySyncRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRSyncNotificationKeyTriggeredFrom">TRSyncNotificationKeyTriggeredFrom</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kDKKeychainErrorDomain">kDKKeychainErrorDomain</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kDefaultPostFlashDiscoveryDelay">kDefaultPostFlashDiscoveryDelay</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kDefaultPostFlashTimeout">kDefaultPostFlashTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kFlashNow">kFlashNow</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kFlashStartDelayMax">kFlashStartDelayMax</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kFlashStartDelayMin">kFlashStartDelayMin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kIntentTypeMaxLength">kIntentTypeMaxLength</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultAllowDupBeacons">kTRDiscoveryRequestDefaultAllowDupBeacons</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultBeaconLoggingMode">kTRDiscoveryRequestDefaultBeaconLoggingMode</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultIncludeUnclaimedModules">kTRDiscoveryRequestDefaultIncludeUnclaimedModules</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultIntentToOpenRssi">kTRDiscoveryRequestDefaultIntentToOpenRssi</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultIntentToOpenTime">kTRDiscoveryRequestDefaultIntentToOpenTime</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultOutOfRangeTimeout">kTRDiscoveryRequestDefaultOutOfRangeTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultRssiAverageParam">kTRDiscoveryRequestDefaultRssiAverageParam</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultRssiFilterLevel">kTRDiscoveryRequestDefaultRssiFilterLevel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultRssiOutOfRangeFilterLevel">kTRDiscoveryRequestDefaultRssiOutOfRangeFilterLevel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultUpdateFrequency">kTRDiscoveryRequestDefaultUpdateFrequency</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkBrokerAdvertisementConstant">kTRFrameworkBrokerAdvertisementConstant</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkBrokerAdvertisementMicrosecondsConstant">kTRFrameworkBrokerAdvertisementMicrosecondsConstant</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultAutosyncEnabled">kTRFrameworkDefaultAutosyncEnabled</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultBrokerCommSetupTimeout">kTRFrameworkDefaultBrokerCommSetupTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultBrokerConnectAttempts">kTRFrameworkDefaultBrokerConnectAttempts</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultBrokerConnectTimeout">kTRFrameworkDefaultBrokerConnectTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultBrokerMessageTimeout">kTRFrameworkDefaultBrokerMessageTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultCredentialSyncFrequency">kTRFrameworkDefaultCredentialSyncFrequency</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultInvalidFrameAckLimit">kTRFrameworkDefaultInvalidFrameAckLimit</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultInventoryApiUrl">kTRFrameworkDefaultInventoryApiUrl</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultNoDeviceOnScanSyncDelay">kTRFrameworkDefaultNoDeviceOnScanSyncDelay</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultServerCommTimeout">kTRFrameworkDefaultServerCommTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkErrorDomain">kTRFrameworkErrorDomain</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkInvalidApiCallMethodKey">kTRFrameworkInvalidApiCallMethodKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkInvalidApiCallReasonKey">kTRFrameworkInvalidApiCallReasonKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkInvalidParamKey">kTRFrameworkInvalidParamKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkInvalidParamReasonKey">kTRFrameworkInvalidParamReasonKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkKeyboxSessionTimeKey">kTRFrameworkKeyboxSessionTimeKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkUnderlyingErrorCodeKey">kTRFrameworkUnderlyingErrorCodeKey</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Enums.html">Enumerations</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Enums/DKAuthorizationAction.html">DKAuthorizationAction</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/DKClaimModuleRequestState.html">DKClaimModuleRequestState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/DKDownloadType.html">DKDownloadType</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/DKInstallOpenType.html">DKInstallOpenType</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/DKReturnModuleRequestState.html">DKReturnModuleRequestState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRBeaconLoggingMode.html">TRBeaconLoggingMode</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRDeviceConnectionState.html">TRDeviceConnectionState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRFeature.html">TRFeature</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRFlashImageState.html">TRFlashImageState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRFlashState.html">TRFlashState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRFrameworkError.html">TRFrameworkError</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRInstallState.html">TRInstallState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRSyncType.html">TRSyncType</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Protocols.html">Protocols</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Protocols/TRLocationProvider.html">TRLocationProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Protocols/TRSyncGeoLocationProvider.html">TRSyncGeoLocationProvider</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Type%20Definitions.html">Type Definitions</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKClaimModuleCompletionBlock">DKClaimModuleCompletionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKClaimModuleProgressBlock">DKClaimModuleProgressBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKPrimaryOpenBlock">DKPrimaryOpenBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKReadAuditLogCompletionBlock">DKReadAuditLogCompletionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:DKReadAuditLogRequest.h@T@DKReadAuditLogProgressBlock">DKReadAuditLogProgressBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKReadConfigBlock">DKReadConfigBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKRemoteRebootCompletionBlock">DKRemoteRebootCompletionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKReturnModuleCompletionBlock">DKReturnModuleCompletionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKReturnModuleProgressBlock">DKReturnModuleProgressBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKSecondaryOpenBlock">DKSecondaryOpenBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKWriteConfigBlock">DKWriteConfigBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@TRDeviceBlock">TRDeviceBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@TRDeviceOperationBlock">TRDeviceOperationBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestDeviceEnteredIntentRegionBlock">TRDiscoveryRequestDeviceEnteredIntentRegionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestDeviceExitedIntentRegionBlock">TRDiscoveryRequestDeviceExitedIntentRegionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestErrorEncounteredBlock">TRDiscoveryRequestErrorEncounteredBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestNearbyDevicesChangedBlock">TRDiscoveryRequestNearbyDevicesChangedBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestScanEndedBlock">TRDiscoveryRequestScanEndedBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestScanStartedBlock">TRDiscoveryRequestScanStartedBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestShouldAuthenticateBlock">TRDiscoveryRequestShouldAuthenticateBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestShouldConnectBlock">TRDiscoveryRequestShouldConnectBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRSyncRequest.h@T@TRSyncCompletedCallback">TRSyncCompletedCallback</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Functions.html">Functions</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@DKAuthorizationActionToString">DKAuthorizationActionToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@DKClaimModuleRequestStateToString">DKClaimModuleRequestStateToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@DKDownloadTypeToString">DKDownloadTypeToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@DKReturnModuleRequestStateToString">DKReturnModuleRequestStateToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@TRBeaconLoggingModeToString">TRBeaconLoggingModeToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@TRDeviceConnectionStateToString">TRDeviceConnectionStateToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@TRFeatureToString">TRFeatureToString</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <article class="main-content">
+        <section>
+          <section class="section">
+            <h1>TRDevice</h1>
+              <div class="declaration">
+                <div class="language">
+                  
+                  <pre class="highlight objective_c"><code><span class="k">@interface</span> <span class="nc">TRDevice</span> <span class="p">:</span> <span class="nc">NSObject</span></code></pre>
+
+                </div>
+              </div>
+            <p>TRDevice encapsulates data commonly requested from a specific device. TRDevice
+objects are used in both the sync, discovery and device interaction portions
+of the framework</p>
+
+<p><em>Since 1.0</em></p>
+
+          </section>
+          <section class="section task-group-section">
+            <div class="task-group">
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)serialNumber"></a>
+                    <a name="//apple_ref/objc/Property/serialNumber" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)serialNumber">serialNumber</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The module Serial Number as a string</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">copy</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nonnull</span><span class="p">)</span> <span class="n">NSString</span> <span class="o">*</span><span class="n">serialNumber</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)deviceName"></a>
+                    <a name="//apple_ref/objc/Property/deviceName" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)deviceName">deviceName</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The Device Name from the permission</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">copy</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nonnull</span><span class="p">)</span> <span class="n">NSString</span> <span class="o">*</span><span class="n">deviceName</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)deviceDescription"></a>
+                    <a name="//apple_ref/objc/Property/deviceDescription" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)deviceDescription">deviceDescription</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The Device Description from the permission</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">copy</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nonnull</span><span class="p">)</span> <span class="n">NSString</span> <span class="o">*</span><span class="n">deviceDescription</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)lastRSSIValue"></a>
+                    <a name="//apple_ref/objc/Property/lastRSSIValue" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)lastRSSIValue">lastRSSIValue</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The most recent RSSI value from BLE scanning</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="n">lastRSSIValue</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)averageRSSIValue"></a>
+                    <a name="//apple_ref/objc/Property/averageRSSIValue" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)averageRSSIValue">averageRSSIValue</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The current average RSSI value from BLE scanning</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="n">averageRSSIValue</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)accessCategory"></a>
+                    <a name="//apple_ref/objc/Property/accessCategory" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)accessCategory">accessCategory</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The Access Category from the permission</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">copy</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nonnull</span><span class="p">)</span> <span class="n">NSString</span> <span class="o">*</span><span class="n">accessCategory</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)accessCategoryDescription"></a>
+                    <a name="//apple_ref/objc/Property/accessCategoryDescription" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)accessCategoryDescription">accessCategoryDescription</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The Access Category Description from the permission</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">copy</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nonnull</span><span class="p">)</span> <span class="n">NSString</span> <span class="o">*</span><span class="n">accessCategoryDescription</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)ownerName"></a>
+                    <a name="//apple_ref/objc/Property/ownerName" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)ownerName">ownerName</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The Owner name from the permission</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">copy</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nonnull</span><span class="p">)</span> <span class="n">NSString</span> <span class="o">*</span><span class="n">ownerName</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)lastUpdated"></a>
+                    <a name="//apple_ref/objc/Property/lastUpdated" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)lastUpdated">lastUpdated</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The last time this object was updated.  Used to know how stale a BLE advertisement might be.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSDate</span> <span class="o">*</span><span class="n">lastUpdated</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)permissionId"></a>
+                    <a name="//apple_ref/objc/Property/permissionId" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)permissionId">permissionId</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The Permission ID</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nonnull</span><span class="p">)</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="n">permissionId</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)permissionName"></a>
+                    <a name="//apple_ref/objc/Property/permissionName" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)permissionName">permissionName</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The Permission Name</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">copy</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nonnull</span><span class="p">)</span> <span class="n">NSString</span> <span class="o">*</span><span class="n">permissionName</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)permissionDescription"></a>
+                    <a name="//apple_ref/objc/Property/permissionDescription" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)permissionDescription">permissionDescription</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The Permission Description</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">copy</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nonnull</span><span class="p">)</span> <span class="n">NSString</span> <span class="o">*</span><span class="n">permissionDescription</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)accessStartDate"></a>
+                    <a name="//apple_ref/objc/Property/accessStartDate" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)accessStartDate">accessStartDate</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The Access Start Date from the permission</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSDate</span> <span class="o">*</span><span class="n">accessStartDate</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)accessEndDate"></a>
+                    <a name="//apple_ref/objc/Property/accessEndDate" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)accessEndDate">accessEndDate</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The Access End Date from the permission</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSDate</span> <span class="o">*</span><span class="n">accessEndDate</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)cardCategoryName"></a>
+                    <a name="//apple_ref/objc/Property/cardCategoryName" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)cardCategoryName">cardCategoryName</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The Card Category Name from the Permission</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">copy</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nonnull</span><span class="p">)</span> <span class="n">NSString</span> <span class="o">*</span><span class="n">cardCategoryName</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)cardCategoryDescription"></a>
+                    <a name="//apple_ref/objc/Property/cardCategoryDescription" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)cardCategoryDescription">cardCategoryDescription</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The Card Category Description from the Permission</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">copy</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nonnull</span><span class="p">)</span> <span class="n">NSString</span> <span class="o">*</span><span class="n">cardCategoryDescription</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)setId"></a>
+                    <a name="//apple_ref/objc/Property/setId" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)setId">setId</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The Set ID from the permission</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">copy</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nonnull</span><span class="p">)</span> <span class="n">NSString</span> <span class="o">*</span><span class="n">setId</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)metaData"></a>
+                    <a name="//apple_ref/objc/Property/metaData" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)metaData">metaData</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Permission meta data in a dictionary with string keys and values</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nonnull</span><span class="p">)</span> <span class="n">NSDictionary</span><span class="o">&lt;</span><span class="n">NSString</span> <span class="o">*</span><span class="p">,</span> <span class="n">NSString</span> <span class="o">*&gt;</span> <span class="o">*</span><span class="n">metaData</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)latitude"></a>
+                    <a name="//apple_ref/objc/Property/latitude" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)latitude">latitude</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The Location Latitude from the permission</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="n">latitude</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)longitude"></a>
+                    <a name="//apple_ref/objc/Property/longitude" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)longitude">longitude</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The Location Longitude from the permission</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="n">longitude</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)authorizationAction"></a>
+                    <a name="//apple_ref/objc/Property/authorizationAction" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)authorizationAction">authorizationAction</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="n">authorizationAction</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>a nullable authorization action.  Only valid for next gen credentials.  This gives the
+caller extra information about how a credential may be used.  If non nil, cast to a DKAuthenticationAction</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)isNew"></a>
+                    <a name="//apple_ref/objc/Property/isNew" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)isNew">isNew</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicating if this module was just discovered</p>
+<div class="aside aside-note">
+    <p class="aside-title">Note</p>
+    When this is set to NO, it means the device has previously been
+discovered and is still in range
+
+</div>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="n">BOOL</span> <span class="n">isNew</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)timeSinceLastUpdate"></a>
+                    <a name="//apple_ref/objc/Method/-timeSinceLastUpdate" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)timeSinceLastUpdate">-timeSinceLastUpdate</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">NSTimeInterval</span><span class="p">)</span><span class="n">timeSinceLastUpdate</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>Number of seconds since the last beacon, or 0.</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)isWithinIntentRegion"></a>
+                    <a name="//apple_ref/objc/Property/isWithinIntentRegion" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)isWithinIntentRegion">isWithinIntentRegion</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicating if this module is within the Intent to Open range</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="n">BOOL</span> <span class="n">isWithinIntentRegion</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)didEnterIntentRegion"></a>
+                    <a name="//apple_ref/objc/Property/didEnterIntentRegion" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)didEnterIntentRegion">didEnterIntentRegion</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicating if this module has just entered the Intent To Open Region</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="n">BOOL</span> <span class="n">didEnterIntentRegion</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)didExitIntentRegion"></a>
+                    <a name="//apple_ref/objc/Property/didExitIntentRegion" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)didExitIntentRegion">didExitIntentRegion</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicating if this module has just exited the Intent To Open Region</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="n">BOOL</span> <span class="n">didExitIntentRegion</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)hasActiveHostSession"></a>
+                    <a name="//apple_ref/objc/Property/hasActiveHostSession" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)hasActiveHostSession">hasActiveHostSession</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicating a connected host session is active for this device.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="n">BOOL</span> <span class="n">hasActiveHostSession</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)usesLockboxSession"></a>
+                    <a name="//apple_ref/objc/Method/-usesLockboxSession" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)usesLockboxSession">-usesLockboxSession</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicating if the module uses legacy communication protocols</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">BOOL</span><span class="p">)</span><span class="n">usesLockboxSession</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)isUnclaimed"></a>
+                    <a name="//apple_ref/objc/Method/-isUnclaimed" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)isUnclaimed">-isUnclaimed</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicating if the module has been claimed by a customer.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">BOOL</span><span class="p">)</span><span class="n">isUnclaimed</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)supportsMode4"></a>
+                    <a name="//apple_ref/objc/Method/-supportsMode4" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)supportsMode4">-supportsMode4</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Returns a flag indicating if the device supports mode 4 communication</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">BOOL</span><span class="p">)</span><span class="n">supportsMode4</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)supportsMode6"></a>
+                    <a name="//apple_ref/objc/Method/-supportsMode6" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)supportsMode6">-supportsMode6</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">BOOL</span><span class="p">)</span><span class="n">supportsMode6</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>flag indicating if this module supports mode 6 communication</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)supportsMode7"></a>
+                    <a name="//apple_ref/objc/Method/-supportsMode7" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)supportsMode7">-supportsMode7</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">BOOL</span><span class="p">)</span><span class="n">supportsMode7</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>flag indicating if this module supports mode 7 communication</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)supportsMode8"></a>
+                    <a name="//apple_ref/objc/Method/-supportsMode8" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)supportsMode8">-supportsMode8</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">BOOL</span><span class="p">)</span><span class="n">supportsMode8</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>flag indicating if this module supports mode 8 communication</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)supportsClaimModule"></a>
+                    <a name="//apple_ref/objc/Method/-supportsClaimModule" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)supportsClaimModule">-supportsClaimModule</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">BOOL</span><span class="p">)</span><span class="n">supportsClaimModule</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>flag indicating if this module supports the claim module action</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)isFlashPending"></a>
+                    <a name="//apple_ref/objc/Method/-isFlashPending" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)isFlashPending">-isFlashPending</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">BOOL</span><span class="p">)</span><span class="n">isFlashPending</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>flag indicating if a flash is being processed by the firmware</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)bleFriendlyName"></a>
+                    <a name="//apple_ref/objc/Method/-bleFriendlyName" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)bleFriendlyName">-bleFriendlyName</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">nullable</span> <span class="n">NSString</span> <span class="o">*</span><span class="p">)</span><span class="n">bleFriendlyName</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the BLE friendly name</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)advertisement"></a>
+                    <a name="//apple_ref/objc/Property/advertisement" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)advertisement">advertisement</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The most recent <code><a href="../Classes/DKModuleAdvertisement.html">DKModuleAdvertisement</a></code></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n"><a href="../Classes/DKModuleAdvertisement.html">DKModuleAdvertisement</a></span> <span class="o">*</span><span class="n">advertisement</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)usesLockboxStateFlags"></a>
+                    <a name="//apple_ref/objc/Method/-usesLockboxStateFlags" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)usesLockboxStateFlags">-usesLockboxStateFlags</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Returns a value indicating whether the advertisement lock state bits are 
+interpreted differently.<br/>
+<br/>
+When true, use the following methods to query lock state:<br/>
+<code><a href="../Classes/TRDevice.html#/c:objc(cs)TRDevice(im)isLockboxShaftUnlocked">-[TRDevice isLockboxShaftUnlocked]</a></code><br/>
+<code><a href="../Classes/TRDevice.html#/c:objc(cs)TRDevice(im)isLockboxShackleRemoved">-[TRDevice isLockboxShackleRemoved]</a></code><br/>
+<code><a href="../Classes/TRDevice.html#/c:objc(cs)TRDevice(im)isLockboxKeyContainerRemoved">-[TRDevice isLockboxKeyContainerRemoved]</a></code><br/>
+<br/>
+When false, the default methods should be used:<br/>
+<code><a href="../Classes/TRDevice.html#/c:objc(cs)TRDevice(im)isDoorOpen">-[TRDevice isDoorOpen]</a></code><br/>
+<code><a href="../Classes/TRDevice.html#/c:objc(cs)TRDevice(im)isDoorUnLocked">-[TRDevice isDoorUnLocked]</a></code><br/>
+<code><a href="../Classes/TRDevice.html#/c:objc(cs)TRDevice(im)isPrivacyDeadboltSet">-[TRDevice isPrivacyDeadboltSet]</a></code><br/>
+<code><a href="../Classes/TRDevice.html#/c:objc(cs)TRDevice(im)isRtcResetRequired">-[TRDevice isRtcResetRequired]</a></code><br/>
+<br/></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">BOOL</span><span class="p">)</span><span class="n">usesLockboxStateFlags</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>BOOL indicating if the module uses lockbox state flags</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)canConnect"></a>
+                    <a name="//apple_ref/objc/Method/-canConnect" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)canConnect">-canConnect</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Returns a flag indicating whether this <code>TRDevice</code> object can be connected to
+over BTLE.  This flag is true when the <code>TRDevice</code> object is obtained from a
+scanning operation, and false if the <code>TRDevice</code> is obtained from a list
+authorized devices operation.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">BOOL</span><span class="p">)</span><span class="n">canConnect</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>BOOL indicating if the module can connect</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)isKeyDevicePermission"></a>
+                    <a name="//apple_ref/objc/Method/-isKeyDevicePermission" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)isKeyDevicePermission">-isKeyDevicePermission</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">BOOL</span><span class="p">)</span><span class="n">isKeyDevicePermission</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>BOOL indicating if the auth cookie is a Key Device Permission</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)isKeyOwnerPermission"></a>
+                    <a name="//apple_ref/objc/Method/-isKeyOwnerPermission" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)isKeyOwnerPermission">-isKeyOwnerPermission</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">BOOL</span><span class="p">)</span><span class="n">isKeyOwnerPermission</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>BOOL indicating if the auth cookie is a Key Owner Permission</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)hasKeyDevicePermission"></a>
+                    <a name="//apple_ref/objc/Method/-hasKeyDevicePermission" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)hasKeyDevicePermission">-hasKeyDevicePermission</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">BOOL</span><span class="p">)</span><span class="n">hasKeyDevicePermission</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>BOOL indicating if a Key Device Permission exists for this module</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)hasKeyOwnerPermission"></a>
+                    <a name="//apple_ref/objc/Method/-hasKeyOwnerPermission" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)hasKeyOwnerPermission">-hasKeyOwnerPermission</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">BOOL</span><span class="p">)</span><span class="n">hasKeyOwnerPermission</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>BOOL indicating if a Key Owner Permission exists for this module</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)connectionState"></a>
+                    <a name="//apple_ref/objc/Method/-connectionState" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)connectionState">-connectionState</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n"><a href="../Enums/TRDeviceConnectionState.html">TRDeviceConnectionState</a></span><span class="p">)</span><span class="n">connectionState</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the underlying <code><a href="../Enums/TRDeviceConnectionState.html">TRDeviceConnectionState</a></code> to the module</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)sessionStateOnIntent"></a>
+                    <a name="//apple_ref/objc/Method/-sessionStateOnIntent" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)sessionStateOnIntent">-sessionStateOnIntent</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">nullable</span> <span class="n">NSString</span> <span class="o">*</span><span class="p">)</span><span class="n">sessionStateOnIntent</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>string representing the session state when the request open operation
+was initiated.</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)hasPermission"></a>
+                    <a name="//apple_ref/objc/Method/-hasPermission" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)hasPermission">-hasPermission</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>This flag will be true when the <code>TRDevice</code> is obtained from a list authorized
+devices or when scanning.  This flag may false when scanning with
+<code><a href="../Classes/TRDiscoveryRequest.html#/c:objc(cs)TRDiscoveryRequest(py)filterByPermission">TRDiscoveryRequest.filterByPermission</a></code> set to false.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">BOOL</span><span class="p">)</span><span class="n">hasPermission</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>BOOL indicating whether this <code>TRDevice</code> object has permissions to
+attempt an open</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)isSessionLocked"></a>
+                    <a name="//apple_ref/objc/Method/-isSessionLocked" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)isSessionLocked">-isSessionLocked</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Checks for an active session with this peripheral and returns the session
+locked property. This is a way for calling apps to do a check and make sure
+that there are no ongoing module operations. Calling this should help prevent
+<code>TRFrameworkErrorDeviceActive</code> errors from occurring.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">BOOL</span><span class="p">)</span><span class="n">isSessionLocked</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>YES if the module session is locked, NO otherwise</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)brokerBatteryCapacity"></a>
+                    <a name="//apple_ref/objc/Method/-brokerBatteryCapacity" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)brokerBatteryCapacity">-brokerBatteryCapacity</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <div class="aside aside-note">
+    <p class="aside-title">Note</p>
+    <p>nil if not available, or an integer from 0-100</p>
+
+</div>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">nullable</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="p">)</span><span class="n">brokerBatteryCapacity</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the broker battery capacity as reported in the last advertisement
+recorded</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)isDoorUnLocked"></a>
+                    <a name="//apple_ref/objc/Method/-isDoorUnLocked" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)isDoorUnLocked">-isDoorUnLocked</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">BOOL</span><span class="p">)</span><span class="n">isDoorUnLocked</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>BOOL indicating if the door is locked.</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)isDoorOpen"></a>
+                    <a name="//apple_ref/objc/Method/-isDoorOpen" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)isDoorOpen">-isDoorOpen</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">BOOL</span><span class="p">)</span><span class="n">isDoorOpen</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>BOOL indicating if the door is open</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)isPrivacyDeadboltSet"></a>
+                    <a name="//apple_ref/objc/Method/-isPrivacyDeadboltSet" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)isPrivacyDeadboltSet">-isPrivacyDeadboltSet</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">BOOL</span><span class="p">)</span><span class="n">isPrivacyDeadboltSet</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>BOOL indicating if the privacy deadbolt is set</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)isRtcResetRequired"></a>
+                    <a name="//apple_ref/objc/Method/-isRtcResetRequired" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)isRtcResetRequired">-isRtcResetRequired</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">BOOL</span><span class="p">)</span><span class="n">isRtcResetRequired</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>BOOL indicating if an RTC reset is required</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)getOwner"></a>
+                    <a name="//apple_ref/objc/Method/-getOwner" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)getOwner">-getOwner</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">nullable</span> <span class="n"><a href="../Classes/TROwner.html">TROwner</a></span> <span class="o">*</span><span class="p">)</span><span class="n">getOwner</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>The owner of this device</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)brokerSystemCode"></a>
+                    <a name="//apple_ref/objc/Method/-brokerSystemCode" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)brokerSystemCode">-brokerSystemCode</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">nullable</span> <span class="n">NSString</span> <span class="o">*</span><span class="p">)</span><span class="n">brokerSystemCode</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>The system code of the device</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)rmsEventCounter"></a>
+                    <a name="//apple_ref/objc/Method/-rmsEventCounter" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)rmsEventCounter">-rmsEventCounter</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">nullable</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="p">)</span><span class="n">rmsEventCounter</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>NSNumber representing the event counter of the last advertisement, if
+any</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)rmsEncryptedEventData"></a>
+                    <a name="//apple_ref/objc/Method/-rmsEncryptedEventData" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)rmsEncryptedEventData">-rmsEncryptedEventData</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">nullable</span> <span class="n">NSData</span> <span class="o">*</span><span class="p">)</span><span class="n">rmsEncryptedEventData</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>NSData representing the encrypted event data of the last advertisement
+, if any</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)authCookieNumber"></a>
+                    <a name="//apple_ref/objc/Method/-authCookieNumber" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)authCookieNumber">-authCookieNumber</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">nonnull</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="p">)</span><span class="n">authCookieNumber</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>NSNumber representing the unique identifier for the authentication
+cookie associated with this device</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)tetheringSupported"></a>
+                    <a name="//apple_ref/objc/Property/tetheringSupported" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)tetheringSupported">tetheringSupported</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicating whether Tethering is supported for this device.</p>
+
+<p><em>Since 4.0.2</em></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="n">BOOL</span> <span class="n">tetheringSupported</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)isRemoteRtcUpdateSupported"></a>
+                    <a name="//apple_ref/objc/Property/isRemoteRtcUpdateSupported" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)isRemoteRtcUpdateSupported">isRemoteRtcUpdateSupported</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Returns flag indicating whether Tethering is enabled for this device.</p>
+
+<p>@since 4.0.2</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="n">BOOL</span> <span class="n">isRemoteRtcUpdateSupported</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)tetheringEnabled"></a>
+                    <a name="//apple_ref/objc/Property/tetheringEnabled" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)tetheringEnabled">tetheringEnabled</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicating whether Tethering is enabled for this device.</p>
+
+<p><em>Since 4.0.2</em></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="n">BOOL</span> <span class="n">tetheringEnabled</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)tetheringTimeout"></a>
+                    <a name="//apple_ref/objc/Property/tetheringTimeout" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)tetheringTimeout">tetheringTimeout</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The tethering timeout in seconds.</p>
+
+<p><em>Since 4.0.2</em></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="kt">int</span> <span class="n">tetheringTimeout</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/TROpenDeviceMetrics"></a>
+                <a name="//apple_ref/objc/Section/TROpenDeviceMetrics" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/TROpenDeviceMetrics"></a>
+                  <h3 class="section-name"><span>TROpenDeviceMetrics</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)lastActionDuration"></a>
+                    <a name="//apple_ref/objc/Method/-lastActionDuration" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)lastActionDuration">-lastActionDuration</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <div class="aside aside-note">
+    <p class="aside-title">Note</p>
+    <p>returns 0 if no time is available</p>
+
+</div>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">NSTimeInterval</span><span class="p">)</span><span class="n">lastActionDuration</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the duration (in seconds) of the last action performed on the module</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)lastActionActiveDuration"></a>
+                    <a name="//apple_ref/objc/Method/-lastActionActiveDuration" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)lastActionActiveDuration">-lastActionActiveDuration</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <div class="aside aside-note">
+    <p class="aside-title">Note</p>
+    <p>returns 0 if no time is available</p>
+
+</div>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">NSTimeInterval</span><span class="p">)</span><span class="n">lastActionActiveDuration</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the duration (in seconds) of the active BTLE connect and communication
+time of the last operation performed with this module.</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)lastActionConnectDuration"></a>
+                    <a name="//apple_ref/objc/Method/-lastActionConnectDuration" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)lastActionConnectDuration">-lastActionConnectDuration</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <div class="aside aside-note">
+    <p class="aside-title">Note</p>
+    <p>returns 0 if no time is available</p>
+
+</div>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">NSTimeInterval</span><span class="p">)</span><span class="n">lastActionConnectDuration</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the duration (in seconds) of the connection time on the last action
+performed with this module.</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)lastActionCommDuration"></a>
+                    <a name="//apple_ref/objc/Method/-lastActionCommDuration" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)lastActionCommDuration">-lastActionCommDuration</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <div class="aside aside-note">
+    <p class="aside-title">Note</p>
+    <p>returns 0 if no time is available</p>
+
+</div>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">NSTimeInterval</span><span class="p">)</span><span class="n">lastActionCommDuration</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the duration of module communication time (in seconds) of the last
+action performed</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)lastActionUserIntentDuration"></a>
+                    <a name="//apple_ref/objc/Method/-lastActionUserIntentDuration" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)lastActionUserIntentDuration">-lastActionUserIntentDuration</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <div class="aside aside-note">
+    <p class="aside-title">Note</p>
+    <p>returns 0 if no time is available</p>
+
+</div>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">NSTimeInterval</span><span class="p">)</span><span class="n">lastActionUserIntentDuration</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the duration (in seconds) of the time the last operation was called
+and when it completes.</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)connectRetries"></a>
+                    <a name="//apple_ref/objc/Method/-connectRetries" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)connectRetries">-connectRetries</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">NSUInteger</span><span class="p">)</span><span class="n">connectRetries</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the number of BTLE connection retries needed</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)txTotalPackets"></a>
+                    <a name="//apple_ref/objc/Method/-txTotalPackets" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)txTotalPackets">-txTotalPackets</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">NSUInteger</span><span class="p">)</span><span class="n">txTotalPackets</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the total BTLE packets sent, or 0</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)txRetryPackets"></a>
+                    <a name="//apple_ref/objc/Method/-txRetryPackets" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)txRetryPackets">-txRetryPackets</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">NSUInteger</span><span class="p">)</span><span class="n">txRetryPackets</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the total number of BTLE packets re-sent, or 0</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)rxTotalPackets"></a>
+                    <a name="//apple_ref/objc/Method/-rxTotalPackets" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)rxTotalPackets">-rxTotalPackets</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">NSUInteger</span><span class="p">)</span><span class="n">rxTotalPackets</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the total BTLE packets received, or 0</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)txMissedPacketRequestCount"></a>
+                    <a name="//apple_ref/objc/Method/-txMissedPacketRequestCount" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)txMissedPacketRequestCount">-txMissedPacketRequestCount</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">NSUInteger</span><span class="p">)</span><span class="n">txMissedPacketRequestCount</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>returns the total number of BTLE packets the module has requested to be
+re-sent, or 0</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)rxMissedPacketRequestCount"></a>
+                    <a name="//apple_ref/objc/Method/-rxMissedPacketRequestCount" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)rxMissedPacketRequestCount">-rxMissedPacketRequestCount</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">NSUInteger</span><span class="p">)</span><span class="n">rxMissedPacketRequestCount</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the total number of BTLE packets the phone has requested to be re-sent,
+or 0</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)rxBadChecksumCount"></a>
+                    <a name="//apple_ref/objc/Method/-rxBadChecksumCount" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)rxBadChecksumCount">-rxBadChecksumCount</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">NSUInteger</span><span class="p">)</span><span class="n">rxBadChecksumCount</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the total number of received BTLE packets that have a bad checksum</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)brokerTime"></a>
+                    <a name="//apple_ref/objc/Method/-brokerTime" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)brokerTime">-brokerTime</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">nullable</span> <span class="n">NSDate</span> <span class="o">*</span><span class="p">)</span><span class="n">brokerTime</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>The current module time when the module communication session was
+established.</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)hostTime"></a>
+                    <a name="//apple_ref/objc/Method/-hostTime" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)hostTime">-hostTime</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">nullable</span> <span class="n">NSDate</span> <span class="o">*</span><span class="p">)</span><span class="n">hostTime</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>host time at last operation completion</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)keyTime"></a>
+                    <a name="//apple_ref/objc/Method/-keyTime" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)keyTime">-keyTime</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">nullable</span> <span class="n">NSDate</span> <span class="o">*</span><span class="p">)</span><span class="n">keyTime</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>Phone time when the last communication session was started.</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)brokerTimeAdjustment"></a>
+                    <a name="//apple_ref/objc/Method/-brokerTimeAdjustment" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)brokerTimeAdjustment">-brokerTimeAdjustment</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">NSTimeInterval</span><span class="p">)</span><span class="n">brokerTimeAdjustment</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>Number of seconds of time adjustment sent to the broker during the
+last open operation.</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)mtuFrameSize"></a>
+                    <a name="//apple_ref/objc/Method/-mtuFrameSize" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)mtuFrameSize">-mtuFrameSize</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">NSInteger</span><span class="p">)</span><span class="n">mtuFrameSize</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the BLE MTU Size negotiated during the most recent BLE operation</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)connectionMode"></a>
+                    <a name="//apple_ref/objc/Method/-connectionMode" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)connectionMode">-connectionMode</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">NSUInteger</span><span class="p">)</span><span class="n">connectionMode</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the connection mode used during the most recent BLE operation</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)lastActionStartTime"></a>
+                    <a name="//apple_ref/objc/Method/-lastActionStartTime" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)lastActionStartTime">-lastActionStartTime</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">nullable</span> <span class="n">NSDate</span> <span class="o">*</span><span class="p">)</span><span class="n">lastActionStartTime</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the time the last operation was started</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)lastActionEndTime"></a>
+                    <a name="//apple_ref/objc/Method/-lastActionEndTime" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)lastActionEndTime">-lastActionEndTime</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">nullable</span> <span class="n">NSDate</span> <span class="o">*</span><span class="p">)</span><span class="n">lastActionEndTime</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the time the last operation ended</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)lastCommand"></a>
+                    <a name="//apple_ref/objc/Method/-lastCommand" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)lastCommand">-lastCommand</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="kt">long</span><span class="p">)</span><span class="n">lastCommand</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the last BLE command sent to the module</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)firmwareVersion"></a>
+                    <a name="//apple_ref/objc/Method/-firmwareVersion" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)firmwareVersion">-firmwareVersion</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">UInt8</span><span class="p">)</span><span class="n">firmwareVersion</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the firmware version major number read from the last BLE operation</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)familyCode"></a>
+                    <a name="//apple_ref/objc/Method/-familyCode" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)familyCode">-familyCode</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">UInt8</span><span class="p">)</span><span class="n">familyCode</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the Family Code read from the last BLE operation</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)productCode"></a>
+                    <a name="//apple_ref/objc/Method/-productCode" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)productCode">-productCode</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">UInt8</span><span class="p">)</span><span class="n">productCode</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the Product Code read from the last BLE operation</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)rawBatteryStatus"></a>
+                    <a name="//apple_ref/objc/Method/-rawBatteryStatus" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)rawBatteryStatus">-rawBatteryStatus</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">nullable</span> <span class="n">NSData</span> <span class="o">*</span><span class="p">)</span><span class="n">rawBatteryStatus</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>the raw Battery status read from the last BLE operation</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)lastActionBatteryPercent"></a>
+                    <a name="//apple_ref/objc/Method/-lastActionBatteryPercent" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)lastActionBatteryPercent">-lastActionBatteryPercent</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Returns the battery status from the device that was returned from the last operation.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">nullable</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="p">)</span><span class="n">lastActionBatteryPercent</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(py)tetheringId"></a>
+                    <a name="//apple_ref/objc/Property/tetheringId" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(py)tetheringId">tetheringId</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The tethering id</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">copy</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSString</span> <span class="o">*</span><span class="n">tetheringId</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/LockboxExtensions"></a>
+                <a name="//apple_ref/objc/Section/LockboxExtensions" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/LockboxExtensions"></a>
+                  <h3 class="section-name"><span>LockboxExtensions</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)isLockboxShaftUnlocked"></a>
+                    <a name="//apple_ref/objc/Method/-isLockboxShaftUnlocked" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)isLockboxShaftUnlocked">-isLockboxShaftUnlocked</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">BOOL</span><span class="p">)</span><span class="n">isLockboxShaftUnlocked</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>BOOL indicating if the Lockbox shaft is unlocked.</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)isLockboxKeyContainerRemoved"></a>
+                    <a name="//apple_ref/objc/Method/-isLockboxKeyContainerRemoved" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)isLockboxKeyContainerRemoved">-isLockboxKeyContainerRemoved</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">BOOL</span><span class="p">)</span><span class="n">isLockboxKeyContainerRemoved</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>BOOL indicating if the Lockbox key container is removed.</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)TRDevice(im)isLockboxShackleRemoved"></a>
+                    <a name="//apple_ref/objc/Method/-isLockboxShackleRemoved" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)TRDevice(im)isLockboxShackleRemoved">-isLockboxShackleRemoved</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">BOOL</span><span class="p">)</span><span class="n">isLockboxShackleRemoved</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>BOOL indicating if the Lockbox shackle is removed.</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </section>
+        <section id="footer">
+          <br>
+          <img src="../carrier.png"\>
+          <br>
+          <br>
+          Carrier Proprietary and Confidential<br><br>&copy; 2023 Carrier. All rights reserved.<br><br>
+        </section>
+      </article>
+    </div>
+  </body>
+</html>

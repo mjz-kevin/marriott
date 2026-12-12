@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.sna.view_model.SuiteNightAwardsViewModel" />
+    </data>
+
+    <com.marriott.components.motion.MRTMotionLayout
+        android:id="@+id/collapsableLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layoutDescription="@xml/loyalty_sna_collapsable_header_scene_10">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/top_header_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_begin="@dimen/space_xlarge" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/start_header_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_begin="@dimen/space_xlarge" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/end_header_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_end="@dimen/space_xlarge" />
+
+        <FrameLayout
+            android:id="@+id/header_background"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:applyStatusInsetPadding="@{true}"
+            app:drawableBackground="@{viewModel.viewState.backgroundColor}"
+            app:layout_constraintBottom_toBottomOf="@id/header_bottom_barrier"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/sna_back_button"
+            style="@style/ImageView.Back.Arrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/BACK_ADA"
+            android:onClick="@{() -> viewModel.navigateBack()}"
+            android:paddingTop="@dimen/space_large"
+            android:paddingBottom="@dimen/space_demi_xlarge"
+            android:layout_marginEnd="@dimen/space_large"
+            app:layout_constraintStart_toStartOf="@id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/top_header_guideline"
+            app:tint="@{viewModel.viewState.textColor}" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/sna_small_title"
+            style="@style/Text.SubTitle.Medium.Inverse"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            android:paddingStart="@dimen/space_demi_xlarge"
+            android:paddingEnd="@dimen/space_demi_xlarge"
+            android:text="@{viewModel.viewState.header}"
+            android:textColor="@{viewModel.viewState.textColor}"
+            app:layout_constraintLeft_toRightOf="@+id/sna_back_button"
+            app:layout_constraintStart_toEndOf="@+id/sna_back_button"
+            app:layout_constraintTop_toBottomOf="@+id/top_header_guideline" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/sna_title"
+            style="@style/Text.Title.Small.Inverse"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{viewModel.viewState.header}"
+            android:textColor="@{viewModel.viewState.textColor}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/sna_back_button" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/sna_available_awards_layout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:focusable="true"
+            android:paddingBottom="@dimen/space_small"
+            app:layout_constraintEnd_toStartOf="@id/sna_awards_this_year_layout"
+            app:layout_constraintStart_toStartOf="@id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@id/sna_title">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/sna_available_awards_title_text_view"
+                style="@style/Text.Overline.Alternate.Inverse"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_demi_xlarge"
+                android:text="@string/REWARDS_SUITE_NIGHT_AWARDS_AVAILABLE_TITLE"
+                android:textColor="@{viewModel.viewState.textColor}"
+                android:maxLines="2"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/sna_available_awards_text_view"
+                style="@style/Text.Numeric.Small.Inverse"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/space_large"
+                android:nextFocusDown="@+id/sna_awards_this_year_title_text_view"
+                android:textColor="@{viewModel.viewState.textColor}"
+                android:text="@{viewModel.viewState.totalSnaAwards}"
+                app:contentDescription="@{viewModel.viewState.totalSnaAwards}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/sna_available_awards_title_text_view"
+                tools:text="3" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/sna_awards_this_year_layout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:focusable="true"
+            android:nextFocusDown="@+id/sna_recyclerview"
+            android:paddingBottom="@dimen/space_small"
+            app:layout_constraintEnd_toEndOf="@id/end_header_guideline"
+            app:layout_constraintStart_toEndOf="@id/sna_available_awards_layout"
+            app:layout_constraintTop_toBottomOf="@id/sna_title">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/sna_awards_this_year_title_text_view"
+                style="@style/Text.Overline.Alternate.Inverse"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_demi_xlarge"
+                android:maxLines="2"
+                android:paddingStart="@dimen/space_demi_xlarge"
+                android:paddingEnd="0dp"
+                android:nextFocusDown="@+id/sna_awards_this_year_text_view"
+                android:textColor="@{viewModel.viewState.textColor}"
+                android:text="@string/REWARDS_SUITE_NIGHT_AWARDS_USED_TITLE"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/sna_awards_this_year_text_view"
+                style="@style/Text.Numeric.Small.Inverse"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/space_demi_xlarge"
+                android:paddingEnd="0dp"
+                android:textColor="@{viewModel.viewState.textColor}"
+                android:text="@{viewModel.viewState.snaAwardsThisYear}"
+                app:contentDescription="@{viewModel.viewState.snaAwardsThisYear}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/sna_awards_this_year_title_text_view"
+                tools:text="1" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/header_bottom_barrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="sna_available_awards_layout, sna_awards_this_year_layout, sna_title" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/sna_recyclerview"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:background="@color/base_background"
+            android:clipToPadding="false"
+            android:paddingBottom="@dimen/space_xlarge"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/header_bottom_barrier"
+            app:setTileItems="@{viewModel.viewState.snaList}" />
+
+    </com.marriott.components.motion.MRTMotionLayout>
+</layout>

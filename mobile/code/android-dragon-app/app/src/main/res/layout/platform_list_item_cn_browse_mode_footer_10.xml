@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.common.cn_browse_mode.view_model.adapter.CnBrowseModeFooterItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.common.cn_browse_mode.view_model.BrowseModeAction" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/travel_with_us_label_text_view"
+            style="@style/Text.SubTitle.XLarge"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xlarge"
+            android:text="@string/BROWSE_MODE_TRAVEL_WITH_US"
+            android:textAlignment="center"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/join_for_benefit_label_text_view"
+            style="@style/Text.Body.Medium"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:text="@string/BROWSE_MODE_JOIN_FOR_BENEFITS"
+            android:textAlignment="center"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/travel_with_us_label_text_view" />
+
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/browse_mode_join_primary_button"
+            style="@style/Button.Primary.Medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:gravity="center"
+            android:minWidth="180dp"
+            android:onClick="@{()->adapterAction.onClicked()}"
+            android:text="@string/BROWSE_MODE_JOIN_BUTTON_TITLE"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/join_for_benefit_label_text_view" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/home_signed_out_secondary_button"
+            style="@style/Button.Text.Arrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:paddingTop="20dp"
+            android:text="@string/BROWSE_MODE_SIGIN_IN"
+            android:onClick="@{()->adapterAction.onClicked()}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/browse_mode_join_primary_button" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/home_signed_out_secondary_button" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

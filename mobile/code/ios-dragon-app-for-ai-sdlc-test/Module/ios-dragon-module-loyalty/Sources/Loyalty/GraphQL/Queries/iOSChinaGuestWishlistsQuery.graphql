@@ -1,0 +1,64 @@
+query iOSChinaGuestWishlistsQuery($customerId: ID!) {
+  customerWishlist(customerId: $customerId) {
+    ... on WishlistResponse {
+      lastModifiedDate
+      wishlists {
+        name
+        id
+        startDate
+        endDate
+        numberOfRooms
+        numberOfGuests
+        properties {
+			id
+			basicInformation {
+				name
+				brand {
+				  id
+				  code
+				}
+				hasSpa
+				hasGolf
+				hasFitness
+				hasUniquePropertyLogo
+				newProperty
+				resort
+				latitude
+				longitude
+			}
+          ... on Hotel {
+            reviews {
+              numberOfReviews {
+                count
+                description
+              }
+              stars {
+                count
+                description
+              }
+            }
+            media {
+              primaryImage {
+                edges {
+                  node {
+                    imageUrls {
+                      classicHorizontal
+                    }
+                    imageSrc
+                    title
+                    caption
+                    isPrimary
+                  }
+                }
+              }
+            }
+          }
+          
+        }
+      }
+    }
+    ... on WishlistNotInitialized {
+      ...iOSChinaStatusFragment
+    }
+  }
+}

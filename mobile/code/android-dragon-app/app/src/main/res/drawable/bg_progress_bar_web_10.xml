@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/background">
+        <shape>
+            <corners android:radius="@dimen/border_radius_xs" />
+            <solid android:color="@color/web_loading_progress_track" />
+        </shape>
+    </item>
+    <item android:id="@+id/progress">
+        <scale
+            android:drawable="@drawable/bg_progress_web_fill_10"
+            android:scaleWidth="100%" />
+    </item>
+</layer-list>

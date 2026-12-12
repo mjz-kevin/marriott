@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.wishlist.adapter.WishListItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.wishlist.adapter.WishListTileAction" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/containerLay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/space_xlarge"
+        android:layout_marginBottom="@dimen/space_demi_xlarge"
+        android:onClick="@{() -> adapterAction.onWishListClicked(item)}"
+        app:clickAnimation="@{item.actions != null}">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/anchor_card_view"
+            style="@style/Card.Type2"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginBottom="@dimen/space_demi_xlarge"
+            app:cardCornerRadius="@dimen/border_radius_lg"
+            app:layout_constraintDimensionRatio="1:0.61"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <ImageView
+                    android:id="@+id/zero_property_image_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/WISHLIST_PAGE_TAB_BAR_ITEM_TITLE"
+                    android:importantForAccessibility="no"
+                    android:minHeight="176dp"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/ic_wishlist_zero_properties_10"
+                    android:visibility="@{item.imageList[0] == null}" />
+
+                <ImageView
+                    android:id="@+id/first_image_view"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/WISHLIST_PAGE_TAB_BAR_ITEM_TITLE"
+                    android:importantForAccessibility="no"
+                    android:scaleType="centerCrop"
+                    android:visibility="@{item.imageList[0] != null}"
+                    app:enableLogging="@{true}"
+                    app:errorDrawable="@{@drawable/default_image_blank_10}"
+                    app:imageUrl="@{item.imageList[0]}"
+                    app:layout_constraintEnd_toStartOf="@id/second_image_view"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:placeHolderDrawable="@{@drawable/ic_gray_loading}"
+                    tools:layout_editor_absoluteY="0dp" />
+
+                <ImageView
+                    android:id="@+id/second_image_view"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:contentDescription="@string/WISHLIST_PAGE_TAB_BAR_ITEM_TITLE"
+                    android:importantForAccessibility="no"
+                    android:paddingStart="@dimen/border_width_medium"
+                    android:scaleType="centerCrop"
+                    android:visibility="@{item.imageList[1] != null}"
+                    app:enableLogging="@{true}"
+                    app:errorDrawable="@{@drawable/default_image_blank_10}"
+                    app:imageUrl="@{item.imageList[1]}"
+                    app:layout_constraintBottom_toTopOf="@id/third_image_view"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.38"
+                    app:placeHolderDrawable="@{@drawable/ic_gray_loading}" />
+
+                <ImageView
+                    android:id="@+id/third_image_view"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:contentDescription="@string/WISHLIST_PAGE_TAB_BAR_ITEM_TITLE"
+                    android:importantForAccessibility="no"
+                    android:paddingStart="@dimen/border_width_medium"
+                    android:paddingTop="@dimen/border_width_medium"
+                    android:scaleType="centerCrop"
+                    android:visibility="@{item.imageList[2] != null}"
+                    app:enableLogging="@{true}"
+                    app:errorDrawable="@{@drawable/default_image_blank_10}"
+                    app:imageUrl="@{item.imageList[2]}"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHeight_percent="0.38"
+                    app:layout_constraintWidth_percent="0.38"
+                    app:placeHolderDrawable="@{@drawable/ic_gray_loading}" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/wishlist_title_text_view"
+            style="@style/Text.SubTitle.Small"
+            textWithVisibility="@{item.title}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="13dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/anchor_card_view"
+            tools:text="WishList1" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/wishlist_sub_title_text_view"
+            style="@style/Text.Body.XSmall.Alternate"
+            textWithVisibility="@{item.propertiesSaved}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_small"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/wishlist_title_text_view"
+            tools:text="May 2-4 \u2022 2 Guests \u2022 14 Saved" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

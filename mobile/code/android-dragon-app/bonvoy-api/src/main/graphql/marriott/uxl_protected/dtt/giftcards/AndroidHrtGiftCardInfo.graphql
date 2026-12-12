@@ -1,0 +1,49 @@
+query androidHrtGiftCardInfo($input: HrtCommercePaymentGiftCardInfoInput!) {
+    commerce {
+        payment {
+            giftcard {
+                hrtGiftCardInfo(input: $input) @contentError(
+                    options: {
+                        overrides: [
+                            {
+                                codesToReplace: ["fallback"]
+                                replaceWithCode: "LOY-MOB-GC-404"
+                            }
+                        ]
+                    }
+                ) {
+                    ... on HrtCommercePaymentGiftCardInfoSuccess {
+                        cardNumber
+                        securityCode
+                    }
+                    ... on ElevatedTokenRequiredError {
+                        alternateCustomerId
+                        emailAddress
+                        mfaOptions
+                        phones {
+                            number {
+                                areaCityCode
+                                countryCode
+                                display
+                                extension
+                                international
+                                national
+                                number
+                                original
+                            }
+                        }
+                        sessionId
+                    }
+                    ... on ResponseError {
+                        code
+                        httpStatus
+                        errors {
+                            code
+                            message
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

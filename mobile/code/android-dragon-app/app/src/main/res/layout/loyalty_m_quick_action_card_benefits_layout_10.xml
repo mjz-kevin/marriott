@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <LinearLayout
+        android:id="@+id/quick_action_root_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/quick_action_constraint_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:paddingBottom="@dimen/space_medium">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/quick_action_card_view"
+                style="@style/Card.Type5"
+                android:importantForAccessibility="no"
+                android:layout_width="wrap_content"
+                android:layout_height="76dp"
+                android:foreground="?android:attr/selectableItemBackground"
+                android:minWidth="76dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:touchPaddingBottom="@{@dimen/space_xlarge}">
+
+                <ImageView
+                    android:id="@+id/quick_action_icon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    tools:src="@drawable/ic_check_in_10" />
+            </com.google.android.material.card.MaterialCardView>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/quick_action_card_text_view"
+            style="@style/Text.Body.XSmall"
+            android:layout_width="92dp"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:importantForAccessibility="no"
+            android:maxLines="2"
+            tools:text="@string/BENEFITS_TITLE_COMPLIMENTARY_WIFI" />
+    </LinearLayout>
+</layout>

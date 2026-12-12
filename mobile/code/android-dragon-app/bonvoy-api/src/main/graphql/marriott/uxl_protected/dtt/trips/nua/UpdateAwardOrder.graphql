@@ -1,0 +1,9 @@
+mutation androidDttUpdateAwardOrder($input: CommerceUpdateOrderLineItemAwardRequestInput!) {
+    commerce {
+        order {
+            updateOrderLineItemAwardRequest(input: $input) {
+                ...AndroidDttResponseStatus
+            }
+        }
+    }
+}

@@ -1,0 +1,44 @@
+meta {
+  name: dragonGuestLoyaltyRewards
+  type: graphql
+  seq: 7
+}
+
+post {
+  url: https://{{host}}/v1/graph/query/{{requestName}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query dragonGuestLoyaltyRewards($customerId: ID!) {
+    customer(id: $customerId) {
+      revisionToken
+      loyaltyInformation {
+        rewards {
+          currency {
+            code
+            description
+          }
+          programs {
+            code
+            description
+          }
+          partners {
+            account
+            code
+            description
+            preferred
+          }
+        }
+      }
+    }
+  }
+  
+}
+
+body:graphql:vars {
+  {
+    "customerId": "{{alternateCustomerId}}"
+  }
+}

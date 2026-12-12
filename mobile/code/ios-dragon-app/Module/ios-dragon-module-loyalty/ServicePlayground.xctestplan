@@ -1,0 +1,51 @@
+{
+  "configurations" : [
+    {
+      "id" : "2460E8E7-B253-402C-95EB-D7F7A81377CB",
+      "name" : "Configuration 1",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "skippedTests" : {
+        "suites" : [
+          {
+            "name" : "EAPIPaymentMethodServiceTests"
+          },
+          {
+            "name" : "GuestInformationTests"
+          },
+          {
+            "name" : "LoyaltyUXLServiceTests"
+          },
+          {
+            "name" : "PreferencesTests"
+          },
+          {
+            "name" : "UXLGuestServiceTests"
+          }
+        ],
+        "testFunctions" : [
+          "benefitArrayForDifferentTiers()",
+          "example()",
+          "loyaltyTierLevelTests()",
+          "loyaltyTierMilestoneTests()",
+          "paymentMethodCodableTests()",
+          "quickLoginTest()"
+        ]
+      },
+      "target" : {
+        "containerPath" : "container:..",
+        "identifier" : "LoyaltyTests",
+        "name" : "LoyaltyTests"
+      }
+    }
+  ],
+  "version" : 2
+}

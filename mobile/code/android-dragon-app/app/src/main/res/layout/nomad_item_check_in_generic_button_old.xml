@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.check_in_legacy.adapter.CheckInButtonActionCallback" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.check_in_legacy.adapter.CheckInGenericButton" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/base_background">
+
+        <com.marriott.mrt.v10.ui.common.views.MProgressButton
+            android:id="@+id/check_in_button"
+            style="@style/Button.Primary.Group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_medium"
+            android:layout_marginBottom="@dimen/space_xlarge"
+            android:clickable="@{!item.isLoading}"
+            android:onClick="@{() -> adapterAction.onCheckInButtonClicked()}"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:buttonText="@{item.buttonText}"
+            app:contentDescriptionLoading="@{item.loadingButtonText}"
+            app:isLoading="@{item.isLoading}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:loadingText="@{item.loadingButtonText}"
+            tools:buttonText="Check In" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

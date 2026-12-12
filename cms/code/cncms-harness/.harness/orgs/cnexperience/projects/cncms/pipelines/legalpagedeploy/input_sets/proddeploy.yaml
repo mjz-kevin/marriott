@@ -1,0 +1,67 @@
+inputSet:
+  name: prod-deploy
+  tags: {}
+  identifier: proddeploy
+  orgIdentifier: cnexperience
+  projectIdentifier: cncms
+  pipeline:
+    identifier: legalpagedeploy
+    properties:
+      ci:
+        codebase:
+          build:
+            type: branch
+            spec:
+              branch: develop
+    stages:
+      - stage:
+          identifier: deploy_to_kubernetes
+          type: Deployment
+          spec:
+            service:
+              serviceInputs:
+                serviceDefinition:
+                  type: Kubernetes
+                  spec:
+                    manifests:
+                      - manifest:
+                          identifier: helmvalues
+                          type: Values
+                          spec:
+                            store:
+                              type: Github
+                              spec:
+                                branch: develop
+                    artifacts:
+                      primary:
+                        sources:
+                          - identifier: legal_page_app
+                            type: DockerRegistry
+                            spec:
+                              tag: prod0721
+            environment:
+              environmentRef: prod
+              infrastructureDefinitions:
+                - identifier: milzacksharedprodrcnsh
+    variables:
+      - name: image_tag
+        type: String
+        value: prod0721
+      - name: cn_cms_subgraph_url
+        type: String
+        value: https://dxp.marriott.com.cn/api/subgraph
+      - name: legal_page_static_slugs
+        type: String
+        value: personal-information-collection;product-articles;program-terms-and-conditions;terms;china-mainland-privacy-policy-abstract;china-mainland-privacy-policy
+      - name: next_public_cms_server_url
+        type: String
+        value: https://dxp.marriott.com.cn
+      - name: next_public_server_url
+        type: String
+        value: https://travelpartner.marriott.com.cn
+      - name: next_public_asset_prefix
+        type: String
+        value: /legal-pages
+      - name: media_assets_base_url
+        type: String
+        value: https://media.middleware.dev.marriott.com.cn

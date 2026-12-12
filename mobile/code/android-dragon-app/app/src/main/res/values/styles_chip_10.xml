@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+    All Chip styles are defined here to align with the UI Marriott Library
+    https://marriott.invisionapp.com/overview/Marriott-Native-Library-3.0-ckqn0bo9zges901y4c7y8b9y7/screens/50104386?sortBy=1&sortOrder=1&viewLayout=2
+    -->
+    <!--
+    CHIP GROUP
+    These groups support the different layouts needed for the Chip styles defined below.
+    -->
+    <style name="ChipGroup.Singeline" parent="@style/Widget.Material3.ChipGroup">
+        <item name="chipSpacing">6dp</item>
+        <item name="singleLine">true</item>
+    </style>
+
+    <style name="ChipGroup.Multiline" parent="@style/Widget.Material3.ChipGroup">
+        <item name="chipSpacingHorizontal">@dimen/space_medium</item>
+        <item name="chipSpacingVertical">@dimen/space_large</item>
+        <item name="singleLine">false</item>
+    </style>
+
+    <!--
+    CHIP BUTTON FILTER
+    https://marriott.invisionapp.com/console/Marriott-Native-Library-3.0-ckqn0bo9zges901y4c7y8b9y7/ckqn0nn57a90v01xemaafeh1v/play
+    -->
+    <style name="Chip.ButtonFilter" parent="Chip.ButtonFilter.Light" />
+
+    <style name="Chip.ButtonFilter.Light" parent="@style/Widget.Material3.Chip.Filter.Elevated">
+        <item name="android:elevation">3dp</item>
+        <item name="android:textAppearance">@style/Text.Button.Small.Default</item>
+        <item name="android:textColor">@color/text_chip_buttonfilter_light_10</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipBackgroundColor">@color/chip_buttonfilter_light_10</item>
+        <item name="chipCornerRadius">@dimen/radius_button</item>
+        <item name="chipStrokeWidth">@dimen/border_width_none</item>
+        <item name="chipMinHeight">32sp</item>
+        <item name="chipMinTouchTargetSize">32sp</item>
+        <item name="chipEndPadding">@dimen/space_large</item>
+        <item name="chipStartPadding">@dimen/space_large</item>
+        <item name="closeIconEndPadding">0dp</item>
+        <item name="closeIconStartPadding">6dp</item>
+        <item name="iconEndPadding">6dp</item>
+        <item name="iconStartPadding">0dp</item>
+        <item name="textEndPadding">0dp</item>
+        <item name="textStartPadding">0dp</item>
+    </style>
+
+    <style name="Chip.ButtonFilter.Dark" parent="Chip.ButtonFilter.Light">
+        <item name="android:textAppearance">@style/Text.Button.Small.Inverse</item>
+        <item name="android:textColor">@color/text_chip_buttonfilter_dark_10</item>
+        <item name="chipBackgroundColor">@color/chip_buttonfilter_dark_10</item>
+    </style>
+
+    <!--
+    CHIP ACTION
+    https://marriott.invisionapp.com/console/Marriott-Native-Library-3.0-ckqn0bo9zges901y4c7y8b9y7/clak6xmhw00b501yv0tx53dkn/play
+    -->
+    <style name="Chip.Action" parent="Chip.Action.Light" />
+
+    <style name="Chip.Action.Light" parent="@style/Widget.Material3.Chip.Suggestion">
+        <item name="android:textAppearance">@style/Text.Button.Small.Default</item>
+        <item name="android:textColor">@null</item>
+        <item name="chipBackgroundColor">@color/action_tertiary</item>
+        <item name="chipCornerRadius">@dimen/border_radius_m</item>
+        <item name="chipIconSize">12dp</item>
+        <item name="chipIconTint">@color/icon_default_light</item>
+        <item name="chipIconVisible">true</item>
+        <item name="chipMinHeight">40sp</item>
+        <item name="chipMinTouchTargetSize">40sp</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="chipEndPadding">@dimen/space_large</item>
+        <item name="chipStartPadding">@dimen/space_large</item>
+        <item name="closeIconEndPadding">0dp</item>
+        <item name="closeIconStartPadding">6dp</item>
+        <item name="iconEndPadding">6dp</item>
+        <item name="iconStartPadding">0dp</item>
+        <item name="textEndPadding">0dp</item>
+        <item name="textStartPadding">0dp</item>
+    </style>
+
+    <style name="Chip.Action.Dark" parent="Chip.Action.Light">
+        <item name="android:textAppearance">@style/Text.Button.Small.Inverse</item>
+        <item name="chipIconTint">@color/icon_default_dark</item>
+    </style>
+
+    <!--
+    CHIP SELECTION
+    https://marriott.invisionapp.com/console/Marriott-Native-Library-3.0-ckqn0bo9zges901y4c7y8b9y7/cl2rttupd01aq01ydg7k7cw2l/play
+    -->
+    <style name="Chip.Selection" parent="Chip.Selection.Light" />
+
+    <style name="Chip.Selection.Light" parent="@style/Widget.Material3.Chip.Filter">
+        <!-- state animator used to keep chip the same size when checked state changes -->
+        <item name="android:stateListAnimator">@animator/chip_selection_padding_state_list_anim_10
+        </item>
+        <item name="android:textAppearance">@style/Text.Button.Small.Default</item>
+        <item name="android:textColor">@null</item>
+        <item name="checkedIcon">@drawable/ic_success_check_10</item>
+        <item name="checkedIconTint">@color/icon_default_light</item>
+        <item name="chipIconSize">@dimen/space_large</item>
+        <item name="chipBackgroundColor">@color/chip_selection_background_light_10</item>
+        <item name="chipCornerRadius">@dimen/border_radius_m</item>
+        <item name="chipMinHeight">32sp</item>
+        <item name="chipMinTouchTargetSize">32sp</item>
+        <item name="chipStrokeColor">@color/chip_selection_stroke_light_10</item>
+        <item name="chipStrokeWidth">@dimen/border_width_thin</item>
+        <item name="iconEndPadding">@dimen/space_small</item>
+        <item name="iconStartPadding">0dp</item>
+        <item name="textEndPadding">0dp</item>
+        <item name="textStartPadding">0dp</item>
+    </style>
+
+    <style name="Chip.Selection.Dark" parent="Chip.Selection.Light">
+        <item name="android:textAppearance">@style/Text.Button.Small.Inverse</item>
+        <item name="checkedIconTint">@color/icon_default_dark</item>
+        <item name="chipBackgroundColor">@color/chip_selection_background_dark_10</item>
+        <item name="chipStrokeColor">@color/chip_selection_stroke_dark_10</item>
+    </style>
+
+    <style name="Chip.Selection.Accent" parent="Chip.Selection.Accent.Light" />
+
+    <style name="Chip.Selection.Accent.Light" parent="Chip.Selection.Light">
+        <item name="chipBackgroundColor">@color/chip_selection_accent_background_light_10</item>
+        <item name="chipStrokeColor">@color/chip_selection_accent_stroke_light_10</item>
+    </style>
+
+    <style name="Chip.Selection.Accent.Dark" parent="Chip.Selection.Accent.Light">
+        <item name="android:textAppearance">@style/Text.Button.Small.Inverse</item>
+        <item name="checkedIconTint">@color/icon_default_dark</item>
+        <item name="chipBackgroundColor">@color/chip_selection_accent_background_dark_10</item>
+        <item name="chipStrokeColor">@color/chip_selection_accent_stroke_dark_10</item>
+    </style>
+
+    <!--
+    CHIP FILTER
+    https://marriott.invisionapp.com/console/Marriott-Native-Library-3.0-ckqn0bo9zges901y4c7y8b9y7/clak6zuek00dn01069zbb57i0/inspect
+    Note: For now use MChipFilter when the Chip must show a badge/number and dropdown indicator
+    -->
+    <style name="Chip.Filter" parent="Chip.Filter.Light" />
+
+    <style name="Chip.Filter.Light" parent="@style/Widget.Material3.Chip.Filter">
+        <item name="android:textAppearance">@style/Text.Button.Small.Default</item>
+        <item name="android:textColor">@null</item>
+        <item name="checkedIcon">@drawable/ic_success_check_10</item>
+        <item name="checkedIconTint">@color/icon_default_light</item>
+        <item name="chipIconSize">@dimen/space_large</item>
+        <item name="chipBackgroundColor">@color/chip_selection_background_light_10</item>
+        <item name="chipCornerRadius">@dimen/border_radius_m</item>
+        <item name="chipMinHeight">32sp</item>
+        <item name="chipMinTouchTargetSize">32sp</item>
+        <item name="chipStrokeColor">@color/chip_selection_stroke_light_10</item>
+        <item name="chipStrokeWidth">@dimen/border_width_thin</item>
+        <item name="chipEndPadding">12dp</item>
+        <item name="chipStartPadding">12dp</item>
+        <item name="iconEndPadding">@dimen/space_small</item>
+        <item name="iconStartPadding">-3dp</item>
+        <item name="textEndPadding">0dp</item>
+        <item name="textStartPadding">0dp</item>
+    </style>
+
+    <style name="Chip.Filter.Dark" parent="Chip.Filter.Light">
+        <item name="android:textAppearance">@style/Text.Button.Small.Inverse</item>
+        <item name="checkedIconTint">@color/icon_default_dark</item>
+        <item name="chipBackgroundColor">@color/chip_selection_background_dark_10</item>
+        <item name="chipStrokeColor">@color/chip_selection_stroke_dark_10</item>
+    </style>
+</resources>

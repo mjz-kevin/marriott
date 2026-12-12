@@ -1,0 +1,6 @@
+fragment iOSChinaCommonDataDacMediaFragment on ProductMedia {
+    imageConnection {
+        total
+        ...iOSChinaCommonDataProductImageFragment
+    }
+}

@@ -1,0 +1,38 @@
+{
+  "schemaNamespace" : "BookingUXLGraph",
+  "input" : {
+    "operationSearchPaths" : [
+      "**/*.graphql"
+    ],
+    "schemaSearchPaths" : [
+      "**/*.graphqls"
+    ]
+  },
+  "output" : {
+    "testMocks" : {
+      "none" : {}
+    },
+    "schemaTypes" : {
+      "path" : "./Sources/MarriottBooking/GraphQL/Generated",
+      "moduleType" : {
+        "embeddedInTarget": {
+            "name": "MarriottBooking",
+            "accessModifier": "public"
+        }
+      }
+    },
+    "operations" : {
+      "inSchemaModule" : {
+      }
+    },
+    
+  },
+  "options": {
+      "pruneGeneratedFiles": true,
+      "appendSchemaTypeFilenameSuffix": true,
+      "selectionSetInitializers": {
+          "namedFragments": true,
+          "operations": true
+      }
+  }
+}

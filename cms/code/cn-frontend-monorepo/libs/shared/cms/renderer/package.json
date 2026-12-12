@@ -1,0 +1,14 @@
+{
+  "name": "@marriott/shared-cms-renderer",
+  "version": "0.0.1",
+  "exports": {
+    ".": {
+      "types": "./src/index.tsx",
+      "default": "./src/index.tsx"
+    }
+  },
+  "scripts": {
+    "dev": "tsc --build tsconfig.json --watch",
+    "build": "tsc --build tsconfig.json"
+  }
+}

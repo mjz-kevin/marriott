@@ -1,0 +1,23 @@
+fragment iOSChinaTripsResponseStatusFragment on ResponseStatus {
+  code
+  errors {
+    ...iOSChinaTripsResponseStatusErrorFragment
+  }
+  httpStatus
+  warnings {
+    ...iOSChinaTripsResponseStatusWarningFragment
+  }
+}
+
+# Used when errors field has different nullability constraints.
+# Aliased to avoid federation "different types using same name" error.
+fragment iOSChinaTripsResponseStatusAliasedFragment on ResponseStatus {
+  code
+  Errors: errors {
+    ...iOSChinaTripsResponseStatusErrorFragment
+  }
+  httpStatus
+  warnings {
+    ...iOSChinaTripsResponseStatusWarningFragment
+  }
+}

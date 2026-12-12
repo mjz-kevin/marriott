@@ -1,0 +1,118 @@
+template:
+  name: cicd_scan
+  identifier: cicd_scan
+  orgIdentifier: cnexperience
+  type: StepGroup
+  tags: {}
+  spec:
+    stageType: CI
+    steps:
+      - step:
+          name: Sonarqube update project PR
+          identifier: Sonar_update_project_PR
+          template:
+            templateRef: account.Sonar_update_project
+            versionLabel: 1.0.0
+        contextType: StepGroupTemplate
+      - parallel:
+          - stepGroup:
+              name: aqua_scan
+              identifier: aqua_scan
+              template:
+                templateRef: account.aqua_saas_sgt
+                versionLabel: 1.1.6
+                templateInputs:
+                  steps:
+                    - parallel:
+                        - step:
+                            identifier: push_quarantine_image
+                            type: BuildAndPushDockerRegistry
+                            spec:
+                              repo: <+input>
+                              envVariables:
+                                PLUGIN_SOURCE_IMAGE: <+input>
+                                PLUGIN_SOURCE_TAR_PATH: <+input>
+                    - parallel:
+                        - step:
+                            identifier: Email_Aqua_Report
+                            type: Run
+                            spec:
+                              envVariables:
+                                imagepath: <+input>
+                                imagetag: <+input>
+                  variables:
+                    - name: imagepath
+                      type: String
+                      value: <+input>
+                    - name: imagetag
+                      type: String
+                      value: <+input>
+                    - name: imagetar
+                      type: String
+                      value: <+input>
+            contextType: StepGroupTemplate
+          - step:
+              name: Sonarqube Scan
+              identifier: Sonarqube_Scan
+              template:
+                templateRef: org.sonarqube_scan
+                versionLabel: 2.0.1-cnpartner
+                templateInputs:
+                  type: Sonarqube
+                  spec:
+                    target:
+                      type: repository
+                      workspace: <+input>
+            contextType: StepGroupTemplate
+          - step:
+              name: Sonarqube Scan PR
+              identifier: Sonarqube_Scan_PR
+              template:
+                templateRef: account.sonarqube_scan
+                versionLabel: 2.0.0-pr
+                templateInputs:
+                  type: Sonarqube
+                  spec:
+                    target:
+                      type: repository
+                      workspace: <+input>
+            contextType: StepGroupTemplate
+      - parallel:
+          - step:
+              name: CAP Verification
+              identifier: CAP_Verification
+              template:
+                templateRef: account.cap_security_verification
+                versionLabel: 1.0.3
+                templateInputs:
+                  type: Run
+                  spec:
+                    envVariables:
+                      imagepath: <+input>
+                      imagetag: <+input>
+          - step:
+              type: Gitleaks
+              name: Gitleaks
+              identifier: Gitleaks
+              spec:
+                mode: orchestration
+                config: default
+                target:
+                  type: repository
+                  detection: auto
+                advanced:
+                  log:
+                    level: info
+      - step:
+          name: PR Decorations
+          identifier: PR_Decorations
+          template:
+            templateRef: account.PR_Decorations
+            versionLabel: 1.0.1
+            templateInputs:
+              type: Run
+              spec:
+                envVariables:
+                  statuses: <+stepGroup.steps.aqua_scan.steps.Run_1.status>
+                  names: aqua_scan
+  versionLabel: 1.1.5-cncms

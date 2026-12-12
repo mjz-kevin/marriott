@@ -1,0 +1,52 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.1.2 effective-5.10 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)
+// swift-module-flags: -target arm64-apple-ios12.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name AkamaiBMP
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -interface-compiler-version 6.1.2
+@_exported import AkamaiBMP
+import Swift
+import UIKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+@_inheritsConvenienceInitializers @objc public class CYFSDKMonitor : ObjectiveC.NSObject {
+  @objc(configureSDK:) public static func configureSDK(url: Swift.String)
+  @available(*, deprecated, message: "We are removing this feature soon. Please use configureSDK(url: String) method instead")
+  @objc(configureSDKWithPow:) public static func configureSDKWithPow(url: Swift.String)
+  @objc(configureChallengeAction:) public static func configureChallengeAction(url: Swift.String)
+  @objc public static func showChallegeAction(context: Swift.String, title: Swift.String, message: Swift.String, cancelButtonTitle: Swift.String, delegate: any AkamaiBMP.CYFSDKChallegeActionDelegate) -> Swift.Bool
+  @objc public static func getSensorData() -> Swift.String
+  @objc public static func getVersion() -> Swift.String
+  @objc public static func startCollectingTouchEventsOnWindow(window: UIKit.UIWindow)
+  @objc(setLogLevel:) public static func setLogLevel(level: AkamaiBMP.CYFSDKLogLevel)
+  @objc public static func enableBackground()
+  @objc public static func collectTestData() -> Swift.Dictionary<Swift.String, Swift.String>?
+  @objc(setInitSDKCallBack:) public static func setInitSDKCallBack(delegate: any AkamaiBMP.CYFSDKInitializationDelegate)
+  @objc public static func runIntegrationChecksWithCCAEnabled()
+  @objc public static func runIntegrationChecks()
+  @objc public static func disableIntegrationChecks()
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc public protocol CYFSDKChallegeActionDelegate {
+  @objc func onChallengeActionCancel()
+  @objc func onChallengeActionSuccess()
+  @objc func onChallengeActionFailure(message: Swift.String)
+}
+@objc public enum CYFSDKLogLevel : Swift.Int {
+  @objc(AkamaiBMPLogLevelInfo) case logLevelInfo
+  @objc(AkamaiBMPLogLevelWarn) case logLevelWarn
+  @objc(AkamaiBMPLogLevelError) case logLevelError
+  @objc(AkamaiBMPLogLevelNone) case logLevelNone
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc public protocol CYFSDKInitializationDelegate {
+  @objc func onSDKInitSuccess()
+  @objc func onSDKInitFailure(message: Swift.String)
+}
+extension AkamaiBMP.CYFSDKLogLevel : Swift.Equatable {}
+extension AkamaiBMP.CYFSDKLogLevel : Swift.Hashable {}
+extension AkamaiBMP.CYFSDKLogLevel : Swift.RawRepresentable {}

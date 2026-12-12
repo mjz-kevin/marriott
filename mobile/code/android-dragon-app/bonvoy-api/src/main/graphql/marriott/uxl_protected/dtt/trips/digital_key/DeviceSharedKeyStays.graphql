@@ -1,0 +1,28 @@
+query androidDeviceSharedKeyStays($input: HotelOpsDeviceSharedKeyStaysInput!) {
+    hotelOperations {
+        guestServices {
+            deviceSharedKeyStays(input: $input) {
+                ... on HotelOpsDeviceSharedKeyStaysConnection {
+                    edges {
+                        node {
+                            token
+                            expiresAt
+                            reservation {
+                                arrivalDate
+                                confirmationNumber
+                                departureDate
+                                propertyCode
+                            }
+                        }
+                    }
+                    total
+                }
+                ... on HotelOpsDeviceSharedKeyStaysErrors {
+                    errors {
+                        ...AndroidDttResponseStatus
+                    }
+                }
+            }
+        }
+    }
+}

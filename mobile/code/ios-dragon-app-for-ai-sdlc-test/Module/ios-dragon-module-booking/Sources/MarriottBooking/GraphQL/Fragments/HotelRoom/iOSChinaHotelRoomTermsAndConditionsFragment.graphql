@@ -1,0 +1,56 @@
+fragment iOSChinaHotelRoomTermsAndConditionsFragment on HotelRoom {
+    termsAndConditions {
+        cancelFee {
+            ...iOSChinaRateAmountCashFragment
+        }
+        cancellationPolicy {
+            amountPercent {
+                ...iOSChinaHotelRoomTermsAndConditionsAmountPercentFragment
+            }
+            deadline {
+                ...iOSChinaHotelRoomTermsAndConditionsDeadlineFragment
+            }
+            isRefundable
+        }
+        certificationRequired
+        depositPolicy {
+            amountPercent {
+                ...iOSChinaHotelRoomTermsAndConditionsAmountPercentFragment
+            }
+            descriptions {
+                ...iOSChinaHotelRoomTermsAndConditionsPolicyDescriptionFragment
+            }
+            deadline {
+                ...iOSChinaHotelRoomTermsAndConditionsDeadlineFragment
+            }
+            isRequired
+        }
+        freeCancellationUntil
+        guaranteePolicy {
+            deadline {
+                ...iOSChinaHotelRoomTermsAndConditionsDeadlineFragment
+            }
+            descriptions {
+                ...iOSChinaHotelRoomTermsAndConditionsPolicyDescriptionFragment
+            }
+            isRequired
+        }
+        maximumOccupancy
+        mustAcceptTermsAndConditions
+        rewardBenefit {
+            descriptions
+            invoked
+        }
+        rules {
+            dateTime
+            descriptions
+            isModifiable
+            nonRefundable
+            ordinal
+            type {
+                ...iOSChinaLookupFragment
+            }
+        }
+        verificationRequired
+    }
+}

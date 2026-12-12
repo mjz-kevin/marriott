@@ -1,0 +1,237 @@
+inputSet:
+  name: dev-deploy
+  tags: {}
+  identifier: devdeploy
+  orgIdentifier: cnexperience
+  projectIdentifier: cncms
+  pipeline:
+    identifier: MBYCICDFE
+    template:
+      templateInputs:
+        stages:
+          - stage:
+              identifier: CI
+              template:
+                templateInputs:
+                  type: CI
+                  spec:
+                    execution:
+                      steps:
+                        - insert:
+                            identifier: Pre_Build_Step
+                            steps: <+input>
+                        - parallel:
+                            - stepGroup:
+                                identifier: push
+                                template:
+                                  templateInputs:
+                                    steps:
+                                      - stepGroup:
+                                          identifier: Docker_Build_and_Push
+                                          template:
+                                            templateInputs:
+                                              steps:
+                                                - step:
+                                                    identifier: Build_and_Push
+                                                    type: BuildAndPushDockerRegistry
+                                                    timeout: 30m
+                        - insert:
+                            identifier: Post_Build_Step
+                            steps: <+input>
+                  variables:
+                    - name: customtag
+                      type: String
+                      value: change-me
+                    - name: dockerfilename
+                      type: String
+                      value: Dockerfile.mby
+                    - name: build_arg_media_assets_base_url
+                      type: String
+                      value: https://dxp-assets-dev.marriott.com.cn
+          - stage:
+              identifier: Setup_CD
+              template:
+                templateInputs:
+                  type: Deployment
+                  spec:
+                    environment:
+                      environmentRef: dev
+                      infrastructureDefinitions:
+                        - identifier: milzackshareddevrcnsh
+                    service:
+                      serviceRef: mby_renderer
+                      serviceInputs:
+                        serviceDefinition:
+                          type: Kubernetes
+                          spec:
+                            artifacts:
+                              primary:
+                                primaryArtifactRef: mby_renderer
+                                sources:
+                                  - identifier: mby_renderer
+                                    type: DockerRegistry
+                                    spec:
+                                      tag: change-me
+                            manifests:
+                              - manifest:
+                                  identifier: helmvalues
+                                  type: Values
+                                  spec:
+                                    store:
+                                      type: Github
+                                      spec:
+                                        branch: IDCN-402
+                    execution:
+                      steps:
+                        - insert:
+                            identifier: Predeployment_step
+                            steps: <+input>
+          - stage:
+              identifier: Deploy_Dev
+              template:
+                templateInputs:
+                  type: Deployment
+                  spec:
+                    execution:
+                      steps:
+                        - parallel:
+                            - stepGroup:
+                                identifier: VerifyCR
+                                template:
+                                  templateInputs:
+                                    variables:
+                                      - name: chg_number
+                                        type: String
+                                        value: <+input>
+                        - parallel:
+                            - stepGroup:
+                                identifier: Create_Monitored_Service
+                                template:
+                                  templateInputs:
+                                    variables:
+                                      - name: create_monitored_service_enabled
+                                        type: String
+                                        value: "false"
+                                      - name: dynatrace_key_requests
+                                        type: String
+                                        value: <+input>
+                        - stepGroup:
+                            identifier: Tosca
+                            template:
+                              templateInputs:
+                                variables:
+                                  - name: run_events
+                                    type: String
+                                    value: <+input>
+                                  - name: tosca_enabled
+                                    type: String
+                                    value: "false"
+                        - step:
+                            identifier: Send_Deployment_Results
+                            template:
+                              templateInputs:
+                                type: Email
+                                spec:
+                                  cc: <+input>
+                    environments:
+                      values:
+                        - environmentRef: dev
+                          deployToAll: false
+                          infrastructureDefinitions:
+                            - identifier: milzackshareddevrcnsh
+          - stage:
+              identifier: Deploy_Test
+              template:
+                templateInputs:
+                  type: Deployment
+                  spec:
+                    execution:
+                      steps:
+                        - parallel:
+                            - stepGroup:
+                                identifier: VerifyCR
+                                template:
+                                  templateInputs:
+                                    variables:
+                                      - name: chg_number
+                                        type: String
+                                        value: <+input>
+                        - parallel:
+                            - stepGroup:
+                                identifier: Create_Monitored_Service
+                                template:
+                                  templateInputs:
+                                    variables:
+                                      - name: create_monitored_service_enabled
+                                        type: String
+                                        value: "false"
+                                      - name: dynatrace_key_requests
+                                        type: String
+                                        value: <+input>
+                        - stepGroup:
+                            identifier: Tosca
+                            template:
+                              templateInputs:
+                                variables:
+                                  - name: run_events
+                                    type: String
+                                    value: <+input>
+                                  - name: tosca_enabled
+                                    type: String
+                                    value: "false"
+                        - step:
+                            identifier: Send_Deployment_Results
+                            template:
+                              templateInputs:
+                                type: Email
+                                spec:
+                                  cc: <+input>
+                    environments:
+                      values: test
+          - parallel:
+              - stage:
+                  identifier: Deploy_Staging
+                  template:
+                    templateInputs:
+                      type: Deployment
+                      spec:
+                        environments:
+                          values:
+                            - environmentRef: stg
+                              deployToAll: false
+                              infrastructureDefinitions:
+                                - identifier: milzacksharedperfrcnsh
+                                - identifier: milzacksharedperfrcnsz
+              - stage:
+                  identifier: Deploy_Perf
+                  template:
+                    templateInputs:
+                      type: Deployment
+                      spec:
+                        environments:
+                          values:
+                            - environmentRef: perf
+                              deployToAll: false
+                              infrastructureDefinitions:
+                                - identifier: milzacksharedperfrcnsh
+                                - identifier: milzacksharedperfrcnsz
+          - stage:
+              identifier: Deploy_Production
+              template:
+                templateInputs:
+                  type: Deployment
+                  spec:
+                    environments:
+                      values:
+                        - environmentRef: prod
+                          deployToAll: true
+                          infrastructureDefinitions:
+                            - identifier: milzacksharedprodrcnsh
+                            - identifier: milzacksharedprodrcnsz
+        properties:
+          ci:
+            codebase:
+              build:
+                type: branch
+                spec:
+                  branch: develop

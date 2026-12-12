@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.trips.common.timepicker.view_model.TimePickerViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/space_demi_xlarge">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/text_view_hour_label"
+            style="@style/Text.Body.XSmall.Alternate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:text="@string/STAY_CHECK_IN_ARRIVAL_TIME_HOUR_LABEL"
+            app:layout_constraintStart_toStartOf="@+id/hour_text_input_layout"
+            app:layout_constraintTop_toBottomOf="@+id/hour_text_input_layout"
+            tools:text="Hour" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/hour_text_input_layout"
+            style="@style/Input.TextInputLayout.DropdownMenu.Light.NoUnderLine"
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:gravity="center"
+            android:background="@drawable/time_picker_background"
+            android:singleLine="true"
+            app:endIconTint="@color/action_background"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/text_view_time_colon"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <AutoCompleteTextView
+                android:id="@+id/hour_auto_complete_text_view_24"
+                style="@style/Input.AutoCompleteTextView.DropdownMenu.Light"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:includeFontPadding="false"
+                android:textColor="@color/default_text"
+                android:textAppearance="@style/Text.Title.Small.Default"
+                android:paddingStart="@dimen/space_large"
+                android:paddingVertical="0dp"
+                app:dropDownTimePickerItemList="@{viewModel.viewState.hourOptions}"
+                app:selectedPos="@{viewModel.selectedHourPos}"
+                app:selectedPositionTwoDigits="@{viewModel.selectedHourPos}"
+                tools:text="11" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/text_view_time_colon"
+            style="@style/Text.SubTitle.XLarge.Alternate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:gravity="center_horizontal"
+            android:text=":"
+            app:layout_constraintStart_toEndOf="@+id/hour_text_input_layout"
+            app:layout_constraintEnd_toStartOf="@+id/minute_text_input_layout"
+            app:layout_constraintBottom_toBottomOf="@+id/hour_text_input_layout"
+            app:layout_constraintTop_toTopOf="@+id/hour_text_input_layout"
+            tools:text=":" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/text_view_minute_label"
+            style="@style/Text.Body.XSmall.Alternate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/STAY_CHECK_IN_ARRIVAL_TIME_MINUTE_LABEL"
+            android:layout_marginTop="@dimen/space_medium"
+            app:layout_constraintStart_toStartOf="@+id/minute_text_input_layout"
+            app:layout_constraintTop_toBottomOf="@+id/minute_text_input_layout"
+            tools:text="Minute" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/minute_text_input_layout"
+            style="@style/Input.TextInputLayout.DropdownMenu.Light.NoUnderLine"
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:gravity="center"
+            android:background="@drawable/time_picker_background"
+            app:endIconTint="@color/action_background"
+            app:layout_constraintStart_toEndOf="@id/text_view_time_colon"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <AutoCompleteTextView
+                style="@style/Input.AutoCompleteTextView.DropdownMenu.Light"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:paddingStart="@dimen/space_large"
+                android:paddingVertical="0dp"
+                android:textColor="@color/default_text"
+                android:singleLine="true"
+                android:textAppearance="@style/Text.Title.Small.Default"
+                app:dropDownTimePickerItemList="@{viewModel.viewState.minuteOptions}"
+                app:selectedPos="@{viewModel.selectedMinutePos}"
+                app:selectedPosition="@={viewModel.selectedMinutePos}"
+                tools:text="00" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

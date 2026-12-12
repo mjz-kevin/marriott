@@ -1,0 +1,12 @@
+#!/usr/bin/env sh
+
+# GUI apps (VS Code, GitHub Desktop, etc.) launch hooks with a minimal PATH
+# that often excludes Homebrew. Add common install locations so pnpm is found.
+for dir in /opt/homebrew/bin /usr/local/bin "$HOME/.local/share/pnpm" "$HOME/.pnpm"; do
+  case ":$PATH:" in
+    *":$dir:"*) ;;
+    *) [ -d "$dir" ] && PATH="$dir:$PATH" ;;
+  esac
+done
+
+pnpm exec lint-staged

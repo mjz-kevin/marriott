@@ -1,0 +1,17 @@
+fragment iOSChinaCommonDataResponseStatusFragment on ResponseStatus {
+    code
+    httpStatus
+	errors {
+		code
+		message
+	}
+
+	warnings {
+		code
+		message
+		fields {
+			key
+			value
+		}
+	}
+}

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.guest_experience.view_model.nested_view_model.dining_and_activities.adapter_model.GuestExperienceDiningListActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.guest_experience.view_model.nested_view_model.dining_and_activities.adapter_model.GuestExperienceDiningListItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/guest_exp_dining_list_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/ge_dining_header_title_text_view"
+            style="@style/Text.SubTitle.Large"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_xlarge"
+            android:layout_marginBottom="@dimen/space_large"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:paddingEnd="@dimen/space_small"
+            android:text="@string/STAY_DINING_PLACES_TO_DINE"
+            app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+            app:layout_constraintEnd_toStartOf="@+id/ge_dining_header_view_all_text_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/ge_dining_header_view_all_text_view"
+            style="@style/Button.Text.Arrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            android:onClick="@{() -> adapterAction.onViewAllClicked()}"
+            android:paddingVertical="@dimen/space_large"
+            android:paddingStart="@dimen/space_large"
+            android:text="@string/VIEW_ALL_TITLE"
+            app:layout_constraintBottom_toBottomOf="@id/ge_dining_header_title_text_view"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/ge_dining_header_title_text_view" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/guest_experience_dining_list_recycler_view"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginTop="@dimen/space_large"
+            android:clipToPadding="false"
+            android:nestedScrollingEnabled="false"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/space_xlarge"
+            app:addCarouselSnapHelper="@{true}"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintDimensionRatio="1:0.6"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ge_dining_header_title_text_view"
+            app:setTileItems="@{item.diningItems}"
+            app:spaceDecoration="@{@dimen/space_large}"
+            app:tileItemWidthPercent="@{R.dimen.carousel_tile_item_width_forty_percent}"
+            tools:listitem="@layout/trips_item_guest_experience_dining_card_10" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

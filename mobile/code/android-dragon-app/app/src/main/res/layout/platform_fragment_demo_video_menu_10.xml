@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="HardcodedText">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.common.debug.sub_features.demo_video.view_model.DemoVideoViewModel" />
+    </data>
+
+    <com.marriott.components.motion.MRTMotionLayout
+        android:id="@+id/collapsableLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/content_background"
+        android:orientation="vertical"
+        app:layoutDescription="@xml/collapsable_header_scene_10">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/anchor_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/header_bottom_barrier">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/space_xlarge">
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Body.Medium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginVertical="@dimen/space_small"
+                    android:text="Type your video ID, select video type, and hit apply" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/video_id_input"
+                    style="@style/Input.TextInputLayout.Clear"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:hint="BC Video ID">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/video_id_text_edit"
+                        style="@style/Input.TextInputEditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:imeOptions="actionNext"
+                        android:inputType="none"
+                        android:text="@{viewModel.viewState.videoId}"
+                        app:textWatcher="@{viewModel.onVideoIdChanged}"
+                        tools:text="2345253423423" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <RadioGroup
+                    android:id="@+id/video_type_selection_group"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_demi_xlarge">
+
+                    <RadioButton
+                        android:id="@+id/educational_type_button"
+                        style="@style/Input.RadioButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:checked="@{viewModel.viewState.isEducational}"
+                        android:onClick="@{() -> viewModel.onEducationalSelected()}"
+                        android:text="Educational"
+                        android:textAppearance="@style/Text.Button.Large" />
+
+                    <RadioButton
+                        android:id="@+id/ambient_type_button"
+                        style="@style/Input.RadioButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:checked="@{!viewModel.viewState.isEducational}"
+                        android:onClick="@{() -> viewModel.onAmbientSelected()}"
+                        android:text="Ambient"
+                        android:textAppearance="@style/Text.Button.Large" />
+
+                </RadioGroup>
+
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:enabled="true"
+                    android:onClick="@{() -> viewModel.showVideo()}"
+                    android:text="Apply" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/demo_video_content"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    app:setTileItems="@{viewModel.viewState.videoContent}" />
+
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <include
+            android:id="@+id/included_header_layout"
+            layout="@layout/collapsable_header_layout_10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_medium"
+            android:layout_marginEnd="@dimen/space_medium"
+            app:hideRightButton="@{true}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:onLeftAction="@{() -> viewModel.navigateBack()}"
+            app:title="@{viewModel.viewState.title}" />
+
+    </com.marriott.components.motion.MRTMotionLayout>
+</layout>

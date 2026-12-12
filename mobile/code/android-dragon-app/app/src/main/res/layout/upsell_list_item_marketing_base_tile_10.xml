@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.cobrand.CoBrandMarketingTileItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.DEMTileAction" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:focusable="true"
+        android:orientation="vertical"
+        app:paddingTopResId="@{item.paddingTop}">
+
+        <View
+            android:id="@+id/m_list_link_view_divider_view"
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/border_width_thin"
+            android:importantForAccessibility="no"
+            android:visibility="@{item.isTopDividerVisible}"
+            app:layout_constraintEnd_toEndOf="@+id/materialCardView2"
+            app:layout_constraintStart_toStartOf="@+id/materialCardView2"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:visibility="visible" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/materialCardView2"
+            style="@style/Card.Type1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:contentDescription="@{item.descriptionForADA}"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_xlarge"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            android:layout_marginBottom="@dimen/space_demi_xlarge"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/list_item_marketing_tile_image_view">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingStart="@dimen/space_demi_xlarge"
+                android:paddingTop="79dp"
+                android:paddingEnd="@dimen/space_demi_xlarge"
+                android:paddingBottom="@dimen/space_demi_xlarge">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/list_item_marketing_tile_title_text_view"
+                    style="@style/Text.SubTitle.Large"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:importantForAccessibility="no"
+                    android:text="@{item.headlineText}"
+                    android:textAlignment="center"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:text="Earn 75,000 Points" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/list_item_marketing_tile_sub_header_text_view"
+                    style="@style/Text.Body.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_medium"
+                    android:importantForAccessibility="no"
+                    android:text="@{item.bodyText}"
+                    android:textAlignment="center"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/list_item_marketing_tile_title_text_view"
+                    tools:text="With the Bonvoy Brilliant Amex Card. Terms apply." />
+                <!--eGiftCard Layout-->
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/list_item_marketing_tile_total_stay_label_text_view"
+                    style="@style/Text.Body.XSmall.Alternate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_large"
+                    android:importantForAccessibility="no"
+                    android:paddingEnd="@dimen/space_small"
+                    android:text="@{item.grandTotalLabel}"
+                    android:textAlignment="center"
+                    app:layout_constraintEnd_toStartOf="@id/list_item_marketing_tile_total_stay_value_text_view"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/list_item_marketing_tile_sub_header_text_view" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/list_item_marketing_tile_total_stay_value_text_view"
+                    style="@style/Text.Body.Small"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_large"
+                    android:importantForAccessibility="no"
+                    android:text="@{item.grandTotalString}"
+                    android:textAlignment="textEnd"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/list_item_marketing_tile_total_stay_label_text_view"
+                    app:layout_constraintTop_toBottomOf="@id/list_item_marketing_tile_sub_header_text_view"
+                    tools:text="513.54 USD" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/list_item_marketing_tile_statement_credit_label_text_view"
+                    style="@style/Text.Body.XSmall.Alternate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_medium"
+                    android:importantForAccessibility="no"
+                    android:paddingEnd="@dimen/space_small"
+                    android:text="@{item.statementCreditLabel}"
+                    android:textAlignment="center"
+                    app:layout_constraintEnd_toStartOf="@id/list_item_marketing_tile_statement_credit_value_text_view"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/list_item_marketing_tile_total_stay_label_text_view"
+                    tools:text="Statement credit" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/list_item_marketing_tile_statement_credit_value_text_view"
+                    style="@style/Text.Body.Small"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_medium"
+                    android:importantForAccessibility="no"
+                    android:text="@{item.statementCreditString}"
+                    android:textAlignment="textEnd"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/list_item_marketing_tile_statement_credit_label_text_view"
+                    app:layout_constraintTop_toBottomOf="@+id/list_item_marketing_tile_total_stay_label_text_view"
+                    tools:text="-250.00 USD" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/list_item_marketing_tile_total_after_credit_label_text_view"
+                    style="@style/Text.SubTitle.Medium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_medium"
+                    android:importantForAccessibility="no"
+                    android:paddingEnd="@dimen/space_small"
+                    android:text="@{item.totalAfterStatementCreditLabel}"
+                    android:textAlignment="center"
+                    app:layout_constraintEnd_toStartOf="@id/list_item_marketing_tile_total_after_credit_value_text_view"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/list_item_marketing_tile_statement_credit_label_text_view"
+                    tools:text="Total after credit" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/list_item_marketing_tile_total_after_credit_value_text_view"
+                    style="@style/Text.Price.Saving.Medium"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_medium"
+                    android:importantForAccessibility="no"
+                    android:text="@{item.totalAfterStatementCreditString}"
+                    android:textAlignment="textEnd"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/list_item_marketing_tile_total_after_credit_label_text_view"
+                    app:layout_constraintTop_toBottomOf="@+id/list_item_marketing_tile_statement_credit_label_text_view"
+                    tools:text="263.54 USD" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/list_item_marketing_tile_learn_more_button"
+                    style="@style/Button.Primary.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_large"
+                    android:onClick="@{() -> adapterAction.onItemClicked()}"
+                    android:importantForAccessibility="no"
+                    android:paddingStart="@dimen/space_large"
+                    android:paddingEnd="@dimen/space_large"
+                    android:text="@{item.callToActionText==null?@string/LEARN_MORE:item.callToActionText}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/list_item_marketing_tile_total_after_credit_label_text_view" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/list_item_marketing_tile_note_text_view"
+                    style="@style/Text.Body.XSmall.Alternate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_large"
+                    android:importantForAccessibility="no"
+                    android:gravity="center"
+                    android:text="@{item.termsAndConditions}"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/list_item_marketing_tile_learn_more_button"
+                    tools:text="*Total for stay and statement credit may post on separate statements" />
+
+                <androidx.constraintlayout.widget.Group
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:visibility="@{item.eGiftCardVisibility}"
+                    app:constraint_referenced_ids="list_item_marketing_tile_statement_credit_label_text_view,
+list_item_marketing_tile_statement_credit_value_text_view,
+list_item_marketing_tile_total_after_credit_label_text_view,
+list_item_marketing_tile_total_after_credit_value_text_view,
+list_item_marketing_tile_total_stay_label_text_view,
+list_item_marketing_tile_total_stay_value_text_view,
+list_item_marketing_tile_note_text_view" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <ImageView
+            android:id="@+id/list_item_marketing_tile_image_view"
+            android:layout_width="150dp"
+            android:layout_height="94dp"
+            android:layout_marginTop="8dp"
+            android:elevation="@dimen/shadow_03"
+            android:importantForAccessibility="no"
+            app:imageUrl="@{item.imageUrl}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/m_list_link_view_divider_view" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

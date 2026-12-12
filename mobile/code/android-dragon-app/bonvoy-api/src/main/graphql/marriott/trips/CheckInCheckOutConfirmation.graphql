@@ -1,0 +1,7 @@
+mutation androidCheckInCheckOutConfirmation($input: CheckInOutOrderLineItemInput!) {
+    checkInOutOrderLineItem(input: $input) {
+        status {
+            ... responseStatus
+        }
+    }
+}

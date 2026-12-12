@@ -1,0 +1,66 @@
+fragment stayFields on Stay {
+    estimatedTimeOfArrival
+    estimatedTimeOfDeparture
+    hasUserSetCheckOutTime
+    isLateCheckoutConfirmed
+    mobileDiningEnabled
+    digitalKeyEnabled
+    digitalKeyRegistrationStatus {
+        ...codeDescriptionFields
+    }
+    digitalKeyStatus {
+        ...codeDescriptionFields
+    }
+    housekeeping {
+        serviceLevel {
+            ...codeDescriptionFields
+        }
+        optionSelected
+        frequency {
+            ...codeDescriptionFields
+        }
+        source
+    }
+    deviceLinked
+    status {
+        ...codeDescriptionFields
+    }
+    stayStatus {
+        ...codeDescriptionFields
+    }
+    currencyOption {
+        ...codeDescriptionFields
+    }
+    altPropertyCurrencyOption {
+        ...codeDescriptionFields
+    }
+    nonRoomAccessInformation
+    inStayMobileKeyEligible
+    roomInformation {
+        key {
+            ...codeDescriptionFields
+        }
+        value
+    }
+    parkingOptions {
+        code
+        location
+        description
+        price
+        selected
+    }
+    isKeyShareEligible
+    maxKeyShareLimit
+    sharedKeyTokenExpirationPeriod
+    sharedKeyInformation {
+        sharedKeyToken
+        recipientNickName
+        recipientGivenName
+        recipientSurname
+        sharedKeyStatus
+        sharedKeyDownloaded
+        sharedKeyUsed
+        sharedKeyFirstDownloadDateTime
+        sharedKeyFirstUseDateTime
+    }
+}

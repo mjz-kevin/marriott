@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/m_list_inline_address_overline_text_view"
+            style="@style/Text.Overline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="@string/ADDRESS" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/m_list_inline_address_headerOne_text_view"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            android:paddingEnd="@dimen/space_xxxlarge"
+            app:layout_constraintTop_toBottomOf="@+id/m_list_inline_address_overline_text_view"
+            tools:text="1535 Broadway, \n New York, NY 10036" />
+
+        <ImageView
+            android:id="@+id/m_list_inline_address_direction_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/space_demi_xlarge"
+            android:paddingHorizontal="@dimen/space_medium"
+            android:src="@drawable/ic_directions_10"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintLeft_toRightOf="@+id/m_list_inline_address_headerOne_text_view"
+            app:layout_constraintTop_toBottomOf="@+id/m_list_inline_address_overline_text_view"
+            app:tint="@color/icon_default"
+            android:importantForAccessibility="yes"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            android:contentDescription="@string/DIRECTION_ADA"/>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/m_list_inline_address_headerTwo_text_view"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/space_medium"
+            android:paddingBottom="@dimen/space_medium"
+            android:paddingStart="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/m_list_inline_address_headerOne_text_view"
+            tools:text="+1 (541) 753-0199" />
+
+        <View
+            android:id="@+id/m_list_inline_address_divider_view"
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/border_width_thin"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/m_list_inline_address_headerTwo_text_view"
+            tools:visibility="visible" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.check_in_legacy.adapter.CheckInConfirmationEliteBenefitsItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/space_demi_xlarge">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/start_header_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_begin="@dimen/space_xlarge" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/end_header_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_end="@dimen/space_large" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/check_in_confirmation_elite_benefits_subtitle"
+            style="@style/Text.Body.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="@id/end_header_guideline"
+            app:layout_constraintStart_toStartOf="@id/start_header_guideline"
+            app:layout_constraintTop_toTopOf="parent"
+            app:placeholderValue="@{item.checkInConfirmationBenefitsLevel}"
+            app:stringResourceId="@{R.string.STAY_CHECK_IN_CONFIRMATION_ELITE_BENEFITS_TITLE}" />
+
+        <ImageView
+            android:id="@+id/elite_benefits_wifi_icon"
+            android:layout_width="@dimen/space_demi_xlarge"
+            android:layout_height="@dimen/space_demi_xlarge"
+            android:layout_marginTop="@dimen/space_large"
+            android:gravity="center_vertical"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_wifi_10"
+            app:layout_constraintStart_toStartOf="@+id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/check_in_confirmation_elite_benefits_subtitle"
+            app:tint="@{item.rewardsLevelColor}" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/elite_benefits_wifi_text"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_demi_xlarge"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/space_demi_xlarge"
+            android:text="@{item.wifiBenefitsMessage}"
+            app:layout_constraintEnd_toEndOf="@id/end_header_guideline"
+            app:layout_constraintStart_toEndOf="@+id/elite_benefits_wifi_icon"
+            app:layout_constraintTop_toTopOf="@+id/elite_benefits_wifi_icon" />
+
+        <ImageView
+            android:id="@+id/elite_benefits_bonus_point_icon"
+            android:layout_width="@dimen/space_demi_xlarge"
+            android:layout_height="@dimen/space_demi_xlarge"
+            android:layout_marginTop="@dimen/space_medium"
+            android:gravity="center_vertical"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_more_points_on_stays_10"
+            android:visibility="@{item.showBonusPoints}"
+            app:layout_constraintStart_toStartOf="@+id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/elite_benefits_wifi_text"
+            app:tint="@{item.rewardsLevelColor}" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/elite_benefits_bonus_point_text"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_demi_xlarge"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/space_demi_xlarge"
+            android:text="@{item.bonusPointsMessage}"
+            android:visibility="@{item.showBonusPoints}"
+            app:layout_constraintEnd_toEndOf="@id/end_header_guideline"
+            app:layout_constraintStart_toEndOf="@+id/elite_benefits_bonus_point_icon"
+            app:layout_constraintTop_toTopOf="@+id/elite_benefits_bonus_point_icon" />
+
+        <ImageView
+            android:id="@+id/elite_benefits_welcome_gift_icon"
+            android:layout_width="@dimen/space_demi_xlarge"
+            android:layout_height="@dimen/space_demi_xlarge"
+            android:layout_marginTop="@dimen/space_medium"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_gift_10"
+            android:visibility="@{item.showWelcomeGiftIcon}"
+            app:layout_constraintStart_toStartOf="@+id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/elite_benefits_bonus_point_text"
+            app:tint="@{item.rewardsLevelColor}" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/elite_benefits_welcome_gift_text"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_demi_xlarge"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/space_demi_xlarge"
+            app:layout_constraintEnd_toEndOf="@id/end_header_guideline"
+            app:layout_constraintStart_toEndOf="@+id/elite_benefits_welcome_gift_icon"
+            app:layout_constraintTop_toTopOf="@+id/elite_benefits_welcome_gift_icon"
+            app:textWithVisibility="@{item.welcomeGiftMessage}" />
+
+        <ImageView
+            android:id="@+id/elite_benefits_complimentary_upgrade_icon"
+            android:layout_width="@dimen/space_demi_xlarge"
+            android:layout_height="@dimen/space_demi_xlarge"
+            android:layout_marginTop="@dimen/space_medium"
+            android:gravity="center_vertical"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_all_suite_room_10"
+            android:visibility="@{item.showComplimentaryUpgrade}"
+            app:layout_constraintStart_toStartOf="@+id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/elite_benefits_welcome_gift_text"
+            app:tint="@{item.rewardsLevelColor}" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/elite_benefits_complimentary_upgrade_text"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_demi_xlarge"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/space_demi_xlarge"
+            android:text="@string/STAY_CHECK_IN_ELITE_REWARDS_UPGRADE_SUBTITLE"
+            android:visibility="@{item.showComplimentaryUpgrade}"
+            app:layout_constraintEnd_toEndOf="@id/end_header_guideline"
+            app:layout_constraintHorizontal_bias="1.0"
+            app:layout_constraintStart_toEndOf="@+id/elite_benefits_complimentary_upgrade_icon"
+            app:layout_constraintTop_toTopOf="@+id/elite_benefits_complimentary_upgrade_icon" />
+
+        <ImageView
+            android:id="@+id/elite_benefits_priority_late_checkout_icon"
+            android:layout_width="@dimen/space_demi_xlarge"
+            android:layout_height="@dimen/space_demi_xlarge"
+            android:layout_marginTop="@dimen/space_medium"
+            android:importantForAccessibility="no"
+            android:minHeight="@dimen/space_demi_xlarge"
+            android:src="@drawable/ic_priority_late_checkout_10"
+            android:visibility="@{item.showPriorityLateCheckout}"
+            app:layout_constraintStart_toStartOf="@+id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/elite_benefits_complimentary_upgrade_text"
+            app:tint="@{item.rewardsLevelColor}" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/elite_benefits_priority_late_checkout_text"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_demi_xlarge"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/space_demi_xlarge"
+            android:text="@string/STAY_CHECK_IN_CONFIRMATION_PRIORITY_LATE_CHECKOUT_TEXT"
+            android:visibility="@{item.showPriorityLateCheckout}"
+            app:layout_constraintEnd_toEndOf="@id/end_header_guideline"
+            app:layout_constraintStart_toEndOf="@+id/elite_benefits_priority_late_checkout_icon"
+            app:layout_constraintTop_toTopOf="@+id/elite_benefits_priority_late_checkout_icon" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

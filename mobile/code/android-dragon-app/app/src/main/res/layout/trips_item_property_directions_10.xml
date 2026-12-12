@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tool="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.common.adapter_model.PropertyDirectionsCallback" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.common.adapter_model.PropertyDirectionsItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingVertical="@dimen/space_large">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/start_header_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_begin="@dimen/space_xlarge" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/end_header_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_end="@dimen/space_xlarge" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/generic_property_title"
+            style="@style/Text.Overline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{item.title}"
+            app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+            app:layout_constraintStart_toStartOf="@id/start_header_guideline"
+            app:layout_constraintTop_toTopOf="parent"
+            tool:text="Get Directions" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/generic_property_address"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:drawableEnd="@drawable/ic_directions_10"
+            android:drawableTint="@color/icon_default"
+            android:onClick="@{() -> adapterAction.getDirections(item.latitude, item.longitude, item.countryCode)}"
+            android:paddingTop="@dimen/space_large"
+            android:text="@{item.address}"
+            app:layout_constraintEnd_toEndOf="@id/end_header_guideline"
+            app:layout_constraintStart_toStartOf="@id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/generic_property_title"
+            app:touchPadding="@{@dimen/space_small}"
+            tool:text="1535 Broadway New York, NY 10036" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/generic_property_phone"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> adapterAction.dialPhoneNumber(item.phoneNumber)}"
+            android:paddingTop="@dimen/space_medium"
+            android:paddingBottom="18dp"
+            android:text="@{item.phoneNumber}"
+            app:brandCodeForText="@{item.brandCode}"
+            app:layout_constraintEnd_toEndOf="@id/end_header_guideline"
+            app:layout_constraintStart_toStartOf="@id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/generic_property_address"
+            tool:text="(541)753-0199" />
+
+        <com.marriott.mrt.v10.ui.common.map_tile.MapTileView
+            android:id="@+id/property_map_view"
+            style="@style/Card.Type7"
+            android:layout_width="match_parent"
+            android:layout_height="108dp"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:contentDescription="@string/MAP_ADA"
+            app:countryCode="@{item.countryCode}"
+            app:latitude="@{item.latitude}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/generic_property_phone"
+            app:longitude="@{item.longitude}"
+            app:onMapClickListener="@{() -> adapterAction.getDirections(item.latitude, item.longitude, item.countryCode)}"
+            tool:background="@color/shadow_04" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/property_map_icon_card_view"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center"
+            app:brandCodeForCardView="@{item.brandCode}"
+            app:cardCornerRadius="30dp"
+            app:cardElevation="@dimen/shadow_02"
+            app:layout_constraintBottom_toBottomOf="@id/property_map_view"
+            app:layout_constraintEnd_toEndOf="@id/property_map_view"
+            app:layout_constraintStart_toStartOf="@id/property_map_view"
+            app:layout_constraintTop_toTopOf="@id/property_map_view">
+
+            <ImageView
+                android:layout_width="36dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:scaleType="centerInside"
+                android:src="@{item.brandLogo}"
+                app:brandCodeForAction="@{item.brandCode}" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <androidx.constraintlayout.widget.Group
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="@{item.displayMap}"
+            app:constraint_referenced_ids="property_map_icon_card_view,property_map_view " />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

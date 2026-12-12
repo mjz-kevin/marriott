@@ -1,0 +1,156 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cms-db-backup-script
+data:
+  backup.js: |
+    const { execSync } = require("child_process");
+    const fs = require("fs");
+    const path = require("path");
+    const OSS = require("ali-oss");
+    const Credential = require("@alicloud/credentials");
+
+    const requireEnv = (name) => {
+      const value = process.env[name];
+      if (!value) {
+        throw new Error(`Missing required environment variable: ${name}`);
+      }
+      return value;
+    };
+
+    async function main() {
+      const databaseUrl = requireEnv("DATABASE_URL");
+      const bucket = requireEnv("OSS_BUCKET");
+      const region = process.env.OSS_REGION || "oss-cn-shanghai";
+      const endpoint = process.env.OSS_ENDPOINT;
+      const roleArn = requireEnv("ALIBABA_CLOUD_ROLE_ARN");
+      const oidcProviderArn = requireEnv("ALIBABA_CLOUD_OIDC_PROVIDER_ARN");
+      const oidcTokenFile = requireEnv("ALIBABA_CLOUD_OIDC_TOKEN_FILE");
+
+      const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
+      const backupFile = `/tmp/cms-db-backup-${timestamp}.sql.gz`;
+      const objectKey = `db-backups/cms-db-backup-${timestamp}.sql.gz`;
+
+      console.log(`Dumping database to ${path.basename(backupFile)}...`);
+      execSync(`pg_dump "${databaseUrl}" | gzip > ${backupFile}`, {
+        stdio: "inherit",
+        shell: "/bin/bash",
+        timeout: 300000,
+      });
+
+      const stats = fs.statSync(backupFile);
+      const sizeMB = (stats.size / 1024 / 1024).toFixed(2);
+      console.log(`Backup created: ${sizeMB} MB`);
+
+      console.log("Obtaining STS credentials via RRSA...");
+      const credentialClient = new Credential.default(
+        new Credential.Config({
+          type: "oidc_role_arn",
+          roleArn,
+          oidcProviderArn,
+          oidcTokenFilePath: oidcTokenFile,
+          roleSessionName: "cms-db-backup",
+          roleSessionExpiration: 900,
+        })
+      );
+      const { accessKeyId, accessKeySecret, securityToken } =
+        await credentialClient.getCredential();
+      console.log("STS credentials obtained");
+
+      const client = new OSS({
+        region,
+        endpoint: endpoint || undefined,
+        bucket: bucket || undefined,
+        accessKeyId,
+        accessKeySecret,
+        stsToken: securityToken,
+        refreshSTSTokenInterval: 0,
+        refreshSTSToken: async () => {
+          const next = await credentialClient.getCredential();
+          return {
+            accessKeyId: next.accessKeyId,
+            accessKeySecret: next.accessKeySecret,
+            securityToken: next.securityToken,
+          };
+        },
+      });
+
+      console.log(`Uploading to oss://${bucket}/${objectKey}...`);
+      const result = await client.put(objectKey, backupFile, {
+        headers: { "x-oss-object-acl": "private" },
+      });
+      console.log(`Upload complete. ETag: ${result.etag || (result.res && result.res.etag) || "N/A"}`);
+
+      fs.unlinkSync(backupFile);
+      console.log("Backup job completed successfully");
+    }
+
+    main().catch((err) => {
+      console.error("Backup failed:", err);
+      process.exit(1);
+    });
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cms-db-backup
+  labels:
+    app.kubernetes.io/name: cms-db-backup
+    app.kubernetes.io/instance: cms-db-backup
+    app.kubernetes.io/component: db-backup
+spec:
+  schedule: "0 2 * * *"
+  timeZone: Asia/Shanghai
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        spec:
+          serviceAccountName: cnexp-cncms-dev-rrsa
+          restartPolicy: OnFailure
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            fsGroup: 10001
+            seccompProfile:
+              type: RuntimeDefault
+          volumes:
+            - name: script
+              configMap:
+                name: cms-db-backup-script
+                defaultMode: 0755
+          containers:
+            - name: backup
+              image: artifactory-globalcn.edge.ali.marriott.com/cnexperience-docker-local/cnexperience-cncms-db-backup:1.0.0
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities:
+                  drop:
+                    - ALL
+              command:
+                - /bin/bash
+                - -c
+                - |
+                  set -euo pipefail
+                  node /scripts/backup.js
+              env:
+                - name: DATABASE_URL
+                  valueFrom:
+                    secretKeyRef:
+                      key: DATABASE_URL
+                      name: dev-cncms
+                - name: OSS_BUCKET
+                  value: "mi-cms-dev"
+                - name: OSS_ENDPOINT
+                  value: "https://oss-cn-shanghai.aliyuncs.com"
+                - name: OSS_REGION
+                  value: "oss-cn-shanghai"
+                - name: TZ
+                  value: "Asia/Shanghai"
+              volumeMounts:
+                - name: script
+                  mountPath: /scripts

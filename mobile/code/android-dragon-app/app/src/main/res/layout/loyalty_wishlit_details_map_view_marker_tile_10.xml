@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.wishlist.wishListDetails.view_model.WishListDetailsViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/wishlist_map_view_hotel_card_rootview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:layout_height="188dp">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/wishlist_map_view_hotel_card_view"
+            style="@style/Card.Type1"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:cardElevation="@dimen/shadow_none"
+            app:layout_constraintDimensionRatio="1.65:1"
+            app:layout_constraintHeight_min="188dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:strokeWidth="@dimen/border_width_none">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/wishlist_map_view_hotel_card_contents"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <ImageView
+                    android:id="@+id/wishlist_map_view_hotel_card_image_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:foreground="@drawable/bg_property_image_overlay_gradient_10"
+                    android:importantForAccessibility="no"
+                    android:scaleType="centerCrop"
+                    app:errorDrawable="@{@drawable/default_image_blank_10}"
+                    app:imageUrl="@{viewModel.viewState.selectedMarkerTile.defaultImageUrl}"
+                    android:onClick="@{() -> viewModel.navigateToHotelDetail(viewModel.viewState.selectedMarkerTile.propertyCode)}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHeight_percent="0.62"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:placeHolderDrawable="@{@drawable/ic_gray_loading}"
+                    tools:src="@drawable/mbop_default_01" />
+
+                <View
+                    android:id="@+id/wishlist_map_view_hotel_card_action_view"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:foreground="?android:attr/selectableItemBackground"
+                    android:importantForAccessibility="no"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/wishlist_map_view_hotel_card_image_view" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/card_info_start_line"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_begin="20dp" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/wishlist_map_view_hotel_card_title_text_view"
+                    style="@style/Text.SubTitle.Medium"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginEnd="@dimen/space_demi_xlarge"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@{viewModel.viewState.selectedMarkerTile.hotelName}"
+                    android:onClick="@{() -> viewModel.navigateToHotelDetail(viewModel.viewState.selectedMarkerTile.propertyCode)}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="@+id/card_info_start_line"
+                    app:layout_constraintTop_toBottomOf="@id/wishlist_map_view_hotel_card_image_view"
+                    tools:text="The London Edition" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/wishlist_map_view_hotel_card_rating_bar"
+                    style="@style/Text.Label.XSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:drawableStart="@drawable/ic_grey_star_10"
+                    android:drawablePadding="@dimen/space_small"
+                    android:drawableTint="@color/action_disabled_alternate"
+                    android:paddingEnd="@dimen/space_medium"
+                    android:text="@{viewModel.viewState.selectedMarkerTile.reviews}"
+                    app:layout_constraintStart_toStartOf="@id/card_info_start_line"
+                    app:layout_constraintTop_toBottomOf="@id/wishlist_map_view_hotel_card_title_text_view"
+                    tools:text="4.8 (324)" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/top_action_overlay_favorite_button"
+                    style="@style/Button.Primary.Square"
+                    android:layout_width="@dimen/space_xlarge"
+                    android:layout_height="@dimen/space_xlarge"
+                    android:layout_marginHorizontal="@dimen/space_large"
+                    android:layout_marginTop="@dimen/space_large"
+                    android:buttonIcon="@{viewModel.viewState.heartIcon}"
+                    android:onClick="@{() -> viewModel.propertyToBeDeleted(viewModel.viewState.selectedMarkerTile.propertyCode)}"
+                    app:accessibilityRole="@{@string/BUTTON_ADA}"
+                    app:icon="@drawable/ic_heart_filled_wish_list_10"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

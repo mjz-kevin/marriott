@@ -1,0 +1,13 @@
+// @generated
+// This file was automatically generated and should not be edited.
+
+import ApolloAPI
+
+public extension LoyaltyUXLGraph.Objects {
+  /// Program partner association
+  static let ProgramPartnerAssociation = ApolloAPI.Object(
+    typename: "ProgramPartnerAssociation",
+    implementedInterfaces: [],
+    keyFields: nil
+  )
+}

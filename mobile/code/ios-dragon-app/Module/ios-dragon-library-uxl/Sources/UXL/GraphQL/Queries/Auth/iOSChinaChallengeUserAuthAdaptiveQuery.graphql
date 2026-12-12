@@ -1,0 +1,9 @@
+query iOSChinaChallengeUserAuthAdaptiveQuery($input: ChallengeUserAdaptiveInput!) {
+	challengeUserAdaptive(input: $input) {
+		sessionId
+		status {
+			...iOSChinaUXLResponseStatusFragment
+		}
+	}
+}
+				

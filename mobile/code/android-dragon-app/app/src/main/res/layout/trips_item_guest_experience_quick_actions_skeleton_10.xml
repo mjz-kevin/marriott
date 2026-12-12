@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <HorizontalScrollView
+        android:id="@+id/guest_experience_quick_action_skeleton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/space_xlarge"
+        android:paddingVertical="@dimen/space_demi_xlarge" >
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+        
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/guest_experience_action_one_skeleton"
+                style="@style/Card.Type5"
+                android:layout_width="76dp"
+                android:layout_height="76dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:skeleton_background="@color/card_border_default" />
+            
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/guest_experience_action_text_one_skeleton"
+                style="@style/Card.Type5"
+                android:layout_width="39dp"
+                android:layout_height="8dp"
+                android:layout_marginTop="12dp"
+                app:layout_constraintTop_toBottomOf="@id/guest_experience_action_one_skeleton"
+                app:layout_constraintEnd_toEndOf="@id/guest_experience_action_one_skeleton"
+                app:layout_constraintStart_toStartOf="@id/guest_experience_action_one_skeleton"
+                app:skeleton_background="@color/card_border_default" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/guest_experience_action_two_skeleton"
+                style="@style/Card.Type5"
+                android:layout_width="76dp"
+                android:layout_height="76dp"
+                android:layout_marginLeft="@dimen/space_large"
+                app:layout_constraintStart_toEndOf="@id/guest_experience_action_one_skeleton"
+                app:layout_constraintTop_toTopOf="parent"
+                app:skeleton_background="@color/card_border_default" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/guest_experience_action_text_two_skeleton"
+                style="@style/Card.Type5"
+                android:layout_width="39dp"
+                android:layout_height="8dp"
+                android:layout_marginTop="12dp"
+                app:layout_constraintTop_toBottomOf="@id/guest_experience_action_two_skeleton"
+                app:layout_constraintEnd_toEndOf="@id/guest_experience_action_two_skeleton"
+                app:layout_constraintStart_toStartOf="@id/guest_experience_action_two_skeleton"
+                app:skeleton_background="@color/card_border_default" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/guest_experience_action_three_skeleton"
+                style="@style/Card.Type5"
+                android:layout_width="76dp"
+                android:layout_height="76dp"
+                android:layout_marginLeft="@dimen/space_large"
+                app:layout_constraintStart_toEndOf="@id/guest_experience_action_two_skeleton"
+                app:layout_constraintTop_toTopOf="parent"
+                app:skeleton_background="@color/card_border_default" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/guest_experience_action_text_three_skeleton"
+                style="@style/Card.Type5"
+                android:layout_width="39dp"
+                android:layout_height="8dp"
+                android:layout_marginTop="12dp"
+                app:layout_constraintTop_toBottomOf="@id/guest_experience_action_three_skeleton"
+                app:layout_constraintEnd_toEndOf="@id/guest_experience_action_three_skeleton"
+                app:layout_constraintStart_toStartOf="@id/guest_experience_action_three_skeleton"
+                app:skeleton_background="@color/card_border_default" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/guest_experience_action_four_skeleton"
+                style="@style/Card.Type5"
+                android:layout_width="76dp"
+                android:layout_height="76dp"
+                android:layout_marginLeft="@dimen/space_large"
+                app:layout_constraintStart_toEndOf="@id/guest_experience_action_three_skeleton"
+                app:layout_constraintTop_toTopOf="parent"
+                app:skeleton_background="@color/card_border_default" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/guest_experience_action_text_four_skeleton"
+                style="@style/Card.Type5"
+                android:layout_width="39dp"
+                android:layout_height="8dp"
+                android:layout_marginTop="12dp"
+                app:layout_constraintTop_toBottomOf="@id/guest_experience_action_four_skeleton"
+                app:layout_constraintEnd_toEndOf="@id/guest_experience_action_four_skeleton"
+                app:layout_constraintStart_toStartOf="@id/guest_experience_action_four_skeleton"
+                app:skeleton_background="@color/card_border_default" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </HorizontalScrollView>
+</layout>

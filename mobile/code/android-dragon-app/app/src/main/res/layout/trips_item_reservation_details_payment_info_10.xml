@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.reservation_details.adapter_model.ReservationDetailsPaymentInformationListActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.reservation_details.adapter_model.ReservationDetailsPaymentInformationListItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/guest_experience_payment_info_constraint_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/content_background"
+        android:importantForAccessibility="no"
+        android:paddingHorizontal="@dimen/space_xlarge"
+        android:paddingVertical="@dimen/space_xlarge">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/guest_experience_payment_info_header_text_view"
+            style="@style/Text.SubTitle.Large"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:focusable="true"
+            android:text="@string/PAYMENT_INFORMATION_LABEL"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/guest_experience_payment_info_not_available_text_view"
+            style="@style/Text.Body.Small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_semi_large"
+            android:visibility="@{!item.paymentInfoAvailable}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/guest_experience_payment_info_header_text_view"
+            app:text="@{item.description}"
+            tools:visibility="visible" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="@{item.paymentInfoAvailable}"
+            app:layout_constraintTop_toBottomOf="@id/guest_experience_payment_info_header_text_view">
+
+            <include
+                android:id="@+id/guest_experience_payment_info_total_cost_text_view"
+                layout="@layout/list_item_booking_total_price_tile_10"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="@{item.isTotalPriceDisplayed(item.totalPriceItem)}"
+                app:item="@{item.totalPriceItem}"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/guest_experience_payment_info_description_text_view"
+                style="@style/Text.Body.XSmall"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_semi_large"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/guest_experience_payment_info_total_cost_text_view"
+                app:textWithVisibility="@{item.description}"
+                tools:visibility="visible" />
+
+            <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                android:id="@+id/guest_experience_payment_info_summary_of_charges"
+                style="@style/MListLink.Type8B"
+                brandCodeForMListLinkView="@{item.brandCode}"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_semi_large"
+                android:clickable="true"
+                android:onClick="@{() -> adapterAction.onSummaryOfChargesClicked()}"
+                android:onEndImageClickListener="@{() -> adapterAction.onSummaryOfChargesClicked()}"
+                android:onStartImageClickListener="@{() -> adapterAction.onSummaryOfChargesClicked()}"
+                android:paddingVertical="@dimen/space_large"
+                android:visibility="@{item.summaryDisplayed}"
+                app:endImageIcon="@drawable/ic_arrow_right_10"
+                app:headerOneText="@string/STAY_FOLIO_TEXT_SUMMARY_OF_CHARGES"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/guest_experience_payment_info_description_text_view"
+                app:startImageIcon="@drawable/ic_list_view_alt_10"
+                tools:visibility="visible" />
+
+            <View
+                android:id="@+id/guest_experience_payment_info_summary_of_charges_divider_view"
+                style="@style/Divider.Horizontal"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/border_width_thin"
+                android:visibility="@{item.summaryDisplayed}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/guest_experience_payment_info_summary_of_charges" />
+
+            <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                android:id="@+id/guest_experience_payment_info_payment_options"
+                style="@style/MListLink.Type8B"
+                brandCodeForMListLinkView="@{item.brandCode}"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="@{item.paymentModifiable}"
+                android:onClick="@{() -> adapterAction.onPaymentInfoClicked()}"
+                android:onEndImageClickListener="@{() -> adapterAction.onPaymentInfoClicked()}"
+                android:onStartImageClickListener="@{() -> adapterAction.onPaymentInfoClicked()}"
+                android:paddingTop="@dimen/space_large"
+                app:alignStartImageToHeader="true"
+                app:endImageIcon="@{item.isClickable(item.paymentModifiable)}"
+                app:headerOneText="@{item.cardNickname}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/guest_experience_payment_info_summary_of_charges_divider_view"
+                app:startImageIcon="@drawable/ic_key_station_10"
+                app:textLabelText="@{item.cardNumber}"
+                tools:textWithVisibility="Business Card" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

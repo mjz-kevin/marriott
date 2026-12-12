@@ -1,0 +1,36 @@
+overrides:
+  manifests:
+    - manifest:
+        identifier: overrides1
+        type: Values
+        spec:
+          store:
+            spec:
+              connectorRef: org.git
+              gitFetchType: Branch
+              branch: main
+              commitId: null
+              paths:
+                - manifests/mi-lz-ack-override-values.yaml
+              folderPath: null
+              repoName: cncms-harness
+            type: Github
+          optionalValuesYaml: false
+    - manifest:
+        identifier: tagregistrylabels
+        type: Values
+        spec:
+          store:
+            spec:
+              extractionScript: |-
+                export MARRIOTT_DOMAIN_REGISTRY_API_KEY='<+secrets.getValue("account.domain-registry_harness_key")>'
+
+                curl -k -s "https://git.marriott.com/api/v3/repos/<+org.name>/<+project.name>-harness/contents/scripts/get-podLabels.sh" \
+                  --header "Authorization: Bearer <+secrets.getValue("org.git_token")>" \
+                  | jq -r .content \
+                  | base64 -d \
+                  | bash -s -- "<+project.name>" > tagreg.yaml
+              filePath: tagreg.yaml
+              delegateSelectors: []
+            type: CustomRemote
+          optionalValuesYaml: null

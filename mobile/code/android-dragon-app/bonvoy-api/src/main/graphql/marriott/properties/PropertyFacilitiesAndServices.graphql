@@ -1,0 +1,15 @@
+query androidPropertyFacilitiesAndServices($propertyId: ID!) {
+    property(id: $propertyId) {
+        facilitiesAndServices {
+            categoryType {
+                code
+            }
+            description
+            details {
+                key
+                value
+                lookupId
+            }
+        }
+    }
+}

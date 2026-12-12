@@ -1,0 +1,88 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+plugins {
+    id 'com.android.library'
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.compose.compiler)
+}
+
+android {
+    namespace 'com.marriott.mrt.bonvoy_components'
+    compileSdk config.compileSdkVersion
+
+    defaultConfig {
+        minSdk config.minSdkVersion
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_17)
+        }
+    }
+
+    buildFeatures {
+        compose true
+    }
+}
+
+
+composeCompiler{
+    includeSourceInformation = true
+}
+
+
+
+dependencies {
+    implementation project(':core')
+    implementation libs.androidx.core.ktx
+    implementation libs.kotlinx.coroutines.android
+    implementation libs.kotlinx.coroutines.core
+
+    api platform(libs.androidx.compose.bom)
+    api libs.androidx.activity.compose
+    api libs.androidx.compose.runtime.android
+    api libs.androidx.compose.runtime.livedata
+    api libs.androidx.compose.ui.ui
+    api libs.androidx.compose.ui.tooling
+    api libs.androidx.compose.ui.test.manifest
+    api libs.androidx.lifecycle.runtime.compose
+    api libs.androidx.compose.graphics
+    api libs.androidx.compose.tooling.preview
+    api libs.androidx.compose.material
+    api libs.androidx.compose.material3
+    api libs.androidx.compose.constraint.layout
+    api libs.androidx.compose.ui.viewbinding
+    api libs.androidx.compose.icons
+    api libs.androidx.compose.icons.extended
+    api libs.androidx.appcompat
+    api libs.glide.compose.lib
+    api libs.material
+    api libs.libphonenumber
+
+    //Lottie
+    api libs.lottie
+    api libs.lottie.compose
+
+    // media3
+    api libs.exoplayer.core
+    api libs.exoplayer.ui
+    api libs.exoplayer.stream
+
+    testImplementation libs.junit
+    testImplementation libs.mockk
+    testImplementation libs.assertj
+}

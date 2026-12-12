@@ -1,0 +1,8 @@
+fragment AndroidHotelRoomAvailabilityAttributes on HotelRoomAvailabilityAttributes {
+    isNearSellout
+    isPlatinumPrivilege
+    productRateCategory {
+        typeCode
+        value
+    }
+}

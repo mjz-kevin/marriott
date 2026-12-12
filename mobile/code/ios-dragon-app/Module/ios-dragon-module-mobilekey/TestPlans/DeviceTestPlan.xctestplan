@@ -1,0 +1,67 @@
+{
+  "configurations" : [
+    {
+      "id" : "1A2B3C4D-5E6F-7A8B-9C0D-1E2F3A4B5C6D",
+      "name" : "Physical Device Configuration",
+      "options" : {
+        "targetForVariableExpansion" : {
+          "containerPath" : "container:HarnessApp\/MobileKeyHarnessApp.xcodeproj",
+          "identifier" : "com.marriott.mobilekey.harness",
+          "name" : "MobileKeyHarnessApp"
+        }
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "codeCoverage" : {
+      "targets" : [
+        {
+          "containerPath" : "container:",
+          "identifier" : "MarriottMobileKey",
+          "name" : "MarriottMobileKey"
+        }
+      ]
+    },
+    "environmentVariableEntries" : [
+      {
+        "key" : "TEST_ENVIRONMENT",
+        "value" : "device"
+      },
+      {
+        "key" : "DEVICE_VALIDATION_MODE",
+        "value" : "true"
+      }
+    ],
+    "language" : "en",
+    "maximumTestRepetitions" : 2,
+    "region" : "US",
+    "testRepetitionMode" : "retryOnFailure",
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : false,
+      "target" : {
+        "containerPath" : "container:",
+        "identifier" : "MarriottMobileKeyTests",
+        "name" : "MarriottMobileKeyTests"
+      },
+      "selectedTests" : [
+        "SystemRequirementTests",
+        "DeviceRequirementValidationTests"
+      ]
+    },
+    {
+      "parallelizable" : false,
+      "target" : {
+        "containerPath" : "container:HarnessApp\/MobileKeyHarnessApp.xcodeproj",
+        "identifier" : "MobileKeyHarnessAppUITests",
+        "name" : "MobileKeyHarnessAppUITests"
+      },
+      "selectedTests" : [
+        "SystemRequirementUITests"
+      ]
+    }
+  ],
+  "version" : 1
+}

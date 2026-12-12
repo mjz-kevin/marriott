@@ -1,0 +1,21 @@
+{
+  "name": "@marriott/member-day-components",
+  "version": "0.0.1",
+  "exports": {
+    ".": {
+      "types": "./src/index.tsx",
+      "default": "./src/index.tsx"
+    }
+  },
+  "peerDependencies": {
+    "next": "16.2.11",
+    "react": "^19.0.0"
+  },
+  "dependencies": {
+    "@marriott/campaigns-common": "workspace:*",
+    "@marriott/shared-cms-renderer": "workspace:*"
+  },
+  "devDependencies": {
+    "next": "16.2.11"
+  }
+}

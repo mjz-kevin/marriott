@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.mobile_key.card.key_card.adapter.MobileKeyCardItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.mobile_key.card.key_card.adapter.MobileKeyCardActions" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/content_background"
+        android:importantForAccessibility="no">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/mobile_key_card_background_view"
+            style="@style/Card.Type4"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:clickable="false"
+            android:importantForAccessibility="no"
+            android:visibility="@{item.displayView}"
+            android:transitionName="mobile_key_bg_view"
+            app:brandCodeForCardBackgroundView="@{item.brandCode}"
+            app:layout_constraintBottom_toBottomOf="@id/mobile_key_card"
+            app:layout_constraintEnd_toEndOf="@id/mobile_key_card"
+            app:layout_constraintStart_toStartOf="@id/mobile_key_card"
+            app:layout_constraintTop_toTopOf="@id/mobile_key_card" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/mobile_key_card"
+            style="@style/Card.Type4"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_medium"
+            android:layout_marginBottom="@dimen/space_large"
+            android:clickable="true"
+            android:contentDescription="@string/MOBILE_KEY_UNLOCK_ACTION"
+            android:visibility="@{item.displayView}"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:onClick="@{() -> adapterAction.onMobileKeyCardClick()}"
+            app:brandCodeForCardBackgroundView="@{item.brandCode}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintDimensionRatio="311:196"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/card_content_view"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center_vertical">
+
+                <ImageView
+                    android:id="@+id/brand_logo_image_view"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:adjustViewBounds="true"
+                    android:contentDescription="@{item.brandName}"
+                    android:scaleType="centerInside"
+                    app:brandLogo="@{item.brandCode}"
+                    app:hasUniqueLogo="@{item.propertyHasUniqueLogo}"
+                    app:layout_constraintBottom_toTopOf="@+id/mobile_key_subtitle_image_view"
+                    app:layout_constraintDimensionRatio="3:2"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.5"
+                    app:layout_constraintWidth_percent="0.5"
+                    app:propertyCode="@{item.propertyCode}"
+                    app:tint="@color/base_20"
+                    tools:src="@drawable/ic_brand_al" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:alpha="0.35"
+                    android:background="@color/base_10"
+                    android:importantForAccessibility="no"
+                    android:visibility="@{item.subtitleIconRes == null}"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <ImageView
+                    android:id="@+id/mobile_key_subtitle_image_view"
+                    android:layout_width="18dp"
+                    android:layout_height="17dp"
+                    android:layout_marginEnd="@dimen/space_medium"
+                    android:transitionName="mobile_key_image"
+                    android:importantForAccessibility="no"
+                    app:layout_constraintBottom_toBottomOf="@+id/mobile_key_subtitle_text_view"
+                    app:layout_constraintEnd_toStartOf="@+id/mobile_key_subtitle_text_view"
+                    app:layout_constraintHorizontal_chainStyle="packed"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/mobile_key_subtitle_text_view"
+                    app:tint="@color/base_20"
+                    app:srcWithVisibility="@{item.subtitleIconRes}"
+                    tools:src="@drawable/ic_mobile_key_10"
+                    tools:visibility="visible" />
+
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/mobile_key_loading_progress_indicator"
+                    style="@style/ProgressIndicator.CircularProgressIndicator.Medium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/space_medium"
+                    android:visibility="@{item.subtitleIconRes == null}"
+                    app:layout_constraintBottom_toBottomOf="@id/mobile_key_subtitle_image_view"
+                    app:layout_constraintEnd_toStartOf="@id/mobile_key_subtitle_text_view"
+                    app:layout_constraintTop_toTopOf="@id/mobile_key_subtitle_image_view" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/mobile_key_subtitle_text_view"
+                    style="@style/Text.Button.Small.Inverse"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal|bottom"
+                    android:layout_marginBottom="@dimen/space_demi_xlarge"
+                    android:text="@{item.subtitleRes}"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/mobile_key_subtitle_image_view"
+                    app:layout_constraintTop_toBottomOf="@+id/brand_logo_image_view"
+                    app:layout_constraintVertical_bias="1"
+                    tools:text="@string/MOBILE_KEY_UNLOCK_ACTION"
+                    tools:visibility="visible" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:background="@drawable/bg_mobile_key_card_shine_10"
+                    android:elevation="15dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.78"
+                    tools:visibility="visible" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:background="@drawable/bg_mobile_key_card_gradient_10"
+                    android:elevation="15dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:visibility="visible" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

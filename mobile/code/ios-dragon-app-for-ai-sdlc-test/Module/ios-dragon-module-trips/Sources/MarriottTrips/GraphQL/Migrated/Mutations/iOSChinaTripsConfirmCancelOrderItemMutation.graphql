@@ -1,0 +1,17 @@
+mutation iOSChinaTripsConfirmCancelOrderItemMutation(
+  $commerceInput: CommerceCancelOrderItemInput!
+) {
+  commerce {
+    order {
+      confirmCancelOrderLineItem(input: $commerceInput) {
+        ... on CommerceCancelOrderItemSuccessResponse {
+          ...iOSChinaTripsCommerceCancelOrderItemSuccessResponseFragment
+        }
+        ... on ResponseStatus {
+          ...iOSChinaTripsResponseStatusFragment
+        }
+      }
+    }
+  }
+}
+

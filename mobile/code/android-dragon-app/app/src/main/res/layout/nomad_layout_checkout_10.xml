@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <import type="com.marriott.mrt.v10.features.trips.sub_features.checkout.view_model.CheckoutPage" />
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.trips.sub_features.checkout.view_model.CheckoutViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/layout_checkout"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toTopOf="@+id/check_out_bottom_button_view"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/checkout_content_text_view"
+                style="@style/Text.SubTitle.Medium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_large"
+                android:paddingStart="@dimen/space_xlarge"
+                android:paddingEnd="@dimen/space_xlarge"
+                android:text="@string/CHECK_OUT_CONTENT"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/checkout_time_text_view"
+                style="@style/Text.Overline.Alternate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xlarge"
+                android:paddingStart="@dimen/space_xlarge"
+                android:paddingEnd="@dimen/space_xlarge"
+                android:text="@string/CHECK_OUT_TIME_TITLE"
+                app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/checkout_content_text_view" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/time_text_view"
+                style="@style/Text.SubTitle.Large"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_large"
+                android:paddingStart="@dimen/space_xlarge"
+                android:paddingEnd="@dimen/space_xlarge"
+                android:text="@{viewModel.viewState.checkoutTime}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/checkout_time_text_view" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/check_out_email_text_input_layout"
+                style="@style/Input.TextInputLayout.Clear"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_demi_xlarge"
+                android:layout_marginEnd="@dimen/space_xlarge"
+                app:endIconMode="clear_text"
+                app:errorEnabled="true"
+                app:errorMessage="@{viewModel.viewState.emailErrorMsg}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/time_text_view">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/check_out_email_edit_text"
+                    style="@style/Input.TextInputEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/STAY_CHECK_OUT_EFOLIO_HEADER"
+                    android:inputType="textEmailAddress|text"
+                    android:text="@{viewModel.viewState.email}"
+                    app:textWatcher="@{viewModel.emailAddress}" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <include
+                android:id="@+id/layout_currency_selection_item"
+                layout="@layout/trips_item_trips_selection_10"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xlarge"
+                android:visibility="@{viewModel.viewState.currencySelectionItem != null}"
+                app:adapterAction="@{viewModel}"
+                app:item="@{viewModel.viewState.currencySelectionItem}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/check_out_email_text_input_layout" />
+
+            <include
+                layout="@layout/fragment_checkout_skeleton_view_10"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:visibility="@{viewModel.viewState.checkoutTime == null}"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <View
+            android:id="@+id/check_out_bottom_button_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:background="@color/content_background"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/check_out_bottom_button_view_divider" />
+
+        <View
+            android:id="@+id/check_out_bottom_button_view_divider"
+            style="@style/Divider.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/border_width_thin"
+            android:layout_marginBottom="12dp"
+            app:layout_constraintBottom_toTopOf="@+id/check_out_button" />
+
+        <com.marriott.mrt.v10.ui.common.views.MProgressButton
+            android:id="@+id/check_out_button"
+            style="@style/Button.Primary.Group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            android:layout_marginBottom="@dimen/space_large"
+            android:clickable="@{viewModel.viewState.isSubmitReady}"
+            android:enabled="@{viewModel.viewState.isSubmitReady}"
+            android:onClick="@{() -> viewModel.onCheckoutButtonClicked()}"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:buttonText="@string/CHECK_OUT_ACTION"
+            app:contentDescriptionLoading="@string/CHECK_OUT_ACTION"
+            app:isLoading="@{viewModel.viewState.isSaveButtonLoading}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:loadingText="@string/GENERAL_LOADING_BUTTON" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

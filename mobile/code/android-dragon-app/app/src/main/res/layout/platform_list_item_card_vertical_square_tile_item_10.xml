@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name= "adapterAction"
+            type= "com.marriott.mrt.v10.features.search.sub_features.location_input.view_model.adapter_item.LocationInputRecentlyViewedTileItemActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.search.sub_features.location_input.view_model.adapter_item.LocationInputRecentlyViewedTileItem" />
+
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/small_vertical_square_tile_item"
+        style="@style/Card.Type1"
+        app:index="@{item.itemIndex}"
+        app:loadMoreResId="@{R.string.IMAGE_GALLERY_SWIPE_TO_LOAD_MORE_ADA}"
+        app:size="@{item.totalCards}"
+        app:stringResId="@{R.string.BOOKING_HOME_CARD_ADA_FORMAT}"
+        app:tileDescription="@{item.tileDescription}"
+        android:onClick="@{() -> adapterAction.onRecentlyViewedItemClicked(item.type, item.itemCode)}"
+        android:layout_width="171dp"
+        android:layout_height="160dp"
+        tools:layout_height="160dp"
+        tools:layout_width="171dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/small_square_tile_item_image_view"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/brand_logo_overlay_max_width"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                android:background="@color/card_border_default"
+                app:glideImageUrl="@{item.imageUrl}"
+                app:alternateDrawableRes="@{item.defaultImageRes}"
+                app:skeletonLoader="@{skeletonRecentlyViewedImageView}"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:src="@drawable/mbop_default_01" />
+
+            <ImageView
+                android:id="@+id/small_square_tile_item_image_decoration_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_large"
+                android:layout_marginBottom="@dimen/space_large"
+                android:adjustViewBounds="true"
+                android:maxWidth="@dimen/space_xxlarge"
+                android:maxHeight="@dimen/space_xlarge"
+                android:scaleType="fitStart"
+                android:src="@{item.imageDecorationImageRes}"
+                android:contentDescription="@{item.imageDecorationDescription}"
+                app:layout_constraintStart_toStartOf="@id/small_square_tile_item_image_view"
+                app:layout_constraintBottom_toBottomOf="@id/small_square_tile_item_image_view"
+                app:tint="@color/action_background_inverse"
+                tools:src="@drawable/ic_brand_marriott_10" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/skeleton_recently_viewed_image_view"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:cardCornerRadius="@dimen/border_radius_card_sharp"
+                android:importantForAccessibility="no"
+                app:layout_constraintBottom_toBottomOf="@id/small_square_tile_item_image_view"
+                app:layout_constraintEnd_toEndOf="@id/small_square_tile_item_image_view"
+                app:layout_constraintStart_toStartOf="@id/small_square_tile_item_image_view"
+                app:layout_constraintTop_toTopOf="@id/small_square_tile_item_image_view"
+                app:skeleton_background="@color/card_border_default" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/small_square_tile_item_title_text_view"
+                style="@style/Text.SubTitle.Small"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/space_xlarge"
+                android:layout_marginHorizontal="@dimen/space_large"
+                android:layout_marginVertical="@dimen/space_large"
+                android:ellipsize="end"
+                android:importantForAccessibility="no"
+                android:maxLines="2"
+                android:gravity="center_vertical"
+                android:text="@{item.title}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/small_square_tile_item_image_view"
+                tools:text="The Westin New York Grand Central" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+</layout>

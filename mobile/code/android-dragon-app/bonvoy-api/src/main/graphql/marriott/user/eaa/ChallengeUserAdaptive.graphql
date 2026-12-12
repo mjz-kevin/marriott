@@ -1,0 +1,10 @@
+query androidChallengeUserAdaptive($input: ChallengeUserAdaptiveInput!) {
+    challengeUserAdaptive(input: $input) {
+        sessionId
+        statusCode
+        statusMessage
+        status {
+            ...responseStatus
+        }
+    }
+}

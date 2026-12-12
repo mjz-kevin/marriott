@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.trips.sub_features.guest_experience.view_model.GuestExperienceViewModel" />
+    </data>
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/guest_experience_swipe_refresh_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="top"
+        android:background="@color/content_background"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        app:onRefreshListener="@{() -> viewModel.onRefresh()}">
+
+        <androidx.coordinatorlayout.widget.CoordinatorLayout
+            android:id="@+id/guest_experience_coordinator_layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/guest_experience_header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <include
+                    android:id="@+id/guest_experience_hero"
+                    layout="@layout/hero_property_view_layout_10"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:action="@{viewModel}"
+                    app:item="@{viewModel.viewState.heroItem}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <include
+                    android:id="@+id/guest_experience_top_navigation_toolbar"
+                    layout="@layout/trips_layout_guest_experience_top_navigation_10"
+                    app:viewModel="@{viewModel}" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/guest_experience_bottom_sheet_layout"
+                style="@style/BottomSheet.Rounded"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:behavior_fitToContents="false"
+                app:behavior_halfExpandedRatio="0.7"
+                app:behavior_hideable="false"
+                app:gestureInsetBottomIgnored="true"
+                app:layout_behavior="@string/bottom_sheet_behavior"
+                app:paddingBottomSystemWindowInsets="false"
+                tools:behavior_peekHeight="500dp">
+
+                <FrameLayout
+                    android:id="@+id/guest_experience_toolbar_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="@dimen/space_medium"
+                    android:paddingEnd="@dimen/space_demi_xlarge"
+                    android:visibility="invisible"
+                    app:applyStatusInsetPadding="@{true}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <com.google.android.material.appbar.MaterialToolbar
+                        android:id="@+id/guest_experience_toolbar"
+                        style="@style/Toolbar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@android:color/transparent"
+                        android:gravity="center"
+                        android:minHeight="51dp"
+                        app:buttonGravity="center_vertical"
+                        app:contentInsetStartWithNavigation="0dp"
+                        app:menu="@menu/menu_guest_experience_10"
+                        app:navigationIcon="@drawable/ic_arrow_back_10"
+                        app:navigationIconTint="@color/icon_action"
+                        app:title="@{viewModel.viewState.propertyName}" />
+
+                </FrameLayout>
+
+                <View
+                    android:id="@+id/guest_experience_toolbar_divider"
+                    style="@style/Divider.Horizontal"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/border_width_thin"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/guest_experience_top_guideline" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/guest_experience_top_guideline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:animateLayoutChanges="true"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_begin="@dimen/space_xlarge" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/guest_experience_recyclerview"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:clipToPadding="false"
+                    android:orientation="vertical"
+                    android:paddingBottom="@dimen/space_demi_xlarge"
+                    app:verticalPrefetch="@{2}"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    app:layout_behavior="@string/appbar_scrolling_view_behavior"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/guest_experience_top_guideline"
+                    app:setTileItems="@{viewModel.viewState.itemList}"
+                    app:enableStableId="@{true}"
+                    tools:listitem="@layout/platform_m_quick_action_card_layout_10" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</layout>

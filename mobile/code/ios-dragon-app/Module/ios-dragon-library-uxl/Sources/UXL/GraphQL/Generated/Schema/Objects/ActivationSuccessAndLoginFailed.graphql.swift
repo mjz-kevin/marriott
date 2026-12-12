@@ -1,0 +1,13 @@
+// @generated
+// This file was automatically generated and should not be edited.
+
+import ApolloAPI
+
+public extension UXLGraph.Objects {
+  /// The response when the activation is successful but the login or retrieval of redirect URL fails
+  nonisolated static let ActivationSuccessAndLoginFailed = ApolloAPI.Object(
+    typename: "ActivationSuccessAndLoginFailed",
+    implementedInterfaces: [UXLGraph.Interfaces.ResponseStatus.self],
+    keyFields: nil
+  )
+}

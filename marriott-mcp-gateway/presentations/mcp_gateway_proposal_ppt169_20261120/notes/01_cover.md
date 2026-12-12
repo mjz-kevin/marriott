@@ -1,0 +1,1 @@
+今天汇报的是 Marriott MCP Gateway 的方案调研。一句话概括：用户只装一个 MCP，就能接入所有内部系统。用户在 Cursor 这样的 AI 客户端里只连一个入口，网关校验 AI 专用 token 后，用这个用户本人的凭证直接调用 Harness、GitHub、Atlassian、Figma 的 REST API，并统一记录审计日志。接下来按调研背景、方案设计、AI 身份、可行性验证和工作排期五部分展开，大约十分钟。

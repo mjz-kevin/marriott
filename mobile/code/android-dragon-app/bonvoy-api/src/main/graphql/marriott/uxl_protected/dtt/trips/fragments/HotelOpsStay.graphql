@@ -1,0 +1,63 @@
+fragment AndroidHotelOpsStay on HotelOpsStay {
+    checkIn {
+        estimatedArrivalTime
+        estimatedArrivalDate
+        isLateCheckOutConfirmed
+        lateCheckOutTime
+        isLateCheckOutRequested
+    }
+    checkOut {
+        departureTime
+    }
+    stayStatus {
+        ...ReservationStayStatus
+    }
+    eligibilityInfo {
+        canRequestDigitalKey
+        isCheckOutEligible
+        isDeviceRegistered
+        isHouseKeepingServiceOffered
+        isMobileDiningEnabled
+        isParkingOfferedAtProperty
+        isServiceRequestEnabled
+        isCurrencyChangeAllowed
+    }
+    houseKeeping {
+        frequency
+        optionSelected
+        serviceLevel
+        source
+        isModifiable
+        plan
+    }
+    digitalKeyInfo {
+        vendor
+        keyStatus
+    }
+    currencyOption {
+        code
+        description
+    }
+    serviceRequests {
+        ...AndroidServiceRequests
+    }
+    digitalRooms {
+        roomNumber
+        friendlyRoom
+        directionsToElevatorsFromFrontEntrance
+    }
+    stayPropertyFeatures {
+        parkingOptions {
+            ...AndroidParkingOption
+        }
+        currencyOptions {
+            code
+        }
+        guestServices {
+            ...AndroidGuestServices
+        }
+        pmsInfo {
+            isPropertyMigrated
+        }
+    }
+}

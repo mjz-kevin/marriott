@@ -1,0 +1,109 @@
+{
+  "stage": "stage2",
+  "lang": "zh",
+  "selection_sha256": "9bf818ed008b96d58c1b73242d0c9daad246497813a7264a91bca262a3e230ff",
+  "recommend": {
+    "delivery_purpose": "balanced",
+    "mode": "custom",
+    "visual_style": "custom",
+    "image_strategy": "custom",
+    "image_usage": ["none"],
+    "generation_mode": "continuous"
+  },
+  "page_count": { "value": "9-11" },
+  "image_notes": { "value": "不使用图片。架构图、鉴权流程、排期甘特均用原生形状与连线绘制，保证可编辑；系统品牌（GitHub、Jira、Confluence、Figma、Harness）用 simple-icons 标识。" },
+  "proactive_speaker_notes": { "value": true },
+  "proactive_custom_animations": { "value": false },
+  "proactive_narration_audio": { "value": false },
+  "refine_spec": { "value": false },
+  "design_spec_depth": { "value": "brief" },
+  "design_directions": {
+    "selected": 0,
+    "candidates": [
+      {
+        "id": "decision-blueprint",
+        "name": "结论先行 · 工程蓝图",
+        "note": "每页标题即结论；浅底配精确线框与连线，架构与流程像工程图一样被讲清楚，适合技术评审。",
+        "mode": "custom",
+        "mode_behavior": "以 pyramid 为基底：封面直接给出核心主张，开场一页讲清现状痛点，随后每页标题都是可被评审的判断句（方案、鉴权、安全、原型、排期、资源、风险），证据在页内展开；结尾页把立项诉求写成明确的决策请求。10 分钟节奏下每页只承载一个判断。",
+        "visual_style": "custom",
+        "visual_style_behavior": "由 swiss-minimal 提供浅色大留白、左对齐模块栅格和尖角几何；由 blueprint 提供单线宽的组件线框、带箭头的直角连线、组件编号与等宽字体标注，用于架构图、OAuth 时序和甘特排期。整体扁平无阴影，一种主色划分区块，一种强调色只标关键路径与里程碑。",
+        "icons": "tabler-outline",
+        "color": { "name": "深海蓝 + 信号橙", "palette": {
+          "background": "#FFFFFF", "secondary_bg": "#F3F6FA",
+          "primary": "#0B3D6E", "accent": "#E8752A",
+          "secondary_accent": "#3D7CC9", "body_text": "#1B2533"
+        } },
+        "typography": {
+          "name": "微软雅黑 + Consolas 标注",
+          "heading": { "primary": "Microsoft YaHei", "english": "Arial", "css": "sans-serif" },
+          "body": { "primary": "Microsoft YaHei", "english": "Arial", "css": "sans-serif" },
+          "body_size": 22
+        },
+        "image_strategy": {
+          "name": "工程示意",
+          "rendering": "custom",
+          "visual": "白底细线组件框、直角连线和锚点，单色加一处强调",
+          "mood": "严谨、可审查，像挂在评审会墙上的系统设计图",
+          "behavior": "由 blueprint 提供均匀细线、直角连线与锚点，由 minimalist-swiss 提供栅格对齐和大留白；近单色，强调色只给关键路径。"
+        }
+      },
+      {
+        "id": "dark-console",
+        "name": "深色控制台",
+        "note": "深色底与发光强调，像网关的运维控制台；技术氛围强，适合大屏投影。",
+        "mode": "custom",
+        "mode_behavior": "以 pyramid 为基底，但用一个贯穿全篇的『请求链路』视觉主线串联：每页标题仍是结论，链路标记随章节推进（入口 → 鉴权 → 安全 → 原型 → 排期），结尾给出决策请求。",
+        "visual_style": "custom",
+        "visual_style_behavior": "由 dark-tech 提供深色画布、几何精度与少量发光强调；面板用细描边与低透明度填充分层，数据与时间轴用发光线条标注。字体为无衬线标题配等宽代码标注。",
+        "icons": "tabler-outline",
+        "color": { "name": "午夜蓝 + 青色", "palette": {
+          "background": "#0D1524", "secondary_bg": "#16233A",
+          "primary": "#2EA6FF", "accent": "#21D4B4",
+          "secondary_accent": "#7C8DB5", "body_text": "#E6ECF5"
+        } },
+        "typography": {
+          "name": "微软雅黑 + Consolas",
+          "heading": { "primary": "Microsoft YaHei", "english": "Segoe UI", "css": "sans-serif" },
+          "body": { "primary": "Microsoft YaHei", "english": "Segoe UI", "css": "sans-serif" },
+          "body_size": 22
+        },
+        "image_strategy": {
+          "name": "数据看板",
+          "rendering": "custom",
+          "visual": "深色界面里的发光线框与数据面板",
+          "mood": "冷静、高科技，像网络运维中心的大屏",
+          "behavior": "由 digital-dashboard 提供精致的界面与数据可视化质感，配合深色底上的发光强调；不出现真实界面截图。"
+        }
+      },
+      {
+        "id": "editorial-brief",
+        "name": "编辑式立项简报",
+        "note": "杂志式版面，衬线标题配无衬线正文，细规则线分栏；适合会后作为立项材料独立阅读。",
+        "mode": "custom",
+        "mode_behavior": "以 pyramid 为基底并偏向可独立阅读：每页有眉题、结论式标题和一句导语，正文稍多、注释完整，结尾汇总决策事项与负责人。",
+        "visual_style": "custom",
+        "visual_style_behavior": "由 editorial 提供眉题 → 标题 → 导语的层级、细规则线与非对称分栏；衬线标题与无衬线正文形成对比；色彩以单色文字为主，强调色只用于规则线与关键数字。",
+        "icons": "tabler-outline",
+        "color": { "name": "墨黑 + 酒红", "palette": {
+          "background": "#FBFAF7", "secondary_bg": "#F1EEE8",
+          "primary": "#1E2A38", "accent": "#9E2A3A",
+          "secondary_accent": "#5B6B7F", "body_text": "#22262B"
+        } },
+        "typography": {
+          "name": "宋体标题 + 微软雅黑正文",
+          "heading": { "primary": "SimSun", "english": "Cambria", "css": "serif" },
+          "body": { "primary": "Microsoft YaHei", "english": "Arial", "css": "sans-serif" },
+          "body_size": 22
+        },
+        "image_strategy": {
+          "name": "编辑信息图",
+          "rendering": "custom",
+          "visual": "杂志式信息图块面与细规则线",
+          "mood": "克制、可信，像财经杂志的解释性插图",
+          "behavior": "由 editorial 提供杂志式构图节奏与克制配色，平面无阴影，可带极淡纸纹。"
+        }
+      }
+    ]
+  }
+}

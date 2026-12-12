@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_key"
+    app:startDestination="@id/mobileKeyBottomSheetFragment">
+
+    <dialog
+        android:id="@+id/mobileKeyBottomSheetFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.mobile_key.card.key_card.view.MobileKeyBottomSheetFragment"
+        android:label="mobileKeyBottomSheetFragment"
+        tools:layout="@layout/nomad_fragment_mobile_key_10">
+        <argument
+            android:name="tripId"
+            app:argType="string"
+            app:nullable="false" />
+        <argument
+            android:name="sharedKeyToken"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="shouldTriggerUnlock"
+            android:defaultValue="false"
+            app:argType="boolean" />
+        <action
+            android:id="@+id/action_mobileKeyBottomSheetFragment_to_roomDirectionsFragment"
+            app:destination="@id/roomDirectionsFragment" />
+        <action
+            android:id="@+id/action_mobileKeyBottomSheetFragment_to_mobileKeyTutorialFragment"
+            app:destination="@id/mobileKeyTutorialFragment" />
+        <action
+            android:id="@+id/action_mobileKeyBottomSheetFragment_to_sharedMobileKeysFragment"
+            app:destination="@id/mobileKeySharedKeysFragment"
+            app:enterAnim="@anim/navigation_slide_in_bottom" />
+        <action
+            android:id="@+id/action_mobileKeyBottomSheetFragment_to_whereMobileKeyWorksDialogFragment"
+            app:destination="@id/whereMobileKeyWorksDialogFragment" />
+        <action
+            android:id="@+id/action_mobileKeyBottomSheetFragment_to_actionDialogFragment"
+            app:destination="@id/actionDialogFragment" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/roomDirectionsFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.room_directions.view.RoomDirectionsFragment"
+        android:label="RoomDirectionsFragment"
+        tools:layout="@layout/trips_fragment_room_directions_10">
+
+        <argument
+            android:name="tripId"
+            app:argType="string"
+            app:nullable="false" />
+        <argument
+            android:name="sharedKeyToken"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/mobileKeyTutorialFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.mobile_key.education.tutorial.view.MobileKeyTutorialFragment"
+        android:label="MobileKeyTutorialFragment">
+        <deepLink
+            android:id="@+id/mobileKeyTutorialDeeplink"
+            app:uri="marriott://mobile?fid=mklm" />
+        <deepLink
+            android:id="@+id/mobileKeyTutorialDeeplink_cn"
+            app:uri="marriottcn://mobile?fid=mklm" />
+    
+    </dialog>
+
+    <fragment
+        android:id="@+id/mobileKeySharedKeysFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.mobile_key.shared_keys.view.MobileKeySharedKeysFragment"
+        android:label="MobileKeySharedKeysFragment"
+        tools:layout="@layout/nomad_fragment_mobile_key_shared_keys_10">
+
+        <deepLink
+            android:id="@+id/requestSharedMobileKeyAccessDeepLink"
+            app:uri="marriott://mobile?fid=ska&amp;confirmationno={tripId}&amp;sharetoken={shareToken}&amp;isfrompush={isFromPush}" />
+        <deepLink
+            android:id="@+id/requestSharedMobileKeyAccessDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=ska&amp;confirmationno={tripId}&amp;sharetoken={shareToken}&amp;isfrompush={isFromPush}" />
+    
+
+        <argument
+            android:name="tripId"
+            app:argType="string"
+            app:nullable="false" />
+
+        <argument
+            android:name="shareToken"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+
+        <argument
+            android:name="isFromPush"
+            android:defaultValue="false"
+            app:argType="boolean"
+            app:nullable="false" />
+        <argument
+            android:name="isFromMKBottomSheet"
+            android:defaultValue="false"
+            app:argType="boolean"
+            app:nullable="false" />
+
+        <action
+            android:id="@+id/action_mobileKeySharedKeysFragment_to_mobileKeySharingEducationDialogFragment"
+            app:destination="@id/mobileKeySharingEducationDialogFragment" />
+        <action
+            android:id="@+id/action_mobileKeySharedKeysFragment_to_sharedMobileKeysMenuFragment"
+            app:destination="@id/sharedMobileKeysMenuFragment" />
+        <action
+            android:id="@+id/action_mobileKeySharedKeysFragment_to_actionDialogFragment"
+            app:destination="@id/actionDialogFragment" />
+        <action
+            android:id="@+id/action_mobileKeySharedKeysFragment_to_ShareYourKeyFragment"
+            app:destination="@id/ShareYourKeyFragment" />
+    </fragment>
+
+    <dialog
+        android:id="@+id/whereMobileKeyWorksDialogFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.mobile_key.education.where_mobile_key_works.view.WhereMobileKeyWorksDialogFragment"
+        android:label="MobileKeyAmenitiesDialogFragment"
+        tools:layout="@layout/nomad_fragment_where_mobile_key_works_10">
+        <argument
+            android:name="tripId"
+            app:argType="string" />
+        <argument
+            android:name="sharedKeyToken"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/sharedMobileKeysMenuFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.mobile_key.shared_keys.view.SharedMobileKeysMenuFragment"
+        android:label="SharedMobileKeysMenuFragment"
+        tools:layout="@layout/nomad_fragment_shared_mobile_key_menu_10">
+
+        <argument
+            android:name="sharedKeyStatus"
+            app:argType="com.marriott.mrt.v10.core.persistence.models.shared_key.SharedKeyStatus" />
+        <argument
+            android:name="sharedKeyToken"
+            app:argType="string"
+            app:nullable="false" />
+    </dialog>
+
+    <fragment
+        android:id="@+id/ShareYourKeyFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.mobile_key.shared_keys.view.ShareYourKeyFragment"
+        android:label="ShareYourKeyFragment">
+        <argument
+            android:name="tripId"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_shareYourKeyFragment_to_webViewFragment"
+            app:destination="@id/webViewFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/webViewFragment"
+        android:name="com.marriott.mrt.v10.features.web.standard.view.StandardWebViewFragment"
+        android:label="StandardWebViewFragment">
+        <argument
+            android:name="url"
+            app:argType="string" />
+
+        <argument
+            android:name="title"
+            android:defaultValue=""
+            app:argType="string"
+            app:nullable="false" />
+    </fragment>
+
+    <dialog
+        android:id="@+id/mobileKeySharingEducationDialogFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.mobile_key.education.key_sharing.view.MobileKeySharingEducationDialogFragment"
+        android:label="MobileKeySharingDialogFragment"
+        tools:layout="@layout/nomad_fragment_mobile_key_sharing_education_dialog_10" />
+
+</navigation>

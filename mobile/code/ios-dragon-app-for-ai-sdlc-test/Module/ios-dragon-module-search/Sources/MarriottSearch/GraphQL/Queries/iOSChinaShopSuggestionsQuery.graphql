@@ -1,0 +1,12 @@
+query iOSChinaShopSuggestionsQuery($query: String!, $sessionId: String) {
+  suggestedPlaces(query:$query, sessionId: $sessionId) {
+    edges {
+      node {
+        placeId
+        description
+        primaryDescription
+        secondaryDescription
+      }
+    }
+  }
+}

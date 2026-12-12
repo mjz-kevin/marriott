@@ -1,0 +1,21 @@
+fragment iOSChinaCustomerSummaryForFeaturesFragment on Customer {
+	id
+	featuresByGroup {
+        ancillaryFeatures {
+            feature {
+                description
+                code
+                enumCode
+            }
+            value
+        }
+		preferencesFeatures {
+			feature {
+				description
+				code
+				enumCode
+			}
+			value
+		}
+	}
+}

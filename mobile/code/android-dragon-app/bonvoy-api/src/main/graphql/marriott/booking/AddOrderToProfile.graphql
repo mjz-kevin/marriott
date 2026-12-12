@@ -1,0 +1,10 @@
+mutation androidAddOrderToProfile($input: AddOrderToProfileInput!) {
+    addOrderToProfile(input: $input) {
+        order {
+            id
+        }
+        status {
+            ...responseStatus
+        }
+    }
+}

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/message_constraint_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/message_inline_close_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/CLOSE_ADA"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:src="@drawable/ic_close"
+            android:visibility="gone"
+            app:applyMinTouchTarget="@{true}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:visibility="visible" />
+
+        <ImageView
+            android:id="@+id/message_inline_image_view"
+            android:layout_width="32dp"
+            android:layout_height="16dp"
+            android:importantForAccessibility="no"
+            android:paddingEnd="16dp"
+            android:scaleType="centerInside"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@android:drawable/ic_delete" />
+
+        <TextView
+            android:id="@+id/message_inline_header_text_view"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:paddingBottom="4dp"
+            app:layout_constraintBottom_toTopOf="@id/message_inline_body_text_view"
+            app:layout_constraintEnd_toStartOf="@id/message_inline_close_image_view"
+            app:layout_constraintStart_toEndOf="@id/message_inline_image_view"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_chainStyle="packed"
+            app:layout_goneMarginEnd="0dp"
+            tools:text="Some message Text " />
+
+        <TextView
+            android:id="@+id/message_inline_body_text_view"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            app:layout_constraintEnd_toStartOf="@id/message_inline_close_image_view"
+            app:layout_constraintStart_toEndOf="@id/message_inline_image_view"
+            app:layout_constraintTop_toBottomOf="@id/message_inline_header_text_view"
+            app:layout_goneMarginEnd="0dp"
+            tools:text="Some message Text " />
+
+        <!-- Button View added Programmatically to pick up styles-->
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

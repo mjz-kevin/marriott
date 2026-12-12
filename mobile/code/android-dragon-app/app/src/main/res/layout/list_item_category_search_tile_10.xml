@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.home.view_model.adapter_model.CategorySearchTileItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.home.view_model.adapter_model.CategorySearchTileActions" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/category_search_tile"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:importantForAccessibility="yes">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/category_search_tile_text_view"
+            style="@style/Text.Label.XSmall.Alternate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:paddingTop="@dimen/space_medium"
+            android:textAlignment="center"
+            android:importantForAccessibility="no"
+            android:maxLines="2"
+            android:hyphenationFrequency="normal"
+            android:text="@{item.callToActionText}"
+            app:layout_constraintTop_toBottomOf="@id/category_search_tile_card_view"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:text="Family Friendly" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/category_search_tile_card_view"
+            style="@style/Card.Type7"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:importantForAccessibility="no"
+            android:onClick="@{() -> item.onClicked()}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toTopOf="@+id/category_search_tile_text_view">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:id="@+id/category_search_tile_image_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:scaleType="centerCrop"
+                    android:contentDescription="@{item.callToActionText}"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:glideImageUrl="@{item.imageUrl}"
+                    app:skeletonLoader="@{categorySearchTileSkeletonView}"
+                    app:enableLogging="@{true}"
+                    tools:src="@drawable/mbop_default_01" />
+
+                <com.marriott.components.skeleton.SkeletonComponent
+                    android:id="@+id/category_search_tile_skeleton_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:importantForAccessibility="no"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:skeleton_background="@color/card_border_default" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

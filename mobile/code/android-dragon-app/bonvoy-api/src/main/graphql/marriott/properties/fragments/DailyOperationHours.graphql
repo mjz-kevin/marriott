@@ -1,0 +1,31 @@
+fragment ScheduleHours on WorkingSchedule {
+    hours {
+        open
+        close
+    }
+}
+
+fragment DailyOperationSchedule on OperationSchedule {
+    sunday {
+        ...ScheduleHours
+    }
+    monday {
+        ...ScheduleHours
+    }
+    tuesday {
+        ...ScheduleHours
+    }
+    wednesday {
+        ...ScheduleHours
+    }
+    thursday {
+        ...ScheduleHours
+    }
+    friday {
+        ...ScheduleHours
+    }
+    saturday {
+        ...ScheduleHours
+    }
+    type
+}

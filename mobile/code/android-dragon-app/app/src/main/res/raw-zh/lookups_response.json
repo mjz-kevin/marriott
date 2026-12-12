@@ -1,0 +1,5149 @@
+{
+  "id": "lookups",
+  "lookups.address-types": {
+    "label": "地址类型",
+    "data": [
+      {
+        "code": "H",
+        "label": "住宅地址",
+        "description": "住宅地址"
+      },
+      {
+        "code": "B",
+        "label": "公司地址",
+        "description": "公司地址"
+      }
+    ]
+  },
+  "lookups.communication-option-type-types": {
+    "label": "通信选项类型之类型",
+    "data": [
+      {
+        "code": "TRNS",
+        "label": "与您的住宿相关的通知",
+        "description": "获得与您的旅程相关的实用信息。"
+      },
+      {
+        "code": "MRKT",
+        "label": "新闻通讯、计划信息及旅行特别优惠",
+        "description": "获取账户详情与个性化优惠。"
+      },
+      {
+        "code": "GNRL",
+        "label": "特别快递",
+        "description": "优惠信息直达家门，助您掌握最新动向。"
+      },
+      {
+        "code": "PRTNR",
+        "label": "合作伙伴优惠活动",
+        "description": "我们的合作伙伴也会不时推出精彩优惠活动。"
+      },
+      {
+        "code": "RSRCH",
+        "label": "我愿意参与市场调查和讨论组等活动。",
+        "description": "与我们携手塑造未来。了解或参与令人兴奋的新活动，与我们分享您的观点。（不包括关于酒店住宿与活动的满意度调查。）"
+      },
+      {
+        "code": "SRVY",
+        "label": "客户满意度调查",
+        "description": "客户满意度调查"
+      },
+      {
+        "code": "HTLDS",
+        "label": "酒店与当地名胜优惠信息",
+        "description": "获享个性化酒店优惠和套餐。"
+      },
+      {
+        "code": "PRGRM",
+        "label": "新闻通讯与常客计划信息",
+        "description": "获得关于您的礼遇、对账单*、会员推广活动等各方面的详情。"
+      }
+    ]
+  },
+  "lookups.purpose-types": {
+    "label": "信用卡用途",
+    "data": [
+      {
+        "code": "B",
+        "label": "公司",
+        "description": "公司"
+      },
+      {
+        "code": "P",
+        "label": "休闲",
+        "description": "休闲"
+      },
+      {
+        "code": "O",
+        "label": "其它",
+        "description": "其它"
+      }
+    ]
+  },
+  "lookups.creditcard-types": {
+    "label": "信用卡类型",
+    "data": [
+      {
+        "code": "CH",
+        "label": "“万豪旅享家”信用卡（美国）",
+        "description": "“万豪旅享家”信用卡（美国）",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": false
+      },
+      {
+        "code": "CC",
+        "label": "“万豪旅享家”信用卡（加拿大）",
+        "description": "“万豪旅享家”信用卡（加拿大）",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": false
+      },
+      {
+        "code": "CR",
+        "label": "“丽思卡尔顿礼赏”信用卡",
+        "description": "“丽思卡尔顿礼赏”信用卡",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": false
+      },
+      {
+        "code": "LS",
+        "label": "“万豪旅享家”信用卡（英国）",
+        "description": "“万豪旅享家”信用卡（英国）",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": false
+      },
+      {
+        "code": "A",
+        "label": "美国运通",
+        "description": "美国运通",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      },
+      {
+        "code": "C",
+        "label": "Carte Blanche",
+        "description": "Carte Blanche",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      },
+      {
+        "code": "D",
+        "label": "大来信用证",
+        "description": "大来信用证",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      },
+      {
+        "code": "E",
+        "label": "Enroute",
+        "description": "Enroute",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      },
+      {
+        "code": "J",
+        "label": "日本信用局（JCB）",
+        "description": "日本信用局（JCB）",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      },
+      {
+        "code": "M",
+        "label": "万事达卡",
+        "description": "万事达卡",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      },
+      {
+        "code": "P",
+        "label": "嘉惠（Air Plus）",
+        "description": "嘉惠（Air Plus）",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      },
+      {
+        "code": "R",
+        "label": "Discover",
+        "description": "Discover",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      },
+      {
+        "code": "V",
+        "label": "Visa",
+        "description": "Visa",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      },
+      {
+        "code": "UP",
+        "label": "银联",
+        "description": "银联",
+        "icon": "https://cache.marriott.com/sprite_credit-card",
+        "allowedInProfile": true
+      }
+    ]
+  },
+  "lookups.rewards-level-type-types": {
+    "label": "礼赏级别类型",
+    "data": [
+      {
+        "code": "PFR",
+        "label": "尊贵大使会员",
+        "description": "尊贵大使会员",
+        "level": "P"
+      },
+      {
+        "code": "PL7",
+        "label": "尊贵钛金卡终生会员",
+        "description": "尊贵钛金卡终生会员",
+        "level": "P"
+      },
+      {
+        "code": "PPC",
+        "label": "尊贵钛金卡会员",
+        "description": "尊贵钛金卡会员",
+        "level": "P",
+        "nightsRequired": "75"
+      },
+      {
+        "code": "SLR",
+        "label": "尊贵银卡终生会员",
+        "description": "尊贵银卡终生会员",
+        "level": "S",
+        "nightsRequired": "250"
+      },
+      {
+        "code": "SAR",
+        "label": "尊贵银卡会员",
+        "description": "尊贵银卡会员",
+        "level": "S"
+      },
+      {
+        "code": "SAC",
+        "label": "尊贵银卡会员",
+        "description": "尊贵银卡会员",
+        "level": "S",
+        "nightsRequired": "10"
+      },
+      {
+        "code": "PPR",
+        "label": "尊贵钛金卡会员",
+        "description": "尊贵钛金卡会员",
+        "level": "P"
+      },
+      {
+        "code": "PLR",
+        "label": "尊贵白金卡终生会员",
+        "description": "尊贵白金卡终生会员",
+        "level": "P",
+        "nightsRequired": "600"
+      },
+      {
+        "code": "PFS",
+        "label": "尊贵大使会员",
+        "description": "尊贵大使会员",
+        "level": "P",
+        "nightsRequired": "100"
+      },
+      {
+        "code": "PAR",
+        "label": "尊贵白金卡会员",
+        "description": "尊贵白金卡会员",
+        "level": "P"
+      },
+      {
+        "code": "PAC",
+        "label": "尊贵白金卡会员",
+        "description": "尊贵白金卡会员",
+        "level": "P",
+        "nightsRequired": "50"
+      },
+      {
+        "code": "MRD",
+        "label": "会员",
+        "description": "会员",
+        "level": "R",
+        "nightsRequired": "0"
+      },
+      {
+        "code": "MGD",
+        "label": "会员",
+        "description": "会员",
+        "level": "R",
+        "nightsRequired": "0"
+      },
+      {
+        "code": "GLR",
+        "label": "尊贵金卡终生会员",
+        "description": "尊贵金卡终生会员",
+        "level": "G",
+        "nightsRequired": "400"
+      },
+      {
+        "code": "GAR",
+        "label": "尊贵金卡会员",
+        "description": "尊贵金卡会员",
+        "level": "G"
+      },
+      {
+        "code": "GAC",
+        "label": "尊贵金卡会员",
+        "description": "尊贵金卡会员",
+        "level": "G",
+        "nightsRequired": "25"
+      }
+    ]
+  },
+  "lookups.countryregion-types": {
+    "label": "国家地区",
+    "data": [
+      {
+        "code": "XZ",
+        "label": "西藏自治区",
+        "description": "西藏自治区",
+        "country": "CN"
+      },
+      {
+        "code": "ANH",
+        "label": "安徽",
+        "description": "安徽",
+        "country": "CN"
+      },
+      {
+        "code": "BE",
+        "label": "北京",
+        "description": "北京",
+        "country": "CN"
+      },
+      {
+        "code": "CHO",
+        "label": "重庆",
+        "description": "重庆",
+        "country": "CN"
+      },
+      {
+        "code": "FU",
+        "label": "福建",
+        "description": "福建",
+        "country": "CN"
+      },
+      {
+        "code": "GAN",
+        "label": "甘肃",
+        "description": "甘肃",
+        "country": "CN"
+      },
+      {
+        "code": "GUA",
+        "label": "广东",
+        "description": "广东",
+        "country": "CN"
+      },
+      {
+        "code": "GUG",
+        "label": "广西",
+        "description": "广西",
+        "country": "CN"
+      },
+      {
+        "code": "GZ",
+        "label": "贵州",
+        "description": "贵州",
+        "country": "CN"
+      },
+      {
+        "code": "HA",
+        "label": "海南",
+        "description": "海南",
+        "country": "CN"
+      },
+      {
+        "code": "HE",
+        "label": "河北",
+        "description": "河北",
+        "country": "CN"
+      },
+      {
+        "code": "HL",
+        "label": "黑龙江",
+        "description": "黑龙江",
+        "country": "CN"
+      },
+      {
+        "code": "HN",
+        "label": "河南",
+        "description": "河南",
+        "country": "CN"
+      },
+      {
+        "code": "HU",
+        "label": "湖北",
+        "description": "湖北",
+        "country": "CN"
+      },
+      {
+        "code": "HUN",
+        "label": "湖南",
+        "description": "湖南",
+        "country": "CN"
+      },
+      {
+        "code": "JI",
+        "label": "江苏",
+        "description": "江苏",
+        "country": "CN"
+      },
+      {
+        "code": "JN",
+        "label": "江西",
+        "description": "江西",
+        "country": "CN"
+      },
+      {
+        "code": "JL",
+        "label": "吉林",
+        "description": "吉林",
+        "country": "CN"
+      },
+      {
+        "code": "LIA",
+        "label": "辽宁",
+        "description": "辽宁",
+        "country": "CN"
+      },
+      {
+        "code": "MON",
+        "label": "内蒙古",
+        "description": "内蒙古",
+        "country": "CN"
+      },
+      {
+        "code": "NG",
+        "label": "宁夏",
+        "description": "宁夏",
+        "country": "CN"
+      },
+      {
+        "code": "QI",
+        "label": "青海",
+        "description": "青海",
+        "country": "CN"
+      },
+      {
+        "code": "SX",
+        "label": "陕西",
+        "description": "陕西",
+        "country": "CN"
+      },
+      {
+        "code": "SH",
+        "label": "山东",
+        "description": "山东",
+        "country": "CN"
+      },
+      {
+        "code": "SG",
+        "label": "上海",
+        "description": "上海",
+        "country": "CN"
+      },
+      {
+        "code": "SHA",
+        "label": "山西",
+        "description": "山西",
+        "country": "CN"
+      },
+      {
+        "code": "SCH",
+        "label": "四川",
+        "description": "四川",
+        "country": "CN"
+      },
+      {
+        "code": "TI",
+        "label": "天津",
+        "description": "天津",
+        "country": "CN"
+      },
+      {
+        "code": "XI",
+        "label": "新疆",
+        "description": "新疆",
+        "country": "CN"
+      },
+      {
+        "code": "ZG",
+        "label": "西藏自治区",
+        "description": "西藏自治区",
+        "country": "CN"
+      },
+      {
+        "code": "YN",
+        "label": "云南",
+        "description": "云南",
+        "country": "CN"
+      },
+      {
+        "code": "ZH",
+        "label": "浙江",
+        "description": "浙江",
+        "country": "CN"
+      },
+      {
+        "code": "AT",
+        "label": "阿赫特",
+        "description": "阿赫特",
+        "country": "TJ"
+      },
+      {
+        "code": "AC",
+        "label": "阿克雷州",
+        "description": "阿克雷州",
+        "country": "BR"
+      },
+      {
+        "code": "AG",
+        "label": "阿格里真托",
+        "description": "阿格里真托",
+        "country": "IT"
+      },
+      {
+        "code": "AGS",
+        "label": "阿瓜斯卡达特斯",
+        "description": "阿瓜斯卡达特斯",
+        "country": "MX"
+      },
+      {
+        "code": "AN",
+        "label": "艾尼",
+        "description": "艾尼",
+        "country": "TJ"
+      },
+      {
+        "code": "AL",
+        "label": "阿拉巴马州",
+        "description": "阿拉巴马州",
+        "country": "US"
+      },
+      {
+        "code": "AK",
+        "label": "阿拉斯加州",
+        "description": "阿拉斯加州",
+        "country": "US"
+      },
+      {
+        "code": "AB",
+        "label": "阿尔伯塔省",
+        "description": "阿尔伯塔省",
+        "country": "CA"
+      },
+      {
+        "code": "AL",
+        "label": "亚历山德里亚",
+        "description": "亚历山德里亚",
+        "country": "IT"
+      },
+      {
+        "code": "AP",
+        "label": "阿马帕",
+        "description": "阿马帕",
+        "country": "BR"
+      },
+      {
+        "code": "AM",
+        "label": "亚马孙州",
+        "description": "亚马孙州",
+        "country": "BR"
+      },
+      {
+        "code": "AS",
+        "label": "美属萨摩亚",
+        "description": "美属萨摩亚",
+        "country": "US"
+      },
+      {
+        "code": "AN",
+        "label": "安科纳",
+        "description": "安科纳",
+        "country": "IT"
+      },
+      {
+        "code": "AO",
+        "label": "奥斯塔",
+        "description": "奥斯塔",
+        "country": "IT"
+      },
+      {
+        "code": "AA",
+        "label": "美国战地邮局美洲",
+        "description": "美国战地邮局美洲",
+        "country": "US"
+      },
+      {
+        "code": "AE",
+        "label": "美国战地邮局欧洲",
+        "description": "美国战地邮局欧洲",
+        "country": "US"
+      },
+      {
+        "code": "AP",
+        "label": "美国战地邮局太平洋",
+        "description": "美国战地邮局太平洋",
+        "country": "US"
+      },
+      {
+        "code": "AR",
+        "label": "阿斯科利皮切诺",
+        "description": "阿斯科利皮切诺",
+        "country": "IT"
+      },
+      {
+        "code": "AR",
+        "label": "阿雷佐",
+        "description": "阿雷佐",
+        "country": "IT"
+      },
+      {
+        "code": "AZ",
+        "label": "亚利桑那州",
+        "description": "亚利桑那州",
+        "country": "US"
+      },
+      {
+        "code": "AR",
+        "label": "阿肯色州",
+        "description": "阿肯色州",
+        "country": "US"
+      },
+      {
+        "code": "AT",
+        "label": "阿斯蒂",
+        "description": "阿斯蒂",
+        "country": "IT"
+      },
+      {
+        "code": "ACT",
+        "label": "澳大利亚首都领地",
+        "description": "澳大利亚首都领地",
+        "country": "AU"
+      },
+      {
+        "code": "AV",
+        "label": "阿韦利诺",
+        "description": "阿韦利诺",
+        "country": "IT"
+      },
+      {
+        "code": "BA",
+        "label": "巴伊亚州",
+        "description": "巴伊亚州",
+        "country": "BR"
+      },
+      {
+        "code": "BC",
+        "label": "下加利福尼亚州",
+        "description": "下加利福尼亚州",
+        "country": "MX"
+      },
+      {
+        "code": "BCS",
+        "label": "南下加利福尼亚州",
+        "description": "南下加利福尼亚州",
+        "country": "MX"
+      },
+      {
+        "code": "BA",
+        "label": "巴里",
+        "description": "巴里",
+        "country": "IT"
+      },
+      {
+        "code": "BL",
+        "label": "贝卢诺",
+        "description": "贝卢诺",
+        "country": "IT"
+      },
+      {
+        "code": "BN",
+        "label": "贝内文托",
+        "description": "贝内文托",
+        "country": "IT"
+      },
+      {
+        "code": "BG",
+        "label": "贝尔加莫",
+        "description": "贝尔加莫",
+        "country": "IT"
+      },
+      {
+        "code": "BI",
+        "label": "比耶拉",
+        "description": "比耶拉",
+        "country": "IT"
+      },
+      {
+        "code": "BH",
+        "label": "博克塔斯凯艾",
+        "description": "博克塔斯凯艾",
+        "country": "TJ"
+      },
+      {
+        "code": "BO",
+        "label": "博洛尼亚",
+        "description": "博洛尼亚",
+        "country": "IT"
+      },
+      {
+        "code": "BZ",
+        "label": "波尔查诺",
+        "description": "波尔查诺",
+        "country": "IT"
+      },
+      {
+        "code": "BS",
+        "label": "布雷西亚",
+        "description": "布雷西亚",
+        "country": "IT"
+      },
+      {
+        "code": "BR",
+        "label": "布林迪西",
+        "description": "布林迪西",
+        "country": "IT"
+      },
+      {
+        "code": "BC",
+        "label": "不列颠哥伦比亚省",
+        "description": "不列颠哥伦比亚省",
+        "country": "CA"
+      },
+      {
+        "code": "CA",
+        "label": "卡利亚里",
+        "description": "卡利亚里",
+        "country": "IT"
+      },
+      {
+        "code": "CA",
+        "label": "加利福尼亚州",
+        "description": "加利福尼亚州",
+        "country": "US"
+      },
+      {
+        "code": "CL",
+        "label": "卡尔塔尼塞塔",
+        "description": "卡尔塔尼塞塔",
+        "country": "IT"
+      },
+      {
+        "code": "CAM",
+        "label": "坎佩切州",
+        "description": "坎佩切州",
+        "country": "MX"
+      },
+      {
+        "code": "CB",
+        "label": "坎波巴索",
+        "description": "坎波巴索",
+        "country": "IT"
+      },
+      {
+        "code": "CE",
+        "label": "卡塞塔",
+        "description": "卡塞塔",
+        "country": "IT"
+      },
+      {
+        "code": "CTN",
+        "label": "卡塔尼亚",
+        "description": "卡塔尼亚",
+        "country": "IT"
+      },
+      {
+        "code": "CZ",
+        "label": "卡坦扎罗",
+        "description": "卡坦扎罗",
+        "country": "IT"
+      },
+      {
+        "code": "CE",
+        "label": "塞阿腊",
+        "description": "塞阿腊",
+        "country": "BR"
+      },
+      {
+        "code": "SZ",
+        "label": "查阿特兹",
+        "description": "查阿特兹",
+        "country": "TJ"
+      },
+      {
+        "code": "SN",
+        "label": "查克里纳",
+        "description": "查克里纳",
+        "country": "TJ"
+      },
+      {
+        "code": "ST",
+        "label": "查克里斯坦",
+        "description": "查克里斯坦",
+        "country": "TJ"
+      },
+      {
+        "code": "CH",
+        "label": "契卡洛夫斯克",
+        "description": "契卡洛夫斯克",
+        "country": "TJ"
+      },
+      {
+        "code": "CHIS",
+        "label": "恰帕斯州",
+        "description": "恰帕斯州",
+        "country": "MX"
+      },
+      {
+        "code": "CH",
+        "label": "基耶蒂",
+        "description": "基耶蒂",
+        "country": "IT"
+      },
+      {
+        "code": "CHIH",
+        "label": "奇瓦瓦",
+        "description": "奇瓦瓦",
+        "country": "MX"
+      },
+      {
+        "code": "COAH",
+        "label": "科阿韦拉州",
+        "description": "科阿韦拉州",
+        "country": "MX"
+      },
+      {
+        "code": "COL",
+        "label": "科利马州",
+        "description": "科利马州",
+        "country": "MX"
+      },
+      {
+        "code": "CO",
+        "label": "科罗拉多州",
+        "description": "科罗拉多州",
+        "country": "US"
+      },
+      {
+        "code": "CT",
+        "label": "康涅狄格州",
+        "description": "康涅狄格州",
+        "country": "US"
+      },
+      {
+        "code": "CS",
+        "label": "科森扎",
+        "description": "科森扎",
+        "country": "IT"
+      },
+      {
+        "code": "CR",
+        "label": "克雷莫纳",
+        "description": "克雷莫纳",
+        "country": "IT"
+      },
+      {
+        "code": "KR",
+        "label": "克罗托内",
+        "description": "克罗托内",
+        "country": "IT"
+      },
+      {
+        "code": "CN",
+        "label": "库内奥",
+        "description": "库内奥",
+        "country": "IT"
+      },
+      {
+        "code": "DG",
+        "label": "当杰里-德哲加托尔",
+        "description": "当杰里-德哲加托尔",
+        "country": "TJ"
+      },
+      {
+        "code": "DZ",
+        "label": "达沃兹",
+        "description": "达沃兹",
+        "country": "TJ"
+      },
+      {
+        "code": "DE",
+        "label": "特拉华州",
+        "description": "特拉华州",
+        "country": "US"
+      },
+      {
+        "code": "DC",
+        "label": "哥伦比亚特区",
+        "description": "哥伦比亚特区",
+        "country": "US"
+      },
+      {
+        "code": "DF",
+        "label": "联邦区",
+        "description": "联邦区",
+        "country": "BR"
+      },
+      {
+        "code": "DF",
+        "label": "联邦区",
+        "description": "联邦区",
+        "country": "MX"
+      },
+      {
+        "code": "JL",
+        "label": "德贾莱厄尔",
+        "description": "德贾莱厄尔",
+        "country": "TJ"
+      },
+      {
+        "code": "DGO",
+        "label": "杜兰戈",
+        "description": "杜兰戈",
+        "country": "MX"
+      },
+      {
+        "code": "DB",
+        "label": "杜尚别",
+        "description": "杜尚别",
+        "country": "TJ"
+      },
+      {
+        "code": "EN",
+        "label": "恩纳",
+        "description": "恩纳",
+        "country": "IT"
+      },
+      {
+        "code": "ES",
+        "label": "圣埃斯皮里图州",
+        "description": "圣埃斯皮里图州",
+        "country": "BR"
+      },
+      {
+        "code": "FZ",
+        "label": "法扎巴德",
+        "description": "法扎巴德",
+        "country": "TJ"
+      },
+      {
+        "code": "FM",
+        "label": "密克罗尼西亚联邦",
+        "description": "密克罗尼西亚联邦",
+        "country": "US"
+      },
+      {
+        "code": "FE",
+        "label": "费拉拉",
+        "description": "费拉拉",
+        "country": "IT"
+      },
+      {
+        "code": "FI",
+        "label": "佛罗伦萨",
+        "description": "佛罗伦萨",
+        "country": "IT"
+      },
+      {
+        "code": "FL",
+        "label": "佛罗里达州",
+        "description": "佛罗里达州",
+        "country": "US"
+      },
+      {
+        "code": "FG",
+        "label": "福贾",
+        "description": "福贾",
+        "country": "IT"
+      },
+      {
+        "code": "FC",
+        "label": "弗利-切塞纳",
+        "description": "弗利-切塞纳",
+        "country": "IT"
+      },
+      {
+        "code": "FR",
+        "label": "弗罗西诺内",
+        "description": "弗罗西诺内",
+        "country": "IT"
+      },
+      {
+        "code": "GM",
+        "label": "加尔姆",
+        "description": "加尔姆",
+        "country": "TJ"
+      },
+      {
+        "code": "GE",
+        "label": "热那亚",
+        "description": "热那亚",
+        "country": "IT"
+      },
+      {
+        "code": "GA",
+        "label": "格鲁吉亚",
+        "description": "格鲁吉亚",
+        "country": "US"
+      },
+      {
+        "code": "GN",
+        "label": "冈特奇",
+        "description": "冈特奇",
+        "country": "TJ"
+      },
+      {
+        "code": "GS",
+        "label": "吉萨尔-戈齐马莱克",
+        "description": "吉萨尔-戈齐马莱克",
+        "country": "TJ"
+      },
+      {
+        "code": "GO",
+        "label": "戈亚斯",
+        "description": "戈亚斯",
+        "country": "BR"
+      },
+      {
+        "code": "GO",
+        "label": "戈里齐亚",
+        "description": "戈里齐亚",
+        "country": "IT"
+      },
+      {
+        "code": "GR",
+        "label": "格罗塞托",
+        "description": "格罗塞托",
+        "country": "IT"
+      },
+      {
+        "code": "GU",
+        "label": "关岛",
+        "description": "关岛",
+        "country": "US"
+      },
+      {
+        "code": "GTO",
+        "label": "瓜纳华托州",
+        "description": "瓜纳华托州",
+        "country": "MX"
+      },
+      {
+        "code": "GRO",
+        "label": "格雷罗州",
+        "description": "格雷罗州",
+        "country": "MX"
+      },
+      {
+        "code": "HI",
+        "label": "夏威夷",
+        "description": "夏威夷",
+        "country": "US"
+      },
+      {
+        "code": "HGO",
+        "label": "伊达尔戈",
+        "description": "伊达尔戈",
+        "country": "MX"
+      },
+      {
+        "code": "IK",
+        "label": "艾奇卡迈姆",
+        "description": "艾奇卡迈姆",
+        "country": "TJ"
+      },
+      {
+        "code": "ID",
+        "label": "爱达荷州",
+        "description": "爱达荷州",
+        "country": "US"
+      },
+      {
+        "code": "IL",
+        "label": "伊利诺伊州",
+        "description": "伊利诺伊州",
+        "country": "US"
+      },
+      {
+        "code": "IM",
+        "label": "因佩里亚",
+        "description": "因佩里亚",
+        "country": "IT"
+      },
+      {
+        "code": "IN",
+        "label": "印第安纳州",
+        "description": "印第安纳州",
+        "country": "US"
+      },
+      {
+        "code": "IA",
+        "label": "爱荷华州",
+        "description": "爱荷华州",
+        "country": "US"
+      },
+      {
+        "code": "IS",
+        "label": "伊塞尔尼亚",
+        "description": "伊塞尔尼亚",
+        "country": "IT"
+      },
+      {
+        "code": "IS",
+        "label": "伊斯法拉",
+        "description": "伊斯法拉",
+        "country": "TJ"
+      },
+      {
+        "code": "JAL",
+        "label": "哈利斯科州",
+        "description": "哈利斯科州",
+        "country": "MX"
+      },
+      {
+        "code": "KD",
+        "label": "卡博代恩",
+        "description": "卡博代恩",
+        "country": "TJ"
+      },
+      {
+        "code": "KR",
+        "label": "凯拉克姆",
+        "description": "凯拉克姆",
+        "country": "TJ"
+      },
+      {
+        "code": "KN",
+        "label": "科尼博多姆",
+        "description": "科尼博多姆",
+        "country": "TJ"
+      },
+      {
+        "code": "KS",
+        "label": "堪萨斯州",
+        "description": "堪萨斯州",
+        "country": "US"
+      },
+      {
+        "code": "KY",
+        "label": "肯塔基州",
+        "description": "肯塔基州",
+        "country": "US"
+      },
+      {
+        "code": "NJ",
+        "label": "苦盏",
+        "description": "苦盏",
+        "country": "TJ"
+      },
+      {
+        "code": "HU",
+        "label": "霍瓦林格",
+        "description": "霍瓦林格",
+        "country": "TJ"
+      },
+      {
+        "code": "KF",
+        "label": "科法尔尼洪",
+        "description": "科法尔尼洪",
+        "country": "TJ"
+      },
+      {
+        "code": "KZ",
+        "label": "科尔霍扎巴德",
+        "description": "科尔霍扎巴德",
+        "country": "TJ"
+      },
+      {
+        "code": "KJ",
+        "label": "库德金德",
+        "description": "库德金德",
+        "country": "TJ"
+      },
+      {
+        "code": "KH",
+        "label": "克艾比彻夫斯克",
+        "description": "克艾比彻夫斯克",
+        "country": "TJ"
+      },
+      {
+        "code": "KL",
+        "label": "库莱伊布",
+        "description": "库莱伊布",
+        "country": "TJ"
+      },
+      {
+        "code": "KT",
+        "label": "库尔干秋别",
+        "description": "库尔干秋别",
+        "country": "TJ"
+      },
+      {
+        "code": "SP",
+        "label": "拉斯佩齐亚",
+        "description": "拉斯佩齐亚",
+        "country": "IT"
+      },
+      {
+        "code": "AQ",
+        "label": "拉奎拉",
+        "description": "拉奎拉",
+        "country": "IT"
+      },
+      {
+        "code": "LT",
+        "label": "拉蒂纳",
+        "description": "拉蒂纳",
+        "country": "IT"
+      },
+      {
+        "code": "LE",
+        "label": "莱切",
+        "description": "莱切",
+        "country": "IT"
+      },
+      {
+        "code": "LC",
+        "label": "莱科",
+        "description": "莱科",
+        "country": "IT"
+      },
+      {
+        "code": "LN",
+        "label": "莱宁斯基",
+        "description": "莱宁斯基",
+        "country": "TJ"
+      },
+      {
+        "code": "LI",
+        "label": "里窝那",
+        "description": "里窝那",
+        "country": "IT"
+      },
+      {
+        "code": "LO",
+        "label": "洛迪",
+        "description": "洛迪",
+        "country": "IT"
+      },
+      {
+        "code": "LA",
+        "label": "路易斯安那州",
+        "description": "路易斯安那州",
+        "country": "US"
+      },
+      {
+        "code": "LU",
+        "label": "卢卡",
+        "description": "卢卡",
+        "country": "IT"
+      },
+      {
+        "code": "MC",
+        "label": "马切拉塔",
+        "description": "马切拉塔",
+        "country": "IT"
+      },
+      {
+        "code": "ME",
+        "label": "缅因州",
+        "description": "缅因州",
+        "country": "US"
+      },
+      {
+        "code": "MB",
+        "label": "曼尼托巴",
+        "description": "曼尼托巴",
+        "country": "CA"
+      },
+      {
+        "code": "MA",
+        "label": "马拉尼昂州",
+        "description": "马拉尼昂州",
+        "country": "BR"
+      },
+      {
+        "code": "MH",
+        "label": "马绍尔群岛",
+        "description": "马绍尔群岛",
+        "country": "US"
+      },
+      {
+        "code": "MD",
+        "label": "马里兰州",
+        "description": "马里兰州",
+        "country": "US"
+      },
+      {
+        "code": "MA",
+        "label": "马萨诸塞州",
+        "description": "马萨诸塞州",
+        "country": "US"
+      },
+      {
+        "code": "MT",
+        "label": "马恰",
+        "description": "马恰",
+        "country": "TJ"
+      },
+      {
+        "code": "MT",
+        "label": "马泰拉",
+        "description": "马泰拉",
+        "country": "IT"
+      },
+      {
+        "code": "MS",
+        "label": "南马托格罗索州",
+        "description": "南马托格罗索州",
+        "country": "BR"
+      },
+      {
+        "code": "MT",
+        "label": "马托格罗索州",
+        "description": "马托格罗索州",
+        "country": "BR"
+      },
+      {
+        "code": "MEX",
+        "label": "墨西哥",
+        "description": "墨西哥",
+        "country": "MX"
+      },
+      {
+        "code": "MI",
+        "label": "密歇根州",
+        "description": "密歇根州",
+        "country": "US"
+      },
+      {
+        "code": "MICH",
+        "label": "米却肯州",
+        "description": "米却肯州",
+        "country": "MX"
+      },
+      {
+        "code": "MG",
+        "label": "米纳斯吉拉斯",
+        "description": "米纳斯吉拉斯",
+        "country": "BR"
+      },
+      {
+        "code": "MN",
+        "label": "明尼苏达州",
+        "description": "明尼苏达州",
+        "country": "US"
+      },
+      {
+        "code": "MS",
+        "label": "密西西比州",
+        "description": "密西西比州",
+        "country": "US"
+      },
+      {
+        "code": "MO",
+        "label": "密苏里州",
+        "description": "密苏里州",
+        "country": "US"
+      },
+      {
+        "code": "MT",
+        "label": "蒙大拿州",
+        "description": "蒙大拿州",
+        "country": "US"
+      },
+      {
+        "code": "MOR",
+        "label": "莫雷洛斯州",
+        "description": "莫雷洛斯州",
+        "country": "MX"
+      },
+      {
+        "code": "MS",
+        "label": "莫斯卡夫斯基",
+        "description": "莫斯卡夫斯基",
+        "country": "TJ"
+      },
+      {
+        "code": "MG",
+        "label": "穆吉布",
+        "description": "穆吉布",
+        "country": "TJ"
+      },
+      {
+        "code": "NU",
+        "label": "纳厄",
+        "description": "纳厄",
+        "country": "TJ"
+      },
+      {
+        "code": "NA",
+        "label": "那不勒斯",
+        "description": "那不勒斯",
+        "country": "IT"
+      },
+      {
+        "code": "NAY",
+        "label": "纳亚里特州",
+        "description": "纳亚里特州",
+        "country": "MX"
+      },
+      {
+        "code": "NE",
+        "label": "内布拉斯加州",
+        "description": "内布拉斯加州",
+        "country": "US"
+      },
+      {
+        "code": "NV",
+        "label": "内华达州",
+        "description": "内华达州",
+        "country": "US"
+      },
+      {
+        "code": "NB",
+        "label": "新不伦瑞克",
+        "description": "新不伦瑞克",
+        "country": "CA"
+      },
+      {
+        "code": "NH",
+        "label": "新罕布什尔州",
+        "description": "新罕布什尔州",
+        "country": "US"
+      },
+      {
+        "code": "NJ",
+        "label": "新泽西州",
+        "description": "新泽西州",
+        "country": "US"
+      },
+      {
+        "code": "NM",
+        "label": "新墨西哥州",
+        "description": "新墨西哥州",
+        "country": "US"
+      },
+      {
+        "code": "NSW",
+        "label": "新南威尔士",
+        "description": "新南威尔士",
+        "country": "AU"
+      },
+      {
+        "code": "NY",
+        "label": "纽约州",
+        "description": "纽约州",
+        "country": "US"
+      },
+      {
+        "code": "NL",
+        "label": "纽芬兰",
+        "description": "纽芬兰",
+        "country": "CA"
+      },
+      {
+        "code": "NC",
+        "label": "北卡罗莱纳州",
+        "description": "北卡罗莱纳州",
+        "country": "US"
+      },
+      {
+        "code": "ND",
+        "label": "北达科他州",
+        "description": "北达科他州",
+        "country": "US"
+      },
+      {
+        "code": "MP",
+        "label": "北马里亚纳群岛",
+        "description": "北马里亚纳群岛",
+        "country": "US"
+      },
+      {
+        "code": "NT",
+        "label": "北领地",
+        "description": "北领地",
+        "country": "AU"
+      },
+      {
+        "code": "NT",
+        "label": "西北地区",
+        "description": "西北地区",
+        "country": "CA"
+      },
+      {
+        "code": "NK",
+        "label": "努勒克",
+        "description": "努勒克",
+        "country": "TJ"
+      },
+      {
+        "code": "NS",
+        "label": "新斯科舍",
+        "description": "新斯科舍",
+        "country": "CA"
+      },
+      {
+        "code": "NO",
+        "label": "诺瓦拉",
+        "description": "诺瓦拉",
+        "country": "IT"
+      },
+      {
+        "code": "NL",
+        "label": "新莱昂州",
+        "description": "新莱昂州",
+        "country": "MX"
+      },
+      {
+        "code": "NU",
+        "label": "努纳武特",
+        "description": "努纳武特",
+        "country": "CA"
+      },
+      {
+        "code": "NU",
+        "label": "努奥罗",
+        "description": "努奥罗",
+        "country": "IT"
+      },
+      {
+        "code": "OAX",
+        "label": "瓦哈卡州",
+        "description": "瓦哈卡州",
+        "country": "MX"
+      },
+      {
+        "code": "OH",
+        "label": "俄亥俄州",
+        "description": "俄亥俄州",
+        "country": "US"
+      },
+      {
+        "code": "OK",
+        "label": "俄克拉荷马州",
+        "description": "俄克拉荷马州",
+        "country": "US"
+      },
+      {
+        "code": "ON",
+        "label": "安大略省",
+        "description": "安大略省",
+        "country": "CA"
+      },
+      {
+        "code": "OR",
+        "label": "俄勒冈州",
+        "description": "俄勒冈州",
+        "country": "US"
+      },
+      {
+        "code": "UT",
+        "label": "乌里夏厄布",
+        "description": "乌里夏厄布",
+        "country": "TJ"
+      },
+      {
+        "code": "PD",
+        "label": "帕多瓦",
+        "description": "帕多瓦",
+        "country": "IT"
+      },
+      {
+        "code": "PA",
+        "label": "巴勒莫",
+        "description": "巴勒莫",
+        "country": "IT"
+      },
+      {
+        "code": "PA",
+        "label": "帕拉",
+        "description": "帕拉",
+        "country": "BR"
+      },
+      {
+        "code": "PB",
+        "label": "帕拉伊巴",
+        "description": "帕拉伊巴",
+        "country": "BR"
+      },
+      {
+        "code": "PR",
+        "label": "巴拉那州",
+        "description": "巴拉那州",
+        "country": "BR"
+      },
+      {
+        "code": "PH",
+        "label": "帕尔哈尔",
+        "description": "帕尔哈尔",
+        "country": "TJ"
+      },
+      {
+        "code": "PR",
+        "label": "帕尔马",
+        "description": "帕尔马",
+        "country": "IT"
+      },
+      {
+        "code": "PV",
+        "label": "帕维亚",
+        "description": "帕维亚",
+        "country": "IT"
+      },
+      {
+        "code": "PK",
+        "label": "彭吉肯特",
+        "description": "彭吉肯特",
+        "country": "TJ"
+      },
+      {
+        "code": "PA",
+        "label": "宾夕法尼亚州",
+        "description": "宾夕法尼亚州",
+        "country": "US"
+      },
+      {
+        "code": "PE",
+        "label": "伯南布哥",
+        "description": "伯南布哥",
+        "country": "BR"
+      },
+      {
+        "code": "PG",
+        "label": "佩鲁贾",
+        "description": "佩鲁贾",
+        "country": "IT"
+      },
+      {
+        "code": "PU",
+        "label": "乌尔比诺",
+        "description": "乌尔比诺",
+        "country": "IT"
+      },
+      {
+        "code": "PE",
+        "label": "佩斯卡拉",
+        "description": "佩斯卡拉",
+        "country": "IT"
+      },
+      {
+        "code": "PC",
+        "label": "皮亚琴察",
+        "description": "皮亚琴察",
+        "country": "IT"
+      },
+      {
+        "code": "PJ",
+        "label": "喷赤",
+        "description": "喷赤",
+        "country": "TJ"
+      },
+      {
+        "code": "PI",
+        "label": "皮奥伊州",
+        "description": "皮奥伊州",
+        "country": "BR"
+      },
+      {
+        "code": "PI",
+        "label": "比萨",
+        "description": "比萨",
+        "country": "IT"
+      },
+      {
+        "code": "PT",
+        "label": "皮斯托亚",
+        "description": "皮斯托亚",
+        "country": "IT"
+      },
+      {
+        "code": "PN",
+        "label": "波代诺内",
+        "description": "波代诺内",
+        "country": "IT"
+      },
+      {
+        "code": "PZ",
+        "label": "波坦察",
+        "description": "波坦察",
+        "country": "IT"
+      },
+      {
+        "code": "PO",
+        "label": "普拉托",
+        "description": "普拉托",
+        "country": "IT"
+      },
+      {
+        "code": "PE",
+        "label": "爱德华王子岛",
+        "description": "爱德华王子岛",
+        "country": "CA"
+      },
+      {
+        "code": "PL",
+        "label": "普罗列塔尔斯克",
+        "description": "普罗列塔尔斯克",
+        "country": "TJ"
+      },
+      {
+        "code": "PUE",
+        "label": "普埃布拉",
+        "description": "普埃布拉",
+        "country": "MX"
+      },
+      {
+        "code": "PR",
+        "label": "波多黎各",
+        "description": "波多黎各",
+        "country": "US"
+      },
+      {
+        "code": "QC",
+        "label": "魁北克",
+        "description": "魁北克",
+        "country": "CA"
+      },
+      {
+        "code": "QLD",
+        "label": "昆士兰州",
+        "description": "昆士兰州",
+        "country": "AU"
+      },
+      {
+        "code": "RO",
+        "label": "克雷塔罗州",
+        "description": "克雷塔罗州",
+        "country": "MX"
+      },
+      {
+        "code": "QROO",
+        "label": "金塔纳罗奥州",
+        "description": "金塔纳罗奥州",
+        "country": "MX"
+      },
+      {
+        "code": "RG",
+        "label": "拉古萨",
+        "description": "拉古萨",
+        "country": "IT"
+      },
+      {
+        "code": "RA",
+        "label": "拉韦纳",
+        "description": "拉韦纳",
+        "country": "IT"
+      },
+      {
+        "code": "RC",
+        "label": "雷焦卡拉布里亚",
+        "description": "雷焦卡拉布里亚",
+        "country": "IT"
+      },
+      {
+        "code": "RE",
+        "label": "雷焦艾米利亚",
+        "description": "雷焦艾米利亚",
+        "country": "IT"
+      },
+      {
+        "code": "PW",
+        "label": "帕劳共和国",
+        "description": "帕劳共和国",
+        "country": "US"
+      },
+      {
+        "code": "RI",
+        "label": "罗得岛",
+        "description": "罗得岛",
+        "country": "US"
+      },
+      {
+        "code": "RI",
+        "label": "列蒂",
+        "description": "列蒂",
+        "country": "IT"
+      },
+      {
+        "code": "RN",
+        "label": "里米尼",
+        "description": "里米尼",
+        "country": "IT"
+      },
+      {
+        "code": "RJ",
+        "label": "里约热内卢",
+        "description": "里约热内卢",
+        "country": "BR"
+      },
+      {
+        "code": "RN",
+        "label": "北里约格朗德",
+        "description": "北里约格朗德",
+        "country": "BR"
+      },
+      {
+        "code": "RS",
+        "label": "南里奥格兰德州",
+        "description": "南里奥格兰德州",
+        "country": "BR"
+      },
+      {
+        "code": "RK",
+        "label": "罗奇特卡拉",
+        "description": "罗奇特卡拉",
+        "country": "TJ"
+      },
+      {
+        "code": "RG",
+        "label": "罗根",
+        "description": "罗根",
+        "country": "TJ"
+      },
+      {
+        "code": "RM",
+        "label": "罗马",
+        "description": "罗马",
+        "country": "IT"
+      },
+      {
+        "code": "RO",
+        "label": "朗多尼亚州",
+        "description": "朗多尼亚州",
+        "country": "BR"
+      },
+      {
+        "code": "RR",
+        "label": "罗赖马州",
+        "description": "罗赖马州",
+        "country": "BR"
+      },
+      {
+        "code": "TN",
+        "label": "鲁曼",
+        "description": "鲁曼",
+        "country": "TJ"
+      },
+      {
+        "code": "RO",
+        "label": "罗维戈",
+        "description": "罗维戈",
+        "country": "IT"
+      },
+      {
+        "code": "SA",
+        "label": "萨莱诺",
+        "description": "萨莱诺",
+        "country": "IT"
+      },
+      {
+        "code": "SLP",
+        "label": "圣路易斯波托西",
+        "description": "圣路易斯波托西",
+        "country": "MX"
+      },
+      {
+        "code": "SC",
+        "label": "圣卡塔琳娜",
+        "description": "圣卡塔琳娜",
+        "country": "BR"
+      },
+      {
+        "code": "SP",
+        "label": "圣保罗",
+        "description": "圣保罗",
+        "country": "BR"
+      },
+      {
+        "code": "SK",
+        "label": "萨斯喀彻温",
+        "description": "萨斯喀彻温",
+        "country": "CA"
+      },
+      {
+        "code": "SS",
+        "label": "萨萨里",
+        "description": "萨萨里",
+        "country": "IT"
+      },
+      {
+        "code": "SV",
+        "label": "萨沃纳",
+        "description": "萨沃纳",
+        "country": "IT"
+      },
+      {
+        "code": "SE",
+        "label": "塞尔希培州",
+        "description": "塞尔希培州",
+        "country": "BR"
+      },
+      {
+        "code": "SI",
+        "label": "锡耶纳",
+        "description": "锡耶纳",
+        "country": "IT"
+      },
+      {
+        "code": "SIN",
+        "label": "锡那罗亚州",
+        "description": "锡那罗亚州",
+        "country": "MX"
+      },
+      {
+        "code": "SR",
+        "label": "锡拉库扎",
+        "description": "锡拉库扎",
+        "country": "IT"
+      },
+      {
+        "code": "SO",
+        "label": "松德里奥",
+        "description": "松德里奥",
+        "country": "IT"
+      },
+      {
+        "code": "SON",
+        "label": "索诺拉",
+        "description": "索诺拉",
+        "country": "MX"
+      },
+      {
+        "code": "SA",
+        "label": "南澳大利亚州",
+        "description": "南澳大利亚州",
+        "country": "AU"
+      },
+      {
+        "code": "SC",
+        "label": "南卡罗莱纳州",
+        "description": "南卡罗莱纳州",
+        "country": "US"
+      },
+      {
+        "code": "SD",
+        "label": "南达科他州",
+        "description": "南达科他州",
+        "country": "US"
+      },
+      {
+        "code": "SU",
+        "label": "萨维兹基",
+        "description": "萨维兹基",
+        "country": "TJ"
+      },
+      {
+        "code": "TAB",
+        "label": "塔巴斯科",
+        "description": "塔巴斯科",
+        "country": "MX"
+      },
+      {
+        "code": "TB",
+        "label": "塔博马-塔德贾卡伯德",
+        "description": "塔博马-塔德贾卡伯德",
+        "country": "TJ"
+      },
+      {
+        "code": "TAM",
+        "label": "塔毛利帕斯州",
+        "description": "塔毛利帕斯州",
+        "country": "MX"
+      },
+      {
+        "code": "TA",
+        "label": "塔兰托",
+        "description": "塔兰托",
+        "country": "IT"
+      },
+      {
+        "code": "TAS",
+        "label": "塔斯马尼亚州",
+        "description": "塔斯马尼亚州",
+        "country": "AU"
+      },
+      {
+        "code": "TD",
+        "label": "塔维尔达拉",
+        "description": "塔维尔达拉",
+        "country": "TJ"
+      },
+      {
+        "code": "TN",
+        "label": "田纳西州",
+        "description": "田纳西州",
+        "country": "US"
+      },
+      {
+        "code": "TE",
+        "label": "泰拉莫",
+        "description": "泰拉莫",
+        "country": "IT"
+      },
+      {
+        "code": "TR",
+        "label": "特尔尼",
+        "description": "特尔尼",
+        "country": "IT"
+      },
+      {
+        "code": "TX",
+        "label": "德克萨斯州",
+        "description": "德克萨斯州",
+        "country": "US"
+      },
+      {
+        "code": "TLAX",
+        "label": "特拉斯卡拉",
+        "description": "特拉斯卡拉",
+        "country": "MX"
+      },
+      {
+        "code": "TO",
+        "label": "托坎廷斯",
+        "description": "托坎廷斯",
+        "country": "BR"
+      },
+      {
+        "code": "TO",
+        "label": "都灵",
+        "description": "都灵",
+        "country": "IT"
+      },
+      {
+        "code": "TZ",
+        "label": "特森扎德",
+        "description": "特森扎德",
+        "country": "TJ"
+      },
+      {
+        "code": "TP",
+        "label": "特拉帕尼",
+        "description": "特拉帕尼",
+        "country": "IT"
+      },
+      {
+        "code": "TN",
+        "label": "特伦托",
+        "description": "特伦托",
+        "country": "IT"
+      },
+      {
+        "code": "TV",
+        "label": "特雷维索",
+        "description": "特雷维索",
+        "country": "IT"
+      },
+      {
+        "code": "TS",
+        "label": "的里雅斯特",
+        "description": "的里雅斯特",
+        "country": "IT"
+      },
+      {
+        "code": "UD",
+        "label": "乌迪内",
+        "description": "乌迪内",
+        "country": "IT"
+      },
+      {
+        "code": "UT",
+        "label": "犹他州",
+        "description": "犹他州",
+        "country": "US"
+      },
+      {
+        "code": "VH",
+        "label": "瓦克姆",
+        "description": "瓦克姆",
+        "country": "TJ"
+      },
+      {
+        "code": "VC",
+        "label": "旺奇",
+        "description": "旺奇",
+        "country": "TJ"
+      },
+      {
+        "code": "VA",
+        "label": "瓦雷泽",
+        "description": "瓦雷泽",
+        "country": "IT"
+      },
+      {
+        "code": "VZ",
+        "label": "瓦尔佐布",
+        "description": "瓦尔佐布",
+        "country": "TJ"
+      },
+      {
+        "code": "VE",
+        "label": "威尼斯",
+        "description": "威尼斯",
+        "country": "IT"
+      },
+      {
+        "code": "VER",
+        "label": "韦拉克鲁斯",
+        "description": "韦拉克鲁斯",
+        "country": "MX"
+      },
+      {
+        "code": "VB",
+        "label": "韦尔巴尼亚",
+        "description": "韦尔巴尼亚",
+        "country": "IT"
+      },
+      {
+        "code": "VC",
+        "label": "韦尔切利",
+        "description": "韦尔切利",
+        "country": "IT"
+      },
+      {
+        "code": "VT",
+        "label": "佛蒙特州",
+        "description": "佛蒙特州",
+        "country": "US"
+      },
+      {
+        "code": "VR",
+        "label": "维罗纳",
+        "description": "维罗纳",
+        "country": "IT"
+      },
+      {
+        "code": "VV",
+        "label": "维博瓦伦蒂亚",
+        "description": "维博瓦伦蒂亚",
+        "country": "IT"
+      },
+      {
+        "code": "VI",
+        "label": "维琴察",
+        "description": "维琴察",
+        "country": "IT"
+      },
+      {
+        "code": "VIC",
+        "label": "维多利亚",
+        "description": "维多利亚",
+        "country": "AU"
+      },
+      {
+        "code": "VI",
+        "label": "维京群岛",
+        "description": "维京群岛",
+        "country": "US"
+      },
+      {
+        "code": "VA",
+        "label": "弗吉尼亚州",
+        "description": "弗吉尼亚州",
+        "country": "US"
+      },
+      {
+        "code": "VS",
+        "label": "沃森",
+        "description": "沃森",
+        "country": "TJ"
+      },
+      {
+        "code": "WA",
+        "label": "华盛顿州",
+        "description": "华盛顿州",
+        "country": "US"
+      },
+      {
+        "code": "WV",
+        "label": "西弗吉尼亚州",
+        "description": "西弗吉尼亚州",
+        "country": "US"
+      },
+      {
+        "code": "WI",
+        "label": "威斯康星州",
+        "description": "威斯康星州",
+        "country": "US"
+      },
+      {
+        "code": "WY",
+        "label": "怀俄明州",
+        "description": "怀俄明州",
+        "country": "US"
+      },
+      {
+        "code": "ZAC",
+        "label": "萨卡特卡斯州",
+        "description": "萨卡特卡斯州",
+        "country": "MX"
+      },
+      {
+        "code": "VU",
+        "label": "亚万",
+        "description": "亚万",
+        "country": "TJ"
+      },
+      {
+        "code": "YUC",
+        "label": "尤卡坦州",
+        "description": "尤卡坦州",
+        "country": "MX"
+      },
+      {
+        "code": "YT",
+        "label": "育空",
+        "description": "育空",
+        "country": "CA"
+      },
+      {
+        "code": "ZF",
+        "label": "泽弗拉巴德",
+        "description": "泽弗拉巴德",
+        "country": "TJ"
+      }
+    ]
+  },
+  "lookups.rewards-currency-types": {
+    "label": "礼赏货币类型",
+    "data": [
+      {
+        "code": "HP",
+        "label": "积分",
+        "description": "积分"
+      },
+      {
+        "code": "MI",
+        "label": "里程",
+        "description": "里程"
+      }
+    ]
+  },
+  "lookups.language-types": {
+    "label": "语言偏好",
+    "data": [
+      {
+        "code": "pl",
+        "label": "波兰语",
+        "description": "波兰语"
+      },
+      {
+        "code": "gb",
+        "label": "英国英语",
+        "description": "英国英语"
+      },
+      {
+        "code": "ru",
+        "label": "俄语",
+        "description": "俄语"
+      },
+      {
+        "code": "pt",
+        "label": "葡萄牙语",
+        "description": "葡萄牙语"
+      },
+      {
+        "code": "tw",
+        "label": "繁体中文",
+        "description": "繁体中文"
+      },
+      {
+        "code": "ko",
+        "label": "韩语",
+        "description": "韩语"
+      },
+      {
+        "code": "it",
+        "label": "意大利语",
+        "description": "意大利语"
+      },
+      {
+        "code": "ar",
+        "label": "阿拉伯语",
+        "description": "阿拉伯语"
+      },
+      {
+        "code": "en",
+        "label": "英语",
+        "description": "英语"
+      },
+      {
+        "code": "zh",
+        "label": "简体中文",
+        "description": "简体中文"
+      },
+      {
+        "code": "fr",
+        "label": "法语",
+        "description": "法语"
+      },
+      {
+        "code": "de",
+        "label": "德语",
+        "description": "德语"
+      },
+      {
+        "code": "ja",
+        "label": "日语",
+        "description": "日语"
+      },
+      {
+        "code": "es",
+        "label": "西班牙语",
+        "description": "西班牙语"
+      }
+    ]
+  },
+  "lookups.country-dialing-code-types": {
+    "label": "国家╱地区电话区号类型",
+    "data": [
+      {
+        "code": "263",
+        "label": "ZW",
+        "description": "津巴布韦"
+      },
+      {
+        "code": "260",
+        "label": "ZM",
+        "description": "赞比亚"
+      },
+      {
+        "code": "27",
+        "label": "ZA",
+        "description": "南非"
+      },
+      {
+        "code": "33",
+        "label": "YT",
+        "description": "马约特岛"
+      },
+      {
+        "code": "967",
+        "label": "YE",
+        "description": "也门"
+      },
+      {
+        "code": "61",
+        "label": "XI",
+        "description": "印度洋岛屿"
+      },
+      {
+        "code": "970",
+        "label": "XA",
+        "description": "加沙"
+      },
+      {
+        "code": "685",
+        "label": "WS",
+        "description": "萨摩亚 独立国"
+      },
+      {
+        "code": "681",
+        "label": "WF",
+        "description": "沃利斯和富图纳"
+      },
+      {
+        "code": "678",
+        "label": "VU",
+        "description": "瓦努阿图"
+      },
+      {
+        "code": "84",
+        "label": "VN",
+        "description": "越南"
+      },
+      {
+        "code": "1",
+        "label": "VG",
+        "description": "英属维京群岛"
+      },
+      {
+        "code": "58",
+        "label": "VE",
+        "description": "委内瑞拉"
+      },
+      {
+        "code": "1",
+        "label": "VC",
+        "description": "圣文森特和格林纳丁斯"
+      },
+      {
+        "code": "379",
+        "label": "VA",
+        "description": "梵蒂冈"
+      },
+      {
+        "code": "998",
+        "label": "UZ",
+        "description": "乌兹别克斯坦"
+      },
+      {
+        "code": "598",
+        "label": "UY",
+        "description": "乌拉圭"
+      },
+      {
+        "code": "226",
+        "label": "UV",
+        "description": "上沃尔特"
+      },
+      {
+        "code": "1",
+        "label": "US",
+        "description": "美国"
+      },
+      {
+        "code": "256",
+        "label": "UG",
+        "description": "乌干达"
+      },
+      {
+        "code": "380",
+        "label": "UA",
+        "description": "乌克兰"
+      },
+      {
+        "code": "255",
+        "label": "TZ",
+        "description": "坦桑尼亚"
+      },
+      {
+        "code": "886",
+        "label": "TW",
+        "description": "中国台湾"
+      },
+      {
+        "code": "688",
+        "label": "TV",
+        "description": "图瓦卢"
+      },
+      {
+        "code": "1",
+        "label": "TT",
+        "description": "特立尼达和多巴哥"
+      },
+      {
+        "code": "90",
+        "label": "TR",
+        "description": "土耳其"
+      },
+      {
+        "code": "676",
+        "label": "TO",
+        "description": "汤加"
+      },
+      {
+        "code": "216",
+        "label": "TN",
+        "description": "突尼斯"
+      },
+      {
+        "code": "993",
+        "label": "TM",
+        "description": "土库曼斯坦"
+      },
+      {
+        "code": "670",
+        "label": "TL",
+        "description": "东帝汶"
+      },
+      {
+        "code": "690",
+        "label": "TK",
+        "description": "托克劳"
+      },
+      {
+        "code": "992",
+        "label": "TJ",
+        "description": "塔吉克斯坦"
+      },
+      {
+        "code": "66",
+        "label": "TH",
+        "description": "泰国"
+      },
+      {
+        "code": "228",
+        "label": "TG",
+        "description": "多哥"
+      },
+      {
+        "code": "262",
+        "label": "TF",
+        "description": "法属南部领土"
+      },
+      {
+        "code": "235",
+        "label": "TD",
+        "description": "乍得"
+      },
+      {
+        "code": "1",
+        "label": "TC",
+        "description": "特克斯和凯科斯群岛"
+      },
+      {
+        "code": "268",
+        "label": "SZ",
+        "description": "斯威士兰"
+      },
+      {
+        "code": "963",
+        "label": "SY",
+        "description": "阿拉伯叙利亚"
+      },
+      {
+        "code": "599",
+        "label": "SX",
+        "description": "圣马丁岛"
+      },
+      {
+        "code": "503",
+        "label": "SV",
+        "description": "萨尔瓦多"
+      },
+      {
+        "code": "239",
+        "label": "ST",
+        "description": "圣多美和普林西比"
+      },
+      {
+        "code": "211",
+        "label": "SS",
+        "description": "南苏丹"
+      },
+      {
+        "code": "597",
+        "label": "SR",
+        "description": "苏里南"
+      },
+      {
+        "code": "252",
+        "label": "SO",
+        "description": "索马里"
+      },
+      {
+        "code": "221",
+        "label": "SN",
+        "description": "塞内加尔"
+      },
+      {
+        "code": "378",
+        "label": "SM",
+        "description": "圣马力诺"
+      },
+      {
+        "code": "232",
+        "label": "SL",
+        "description": "塞拉利昂"
+      },
+      {
+        "code": "421",
+        "label": "SK",
+        "description": "斯洛伐克"
+      },
+      {
+        "code": "47",
+        "label": "SJ",
+        "description": "斯瓦尔巴和扬马延岛"
+      },
+      {
+        "code": "386",
+        "label": "SI",
+        "description": "斯洛文尼亚"
+      },
+      {
+        "code": "247",
+        "label": "SH",
+        "description": "圣赫勒拿"
+      },
+      {
+        "code": "65",
+        "label": "SG",
+        "description": "新加坡"
+      },
+      {
+        "code": "46",
+        "label": "SE",
+        "description": "瑞典"
+      },
+      {
+        "code": "249",
+        "label": "SD",
+        "description": "苏丹"
+      },
+      {
+        "code": "248",
+        "label": "SC",
+        "description": "塞舌尔"
+      },
+      {
+        "code": "677",
+        "label": "SB",
+        "description": "所罗门群岛"
+      },
+      {
+        "code": "966",
+        "label": "SA",
+        "description": "沙特阿拉伯"
+      },
+      {
+        "code": "250",
+        "label": "RW",
+        "description": "卢旺达"
+      },
+      {
+        "code": "7",
+        "label": "RU",
+        "description": "俄罗斯"
+      },
+      {
+        "code": "381",
+        "label": "RS",
+        "description": "塞尔维亚"
+      },
+      {
+        "code": "40",
+        "label": "RO",
+        "description": "罗马尼亚"
+      },
+      {
+        "code": "262",
+        "label": "RE",
+        "description": "留尼旺岛"
+      },
+      {
+        "code": "974",
+        "label": "QA",
+        "description": "卡塔尔"
+      },
+      {
+        "code": "595",
+        "label": "PY",
+        "description": "巴拉圭"
+      },
+      {
+        "code": "351",
+        "label": "PT",
+        "description": "葡萄牙"
+      },
+      {
+        "code": "970",
+        "label": "PS",
+        "description": "约旦河西岸"
+      },
+      {
+        "code": "64",
+        "label": "PN",
+        "description": "皮特克恩岛"
+      },
+      {
+        "code": "508",
+        "label": "PM",
+        "description": "圣皮埃尔和密克隆"
+      },
+      {
+        "code": "48",
+        "label": "PL",
+        "description": "波兰"
+      },
+      {
+        "code": "92",
+        "label": "PK",
+        "description": "巴基斯坦"
+      },
+      {
+        "code": "63",
+        "label": "PH",
+        "description": "菲律宾"
+      },
+      {
+        "code": "675",
+        "label": "PG",
+        "description": "巴布亚新几内亚"
+      },
+      {
+        "code": "689",
+        "label": "PF",
+        "description": "法属波利尼西亚"
+      },
+      {
+        "code": "51",
+        "label": "PE",
+        "description": "秘鲁"
+      },
+      {
+        "code": "507",
+        "label": "PA",
+        "description": "巴拿马"
+      },
+      {
+        "code": "968",
+        "label": "OM",
+        "description": "阿曼"
+      },
+      {
+        "code": "64",
+        "label": "NZ",
+        "description": "新西兰"
+      },
+      {
+        "code": "683",
+        "label": "NU",
+        "description": "纽埃"
+      },
+      {
+        "code": "674",
+        "label": "NR",
+        "description": "瑙鲁"
+      },
+      {
+        "code": "977",
+        "label": "NP",
+        "description": "尼泊尔"
+      },
+      {
+        "code": "47",
+        "label": "NO",
+        "description": "挪威"
+      },
+      {
+        "code": "31",
+        "label": "NL",
+        "description": "荷兰"
+      },
+      {
+        "code": "505",
+        "label": "NI",
+        "description": "尼加拉瓜"
+      },
+      {
+        "code": "234",
+        "label": "NG",
+        "description": "尼日利亚"
+      },
+      {
+        "code": "672",
+        "label": "NF",
+        "description": "诺福克岛"
+      },
+      {
+        "code": "227",
+        "label": "NE",
+        "description": "尼日尔"
+      },
+      {
+        "code": "687",
+        "label": "NC",
+        "description": "新喀里多尼亚"
+      },
+      {
+        "code": "264",
+        "label": "NA",
+        "description": "纳米比亚"
+      },
+      {
+        "code": "258",
+        "label": "MZ",
+        "description": "莫桑比克"
+      },
+      {
+        "code": "60",
+        "label": "MY",
+        "description": "马来西亚"
+      },
+      {
+        "code": "52",
+        "label": "MX",
+        "description": "墨西哥"
+      },
+      {
+        "code": "265",
+        "label": "MW",
+        "description": "马拉维"
+      },
+      {
+        "code": "960",
+        "label": "MV",
+        "description": "马尔代夫"
+      },
+      {
+        "code": "230",
+        "label": "MU",
+        "description": "毛里求斯"
+      },
+      {
+        "code": "356",
+        "label": "MT",
+        "description": "马耳他"
+      },
+      {
+        "code": "1",
+        "label": "MS",
+        "description": "蒙特塞拉特"
+      },
+      {
+        "code": "222",
+        "label": "MR",
+        "description": "毛里塔尼亚"
+      },
+      {
+        "code": "596",
+        "label": "MQ",
+        "description": "马提尼克"
+      },
+      {
+        "code": "853",
+        "label": "MO",
+        "description": "中国澳门"
+      },
+      {
+        "code": "976",
+        "label": "MN",
+        "description": "蒙古"
+      },
+      {
+        "code": "95",
+        "label": "MM",
+        "description": "缅甸"
+      },
+      {
+        "code": "223",
+        "label": "ML",
+        "description": "马里"
+      },
+      {
+        "code": "389",
+        "label": "MK",
+        "description": "马其顿"
+      },
+      {
+        "code": "261",
+        "label": "MG",
+        "description": "马达加斯加"
+      },
+      {
+        "code": "590",
+        "label": "MF",
+        "description": "圣马丁"
+      },
+      {
+        "code": "382",
+        "label": "ME",
+        "description": "黑山共和国"
+      },
+      {
+        "code": "373",
+        "label": "MD",
+        "description": "摩尔多瓦"
+      },
+      {
+        "code": "377",
+        "label": "MC",
+        "description": "摩纳哥"
+      },
+      {
+        "code": "212",
+        "label": "MA",
+        "description": "摩洛哥"
+      },
+      {
+        "code": "218",
+        "label": "LY",
+        "description": "利比亚"
+      },
+      {
+        "code": "1",
+        "label": "LW",
+        "description": "背风群岛"
+      },
+      {
+        "code": "371",
+        "label": "LV",
+        "description": "拉脱维亚"
+      },
+      {
+        "code": "352",
+        "label": "LU",
+        "description": "卢森堡"
+      },
+      {
+        "code": "370",
+        "label": "LT",
+        "description": "立陶宛"
+      },
+      {
+        "code": "266",
+        "label": "LS",
+        "description": "莱索托"
+      },
+      {
+        "code": "231",
+        "label": "LR",
+        "description": "利比里亚"
+      },
+      {
+        "code": "856",
+        "label": "LP",
+        "description": "老挝人民民主共和国"
+      },
+      {
+        "code": "94",
+        "label": "LK",
+        "description": "斯里兰卡"
+      },
+      {
+        "code": "423",
+        "label": "LI",
+        "description": "列支敦士登"
+      },
+      {
+        "code": "1",
+        "label": "LC",
+        "description": "圣卢西亚"
+      },
+      {
+        "code": "961",
+        "label": "LB",
+        "description": "黎巴嫩"
+      },
+      {
+        "code": "856",
+        "label": "LA",
+        "description": "老挝"
+      },
+      {
+        "code": "7",
+        "label": "KZ",
+        "description": "哈萨克斯坦"
+      },
+      {
+        "code": "1",
+        "label": "KY",
+        "description": "开曼群岛"
+      },
+      {
+        "code": "965",
+        "label": "KW",
+        "description": "科威特"
+      },
+      {
+        "code": "82",
+        "label": "KR",
+        "description": "南韩"
+      },
+      {
+        "code": "850",
+        "label": "KP",
+        "description": "朝鲜 佩奥普斯"
+      },
+      {
+        "code": "1",
+        "label": "KN",
+        "description": "圣基茨和尼维斯"
+      },
+      {
+        "code": "269",
+        "label": "KM",
+        "description": "科摩罗群岛"
+      },
+      {
+        "code": "686",
+        "label": "KI",
+        "description": "基里巴斯"
+      },
+      {
+        "code": "996",
+        "label": "KG",
+        "description": "吉尔吉斯斯坦"
+      },
+      {
+        "code": "254",
+        "label": "KE",
+        "description": "肯尼亚"
+      },
+      {
+        "code": "81",
+        "label": "JP",
+        "description": "日本"
+      },
+      {
+        "code": "962",
+        "label": "JO",
+        "description": "约旦"
+      },
+      {
+        "code": "1",
+        "label": "JM",
+        "description": "牙买加"
+      },
+      {
+        "code": "44",
+        "label": "JE",
+        "description": "泽西"
+      },
+      {
+        "code": "39",
+        "label": "IT",
+        "description": "意大利"
+      },
+      {
+        "code": "354",
+        "label": "IS",
+        "description": "冰岛"
+      },
+      {
+        "code": "98",
+        "label": "IR",
+        "description": "伊朗"
+      },
+      {
+        "code": "964",
+        "label": "IQ",
+        "description": "伊拉克"
+      },
+      {
+        "code": "246",
+        "label": "IO",
+        "description": "英属印度洋领地"
+      },
+      {
+        "code": "91",
+        "label": "IN",
+        "description": "印度"
+      },
+      {
+        "code": "44",
+        "label": "IM",
+        "description": "马恩岛"
+      },
+      {
+        "code": "972",
+        "label": "IL",
+        "description": "以色列"
+      },
+      {
+        "code": "353",
+        "label": "IE",
+        "description": "爱尔兰"
+      },
+      {
+        "code": "62",
+        "label": "ID",
+        "description": "印度尼西亚"
+      },
+      {
+        "code": "36",
+        "label": "HU",
+        "description": "匈牙利"
+      },
+      {
+        "code": "509",
+        "label": "HT",
+        "description": "海地"
+      },
+      {
+        "code": "385",
+        "label": "HR",
+        "description": "克罗地亚"
+      },
+      {
+        "code": "504",
+        "label": "HN",
+        "description": "洪都拉斯"
+      },
+      {
+        "code": "+0",
+        "label": "HM",
+        "description": "贺得及麦唐纳群岛"
+      },
+      {
+        "code": "852",
+        "label": "HK",
+        "description": "中国香港"
+      },
+      {
+        "code": "592",
+        "label": "GY",
+        "description": "盖亚那"
+      },
+      {
+        "code": "245",
+        "label": "GW",
+        "description": "几内亚比绍"
+      },
+      {
+        "code": "502",
+        "label": "GT",
+        "description": "危地马拉城"
+      },
+      {
+        "code": "500",
+        "label": "GS",
+        "description": "南乔治亚岛和南桑德韦奇岛"
+      },
+      {
+        "code": "30",
+        "label": "GR",
+        "description": "希腊"
+      },
+      {
+        "code": "240",
+        "label": "GQ",
+        "description": "赤道几内亚"
+      },
+      {
+        "code": "33",
+        "label": "GP",
+        "description": "瓜德罗普岛"
+      },
+      {
+        "code": "224",
+        "label": "GN",
+        "description": "几内亚"
+      },
+      {
+        "code": "220",
+        "label": "GM",
+        "description": "冈比亚"
+      },
+      {
+        "code": "299",
+        "label": "GL",
+        "description": "格林兰岛"
+      },
+      {
+        "code": "350",
+        "label": "GI",
+        "description": "直布罗陀"
+      },
+      {
+        "code": "233",
+        "label": "GH",
+        "description": "加纳"
+      },
+      {
+        "code": "44",
+        "label": "GG",
+        "description": "根西"
+      },
+      {
+        "code": "594",
+        "label": "GF",
+        "description": "法属圭亚那"
+      },
+      {
+        "code": "995",
+        "label": "GE",
+        "description": "乔治亚州"
+      },
+      {
+        "code": "1",
+        "label": "GD",
+        "description": "格林纳达"
+      },
+      {
+        "code": "44",
+        "label": "GB",
+        "description": "英国"
+      },
+      {
+        "code": "241",
+        "label": "GA",
+        "description": "加蓬"
+      },
+      {
+        "code": "33",
+        "label": "FR",
+        "description": "法国"
+      },
+      {
+        "code": "298",
+        "label": "FO",
+        "description": "法罗群岛"
+      },
+      {
+        "code": "500",
+        "label": "FK",
+        "description": "福克兰群岛"
+      },
+      {
+        "code": "679",
+        "label": "FJ",
+        "description": "斐济"
+      },
+      {
+        "code": "358",
+        "label": "FI",
+        "description": "芬兰"
+      },
+      {
+        "code": "251",
+        "label": "ET",
+        "description": "埃塞俄比亚"
+      },
+      {
+        "code": "34",
+        "label": "ES",
+        "description": "西班牙"
+      },
+      {
+        "code": "291",
+        "label": "ER",
+        "description": "厄立特里亚"
+      },
+      {
+        "code": "212",
+        "label": "EH",
+        "description": "西撒哈拉"
+      },
+      {
+        "code": "20",
+        "label": "EG",
+        "description": "埃及"
+      },
+      {
+        "code": "372",
+        "label": "EE",
+        "description": "爱沙尼亚"
+      },
+      {
+        "code": "593",
+        "label": "EC",
+        "description": "厄瓜多尔"
+      },
+      {
+        "code": "213",
+        "label": "DZ",
+        "description": "阿尔及利亚"
+      },
+      {
+        "code": "1",
+        "label": "DO",
+        "description": "多米尼加共和国"
+      },
+      {
+        "code": "1",
+        "label": "DM",
+        "description": "多米尼克"
+      },
+      {
+        "code": "45",
+        "label": "DK",
+        "description": "丹麦"
+      },
+      {
+        "code": "253",
+        "label": "DJ",
+        "description": "吉布提"
+      },
+      {
+        "code": "49",
+        "label": "DE",
+        "description": "德国"
+      },
+      {
+        "code": "420",
+        "label": "CZ",
+        "description": "捷克共和国"
+      },
+      {
+        "code": "357",
+        "label": "CY",
+        "description": "塞浦路斯"
+      },
+      {
+        "code": "61",
+        "label": "CX",
+        "description": "圣诞岛"
+      },
+      {
+        "code": "599",
+        "label": "CW",
+        "description": "库拉考"
+      },
+      {
+        "code": "238",
+        "label": "CV",
+        "description": "佛得角"
+      },
+      {
+        "code": "53",
+        "label": "CU",
+        "description": "古巴"
+      },
+      {
+        "code": "383",
+        "label": "CS",
+        "description": "科索沃"
+      },
+      {
+        "code": "506",
+        "label": "CR",
+        "description": "哥斯达黎加"
+      },
+      {
+        "code": "57",
+        "label": "CO",
+        "description": "哥伦比亚"
+      },
+      {
+        "code": "86",
+        "label": "CN",
+        "description": "中国"
+      },
+      {
+        "code": "237",
+        "label": "CM",
+        "description": "喀麦隆"
+      },
+      {
+        "code": "56",
+        "label": "CL",
+        "description": "智利"
+      },
+      {
+        "code": "682",
+        "label": "CK",
+        "description": "库克群岛"
+      },
+      {
+        "code": "225",
+        "label": "CI",
+        "description": "科特迪瓦"
+      },
+      {
+        "code": "41",
+        "label": "CH",
+        "description": "瑞士"
+      },
+      {
+        "code": "242",
+        "label": "CG",
+        "description": "刚果"
+      },
+      {
+        "code": "236",
+        "label": "CF",
+        "description": "中非共和国"
+      },
+      {
+        "code": "243",
+        "label": "CD",
+        "description": "刚果民主 共和国"
+      },
+      {
+        "code": "891",
+        "label": "CC",
+        "description": "可可群岛"
+      },
+      {
+        "code": "1",
+        "label": "CA",
+        "description": "加拿大"
+      },
+      {
+        "code": "501",
+        "label": "BZ",
+        "description": "伯利兹"
+      },
+      {
+        "code": "375",
+        "label": "BY",
+        "description": "白俄罗斯"
+      },
+      {
+        "code": "267",
+        "label": "BW",
+        "description": "博茨瓦纳"
+      },
+      {
+        "code": "55",
+        "label": "BV",
+        "description": "布维岛"
+      },
+      {
+        "code": "975",
+        "label": "BT",
+        "description": "不丹"
+      },
+      {
+        "code": "1",
+        "label": "BS",
+        "description": "巴哈马"
+      },
+      {
+        "code": "55",
+        "label": "BR",
+        "description": "巴西"
+      },
+      {
+        "code": "599",
+        "label": "BQ",
+        "description": "博奈厄尔"
+      },
+      {
+        "code": "591",
+        "label": "BO",
+        "description": "玻利维亚"
+      },
+      {
+        "code": "673",
+        "label": "BN",
+        "description": "文莱达鲁萨兰国"
+      },
+      {
+        "code": "1",
+        "label": "BM",
+        "description": "百慕大"
+      },
+      {
+        "code": "590",
+        "label": "BL",
+        "description": "圣巴泰勒米岛"
+      },
+      {
+        "code": "229",
+        "label": "BJ",
+        "description": "贝宁"
+      },
+      {
+        "code": "257",
+        "label": "BI",
+        "description": "布隆迪"
+      },
+      {
+        "code": "973",
+        "label": "BH",
+        "description": "巴林"
+      },
+      {
+        "code": "359",
+        "label": "BG",
+        "description": "保加利亚"
+      },
+      {
+        "code": "226",
+        "label": "BF",
+        "description": "布基纳法索"
+      },
+      {
+        "code": "32",
+        "label": "BE",
+        "description": "贝尔哲姆"
+      },
+      {
+        "code": "880",
+        "label": "BD",
+        "description": "孟加拉国"
+      },
+      {
+        "code": "1",
+        "label": "BB",
+        "description": "巴巴多斯"
+      },
+      {
+        "code": "387",
+        "label": "BA",
+        "description": "波斯尼亚和黑塞哥维那"
+      },
+      {
+        "code": "994",
+        "label": "AZ",
+        "description": "阿塞拜疆"
+      },
+      {
+        "code": "358",
+        "label": "AX",
+        "description": "奥兰群岛"
+      },
+      {
+        "code": "297",
+        "label": "AW",
+        "description": "阿鲁巴岛"
+      },
+      {
+        "code": "61",
+        "label": "AU",
+        "description": "澳大利亚"
+      },
+      {
+        "code": "43",
+        "label": "AT",
+        "description": "奥地利"
+      },
+      {
+        "code": "54",
+        "label": "AR",
+        "description": "阿根廷"
+      },
+      {
+        "code": "672",
+        "label": "AQ",
+        "description": "南极洲"
+      },
+      {
+        "code": "244",
+        "label": "AO",
+        "description": "安哥拉"
+      },
+      {
+        "code": "599",
+        "label": "AN",
+        "description": "荷属安的列斯"
+      },
+      {
+        "code": "374",
+        "label": "AM",
+        "description": "亚美尼亚"
+      },
+      {
+        "code": "355",
+        "label": "AL",
+        "description": "阿尔巴尼亚"
+      },
+      {
+        "code": "1",
+        "label": "AI",
+        "description": "安圭拉"
+      },
+      {
+        "code": "1",
+        "label": "AG",
+        "description": "安提瓜"
+      },
+      {
+        "code": "93",
+        "label": "AF",
+        "description": "阿富汗"
+      },
+      {
+        "code": "971",
+        "label": "AE",
+        "description": "阿拉伯联合酋长国"
+      },
+      {
+        "code": "376",
+        "label": "AD",
+        "description": "安道尔"
+      }
+    ]
+  },
+  "lookups.country-types": {
+    "label": "国家",
+    "data": [
+      {
+        "code": "TW",
+        "label": "中国台湾",
+        "description": "中国台湾"
+      },
+      {
+        "code": "AD",
+        "label": "安道尔",
+        "description": "安道尔"
+      },
+      {
+        "code": "AE",
+        "label": "阿拉伯联合酋长国",
+        "description": "阿拉伯联合酋长国"
+      },
+      {
+        "code": "AF",
+        "label": "阿富汗",
+        "description": "阿富汗"
+      },
+      {
+        "code": "AG",
+        "label": "安提瓜和巴布达",
+        "description": "安提瓜和巴布达"
+      },
+      {
+        "code": "AI",
+        "label": "安圭拉岛",
+        "description": "安圭拉岛"
+      },
+      {
+        "code": "AL",
+        "label": "阿尔巴尼亚",
+        "description": "阿尔巴尼亚"
+      },
+      {
+        "code": "AM",
+        "label": "亚美尼亚",
+        "description": "亚美尼亚"
+      },
+      {
+        "code": "AO",
+        "label": "安哥拉",
+        "description": "安哥拉"
+      },
+      {
+        "code": "AQ",
+        "label": "南极洲",
+        "description": "南极洲"
+      },
+      {
+        "code": "AR",
+        "label": "阿根廷",
+        "description": "阿根廷"
+      },
+      {
+        "code": "AT",
+        "label": "奥地利",
+        "description": "奥地利"
+      },
+      {
+        "code": "AU",
+        "label": "澳大利亚",
+        "description": "澳大利亚"
+      },
+      {
+        "code": "AW",
+        "label": "阿鲁巴",
+        "description": "阿鲁巴"
+      },
+      {
+        "code": "AZ",
+        "label": "阿塞拜疆",
+        "description": "阿塞拜疆"
+      },
+      {
+        "code": "BA",
+        "label": "波斯尼亚和黑塞哥维那",
+        "description": "波斯尼亚和黑塞哥维那"
+      },
+      {
+        "code": "BB",
+        "label": "巴巴多斯",
+        "description": "巴巴多斯"
+      },
+      {
+        "code": "BD",
+        "label": "孟加拉国",
+        "description": "孟加拉国"
+      },
+      {
+        "code": "BE",
+        "label": "比利时",
+        "description": "比利时"
+      },
+      {
+        "code": "BF",
+        "label": "布基纳法索",
+        "description": "布基纳法索"
+      },
+      {
+        "code": "BG",
+        "label": "保加利亚",
+        "description": "保加利亚"
+      },
+      {
+        "code": "BH",
+        "label": "巴林",
+        "description": "巴林"
+      },
+      {
+        "code": "BI",
+        "label": "布隆迪",
+        "description": "布隆迪"
+      },
+      {
+        "code": "BJ",
+        "label": "贝宁",
+        "description": "贝宁"
+      },
+      {
+        "code": "BM",
+        "label": "百慕大",
+        "description": "百慕大"
+      },
+      {
+        "code": "BN",
+        "label": "文莱达鲁萨兰国",
+        "description": "文莱达鲁萨兰国"
+      },
+      {
+        "code": "BO",
+        "label": "玻利维亚",
+        "description": "玻利维亚"
+      },
+      {
+        "code": "BQ",
+        "label": "博内尔岛、圣尤斯特歇斯和萨巴",
+        "description": "博内尔岛、圣尤斯特歇斯和萨巴"
+      },
+      {
+        "code": "BR",
+        "label": "巴西",
+        "description": "巴西"
+      },
+      {
+        "code": "BS",
+        "label": "巴哈马",
+        "description": "巴哈马"
+      },
+      {
+        "code": "BT",
+        "label": "不丹",
+        "description": "不丹"
+      },
+      {
+        "code": "BV",
+        "label": "布维岛",
+        "description": "布维岛"
+      },
+      {
+        "code": "BW",
+        "label": "博茨瓦纳",
+        "description": "博茨瓦纳"
+      },
+      {
+        "code": "BY",
+        "label": "白俄罗斯",
+        "description": "白俄罗斯"
+      },
+      {
+        "code": "BZ",
+        "label": "伯利兹",
+        "description": "伯利兹"
+      },
+      {
+        "code": "CA",
+        "label": "加拿大",
+        "description": "加拿大"
+      },
+      {
+        "code": "CC",
+        "label": "可可群岛",
+        "description": "可可群岛"
+      },
+      {
+        "code": "CD",
+        "label": "刚果民主 共和国",
+        "description": "刚果民主 共和国"
+      },
+      {
+        "code": "CF",
+        "label": "中非共和国",
+        "description": "中非共和国"
+      },
+      {
+        "code": "CG",
+        "label": "刚果",
+        "description": "刚果"
+      },
+      {
+        "code": "CH",
+        "label": "瑞士",
+        "description": "瑞士"
+      },
+      {
+        "code": "CI",
+        "label": "科特迪瓦",
+        "description": "科特迪瓦"
+      },
+      {
+        "code": "CK",
+        "label": "库克群岛",
+        "description": "库克群岛"
+      },
+      {
+        "code": "CL",
+        "label": "智利",
+        "description": "智利"
+      },
+      {
+        "code": "CM",
+        "label": "喀麦隆",
+        "description": "喀麦隆"
+      },
+      {
+        "code": "CN",
+        "label": "中国",
+        "description": "中国"
+      },
+      {
+        "code": "CO",
+        "label": "哥伦比亚",
+        "description": "哥伦比亚"
+      },
+      {
+        "code": "CR",
+        "label": "哥斯达黎加",
+        "description": "哥斯达黎加"
+      },
+      {
+        "code": "XK",
+        "label": "科索沃",
+        "description": "科索沃"
+      },
+      {
+        "code": "CU",
+        "label": "古巴",
+        "description": "古巴"
+      },
+      {
+        "code": "CV",
+        "label": "佛得角",
+        "description": "佛得角"
+      },
+      {
+        "code": "CW",
+        "label": "库拉索",
+        "description": "库拉索"
+      },
+      {
+        "code": "CX",
+        "label": "圣诞岛",
+        "description": "圣诞岛"
+      },
+      {
+        "code": "CY",
+        "label": "塞浦路斯",
+        "description": "塞浦路斯"
+      },
+      {
+        "code": "CZ",
+        "label": "捷克共和国",
+        "description": "捷克共和国"
+      },
+      {
+        "code": "DE",
+        "label": "德国",
+        "description": "德国"
+      },
+      {
+        "code": "DJ",
+        "label": "吉布提",
+        "description": "吉布提"
+      },
+      {
+        "code": "DK",
+        "label": "丹麦",
+        "description": "丹麦"
+      },
+      {
+        "code": "DM",
+        "label": "多米尼加",
+        "description": "多米尼加"
+      },
+      {
+        "code": "DO",
+        "label": "多米尼加共和国",
+        "description": "多米尼加共和国"
+      },
+      {
+        "code": "DZ",
+        "label": "阿尔及利亚",
+        "description": "阿尔及利亚"
+      },
+      {
+        "code": "EC",
+        "label": "厄瓜多尔",
+        "description": "厄瓜多尔"
+      },
+      {
+        "code": "EE",
+        "label": "爱沙尼亚",
+        "description": "爱沙尼亚"
+      },
+      {
+        "code": "EG",
+        "label": "埃及",
+        "description": "埃及"
+      },
+      {
+        "code": "EH",
+        "label": "西撒哈拉",
+        "description": "西撒哈拉"
+      },
+      {
+        "code": "ER",
+        "label": "厄立特里亚",
+        "description": "厄立特里亚"
+      },
+      {
+        "code": "ES",
+        "label": "西班牙",
+        "description": "西班牙"
+      },
+      {
+        "code": "ET",
+        "label": "埃塞俄比亚",
+        "description": "埃塞俄比亚"
+      },
+      {
+        "code": "FI",
+        "label": "芬兰",
+        "description": "芬兰"
+      },
+      {
+        "code": "FJ",
+        "label": "斐济",
+        "description": "斐济"
+      },
+      {
+        "code": "FK",
+        "label": "福克兰群岛",
+        "description": "福克兰群岛"
+      },
+      {
+        "code": "FO",
+        "label": "法罗群岛",
+        "description": "法罗群岛"
+      },
+      {
+        "code": "FR",
+        "label": "法国",
+        "description": "法国"
+      },
+      {
+        "code": "GA",
+        "label": "加蓬",
+        "description": "加蓬"
+      },
+      {
+        "code": "GB",
+        "label": "英国",
+        "description": "英国"
+      },
+      {
+        "code": "GD",
+        "label": "格林纳达",
+        "description": "格林纳达"
+      },
+      {
+        "code": "GE",
+        "label": "乔治亚州",
+        "description": "乔治亚州"
+      },
+      {
+        "code": "GF",
+        "label": "法属圭亚那",
+        "description": "法属圭亚那"
+      },
+      {
+        "code": "GH",
+        "label": "加纳",
+        "description": "加纳"
+      },
+      {
+        "code": "GI",
+        "label": "直布罗陀",
+        "description": "直布罗陀"
+      },
+      {
+        "code": "GL",
+        "label": "格林兰岛",
+        "description": "格林兰岛"
+      },
+      {
+        "code": "GM",
+        "label": "冈比亚",
+        "description": "冈比亚"
+      },
+      {
+        "code": "GN",
+        "label": "几内亚",
+        "description": "几内亚"
+      },
+      {
+        "code": "GP",
+        "label": "瓜德罗普岛",
+        "description": "瓜德罗普岛"
+      },
+      {
+        "code": "GQ",
+        "label": "赤道几内亚",
+        "description": "赤道几内亚"
+      },
+      {
+        "code": "GR",
+        "label": "希腊",
+        "description": "希腊"
+      },
+      {
+        "code": "GS",
+        "label": "南乔治亚岛和南桑德韦奇岛",
+        "description": "南乔治亚岛和南桑德韦奇岛"
+      },
+      {
+        "code": "GT",
+        "label": "危地马拉",
+        "description": "危地马拉"
+      },
+      {
+        "code": "GU",
+        "label": "关岛",
+        "description": "关岛"
+      },
+      {
+        "code": "GW",
+        "label": "几内亚比绍",
+        "description": "几内亚比绍"
+      },
+      {
+        "code": "GY",
+        "label": "圭亚那",
+        "description": "圭亚那"
+      },
+      {
+        "code": "HK",
+        "label": "中国香港",
+        "description": "中国香港"
+      },
+      {
+        "code": "HM",
+        "label": "贺得及麦唐纳群岛",
+        "description": "贺得及麦唐纳群岛"
+      },
+      {
+        "code": "HN",
+        "label": "洪都拉斯",
+        "description": "洪都拉斯"
+      },
+      {
+        "code": "HR",
+        "label": "克罗地亚",
+        "description": "克罗地亚"
+      },
+      {
+        "code": "HT",
+        "label": "海地",
+        "description": "海地"
+      },
+      {
+        "code": "HU",
+        "label": "匈牙利",
+        "description": "匈牙利"
+      },
+      {
+        "code": "HZ",
+        "label": "波斯尼亚和黑塞哥维那",
+        "description": "波斯尼亚和黑塞哥维那"
+      },
+      {
+        "code": "ID",
+        "label": "印度尼西亚",
+        "description": "印度尼西亚"
+      },
+      {
+        "code": "IE",
+        "label": "爱尔兰",
+        "description": "爱尔兰"
+      },
+      {
+        "code": "IL",
+        "label": "以色列",
+        "description": "以色列"
+      },
+      {
+        "code": "IN",
+        "label": "印度",
+        "description": "印度"
+      },
+      {
+        "code": "IO",
+        "label": "英属印度洋领地",
+        "description": "英属印度洋领地"
+      },
+      {
+        "code": "IQ",
+        "label": "伊拉克",
+        "description": "伊拉克"
+      },
+      {
+        "code": "IR",
+        "label": "伊朗",
+        "description": "伊朗"
+      },
+      {
+        "code": "IS",
+        "label": "冰岛",
+        "description": "冰岛"
+      },
+      {
+        "code": "IT",
+        "label": "意大利",
+        "description": "意大利"
+      },
+      {
+        "code": "JM",
+        "label": "牙买加",
+        "description": "牙买加"
+      },
+      {
+        "code": "JO",
+        "label": "约旦",
+        "description": "约旦"
+      },
+      {
+        "code": "JP",
+        "label": "日本",
+        "description": "日本"
+      },
+      {
+        "code": "KE",
+        "label": "肯尼亚",
+        "description": "肯尼亚"
+      },
+      {
+        "code": "KG",
+        "label": "吉尔吉斯斯坦",
+        "description": "吉尔吉斯斯坦"
+      },
+      {
+        "code": "KH",
+        "label": "柬埔寨",
+        "description": "柬埔寨"
+      },
+      {
+        "code": "KI",
+        "label": "基里巴斯",
+        "description": "基里巴斯"
+      },
+      {
+        "code": "KM",
+        "label": "科摩罗群岛",
+        "description": "科摩罗群岛"
+      },
+      {
+        "code": "KN",
+        "label": "圣基茨和尼维斯",
+        "description": "圣基茨和尼维斯"
+      },
+      {
+        "code": "KN",
+        "label": "圣基茨和尼维斯",
+        "description": "圣基茨和尼维斯"
+      },
+      {
+        "code": "KP",
+        "label": "朝鲜",
+        "description": "朝鲜"
+      },
+      {
+        "code": "KR",
+        "label": "大韩民国",
+        "description": "大韩民国"
+      },
+      {
+        "code": "KR",
+        "label": "韩国",
+        "description": "韩国"
+      },
+      {
+        "code": "KW",
+        "label": "科威特",
+        "description": "科威特"
+      },
+      {
+        "code": "KY",
+        "label": "开曼群岛",
+        "description": "开曼群岛"
+      },
+      {
+        "code": "KZ",
+        "label": "哈萨克斯坦",
+        "description": "哈萨克斯坦"
+      },
+      {
+        "code": "LA",
+        "label": "老挝",
+        "description": "老挝"
+      },
+      {
+        "code": "LB",
+        "label": "黎巴嫩",
+        "description": "黎巴嫩"
+      },
+      {
+        "code": "LC",
+        "label": "圣卢西亚",
+        "description": "圣卢西亚"
+      },
+      {
+        "code": "LI",
+        "label": "列支敦士登",
+        "description": "列支敦士登"
+      },
+      {
+        "code": "LK",
+        "label": "斯里兰卡",
+        "description": "斯里兰卡"
+      },
+      {
+        "code": "LP",
+        "label": "老挝人民民主共和国",
+        "description": "老挝人民民主共和国"
+      },
+      {
+        "code": "LR",
+        "label": "利比里亚",
+        "description": "利比里亚"
+      },
+      {
+        "code": "LS",
+        "label": "莱索托",
+        "description": "莱索托"
+      },
+      {
+        "code": "LT",
+        "label": "立陶宛",
+        "description": "立陶宛"
+      },
+      {
+        "code": "LU",
+        "label": "卢森堡",
+        "description": "卢森堡"
+      },
+      {
+        "code": "LV",
+        "label": "拉脱维亚",
+        "description": "拉脱维亚"
+      },
+      {
+        "code": "LW",
+        "label": "背风群岛",
+        "description": "背风群岛"
+      },
+      {
+        "code": "LY",
+        "label": "利比亚",
+        "description": "利比亚"
+      },
+      {
+        "code": "MA",
+        "label": "摩洛哥",
+        "description": "摩洛哥"
+      },
+      {
+        "code": "MC",
+        "label": "摩纳哥",
+        "description": "摩纳哥"
+      },
+      {
+        "code": "MD",
+        "label": "摩尔多瓦",
+        "description": "摩尔多瓦"
+      },
+      {
+        "code": "ME",
+        "label": "黑山共和国",
+        "description": "黑山共和国"
+      },
+      {
+        "code": "MG",
+        "label": "马达加斯加",
+        "description": "马达加斯加"
+      },
+      {
+        "code": "MK",
+        "label": "马其顿",
+        "description": "马其顿"
+      },
+      {
+        "code": "ML",
+        "label": "马里",
+        "description": "马里"
+      },
+      {
+        "code": "MM",
+        "label": "缅甸",
+        "description": "缅甸"
+      },
+      {
+        "code": "MN",
+        "label": "蒙古",
+        "description": "蒙古"
+      },
+      {
+        "code": "MO",
+        "label": "中国澳门",
+        "description": "中国澳门"
+      },
+      {
+        "code": "MQ",
+        "label": "马提尼克",
+        "description": "马提尼克"
+      },
+      {
+        "code": "MR",
+        "label": "毛里塔尼亚",
+        "description": "毛里塔尼亚"
+      },
+      {
+        "code": "MS",
+        "label": "蒙特塞拉特",
+        "description": "蒙特塞拉特"
+      },
+      {
+        "code": "MT",
+        "label": "马耳他",
+        "description": "马耳他"
+      },
+      {
+        "code": "MU",
+        "label": "毛里求斯",
+        "description": "毛里求斯"
+      },
+      {
+        "code": "MV",
+        "label": "马尔代夫",
+        "description": "马尔代夫"
+      },
+      {
+        "code": "MW",
+        "label": "马拉维",
+        "description": "马拉维"
+      },
+      {
+        "code": "MX",
+        "label": "墨西哥",
+        "description": "墨西哥"
+      },
+      {
+        "code": "MY",
+        "label": "马来西亚",
+        "description": "马来西亚"
+      },
+      {
+        "code": "MZ",
+        "label": "莫桑比克",
+        "description": "莫桑比克"
+      },
+      {
+        "code": "NA",
+        "label": "纳米比亚",
+        "description": "纳米比亚"
+      },
+      {
+        "code": "NC",
+        "label": "新喀里多尼亚",
+        "description": "新喀里多尼亚"
+      },
+      {
+        "code": "NE",
+        "label": "尼日尔",
+        "description": "尼日尔"
+      },
+      {
+        "code": "NF",
+        "label": "诺福克岛",
+        "description": "诺福克岛"
+      },
+      {
+        "code": "NG",
+        "label": "尼日利亚",
+        "description": "尼日利亚"
+      },
+      {
+        "code": "NI",
+        "label": "尼加拉瓜",
+        "description": "尼加拉瓜"
+      },
+      {
+        "code": "NL",
+        "label": "荷兰",
+        "description": "荷兰"
+      },
+      {
+        "code": "NO",
+        "label": "挪威",
+        "description": "挪威"
+      },
+      {
+        "code": "NP",
+        "label": "尼泊尔",
+        "description": "尼泊尔"
+      },
+      {
+        "code": "NR",
+        "label": "瑙鲁",
+        "description": "瑙鲁"
+      },
+      {
+        "code": "NU",
+        "label": "纽埃",
+        "description": "纽埃"
+      },
+      {
+        "code": "NZ",
+        "label": "新西兰",
+        "description": "新西兰"
+      },
+      {
+        "code": "OM",
+        "label": "阿曼",
+        "description": "阿曼"
+      },
+      {
+        "code": "PA",
+        "label": "巴拿马",
+        "description": "巴拿马"
+      },
+      {
+        "code": "PE",
+        "label": "秘鲁",
+        "description": "秘鲁"
+      },
+      {
+        "code": "PF",
+        "label": "法属波利尼西亚",
+        "description": "法属波利尼西亚"
+      },
+      {
+        "code": "PG",
+        "label": "巴布亚新几内亚",
+        "description": "巴布亚新几内亚"
+      },
+      {
+        "code": "PH",
+        "label": "菲律宾",
+        "description": "菲律宾"
+      },
+      {
+        "code": "PK",
+        "label": "巴基斯坦",
+        "description": "巴基斯坦"
+      },
+      {
+        "code": "PL",
+        "label": "波兰",
+        "description": "波兰"
+      },
+      {
+        "code": "PM",
+        "label": "圣皮埃尔和密克隆",
+        "description": "圣皮埃尔和密克隆"
+      },
+      {
+        "code": "PN",
+        "label": "皮特克恩岛",
+        "description": "皮特克恩岛"
+      },
+      {
+        "code": "PR",
+        "label": "波多黎各",
+        "description": "波多黎各"
+      },
+      {
+        "code": "PS",
+        "label": "约旦河西岸",
+        "description": "约旦河西岸"
+      },
+      {
+        "code": "PT",
+        "label": "葡萄牙",
+        "description": "葡萄牙"
+      },
+      {
+        "code": "PY",
+        "label": "巴拉圭",
+        "description": "巴拉圭"
+      },
+      {
+        "code": "QA",
+        "label": "卡塔尔",
+        "description": "卡塔尔"
+      },
+      {
+        "code": "RE",
+        "label": "留尼旺岛",
+        "description": "留尼旺岛"
+      },
+      {
+        "code": "RO",
+        "label": "罗马尼亚",
+        "description": "罗马尼亚"
+      },
+      {
+        "code": "RS",
+        "label": "塞尔维亚",
+        "description": "塞尔维亚"
+      },
+      {
+        "code": "RU",
+        "label": "俄罗斯",
+        "description": "俄罗斯联邦"
+      },
+      {
+        "code": "RW",
+        "label": "卢旺达",
+        "description": "卢旺达"
+      },
+      {
+        "code": "SA",
+        "label": "沙特阿拉伯",
+        "description": "沙特阿拉伯"
+      },
+      {
+        "code": "SB",
+        "label": "所罗门群岛",
+        "description": "所罗门群岛"
+      },
+      {
+        "code": "SC",
+        "label": "塞舌尔",
+        "description": "塞舌尔"
+      },
+      {
+        "code": "SD",
+        "label": "苏丹",
+        "description": "苏丹"
+      },
+      {
+        "code": "SE",
+        "label": "瑞典",
+        "description": "瑞典"
+      },
+      {
+        "code": "SG",
+        "label": "新加坡",
+        "description": "新加坡"
+      },
+      {
+        "code": "SH",
+        "label": "圣赫勒拿",
+        "description": "圣赫勒拿"
+      },
+      {
+        "code": "SI",
+        "label": "斯洛文尼亚",
+        "description": "斯洛文尼亚"
+      },
+      {
+        "code": "SJ",
+        "label": "斯瓦尔巴和扬马延岛",
+        "description": "斯瓦尔巴和扬马延岛"
+      },
+      {
+        "code": "SK",
+        "label": "斯洛伐克共和国",
+        "description": "斯洛伐克共和国"
+      },
+      {
+        "code": "SL",
+        "label": "塞拉利昂",
+        "description": "塞拉利昂"
+      },
+      {
+        "code": "SM",
+        "label": "圣马力诺",
+        "description": "圣马力诺"
+      },
+      {
+        "code": "SN",
+        "label": "塞内加尔",
+        "description": "塞内加尔"
+      },
+      {
+        "code": "SO",
+        "label": "索马里",
+        "description": "索马里"
+      },
+      {
+        "code": "SR",
+        "label": "苏里南",
+        "description": "苏里南"
+      },
+      {
+        "code": "ST",
+        "label": "圣多美和普林西比",
+        "description": "圣多美和普林西比"
+      },
+      {
+        "code": "SV",
+        "label": "萨尔瓦多",
+        "description": "萨尔瓦多"
+      },
+      {
+        "code": "SX",
+        "label": "圣马丁",
+        "description": "圣马丁"
+      },
+      {
+        "code": "SY",
+        "label": "阿拉伯叙利亚",
+        "description": "阿拉伯叙利亚"
+      },
+      {
+        "code": "SZ",
+        "label": "斯威士兰",
+        "description": "斯威士兰"
+      },
+      {
+        "code": "TC",
+        "label": "特克斯和凯科斯群岛",
+        "description": "特克斯和凯科斯群岛"
+      },
+      {
+        "code": "TD",
+        "label": "乍得",
+        "description": "乍得"
+      },
+      {
+        "code": "TF",
+        "label": "法属南部领土",
+        "description": "法属南部领土"
+      },
+      {
+        "code": "TG",
+        "label": "多哥",
+        "description": "多哥"
+      },
+      {
+        "code": "TH",
+        "label": "泰国",
+        "description": "泰国"
+      },
+      {
+        "code": "TJ",
+        "label": "塔吉克斯坦",
+        "description": "塔吉克斯坦"
+      },
+      {
+        "code": "TK",
+        "label": "托克劳",
+        "description": "托克劳"
+      },
+      {
+        "code": "TL",
+        "label": "东帝汶",
+        "description": "东帝汶"
+      },
+      {
+        "code": "TM",
+        "label": "土库曼斯坦",
+        "description": "土库曼斯坦"
+      },
+      {
+        "code": "TN",
+        "label": "突尼斯",
+        "description": "突尼斯"
+      },
+      {
+        "code": "TO",
+        "label": "汤加",
+        "description": "汤加"
+      },
+      {
+        "code": "TR",
+        "label": "土耳其",
+        "description": "土耳其"
+      },
+      {
+        "code": "TT",
+        "label": "特立尼达和多巴哥",
+        "description": "特立尼达和多巴哥"
+      },
+      {
+        "code": "TV",
+        "label": "图瓦卢",
+        "description": "图瓦卢"
+      },
+      {
+        "code": "TZ",
+        "label": "坦桑尼亚",
+        "description": "坦桑尼亚"
+      },
+      {
+        "code": "UA",
+        "label": "乌克兰",
+        "description": "乌克兰"
+      },
+      {
+        "code": "UG",
+        "label": "乌干达",
+        "description": "乌干达"
+      },
+      {
+        "code": "US",
+        "label": "美国",
+        "description": "美国"
+      },
+      {
+        "code": "UV",
+        "label": "上沃尔特",
+        "description": "上沃尔特"
+      },
+      {
+        "code": "UY",
+        "label": "乌拉圭",
+        "description": "乌拉圭"
+      },
+      {
+        "code": "UZ",
+        "label": "乌兹别克斯坦",
+        "description": "乌兹别克斯坦"
+      },
+      {
+        "code": "VA",
+        "label": "梵蒂冈",
+        "description": "梵蒂冈"
+      },
+      {
+        "code": "VC",
+        "label": "圣文森特和格林纳丁斯",
+        "description": "圣文森特和格林纳丁斯"
+      },
+      {
+        "code": "VE",
+        "label": "委内瑞拉",
+        "description": "委内瑞拉"
+      },
+      {
+        "code": "VG",
+        "label": "维京群岛（英属）",
+        "description": "维京群岛（英属）"
+      },
+      {
+        "code": "VI",
+        "label": "维京群岛（美属）",
+        "description": "维京群岛（美属）"
+      },
+      {
+        "code": "VN",
+        "label": "越南",
+        "description": "越南"
+      },
+      {
+        "code": "VU",
+        "label": "瓦努阿图",
+        "description": "瓦努阿图"
+      },
+      {
+        "code": "WF",
+        "label": "沃利斯和富图纳",
+        "description": "沃利斯和富图纳"
+      },
+      {
+        "code": "WS",
+        "label": "萨摩亚",
+        "description": "萨摩亚"
+      },
+      {
+        "code": "XA",
+        "label": "加沙",
+        "description": "加沙"
+      },
+      {
+        "code": "XB",
+        "label": "北爱尔兰",
+        "description": "北爱尔兰"
+      },
+      {
+        "code": "XI",
+        "label": "印度洋岛屿",
+        "description": "印度洋岛屿"
+      },
+      {
+        "code": "YE",
+        "label": "也门",
+        "description": "也门"
+      },
+      {
+        "code": "YT",
+        "label": "马约特岛",
+        "description": "马约特岛"
+      },
+      {
+        "code": "ZA",
+        "label": "南非",
+        "description": "南非"
+      },
+      {
+        "code": "ZM",
+        "label": "赞比亚",
+        "description": "赞比亚"
+      },
+      {
+        "code": "ZW",
+        "label": "津巴布韦",
+        "description": "津巴布韦"
+      }
+    ]
+  },
+  "lookups.room-preference-priority-types": {
+    "label": "客房偏好优先级类型",
+    "data": [
+      {
+        "code": "SM",
+        "label": "客房类型",
+        "description": "客房类型"
+      },
+      {
+        "code": "BT",
+        "label": "睡床类型",
+        "description": "睡床类型"
+      },
+      {
+        "code": "NP",
+        "label": "无特别偏好",
+        "description": "无特别偏好"
+      }
+    ]
+  },
+  "lookups.room-amenity-types": {
+    "label": "客房设施类型",
+    "data": [
+      {
+        "code": "R1",
+        "label": "折叠床",
+        "description": "折叠床"
+      },
+      {
+        "code": "C2",
+        "label": "婴儿床",
+        "description": "婴儿床"
+      },
+      {
+        "code": "B5",
+        "label": "无羽绒",
+        "description": "无羽绒客房"
+      },
+      {
+        "code": "R4",
+        "label": "冰箱",
+        "description": "冰箱"
+      },
+      {
+        "code": "E6",
+        "label": "额外毛巾",
+        "description": "额外毛巾"
+      }
+    ]
+  },
+  "lookups.room-attribute-accessibility-types": {
+    "label": "无障碍设施类型",
+    "data": [
+      {
+        "code": "A5",
+        "label": "可供轮椅通行的客房",
+        "description": "带浴缸的肢体残障人士无障碍客房"
+      }
+    ]
+  },
+  "lookups.partner-types": {
+    "label": "合作航空公司",
+    "data": [
+      {
+        "code": "A3",
+        "label": "AEGEAN Miles+Bonus",
+        "description": "AEGEAN Miles+Bonus"
+      },
+      {
+        "code": "EI",
+        "label": "Aer Lingus AerClub",
+        "description": "Aer Lingus AerClub"
+      },
+      {
+        "code": "AM",
+        "label": "Aeromexico Rewards",
+        "description": "Aeromexico Rewards"
+      },
+      {
+        "code": "AC",
+        "label": "Air Canada Aeroplan",
+        "description": "Air Canada Aeroplan"
+      },
+      {
+        "code": "AF",
+        "label": "Air France-KLM Flying Blue",
+        "description": "Air France-KLM Flying Blue"
+      },
+      {
+        "code": "NZ"
+      },
+      {
+        "code": "AS",
+        "label": "Alaska Airlines Mileage Plan™",
+        "description": "Alaska Airlines Mileage Plan™"
+      },
+      {
+        "code": "AZ",
+        "label": "Alitalia MilleMiglia",
+        "description": "Alitalia MilleMiglia"
+      },
+      {
+        "code": "AA",
+        "label": "American Airlines AAdvantage®",
+        "description": "American Airlines AAdvantage®"
+      },
+      {
+        "code": "AN",
+        "label": "ANA Mileage Club",
+        "description": "ANA Mileage Club"
+      },
+      {
+        "code": "OZ",
+        "label": "Asiana Airlines Asiana Club",
+        "description": "Asiana Airlines Asiana Club"
+      },
+      {
+        "code": "AV",
+        "label": "Avianca LifeMiles",
+        "description": "Avianca LifeMiles"
+      },
+      {
+        "code": "BA",
+        "label": "British Airways Executive Club",
+        "description": "British Airways Executive Club"
+      },
+      {
+        "code": "CX",
+        "label": "Cathay Pacific Asia Miles",
+        "description": "Cathay Pacific Asia Miles"
+      },
+      {
+        "code": "CM",
+        "label": "Copa Airlines ConnectMiles",
+        "description": "Copa Airlines ConnectMiles"
+      },
+      {
+        "code": "DE",
+        "label": "Delta SkyMiles®",
+        "description": "Delta SkyMiles®"
+      },
+      {
+        "code": "EK",
+        "label": "Emirates Skywards®",
+        "description": "Emirates Skywards®"
+      },
+      {
+        "code": "EY",
+        "label": "Etihad Guest",
+        "description": "Etihad Guest"
+      },
+      {
+        "code": "F9",
+        "label": "FRONTIER Miles",
+        "description": "FRONTIER Miles"
+      },
+      {
+        "code": "HU",
+        "label": "Hainan Airlines Fortune Wings Club",
+        "description": "Hainan Airlines Fortune Wings Club"
+      },
+      {
+        "code": "HA",
+        "label": "Hawaiian Airlines HawaiianMiles®",
+        "description": "Hawaiian Airlines HawaiianMiles®"
+      },
+      {
+        "code": "IB",
+        "label": "Iberia Plus",
+        "description": "Iberia Plus"
+      },
+      {
+        "code": "9W",
+        "label": "InterMiles",
+        "description": "InterMiles"
+      },
+      {
+        "code": "JL",
+        "label": "Japan Airlines JAL Mileage Bank",
+        "description": "Japan Airlines JAL Mileage Bank"
+      },
+      {
+        "code": "B6",
+        "label": "JetBlue TrueBlue",
+        "description": "JetBlue TrueBlue"
+      },
+      {
+        "code": "KE",
+        "label": "Korean Air SKYPASS",
+        "description": "Korean Air SKYPASS"
+      },
+      {
+        "code": "LA",
+        "label": "LATAM Airlines LATAM Pass",
+        "description": "LATAM Airlines LATAM Pass"
+      },
+      {
+        "code": "LH",
+        "label": "Lufthansa Miles & More",
+        "description": "Lufthansa Miles & More"
+      },
+      {
+        "code": "J1",
+        "label": "Multiplus Fidelidade",
+        "description": "Multiplus Fidelidade"
+      },
+      {
+        "code": "QA",
+        "label": "Qantas Frequent Flyer",
+        "description": "Qantas Frequent Flyer"
+      },
+      {
+        "code": "QR",
+        "label": "Qatar Airways Privilege Club",
+        "description": "Qatar Airways Privilege Club"
+      },
+      {
+        "code": "SV",
+        "label": "Saudia Alfursan",
+        "description": "Saudia Alfursan"
+      },
+      {
+        "code": "SQ",
+        "label": "Singapore Airlines KrisFlyer®",
+        "description": "Singapore Airlines KrisFlyer®"
+      },
+      {
+        "code": "WN",
+        "label": "Southwest Rapid Rewards®",
+        "description": "Southwest Rapid Rewards®"
+      },
+      {
+        "code": "TP",
+        "label": "TAP Air Portugal Miles&Go",
+        "description": "TAP Air Portugal Miles&Go"
+      },
+      {
+        "code": "TG",
+        "label": "Thai Airways Royal Orchid Plus",
+        "description": "Thai Airways Royal Orchid Plus"
+      },
+      {
+        "code": "TK",
+        "label": "Turkish Airlines Miles&Smiles",
+        "description": "Turkish Airlines Miles&Smiles"
+      },
+      {
+        "code": "UA",
+        "label": "United MileagePlus®",
+        "description": "United MileagePlus®"
+      },
+      {
+        "code": "VS",
+        "label": "Virgin Atlantic Flying Club",
+        "description": "Virgin Atlantic Flying Club"
+      },
+      {
+        "code": "DJ",
+        "label": "Virgin Australia Velocity Frequent Flyer",
+        "description": "Virgin Australia Velocity Frequent Flyer"
+      },
+      {
+        "code": "VY",
+        "label": "Vueling Club",
+        "description": "Vueling Club"
+      }
+    ]
+  },
+  "lookups.pillow-types": {
+    "label": "枕头类型",
+    "data": [
+      {
+        "code": "F2",
+        "label": "太空枕",
+        "description": "太空枕"
+      },
+      {
+        "code": "Y2",
+        "label": "额外的太空枕",
+        "description": "额外的太空枕"
+      },
+      {
+        "code": "V9",
+        "label": "额外的羽绒枕",
+        "description": "额外的羽绒枕"
+      },
+      {
+        "code": "NP",
+        "label": "无特别偏好（羽绒枕标准）",
+        "description": "无特别偏好"
+      }
+    ]
+  },
+  "lookups.room-attribute-bedtype-types": {
+    "label": "睡床类型",
+    "data": [
+      {
+        "code": "D4",
+        "label": "2 张双人床",
+        "description": "2 张双人床"
+      },
+      {
+        "code": "NP",
+        "label": "无特别偏好",
+        "description": "无特别偏好"
+      },
+      {
+        "code": "K1",
+        "label": "特大床/大床",
+        "description": "特大床"
+      }
+    ]
+  },
+  "lookups.room-attribute-smoking-types": {
+    "label": "吸烟类型",
+    "data": [
+      {
+        "code": "N3",
+        "label": "无烟",
+        "description": "无烟"
+      },
+      {
+        "code": "S7",
+        "label": "可吸烟",
+        "description": "可吸烟"
+      },
+      {
+        "code": "NP",
+        "label": "无特别偏好",
+        "description": "无特别偏好"
+      }
+    ]
+  },
+  "lookups.room-attribute-location-types": {
+    "label": "位置类型",
+    "data": [
+      {
+        "code": "H1",
+        "label": "高层",
+        "description": "高层"
+      },
+      {
+        "code": "L2",
+        "label": "低层",
+        "description": "低层"
+      },
+      {
+        "code": "N1",
+        "label": "靠近电梯",
+        "description": "靠近电梯"
+      },
+      {
+        "code": "NP",
+        "label": "无特别偏好",
+        "description": "无特别偏好"
+      }
+    ]
+  },
+  "lookups.gender-types": {
+    "label": "性别类型",
+    "data": [
+      {
+        "code": "F",
+        "label": "女性",
+        "description": "女性"
+      },
+      {
+        "code": "M",
+        "label": "男性",
+        "description": "男性"
+      }
+    ]
+  }
+}

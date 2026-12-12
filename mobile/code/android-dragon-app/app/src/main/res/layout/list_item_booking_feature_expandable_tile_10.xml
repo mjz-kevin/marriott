@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.booking.adapter_model.BookingFeatureExpandableTileItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_demi_xlarge"
+        android:onClick="@{() -> item.toggleVisibility()}">
+
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/room_details_feature_title_text_view"
+            style="@style/Text.SubTitle.Large"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/space_demi_xlarge"
+            android:text="@{item.featureTitleText}"
+            app:layout_constraintEnd_toStartOf="@id/room_details_expand_collapse_icon_image_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Room Overview" />
+
+        <ImageView
+            android:id="@+id/room_details_expand_collapse_icon_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:scaleType="fitCenter"
+            app:layout_constraintBottom_toBottomOf="@id/room_details_feature_title_text_view"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/room_details_feature_title_text_view"
+            app:srcWithVisibility="@{item.expandCollapseIconResId}"
+            app:tint="@color/icon_default"
+            tools:src="@drawable/ic_button_plus_10" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/list_item_feature_detail_recycler_view"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:visibility="@{item.isExpanded}"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/room_details_feature_title_text_view"
+            app:setTileItems="@{item.featureList}"
+            tools:itemCount="4"
+            tools:listitem="@layout/list_item_booking_feature_bullet_tile_10" />
+
+        <Space
+            android:id="@+id/room_details_feature_space"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/space_demi_xlarge"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/list_item_feature_detail_recycler_view" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

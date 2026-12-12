@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.common.adapter_model.TripsListLinkItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.common.adapter_model.TripsListLinkItemActions" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/content_background"
+        android:paddingBottom="@{item.lastItem ? @dimen/shadow_02 : @dimen/shadow_none}">
+
+        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+            android:id="@+id/m_list_link_view"
+            style="@style/MListLink.Type4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> adapterAction.onListLinkItemClicked(item.titleResId)}"
+            android:paddingHorizontal="@dimen/space_xlarge"
+            android:paddingVertical="@dimen/space_large"
+            app:brandCodeForMListLinkView="@{item.brandCodeForIcon}"
+            app:clickAnimation="@{true}"
+            app:headerOneStyle="@style/Text.SubTitle.Medium"
+            app:headerOneText="@{item.titleResId}"
+            app:horizontalDividerVisible="false"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:startImageIcon="@{item.startIconResId}"
+            tools:headerOneText="Room Directions"
+            tools:startImageIcon="@drawable/ic_room_ready_10" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

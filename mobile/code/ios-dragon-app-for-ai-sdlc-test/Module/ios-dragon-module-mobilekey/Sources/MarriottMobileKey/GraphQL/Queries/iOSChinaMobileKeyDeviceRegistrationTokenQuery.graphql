@@ -1,0 +1,27 @@
+query iOSChinaMobileKeyDeviceRegistrationTokenQuery($input: HotelOpsDeviceRegistrationTokenInput!) { 
+    hotelOperations {  
+        guestServices {  
+            deviceRegistrationToken(input: $input) {  
+                ... on HotelOpsDeviceRegistrationToken { 
+                    deviceId 
+                    count 
+                    vendorRegistrationTokens {  
+                        error { 
+                          ...iOSChinaMobileKeyResponseStatusFragment
+                        } 
+                        expiresAt 
+                        issuedAt 
+                        name 
+                        token 
+                    } 
+                } 
+                ... on HotelOpsDeviceRegistrationTokenErrors { 
+                    errors { 
+                        ...iOSChinaMobileKeyResponseStatusFragment
+                    } 
+                } 
+            } 
+        } 
+    } 
+}
+

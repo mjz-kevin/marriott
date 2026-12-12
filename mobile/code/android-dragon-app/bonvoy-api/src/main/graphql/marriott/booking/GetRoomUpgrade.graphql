@@ -1,0 +1,124 @@
+query androidGetRoomUpgrade($orderId: ID!, $membersOnly: Boolean, $limit: Int, $offset: Int, $sort: OrderLineItemUpsellSort, $useDacMedia: Boolean = false) {
+    order(id: $orderId) {
+        items {
+            property {
+                ... on Hotel {
+                    id
+                    basicInformation {
+                        ... on HotelBasicInformation {
+                            name
+                        }
+                    }
+                }
+            }
+            upsellConnection(membersOnly: $membersOnly, limit: $limit, offset: $offset, sort: $sort) {
+                edges {
+                    node {
+                        roomType {
+                            photoTour  @skip(if: $useDacMedia) {
+                                metadata {
+                                    imageFile
+                                }
+                            }
+                            photoGallery @include(if: $useDacMedia) {
+                                ... on HotelRoomProductImageConnection {
+                                    edges {
+                                        node {
+                                            imageUrls {
+                                                classicHorizontal
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        basicInformation {
+                            type {
+                                id
+                            }
+                            description
+                            name
+                            representativeRoom
+                            membersOnly
+                            freeCancellationUntil
+                            oldRates
+                        }
+                        productId
+                        rates {
+                            rateAmountsByMode {
+                                averageNightlyRatePerUnit {
+                                    amount {
+                                        ...amountFields
+                                    }
+                                }
+                            }
+                            rateName
+                        }
+                        totalPricing {
+                            rateAmountsByMode {
+                                grandTotal {
+                                    amount {
+                                        ...amountFields
+                                    }
+                                }
+                                subTotalPerQuantity {
+                                    amount {
+                                        ...amountFields
+                                    }
+                                }
+                                totalTaxesPerQuantity {
+                                    amount {
+                                        ...amountFields
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            product {
+                ... on HotelRoom {
+                    rates {
+                        rateAmountsByMode {
+                            averageNightlyRatePerUnit {
+                                amount {
+                                    ...amountFields
+                                }
+                            }
+                        }
+                    }
+                    basicInformation {
+                        oldRates
+                        roomsAvailable
+                        actualRoomsAvailable
+                    }
+                    availableAddOns {
+                        addOns {
+                            category {
+                                ...codeDescriptionFields
+                            }
+                            description
+                            id
+                            status {
+                                ...codeDescriptionFields
+                            }
+                        }
+                    }
+                }
+            }
+            addOns {
+                description
+                id
+                category {
+                    ...codeDescriptionFields
+                }
+                startDate
+                endDate
+                status {
+                    ...codeDescriptionFields
+                }
+                ordinal
+            }
+        }
+    }
+}

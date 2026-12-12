@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <import type="com.marriott.mrt.v10.features.trips.sub_features.checkout.view_model.CheckoutPage" />
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.trips.sub_features.checkout.view_model.CheckoutViewModel" />
+    </data>
+
+    <com.marriott.components.motion.MRTMotionLayout
+        android:id="@+id/collapsableLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/base_background"
+        android:orientation="vertical"
+        app:applyStatusInsetPadding="@{true}"
+        app:layoutDescription="@xml/collapsable_header_scene_10">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/anchor_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/collapsable_header_large_text_view">
+
+            <include
+                android:id="@+id/layout_checkout"
+                layout="@layout/nomad_layout_checkout_10"
+                android:visibility="@{viewModel.viewState.page == CheckoutPage.CHECKOUT}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:viewModel="@{viewModel}" />
+
+            <include
+                android:id="@+id/layout_checkout_currency_selection"
+                layout="@layout/nomad_layout_checkout_currency_10"
+                android:visibility="@{viewModel.viewState.page == CheckoutPage.CURRENCY_SELECTION}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:viewModel="@{viewModel}" />
+
+            <include
+                android:id="@+id/layout_checkout_confirmation"
+                layout="@layout/nomad_layout_checkout_confirmation_10"
+                android:visibility="@{viewModel.viewState.page == CheckoutPage.CHECKOUT_CONFIRMATION}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:viewModel="@{viewModel}" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <include
+            android:id="@+id/included_header_layout"
+            layout="@layout/collapsable_header_layout_10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_medium"
+            android:layout_marginEnd="@dimen/space_medium"
+            app:altBackground="@{true}"
+            app:hideRightButton="@{true}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:onLeftAction="@{() -> viewModel.navigateBack()}"
+            app:titleRes="@{viewModel.viewState.headerText}" />
+
+    </com.marriott.components.motion.MRTMotionLayout>
+</layout>

@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>DKTimedAccess Class Reference</title>
+    <link rel="stylesheet" type="text/css" href="../css/jazzy.css" />
+    <link rel="stylesheet" type="text/css" href="../css/highlight.css" />
+    <meta charset='utf-8'>
+    <script src="../js/jquery.min.js" defer></script>
+    <script src="../js/jazzy.js" defer></script>
+    
+  </head>
+  <body>
+    <a name="//apple_ref/objc/Class/DKTimedAccess" class="dashAnchor"></a>
+    <a title="DKTimedAccess Class Reference"></a>
+    <header>
+      <div class="content-wrapper">
+        <p><a href="../index.html">TRFramework 4.5.1</a> (100% documented)</p>
+      </div>
+    </header>
+    <div class="content-wrapper">
+      <p id="breadcrumbs">
+        <a href="../index.html">TRFramework Reference</a>
+        <img id="carat" src="../img/carat.png" alt=""/>
+        DKTimedAccess Class Reference
+      </p>
+    </div>
+    <div class="content-wrapper">
+      <nav class="sidebar">
+        <ul class="nav-groups">
+          <li class="nav-group-name">
+            <a href="../Categories.html">Categories</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Categories/NSData%28DKFrameworkNSDataExtensions%29.html">NSData(DKFrameworkNSDataExtensions)</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Categories/NSError%28TRFramework%29.html">NSError(TRFramework)</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Classes.html">Classes</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Classes/DKAuditLogRecord.html">DKAuditLogRecord</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKClaimModuleRequest.html">DKClaimModuleRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKClaimModuleResponse">DKClaimModuleResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKCoreData.html">DKCoreData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKFrameworkConfig.html">DKFrameworkConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKKeychain.html">DKKeychain</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKModuleAccessHours.html">DKModuleAccessHours</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKModuleAdvertisement.html">DKModuleAdvertisement</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKModuleClaimProfile.html">DKModuleClaimProfile</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKModuleSession.html">DKModuleSession</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKModuleTimeWindow.html">DKModuleTimeWindow</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKOperationAuthentication.html">DKOperationAuthentication</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKOperationRequest.html">DKOperationRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKOperationResponse.html">DKOperationResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKOwnerPermission.html">DKOwnerPermission</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKPrimaryOpenRequest.html">DKPrimaryOpenRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKPrimaryOpenResponse">DKPrimaryOpenResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKReadAuditLogRequest.html">DKReadAuditLogRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKReadAuditLogResponse.html">DKReadAuditLogResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKReadConfigRequest">DKReadConfigRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKReadConfigResponse.html">DKReadConfigResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKRemoteRebootRequest.html">DKRemoteRebootRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKRemoteRebootResponse">DKRemoteRebootResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKReturnModuleRequest.html">DKReturnModuleRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKReturnModuleResponse">DKReturnModuleResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKSecondaryOpenRequest.html">DKSecondaryOpenRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKSecondaryOpenResponse.html">DKSecondaryOpenResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKStringPair.html">DKStringPair</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKTimedAccess.html">DKTimedAccess</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKTracking.html">DKTracking</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKWriteConfigRequest.html">DKWriteConfigRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKWriteConfigResponse">DKWriteConfigResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRBeacon.html">TRBeacon</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRBrokerConfig.html">TRBrokerConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRComponentVersion.html">TRComponentVersion</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRDevice.html">TRDevice</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRDeviceFlashRequest.html">TRDeviceFlashRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRDeviceInstallRequest.html">TRDeviceInstallRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRDeviceName.html">TRDeviceName</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRDiscoveryRequest.html">TRDiscoveryRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRFirmwareImage.html">TRFirmwareImage</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRFirmwareSet.html">TRFirmwareSet</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRFlashImageProgress.html">TRFlashImageProgress</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRFramework.html">TRFramework</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRHostSession.html">TRHostSession</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRLogEntry.html">TRLogEntry</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRMetering.html">TRMetering</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TROwner.html">TROwner</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRPayloadRequest.html">TRPayloadRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRSyncRequest.html">TRSyncRequest</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Constants.html">Constants</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@DKFrameworkConfigKeyBleCommSetupTimeout">DKFrameworkConfigKeyBleCommSetupTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@DKFrameworkConfigKeyBleConnectAttempts">DKFrameworkConfigKeyBleConnectAttempts</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@DKFrameworkConfigKeyBleConnectTimeout">DKFrameworkConfigKeyBleConnectTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@DKFrameworkConfigKeyBleMessageTimeout">DKFrameworkConfigKeyBleMessageTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@DKFrameworkConfigKeyServerCommTimeout">DKFrameworkConfigKeyServerCommTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkAutoSyncEndedNotification">TRFrameworkAutoSyncEndedNotification</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkBluetoothStateChangedNotification">TRFrameworkBluetoothStateChangedNotification</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigAutosyncEnabled">TRFrameworkConfigAutosyncEnabled</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigBrokerCommSetupTimeout">TRFrameworkConfigBrokerCommSetupTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigBrokerConnectAttempts">TRFrameworkConfigBrokerConnectAttempts</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigBrokerConnectTimeout">TRFrameworkConfigBrokerConnectTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigBrokerMessageTimeout">TRFrameworkConfigBrokerMessageTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigKeychainAccessLevel">TRFrameworkConfigKeychainAccessLevel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigPassiveScanningEnabled">TRFrameworkConfigPassiveScanningEnabled</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigServerCommTimeout">TRFrameworkConfigServerCommTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkVersionNumber">TRFrameworkVersionNumber</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkVersionString">TRFrameworkVersionString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRSyncNotificationKeySyncRequest">TRSyncNotificationKeySyncRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRSyncNotificationKeyTriggeredFrom">TRSyncNotificationKeyTriggeredFrom</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kDKKeychainErrorDomain">kDKKeychainErrorDomain</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kDefaultPostFlashDiscoveryDelay">kDefaultPostFlashDiscoveryDelay</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kDefaultPostFlashTimeout">kDefaultPostFlashTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kFlashNow">kFlashNow</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kFlashStartDelayMax">kFlashStartDelayMax</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kFlashStartDelayMin">kFlashStartDelayMin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kIntentTypeMaxLength">kIntentTypeMaxLength</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultAllowDupBeacons">kTRDiscoveryRequestDefaultAllowDupBeacons</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultBeaconLoggingMode">kTRDiscoveryRequestDefaultBeaconLoggingMode</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultIncludeUnclaimedModules">kTRDiscoveryRequestDefaultIncludeUnclaimedModules</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultIntentToOpenRssi">kTRDiscoveryRequestDefaultIntentToOpenRssi</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultIntentToOpenTime">kTRDiscoveryRequestDefaultIntentToOpenTime</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultOutOfRangeTimeout">kTRDiscoveryRequestDefaultOutOfRangeTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultRssiAverageParam">kTRDiscoveryRequestDefaultRssiAverageParam</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultRssiFilterLevel">kTRDiscoveryRequestDefaultRssiFilterLevel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultRssiOutOfRangeFilterLevel">kTRDiscoveryRequestDefaultRssiOutOfRangeFilterLevel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultUpdateFrequency">kTRDiscoveryRequestDefaultUpdateFrequency</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkBrokerAdvertisementConstant">kTRFrameworkBrokerAdvertisementConstant</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkBrokerAdvertisementMicrosecondsConstant">kTRFrameworkBrokerAdvertisementMicrosecondsConstant</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultAutosyncEnabled">kTRFrameworkDefaultAutosyncEnabled</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultBrokerCommSetupTimeout">kTRFrameworkDefaultBrokerCommSetupTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultBrokerConnectAttempts">kTRFrameworkDefaultBrokerConnectAttempts</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultBrokerConnectTimeout">kTRFrameworkDefaultBrokerConnectTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultBrokerMessageTimeout">kTRFrameworkDefaultBrokerMessageTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultCredentialSyncFrequency">kTRFrameworkDefaultCredentialSyncFrequency</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultInvalidFrameAckLimit">kTRFrameworkDefaultInvalidFrameAckLimit</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultInventoryApiUrl">kTRFrameworkDefaultInventoryApiUrl</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultNoDeviceOnScanSyncDelay">kTRFrameworkDefaultNoDeviceOnScanSyncDelay</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultServerCommTimeout">kTRFrameworkDefaultServerCommTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkErrorDomain">kTRFrameworkErrorDomain</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkInvalidApiCallMethodKey">kTRFrameworkInvalidApiCallMethodKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkInvalidApiCallReasonKey">kTRFrameworkInvalidApiCallReasonKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkInvalidParamKey">kTRFrameworkInvalidParamKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkInvalidParamReasonKey">kTRFrameworkInvalidParamReasonKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkKeyboxSessionTimeKey">kTRFrameworkKeyboxSessionTimeKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkUnderlyingErrorCodeKey">kTRFrameworkUnderlyingErrorCodeKey</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Enums.html">Enumerations</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Enums/DKAuthorizationAction.html">DKAuthorizationAction</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/DKClaimModuleRequestState.html">DKClaimModuleRequestState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/DKDownloadType.html">DKDownloadType</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/DKInstallOpenType.html">DKInstallOpenType</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/DKReturnModuleRequestState.html">DKReturnModuleRequestState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRBeaconLoggingMode.html">TRBeaconLoggingMode</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRDeviceConnectionState.html">TRDeviceConnectionState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRFeature.html">TRFeature</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRFlashImageState.html">TRFlashImageState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRFlashState.html">TRFlashState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRFrameworkError.html">TRFrameworkError</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRInstallState.html">TRInstallState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRSyncType.html">TRSyncType</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Protocols.html">Protocols</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Protocols/TRLocationProvider.html">TRLocationProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Protocols/TRSyncGeoLocationProvider.html">TRSyncGeoLocationProvider</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Type%20Definitions.html">Type Definitions</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKClaimModuleCompletionBlock">DKClaimModuleCompletionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKClaimModuleProgressBlock">DKClaimModuleProgressBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKPrimaryOpenBlock">DKPrimaryOpenBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKReadAuditLogCompletionBlock">DKReadAuditLogCompletionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:DKReadAuditLogRequest.h@T@DKReadAuditLogProgressBlock">DKReadAuditLogProgressBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKReadConfigBlock">DKReadConfigBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKRemoteRebootCompletionBlock">DKRemoteRebootCompletionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKReturnModuleCompletionBlock">DKReturnModuleCompletionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKReturnModuleProgressBlock">DKReturnModuleProgressBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKSecondaryOpenBlock">DKSecondaryOpenBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKWriteConfigBlock">DKWriteConfigBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@TRDeviceBlock">TRDeviceBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@TRDeviceOperationBlock">TRDeviceOperationBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestDeviceEnteredIntentRegionBlock">TRDiscoveryRequestDeviceEnteredIntentRegionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestDeviceExitedIntentRegionBlock">TRDiscoveryRequestDeviceExitedIntentRegionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestErrorEncounteredBlock">TRDiscoveryRequestErrorEncounteredBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestNearbyDevicesChangedBlock">TRDiscoveryRequestNearbyDevicesChangedBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestScanEndedBlock">TRDiscoveryRequestScanEndedBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestScanStartedBlock">TRDiscoveryRequestScanStartedBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestShouldAuthenticateBlock">TRDiscoveryRequestShouldAuthenticateBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestShouldConnectBlock">TRDiscoveryRequestShouldConnectBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRSyncRequest.h@T@TRSyncCompletedCallback">TRSyncCompletedCallback</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Functions.html">Functions</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@DKAuthorizationActionToString">DKAuthorizationActionToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@DKClaimModuleRequestStateToString">DKClaimModuleRequestStateToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@DKDownloadTypeToString">DKDownloadTypeToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@DKReturnModuleRequestStateToString">DKReturnModuleRequestStateToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@TRBeaconLoggingModeToString">TRBeaconLoggingModeToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@TRDeviceConnectionStateToString">TRDeviceConnectionStateToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@TRFeatureToString">TRFeatureToString</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <article class="main-content">
+        <section>
+          <section class="section">
+            <h1>DKTimedAccess</h1>
+              <div class="declaration">
+                <div class="language">
+                  
+                  <pre class="highlight objective_c"><code><span class="k">@interface</span> <span class="nc">DKTimedAccess</span> <span class="p">:</span> <span class="nc">NSObject</span></code></pre>
+
+                </div>
+              </div>
+            <p>DKTimedAccess represents a single entry in the DirectKey™ module&rsquo;s
+configuration.  DirectKey™ modules support varying number of Timed access
+slots.  Each slot defines a start and end time and a bitmask for which days
+of the week the rules apply to.</p>
+
+<p>Timed Access is a module level configuration to restrict access to a module</p>
+
+          </section>
+          <section class="section task-group-section">
+            <div class="task-group">
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)DKTimedAccess(py)slotIndex"></a>
+                    <a name="//apple_ref/objc/Property/slotIndex" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)DKTimedAccess(py)slotIndex">slotIndex</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The slot index.  Each DirectKey™ module supports N timed access slots, and
+this is the zero based index of which slot this object represents</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="kt">int</span> <span class="n">slotIndex</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)DKTimedAccess(py)isEnabled"></a>
+                    <a name="//apple_ref/objc/Property/isEnabled" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)DKTimedAccess(py)isEnabled">isEnabled</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Toggle for whether this slot is enabled or not.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="n">BOOL</span> <span class="n">isEnabled</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)DKTimedAccess(py)startTime"></a>
+                    <a name="//apple_ref/objc/Property/startTime" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)DKTimedAccess(py)startTime">startTime</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Start time in total minutes from midnight.</p>
+<div class="aside aside-note">
+    <p class="aside-title">Note</p>
+    To set start time, use the <code><a href="../Classes/DKTimedAccess.html#/c:objc(cs)DKTimedAccess(im)setStartHour:minutes:">-[DKTimedAccess setStartHour:minutes:]</a></code>
+
+</div>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="kt">int</span> <span class="n">startTime</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)DKTimedAccess(py)endTime"></a>
+                    <a name="//apple_ref/objc/Property/endTime" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)DKTimedAccess(py)endTime">endTime</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>End time in total minutes from midnight.</p>
+<div class="aside aside-note">
+    <p class="aside-title">Note</p>
+    To set end time, use the <code><a href="../Classes/DKTimedAccess.html#/c:objc(cs)DKTimedAccess(im)setEndHour:minutes:">-[DKTimedAccess setEndHour:minutes:]</a></code>
+
+</div>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="kt">int</span> <span class="n">endTime</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)DKTimedAccess(py)sundayEnabled"></a>
+                    <a name="//apple_ref/objc/Property/sundayEnabled" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)DKTimedAccess(py)sundayEnabled">sundayEnabled</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicating if these timed access rules are applied on Sundays</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="n">BOOL</span> <span class="n">sundayEnabled</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)DKTimedAccess(py)mondayEnabled"></a>
+                    <a name="//apple_ref/objc/Property/mondayEnabled" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)DKTimedAccess(py)mondayEnabled">mondayEnabled</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicating if these timed access rules are applied on Mondays</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="n">BOOL</span> <span class="n">mondayEnabled</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)DKTimedAccess(py)tuesdayEnabled"></a>
+                    <a name="//apple_ref/objc/Property/tuesdayEnabled" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)DKTimedAccess(py)tuesdayEnabled">tuesdayEnabled</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicating if these timed access rules are applied on Tuesdays</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="n">BOOL</span> <span class="n">tuesdayEnabled</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)DKTimedAccess(py)wednesdayEnabled"></a>
+                    <a name="//apple_ref/objc/Property/wednesdayEnabled" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)DKTimedAccess(py)wednesdayEnabled">wednesdayEnabled</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicating if these timed access rules are applied on Wednesdays</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="n">BOOL</span> <span class="n">wednesdayEnabled</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)DKTimedAccess(py)thursdayEnabled"></a>
+                    <a name="//apple_ref/objc/Property/thursdayEnabled" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)DKTimedAccess(py)thursdayEnabled">thursdayEnabled</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicating if these timed access rules are applied on Thursdays</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="n">BOOL</span> <span class="n">thursdayEnabled</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)DKTimedAccess(py)fridayEnabled"></a>
+                    <a name="//apple_ref/objc/Property/fridayEnabled" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)DKTimedAccess(py)fridayEnabled">fridayEnabled</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicating if these timed access rules are applied on Fridays</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="n">BOOL</span> <span class="n">fridayEnabled</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)DKTimedAccess(py)saturdayEnabled"></a>
+                    <a name="//apple_ref/objc/Property/saturdayEnabled" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)DKTimedAccess(py)saturdayEnabled">saturdayEnabled</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Flag indicating if these timed access rules are applied on Saturdays</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="n">BOOL</span> <span class="n">saturdayEnabled</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)DKTimedAccess(py)startHour"></a>
+                    <a name="//apple_ref/objc/Property/startHour" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)DKTimedAccess(py)startHour">startHour</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>int representing the hour of start for the timed access</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="kt">int</span> <span class="n">startHour</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)DKTimedAccess(py)startMinute"></a>
+                    <a name="//apple_ref/objc/Property/startMinute" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)DKTimedAccess(py)startMinute">startMinute</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>int representing the minute of start for the timed access</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="kt">int</span> <span class="n">startMinute</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)DKTimedAccess(py)endHour"></a>
+                    <a name="//apple_ref/objc/Property/endHour" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)DKTimedAccess(py)endHour">endHour</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>int representing the hour of end for the timed access</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="kt">int</span> <span class="n">endHour</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)DKTimedAccess(py)endMinute"></a>
+                    <a name="//apple_ref/objc/Property/endMinute" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)DKTimedAccess(py)endMinute">endMinute</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>int representing the minute of end for the timed access</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span> <span class="kt">int</span> <span class="n">endMinute</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)DKTimedAccess(im)setStartHour:minutes:"></a>
+                    <a name="//apple_ref/objc/Method/-setStartHour:minutes:" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)DKTimedAccess(im)setStartHour:minutes:">-setStartHour:<wbr>minutes:<wbr></a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Sets the Start Time value from an Hour/Minute pair.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">setStartHour</span><span class="p">:(</span><span class="kt">int</span><span class="p">)</span><span class="nv">hours</span> <span class="nf">minutes</span><span class="p">:(</span><span class="kt">int</span><span class="p">)</span><span class="nv">minutes</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>hours</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>a twenty four hour value from 0-23</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>minutes</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>a minute value that is a multiple of 15</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)DKTimedAccess(im)setEndHour:minutes:"></a>
+                    <a name="//apple_ref/objc/Method/-setEndHour:minutes:" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)DKTimedAccess(im)setEndHour:minutes:">-setEndHour:<wbr>minutes:<wbr></a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Sets the End Time value from an Hour/Minute pair.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">setEndHour</span><span class="p">:(</span><span class="kt">int</span><span class="p">)</span><span class="nv">hours</span> <span class="nf">minutes</span><span class="p">:(</span><span class="kt">int</span><span class="p">)</span><span class="nv">minutes</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>hours</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>a twenty four hour value from 0-23</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>minutes</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>a minute value that is a multiple of 15</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)DKTimedAccess(im)readableDaysOfWeek"></a>
+                    <a name="//apple_ref/objc/Method/-readableDaysOfWeek" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)DKTimedAccess(im)readableDaysOfWeek">-readableDaysOfWeek</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">nonnull</span> <span class="n">NSString</span> <span class="o">*</span><span class="p">)</span><span class="n">readableDaysOfWeek</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>string representing Days for the access</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)DKTimedAccess(im)toDictionary"></a>
+                    <a name="//apple_ref/objc/Method/-toDictionary" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)DKTimedAccess(im)toDictionary">-toDictionary</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Creates a developer friendly NSDictionary representation of this object</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">nonnull</span> <span class="n">NSDictionary</span> <span class="o">*</span><span class="p">)</span><span class="n">toDictionary</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>an NSDictionary</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </section>
+        <section id="footer">
+          <br>
+          <img src="../carrier.png"\>
+          <br>
+          <br>
+          Carrier Proprietary and Confidential<br><br>&copy; 2023 Carrier. All rights reserved.<br><br>
+        </section>
+      </article>
+    </div>
+  </body>
+</html>

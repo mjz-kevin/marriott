@@ -1,0 +1,43 @@
+.DS_Store
+
+# Python 缓存
+__pycache__/
+.pytest_cache/
+
+# ruff缓存
+.ruff_cache/
+
+# 虚拟环境
+.venv/
+
+# 测试报告和日志
+reports/
+.reports/
+screenshots/
+*.log
+report.html
+tests/mobile/allure_results/
+tests/mobile/allure_report/
+allure-results/
+allure-results-all/
+allure_results/
+allure_report/
+
+# IDE 配置
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# env 文件
+config/env/*
+
+# cursor
+.cursor/
+
+# PyCharm plugin build
+pycharm-plugin/.gradle/
+pycharm-plugin/build/
+pycharm-plugin/.intellijPlatform/
+pycharm-plugin/gradle/certs/
+pycharm-plugin/gradle/jbr-cacerts
+pycharm-plugin/.jdk/

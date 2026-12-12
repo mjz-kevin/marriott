@@ -1,0 +1,14 @@
+mutation androidUpdateUserPersonalInformation($payload : UpdateCustomerPersonalInformationInput!){
+    updateCustomerPersonalInformation(input :$payload){
+        personalInformation {
+            birthday
+            preferredLanguage {
+                code
+            }
+        }
+
+        status {
+            ...responseStatus
+        }
+    }
+}

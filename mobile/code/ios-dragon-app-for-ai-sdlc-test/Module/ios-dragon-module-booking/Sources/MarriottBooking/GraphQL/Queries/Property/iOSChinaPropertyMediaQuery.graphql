@@ -1,0 +1,12 @@
+query iOSChinaPropertyMediaQuery($marshaCode : ID!){
+	property(id: $marshaCode) {
+		media {
+			photoGallery {
+				...iOSChinaMediaGalleryFragment
+			}
+			primaryImage {
+				...iOSChinaProductImageFragment
+			}
+		}
+	}
+}

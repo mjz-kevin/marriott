@@ -1,0 +1,99 @@
+*                                              @mobile/team-dragon-c2c
+lint.xml                                       @mobile/team-dragon-c2c
+app/lint-baseline.xml                          @mobile/team-dragon-c2c
+detekt/                                        @mobile/team-dragon-c2c
+
+
+#
+# Items here require trips approval.
+#
+trips/                                          @mobile/team-dragon-c2c
+/lockframework/                                 @mobile/team-dragon-c2c
+repositories/chat                               @mobile/team-dragon-c2c
+repositories/folio                              @mobile/team-dragon-c2c
+repositories/mobile_key                         @mobile/team-dragon-c2c
+repositories/trips                              @mobile/team-dragon-c2c
+repositories/traveler_content                   @mobile/team-dragon-c2c
+repositories/shared_key                         @mobile/team-dragon-c2c
+repositories/room_details                       @mobile/team-dragon-c2c
+gql_fragment_extensions/trips                   @mobile/team-dragon-c2c
+
+#
+# Items here require loyalty approval.
+#
+loyalty/                                        @mobile/team-dragon-c2c
+wishlist/                                       @mobile/team-dragon-c2c
+hvmb/                                           @mobile/team-dragon-c2c
+common/payments/                                @mobile/team-dragon-c2c
+
+#
+# Items here require commerce approval.
+#
+booking/                                        @mobile/team-dragon-c2c
+common/payments/                                @mobile/team-dragon-c2c
+repositories/order                              @mobile/team-dragon-c2c
+repositories/products                           @mobile/team-dragon-c2c
+repositories/guest                              @mobile/team-dragon-c2c
+carts/                                          @mobile/team-dragon-c2c
+summary_of_charges/                             @mobile/team-dragon-c2c
+rooms_rates/                                    @mobile/team-dragon-c2c
+
+#
+# Items here require Trips approval in the booking path.
+#
+booking/sub_features/hotel_details              @mobile/team-dragon-c2c
+booking/sub_features/hotel_details_amenities    @mobile/team-dragon-c2c
+
+#
+# Items here require commerce or trips approval.
+#
+/app/src/main/java/com/marriott/mrt/v10/model/  @mobile/team-dragon-c2c
+
+#
+# Items here require look approval.
+#
+/app/src/main/java/com/marriott/mrt/v10/features/home/   @mobile/team-dragon-c2c
+/app/src/main/java/com/marriott/mrt/v10/features/search/ @mobile/team-dragon-c2c
+/app/src/test/java/com/marriott/mrt/v10/features/search/ @mobile/team-dragon-c2c
+booking/sub_features/search_*/                           @mobile/team-dragon-c2c
+booking/sub_features/offer_details*/                     @mobile/team-dragon-c2c
+booking/sub_features/category_search/                    @mobile/team-dragon-c2c
+booking/sub_features/calendar/                           @mobile/team-dragon-c2c
+booking/sub_features/special_rates/                      @mobile/team-dragon-c2c
+list_item_home_hero_layout_*.xml                         @mobile/team-dragon-c2c
+category_search_*.xml                                    @mobile/team-dragon-c2c
+default_home_hero_10.webp                                @mobile/team-dragon-c2c
+
+#
+# Items here require upsell approval.
+#
+upsell/                                         @mobile/team-dragon-c2c
+cobrand/                                        @mobile/team-dragon-c2c
+
+#Gradle Files
+*.gradle                                        @mobile/team-dragon-c2c
+
+#any Style File
+styles*.xml                                     @mobile/team-dragon-c2c
+styles.xml                                      @mobile/team-dragon-c2c
+themes*.xml                                     @mobile/team-dragon-c2c
+themes.xml                                      @mobile/team-dragon-c2c
+
+#any Manifest change
+androidManifest.xml                             @mobile/team-dragon-c2c
+
+#XML Ownership by team
+look_*.xml                                      @mobile/team-dragon-c2c
+platform_*.xml                                  @mobile/team-dragon-c2c
+commerce_*.xml                                  @mobile/team-dragon-c2c
+trips_*.xml                                     @mobile/team-dragon-c2c
+upsell_*.xml                                    @mobile/team-dragon-c2c
+nomad_*.xml                                     @mobile/team-dragon-c2c
+loyalty_*.xml                                   @mobile/team-dragon-c2c
+
+#JSON Ownership by team
+look_*.json                                      @mobile/team-dragon-c2c
+
+
+#Ignore schemas, to prevent platform approval.
+app/schemas/com.marriott.mrt.v10.core.persistence.ModelDatabase/

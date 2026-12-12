@@ -1,0 +1,58 @@
+## we have below safelisting review comments from UXL team, take necessary actions if you need to enable this query
+## * The relationshipList will contain duplicates of programPartners, are we sure we need that?
+## * Links { real href } is that needed?  It gets real busy if we’re not using it
+
+query iOSChinaGetPartnershipsAndRelationshipsQuery($customerId: ID!) {
+  loyaltyInformation(customerId: $customerId) {
+	customerId
+
+	programPartners {
+	  airlines {
+		account
+		partner {
+		  code
+		  description
+		  label
+		}
+	  }
+
+	  associations {
+		association {
+		  code
+		  codeType
+		  description
+		}
+	  }
+	  coBrands {
+		partner {
+		  code
+		  label
+		  description
+		  enumCode
+		}
+	  }
+	  href
+	  id
+	  links {
+		rel
+		href
+	  }
+	  relationshipList {
+		... on ProgramPartnerRelationshipList {
+		  relationships {
+			relationshipId
+			relationshipType {
+			  code
+			  lookup
+			}
+			relatedEntityId
+			attributes {
+			  key
+			  value
+			}
+		  }
+		}
+	  }
+	}
+  }
+}

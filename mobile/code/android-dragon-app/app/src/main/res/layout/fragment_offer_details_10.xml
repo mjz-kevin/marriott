@@ -1,0 +1,563 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.booking.sub_features.offer_details.view_model.OfferDetailsViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/offer_details_root_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/offer_details_toolbar"
+            style="@style/Toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:elevation="@dimen/space_xlarge"
+            android:focusable="@{viewModel.viewState.toolbarVisible}"
+            android:gravity="center"
+            android:importantForAccessibility="@{viewModel.viewState.toolbarVisible}"
+            android:minHeight="@dimen/top_toolbar_min_height"
+            android:visibility="@{viewModel.viewState.toolbarVisible}"
+            app:applyStatusInsetPadding="@{true}"
+            app:buttonGravity="center_vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:menu="@menu/menu_offer_details_10"
+            app:navigationIcon="@drawable/ic_arrow_back_10"
+            app:navigationIconTint="@color/icon_action"
+            app:title="@{viewModel.viewState.title}"
+            tools:visibility="gone" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/offer_details_header_contents_constraintLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:elevation="0dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/offer_details_back_button"
+                style="@style/Button.Primary.Square"
+                android:layout_width="@dimen/size_button_square"
+                android:layout_height="@dimen/size_button_square"
+                android:layout_marginStart="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_xlarge"
+                android:contentDescription="@string/BACK_ADA"
+                android:focusable="@{!viewModel.viewState.toolbarVisible}"
+                android:importantForAccessibility="@{!viewModel.viewState.toolbarVisible}"
+                android:onClick="@{() -> viewModel.onBackClicked()}"
+                app:applyStatusInsetMargin="@{true}"
+                app:icon="@drawable/ic_arrow_back_10"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/offer_details_share_button"
+                style="@style/Button.Primary.Square"
+                android:layout_width="@dimen/size_button_square"
+                android:layout_height="@dimen/size_button_square"
+                android:layout_marginTop="@dimen/space_xlarge"
+                android:layout_marginEnd="@dimen/space_xlarge"
+                android:contentDescription="@string/SHARE_SHEET_SHARE"
+                android:focusable="@{!viewModel.viewState.toolbarVisible}"
+                android:importantForAccessibility="@{!viewModel.viewState.toolbarVisible}"
+                android:onClick="@{() -> viewModel.onShareClicked()}"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:applyStatusInsetMargin="@{true}"
+                app:icon="@drawable/ic_share_10"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/offer_details_main_image_view"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@{viewModel.viewState.imageCaption}"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                android:visibility="@{!viewModel.viewState.isLoading}"
+                app:errorDrawableRes="@{viewModel.viewState.fallbackImageRes}"
+                app:imageUrl="@{viewModel.viewState.imageUrl}"
+                app:layout_constraintDimensionRatio="1:0.77"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:layout_height="wrap_content"
+                tools:layout_width="match_parent"
+                tools:src="@drawable/mbop_default_01" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/offer_details_main_image_skeleton_view"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:importantForAccessibility="no"
+                android:visibility="@{viewModel.viewState.isLoading}"
+                app:layout_constraintDimensionRatio="1:0.77"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:skeleton_background="@color/card_border_default" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.coordinatorlayout.widget.CoordinatorLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:elevation="@dimen/space_demi_xlarge">
+
+            <FrameLayout
+                android:id="@+id/offer_details_bottom_sheet_container"
+                style="@style/BottomSheet.Rounded"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/content_background"
+                app:behavior_fitToContents="false"
+                app:behavior_hideable="false"
+                app:gestureInsetBottomIgnored="true"
+                app:layout_behavior="@string/bottom_sheet_behavior"
+                tools:behavior_peekHeight="560dp">
+
+                <androidx.core.widget.NestedScrollView
+                    android:id="@+id/offer_details_bottom_sheet_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="@{!viewModel.viewState.isLoading}">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingHorizontal="@dimen/space_xlarge"
+                        android:paddingBottom="@dimen/space_xlarge">
+
+                        <ImageView
+                            android:id="@+id/offer_tag_image_view"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_marginTop="@dimen/space_demi_xlarge"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_tag_10"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:tint="@{viewModel.viewState.offerTagTint}"
+                            tools:tint="@color/icon_decorative" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/offer_label_text_view"
+                            style="@style/Text.SubTitle.XLarge"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_demi_xlarge"
+                            android:gravity="center_vertical|center_horizontal"
+                            android:maxLines="3"
+                            android:text="@{viewModel.viewState.title}"
+                            app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/offer_tag_image_view"
+                            tools:text="NYC: Get 5,000 bonus points per stay" />
+
+                        <View
+                            android:id="@+id/offer_label_divider_top"
+                            style="@style/Divider.Horizontal"
+                            android:layout_width="0dp"
+                            android:layout_height="@dimen/border_width_thin"
+                            android:layout_marginTop="@dimen/space_demi_xlarge"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/offer_label_text_view" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/offer_begins_label_text_view"
+                            style="@style/Text.Label.Small.Alternate"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_large"
+                            android:text="@string/OFFER_DETAILS_SCREEN_OFFER_BEGINS_TEXT"
+                            app:layout_constraintEnd_toStartOf="@+id/offer_begins_value_text_view"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/offer_label_divider_top" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/offer_begins_value_text_view"
+                            style="@style/Text.Label.Small.Alternate"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_large"
+                            android:gravity="end|center_horizontal"
+                            android:text="@{viewModel.viewState.startDate}"
+                            app:layout_constraintBaseline_toBaselineOf="@+id/offer_begins_label_text_view"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toEndOf="@+id/offer_begins_label_text_view"
+                            app:layout_constraintTop_toBottomOf="@+id/offer_label_divider_top"
+                            tools:text="January 1" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/offer_ends_label_text_view"
+                            style="@style/Text.Label.Small.Alternate"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_large"
+                            android:text="@string/OFFER_DETAILS_SCREEN_OFFER_ENDS_TEXT"
+                            app:layout_constraintEnd_toStartOf="@+id/offer_ends_value_text_view"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/offer_begins_label_text_view" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/offer_ends_value_text_view"
+                            style="@style/Text.Label.Small.Alternate"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_large"
+                            android:gravity="end|center_horizontal"
+                            android:text="@{viewModel.viewState.endDate}"
+                            app:layout_constraintBaseline_toBaselineOf="@+id/offer_ends_label_text_view"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toEndOf="@+id/offer_ends_label_text_view"
+                            app:layout_constraintTop_toBottomOf="@+id/offer_begins_value_text_view"
+                            tools:text="March 6" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/offer_minimum_stay_label_text_view"
+                            style="@style/Text.Label.Small.Alternate"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_large"
+                            android:text="@string/OFFER_DETAILS_SCREEN_MINIMUM_STAY_TEXT"
+                            app:layout_constraintEnd_toStartOf="@+id/offer_minimum_stay_value_text_view"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/offer_ends_label_text_view" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/offer_minimum_stay_value_text_view"
+                            style="@style/Text.Label.Small.Alternate"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_large"
+                            android:gravity="end|center_horizontal"
+                            android:text="@{viewModel.viewState.minimumStay}"
+                            app:layout_constraintBaseline_toBaselineOf="@+id/offer_minimum_stay_label_text_view"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toEndOf="@+id/offer_minimum_stay_label_text_view"
+                            app:layout_constraintTop_toBottomOf="@+id/offer_ends_value_text_view"
+                            tools:text="5 Nights" />
+
+                        <View
+                            android:id="@+id/offer_label_divider_bottom"
+                            style="@style/Divider.Horizontal"
+                            android:layout_width="0dp"
+                            android:layout_height="@dimen/border_width_thin"
+                            android:layout_marginTop="@dimen/space_large"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/offer_minimum_stay_label_text_view" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/offer_description_heading_text_view"
+                            style="@style/Text.Overline"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_xlarge"
+                            android:text="@string/OFFER_DETAILS_SCREEN_DETAILS_HEADING"
+                            app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/offer_label_divider_bottom" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/offer_description_teaser_text_view"
+                            style="@style/Text.Body.Medium"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_large"
+                            app:htmlText="@{viewModel.viewState.descriptionTeaser}"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/offer_description_heading_text_view"
+                            tools:text="Enjoy savings of up to 25% when you book 2 night stays." />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/offer_description_text_view"
+                            style="@style/Text.Body.Medium"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_large"
+                            app:htmlText="@{viewModel.viewState.description}"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/offer_description_teaser_text_view"
+                            tools:text="Stay longer at Four Points by Sheraton Niagara Falls. From March 10 2021– January 31, 2022, save up to 25% when you book 2 nights." />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/offer_terms_heading_text_view"
+                            style="@style/Text.Body.Small"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_demi_xlarge"
+                            android:drawableEnd="@drawable/info_icon_10"
+                            android:drawablePadding="@dimen/space_small"
+                            android:drawableTint="@color/icon_default"
+                            android:foreground="?android:attr/selectableItemBackground"
+                            android:onClick="@{() -> viewModel.onTermsClicked()}"
+                            android:text="@string/OFFER_DETAILS_SCREEN_TERMS_AND_CONDITIONS_HEADING"
+                            android:visibility="@{viewModel.viewState.termsAndConditions != null}"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/offer_description_text_view"
+                            tools:text="Terms and Conditions" />
+
+                        <!-- This view is necessary since we need to keep CoordinatorLayout as the root view -->
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="@dimen/space_jumbo"
+                            android:layout_marginVertical="@dimen/space_xlarge"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/offer_terms_heading_text_view" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                </androidx.core.widget.NestedScrollView>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/offer_details_skeleton_root_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="@dimen/space_xlarge"
+                    android:paddingBottom="@dimen/space_xlarge"
+                    android:visibility="@{viewModel.viewState.isLoading}"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:visibility="gone">
+
+                    <com.marriott.components.skeleton.SkeletonComponent
+                        android:id="@+id/offer_tag_image_skeleton_view"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginTop="@dimen/space_demi_xlarge"
+                        android:importantForAccessibility="no"
+                        app:cardCornerRadius="30dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:skeleton_background="@color/card_border_default" />
+
+                    <com.marriott.components.skeleton.SkeletonComponent
+                        android:id="@+id/offer_label_text_skeleton_view"
+                        style="@style/Text.SubTitle.XLarge"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/space_demi_xlarge"
+                        android:layout_marginTop="@dimen/space_large"
+                        android:importantForAccessibility="no"
+                        app:cardCornerRadius="@dimen/border_radius_card_default"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/offer_tag_image_skeleton_view"
+                        app:layout_constraintWidth_percent="0.416"
+                        app:skeleton_background="@color/card_border_default" />
+
+                    <com.marriott.components.skeleton.SkeletonComponent
+                        android:id="@+id/offer_text_1_skeleton_view"
+                        android:layout_width="0dp"
+                        android:layout_height="12dp"
+                        android:layout_marginTop="59dp"
+                        app:cardCornerRadius="@dimen/border_radius_card_default"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/offer_label_text_skeleton_view"
+                        app:layout_constraintWidth_percent="0.208"
+                        app:skeleton_background="@color/card_border_default" />
+
+                    <com.marriott.components.skeleton.SkeletonComponent
+                        android:id="@+id/offer_text_2_skeleton_view"
+                        android:layout_width="0dp"
+                        android:layout_height="12dp"
+                        android:layout_marginTop="@dimen/space_large"
+                        app:cardCornerRadius="@dimen/border_radius_card_default"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/offer_text_1_skeleton_view"
+                        app:skeleton_background="@color/card_border_default" />
+
+                    <com.marriott.components.skeleton.SkeletonComponent
+                        android:id="@+id/offer_text_3_skeleton_view"
+                        android:layout_width="0dp"
+                        android:layout_height="12dp"
+                        android:layout_marginTop="@dimen/space_large"
+                        app:cardCornerRadius="@dimen/border_radius_card_default"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/offer_text_2_skeleton_view"
+                        app:skeleton_background="@color/card_border_default" />
+
+                    <com.marriott.components.skeleton.SkeletonComponent
+                        android:id="@+id/offer_text_4_skeleton_view"
+                        android:layout_width="0dp"
+                        android:layout_height="12dp"
+                        android:layout_marginTop="@dimen/space_large"
+                        app:cardCornerRadius="@dimen/border_radius_card_default"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/offer_text_3_skeleton_view"
+                        app:skeleton_background="@color/card_border_default" />
+
+                    <com.marriott.components.skeleton.SkeletonComponent
+                        android:id="@+id/offer_text_5_skeleton_view"
+                        android:layout_width="0dp"
+                        android:layout_height="12dp"
+                        android:layout_marginTop="@dimen/space_large"
+                        app:cardCornerRadius="@dimen/border_radius_card_default"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/offer_text_4_skeleton_view"
+                        app:skeleton_background="@color/card_border_default" />
+
+                    <com.marriott.components.skeleton.SkeletonComponent
+                        android:id="@+id/offer_text_6_skeleton_view"
+                        android:layout_width="0dp"
+                        android:layout_height="12dp"
+                        android:layout_marginTop="@dimen/space_large"
+                        app:cardCornerRadius="@dimen/border_radius_card_default"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/offer_text_5_skeleton_view"
+                        app:layout_constraintWidth_percent="0.621"
+                        app:skeleton_background="@color/card_border_default" />
+
+                    <com.marriott.components.skeleton.SkeletonComponent
+                        android:id="@+id/offer_text_7_skeleton_view"
+                        android:layout_width="0dp"
+                        android:layout_height="12dp"
+                        android:layout_marginTop="@dimen/space_large"
+                        app:cardCornerRadius="@dimen/border_radius_card_default"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/offer_text_6_skeleton_view"
+                        app:layout_constraintWidth_percent="0.416"
+                        app:skeleton_background="@color/card_border_default" />
+
+                    <com.marriott.components.skeleton.SkeletonComponent
+                        android:id="@+id/offer_text_8_skeleton_view"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/space_medium"
+                        android:layout_marginTop="48dp"
+                        app:cardCornerRadius="@dimen/border_radius_card_default"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/offer_text_7_skeleton_view"
+                        app:layout_constraintWidth_percent="0.104"
+                        app:skeleton_background="@color/card_border_default" />
+
+                    <com.marriott.components.skeleton.SkeletonComponent
+                        android:id="@+id/offer_text_9_skeleton_view"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/space_medium"
+                        android:layout_marginTop="@dimen/space_large"
+                        app:cardCornerRadius="@dimen/border_radius_card_default"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/offer_text_8_skeleton_view"
+                        app:skeleton_background="@color/card_border_default" />
+
+                    <com.marriott.components.skeleton.SkeletonComponent
+                        android:id="@+id/offer_text_10_skeleton_view"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/space_medium"
+                        android:layout_marginTop="@dimen/space_large"
+                        app:cardCornerRadius="@dimen/border_radius_card_default"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/offer_text_9_skeleton_view"
+                        app:skeleton_background="@color/card_border_default" />
+
+                    <com.marriott.components.skeleton.SkeletonComponent
+                        android:id="@+id/offer_text_11_skeleton_view"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/space_medium"
+                        android:layout_marginTop="@dimen/space_demi_xlarge"
+                        app:cardCornerRadius="@dimen/border_radius_card_default"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/offer_text_10_skeleton_view"
+                        app:layout_constraintWidth_percent="0.104"
+                        app:skeleton_background="@color/card_border_default" />
+
+                    <com.marriott.components.skeleton.SkeletonComponent
+                        android:id="@+id/offer_text_12_skeleton_view"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/space_medium"
+                        android:layout_marginTop="@dimen/space_large"
+                        app:cardCornerRadius="@dimen/border_radius_card_default"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/offer_text_11_skeleton_view"
+                        app:layout_constraintWidth_percent="0.621"
+                        app:skeleton_background="@color/card_border_default" />
+
+                    <com.marriott.components.skeleton.SkeletonComponent
+                        android:id="@+id/offer_text_13_skeleton_view"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/space_medium"
+                        android:layout_marginTop="@dimen/space_large"
+                        app:cardCornerRadius="@dimen/border_radius_card_default"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/offer_text_12_skeleton_view"
+                        app:skeleton_background="@color/card_border_default" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </FrameLayout>
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/offer_details_sticky_button_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:background="@color/content_background"
+            android:elevation="@dimen/space_xlarge"
+            android:visibility="@{!viewModel.viewState.isLoading}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <View
+                style="@style/Divider.Horizontal"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/border_width_thin"
+                android:layout_marginBottom="@dimen/space_large"
+                android:tag="@string/tag_snackbar_anchor"
+                app:layout_constraintBottom_toTopOf="@id/offer_details_search_button"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <com.marriott.mrt.v10.ui.common.views.MProgressButton
+                android:id="@+id/offer_details_search_button"
+                style="@style/Button.Primary.Group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_xlarge"
+                android:layout_marginEnd="@dimen/space_xlarge"
+                android:layout_marginBottom="@dimen/space_demi_xlarge"
+                android:onClick="@{() -> viewModel.onSearchButtonClicked()}"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:buttonText="@{viewModel.viewState.searchButtonText}"
+                app:contentDescriptionLoading="@string/GENERAL_LOADING_BUTTON"
+                app:isLoading="@{viewModel.viewState.isButtonLoading}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:loadingText="@string/GENERAL_LOADING_BUTTON"
+                tools:buttonText="Search 1,232 Hotels" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

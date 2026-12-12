@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+    SPLASH SCREEN
+    The theme used for Android's splash screen API
+    -->
+    <style name="Theme.MarriottSplashScreen" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/content_background</item>
+        <item name="windowSplashScreenAnimatedIcon">
+            @drawable/ic_marriott_splash_logo_10
+        </item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/content_background</item>
+        <item name="postSplashScreenTheme">@style/Theme.LightDark</item>
+    </style>
+    <!--
+    APP THEME
+    The main theme for the app. Defines styles common across light and dark modes.
+    Inherits from Theme.Light or Theme.Dark depending on device mode.
+    -->
+    <style name="Theme.LightDark" parent="Theme.Light" />
+    <!-- light theme attributes -->
+    <style name="Theme.Light" parent="Theme.Material3.Light.NoActionBar">
+        <!-- default colors -->
+        <item name="android:colorBackground">@color/content_background_light</item>
+        <item name="android:windowBackground">@color/content_background_light</item>
+        <item name="colorAccent">@color/icon_decorative_light</item>
+        <item name="colorError">@color/error_text_light</item>
+        <item name="colorPrimary">@color/action_background_light</item>
+        <item name="colorSurface">@color/content_background_light</item>
+        <item name="colorSurfaceVariant">@color/content_background_light</item>
+        <item name="colorOnBackground">@color/base_10</item>
+        <item name="colorOnError">@color/alert_20</item>
+        <item name="colorOnSurface">@color/base_10</item>
+        <item name="colorOnPrimary">@color/base_20</item>
+        <item name="elevationOverlayColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <!-- default text styles -->
+        <item name="android:textViewStyle">@style/Text.SubTitle.Medium</item>
+        <item name="textAppearanceBodyLarge">@style/Text.Body.Medium</item>
+        <item name="textAppearanceBodyMedium">@style/Text.Body.Small</item>
+        <item name="textAppearanceLabelLarge">@style/Text.Button.Large</item>
+        <item name="textAppearanceBodySmall">@style/Text.Label.XSmall</item>
+        <item name="textAppearanceHeadlineSmall">@style/Text.Title.Small</item>
+        <item name="textAppearanceTitleLarge">@style/Text.Label.XSmall</item>
+        <item name="textAppearanceHeadline6">@style/Text.Label.Small</item>
+        <item name="textAppearanceLabelMedium">@style/Text.Overline.Alternate</item>
+        <item name="textAppearanceTitleMedium">@style/Text.SubTitle.Medium</item>
+        <item name="textAppearanceTitleSmall">@style/Text.SubTitle.Small</item>
+        <!-- default view styles -->
+        <item name="bottomSheetDialogTheme">@style/BottomSheetDialog.Rounded</item>
+        <item name="checkboxStyle">@style/Input.CheckBox</item>
+        <item name="chipStyle">@style/Chip.Action</item>
+        <item name="editTextStyle">@style/Input.TextInputEditText</item>
+        <item name="materialButtonStyle">@style/Button.Primary</item>
+        <item name="radioButtonStyle">@style/Input.RadioButton</item>
+        <item name="sliderStyle">@style/Input.Slider</item>
+        <item name="switchStyle">@style/Input.Switch</item>
+        <item name="textInputStyle">@style/Input.TextInputLayout</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="materialAlertDialogTheme">@style/Dialog.Light</item>
+        <item name="circularProgressIndicatorStyle">
+            @style/ProgressIndicator.CircularProgressIndicator
+        </item>
+        <item name="materialCardViewStyle">@style/Card.Default</item>
+        <!--custom view styles-->
+        <item name="message_button_style">@style/Button.Text</item>
+        <item name="cardCenteredButtonStylePrimarySmall">@style/Button.Primary.Small</item>
+        <item name="cardCenteredButtonStyleWithArrow">@style/Button.Text.Arrow</item>
+        <item name="skeleton_background">@color/card_border_default_light</item>
+    </style>
+    <!-- dark theme attributes -->
+    <style name="Theme.Dark" parent="Theme.Material3.Dark.NoActionBar">
+        <!-- default colors -->
+        <item name="android:colorBackground">@color/content_background_dark</item>
+        <item name="android:windowBackground">@color/content_background_dark</item>
+        <item name="colorAccent">@color/icon_decorative_dark</item>
+        <item name="colorError">@color/error_text_dark</item>
+        <item name="colorPrimary">@color/action_background_dark</item>
+        <item name="colorSurface">@color/content_background_dark</item>
+        <item name="colorOnBackground">@color/base_20</item>
+        <item name="colorOnError">@color/alert_20</item>
+        <item name="colorOnPrimary">@color/base_10</item>
+        <item name="colorOnSurface">@color/base_20</item>
+        <item name="colorSurfaceVariant">@color/content_background_dark</item>
+        <item name="elevationOverlayColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <!-- default text styles -->
+        <item name="android:textViewStyle">@style/Text.SubTitle.Medium</item>
+        <item name="textAppearanceBodyLarge">@style/Text.Body.Medium</item>
+        <item name="textAppearanceBodyMedium">@style/Text.Body.Small</item>
+        <item name="textAppearanceLabelLarge">@style/Text.Button.Large</item>
+        <item name="textAppearanceBodySmall">@style/Text.Label.XSmall</item>
+        <item name="textAppearanceHeadlineSmall">@style/Text.Title.Small</item>
+        <item name="textAppearanceTitleLarge">@style/Text.Label.XSmall</item>
+        <item name="textAppearanceHeadline6">@style/Text.Label.Small</item>
+        <item name="textAppearanceLabelMedium">@style/Text.Overline.Alternate</item>
+        <item name="textAppearanceTitleMedium">@style/Text.SubTitle.Medium</item>
+        <item name="textAppearanceTitleSmall">@style/Text.SubTitle.Small</item>
+        <!-- default view styles -->
+        <item name="bottomSheetDialogTheme">@style/BottomSheetDialog.Rounded</item>
+        <item name="checkboxStyle">@style/Input.CheckBox</item>
+        <item name="chipStyle">@style/Chip.Action</item>
+        <item name="editTextStyle">@style/Input.TextInputEditText</item>
+        <item name="materialButtonStyle">@style/Button.Primary</item>
+        <item name="radioButtonStyle">@style/Input.RadioButton</item>
+        <item name="sliderStyle">@style/Input.Slider</item>
+        <item name="switchStyle">@style/Input.Switch</item>
+        <item name="textInputStyle">@style/Input.TextInputLayout</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="materialAlertDialogTheme">@style/Dialog.Dark</item>
+        <item name="circularProgressIndicatorStyle">
+            @style/ProgressIndicator.CircularProgressIndicator
+        </item>
+        <item name="materialCardViewStyle">@style/Card.Default</item>
+        <!--custom view styles-->
+        <item name="message_button_style">@style/Button.Text</item>
+        <item name="cardCenteredButtonStylePrimarySmall">@style/Button.Primary.Small</item>
+        <item name="cardCenteredButtonStyleWithArrow">@style/Button.Text.Arrow</item>
+        <item name="skeleton_background">@color/card_border_default_dark</item>
+    </style>
+    <!-- full screen light/dark theme -->
+    <style name="Theme.LightDark.Fullscreen" parent="Theme.LightDark">
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+
+    <!-- Invisible Theme -->
+    <style name="Theme.Transparent.NoActionBar" parent="Theme.Material3.Light.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+
+    <!--Third Party Licensing Theme-->
+    <!--Due to how the theming is set up, everything below is required just to change
+    the background color of the screen, navigation background, and the biggest pain of
+    all the back arrow icon tint. Which, would not work no matter what was set, and as
+    a result we had to create a duplicate back arrow icon in white just to get it to set.
+    Because apparently the theme lets you change the icon itself but not the color.  -->
+    <style name="Theme.ThirdParty.Licenses" parent="Theme.ThirdParty.Licenses.Light"/>
+
+    <style name="Theme.ThirdParty.Licenses.Dark" parent="Theme.Material3.Dark">
+        <item name="android:colorBackground">@color/content_background</item>
+        <item name="android:windowBackground">@color/content_background</item>
+        <item name="colorPrimaryDark">@color/content_background</item>
+        <item name="colorPrimary">@color/default_text</item>
+        <item name="toolbarStyle">@style/Theme.ThirdParty.Licenses.Toolbar.Dark</item>
+    </style>
+
+    <style name="Theme.ThirdParty.Licenses.Light" parent="Theme.Material3.Light">
+        <item name="android:colorBackground">@color/content_background</item>
+        <item name="android:windowBackground">@color/content_background</item>
+        <item name="colorPrimaryDark">@color/content_background</item>
+        <item name="colorPrimary">@color/default_text</item>
+        <item name="toolbarStyle">@style/Theme.ThirdParty.Licenses.Toolbar.Light</item>
+    </style>
+
+    <style name="Theme.ThirdParty.Licenses.Toolbar.Light" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/content_background</item>
+        <item name="titleTextColor">@color/default_text</item>
+        <item name="navigationIconTint">@color/icon_action</item>
+        <item name="tintNavigationIcon">@color/icon_action</item>
+        <item name="navigationIcon">@drawable/ic_arrow_back_10</item>
+    </style>
+
+    <style name="Theme.ThirdParty.Licenses.Toolbar.Dark" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/content_background</item>
+        <item name="titleTextColor">@color/default_text</item>
+        <item name="navigationIcon">@drawable/ic_arrow_back_white_10</item>
+    </style>
+</resources>

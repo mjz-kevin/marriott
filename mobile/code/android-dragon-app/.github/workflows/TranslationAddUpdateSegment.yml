@@ -1,0 +1,68 @@
+# This is a basic workflow to help you get started with Actions
+
+name: Translation Add/Update Segments
+
+# Controls when the workflow will run
+on:
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+    inputs:
+      file_type:
+        type: choice
+        description: File to update
+        options:
+          - SELECT FILE
+          - strings_10.xml
+          - strings_plural_10.xml
+      key:
+        description: Key to add or update
+        required: true
+      value:
+        description: English text for the key
+        required: true
+      plural:
+        description: English text for the plural value (strings_plural_10.xml only)
+        required: false
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+  # This workflow contains a single job called "build"
+  build:
+    # The type of runner that the job will run on
+    runs-on: [ self-hosted, AWS-Mac-Android ]
+
+    # Steps represent a sequence of tasks that will be executed as part of the job
+    steps:
+      # Ensure the user selects a valid file type before proceeding
+      - name: Check file type selection
+        run: |
+          if [ "${{ github.event.inputs.file_type }}" == "SELECT FILE" ]; then
+            echo "ERROR: You must select a valid file."
+            exit 1
+          fi
+      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+      - name: Checkout
+        uses: actions/checkout@v3
+        with:
+          submodules: recursive
+          fetch-depth: '50'
+      - name: Validate inputs
+        run: |
+          if [[ "${{ github.event.inputs.file_type }}" == "strings_10.xml" && -n "${{ github.event.inputs.plural }}" ]]; then
+            echo "Error: Plural text input should not have a value when the selected file to update is 'strings_10.xml'"
+            exit 1
+          fi
+      # Set Environment 
+      - name: Set environment
+        run: echo "FETCH_TOOLS_PATH=${{github.workspace}}/tools/smartling-cli" >> $GITHUB_ENV
+      # Run update Translation workflow with the input Key-Value-[Plural] pair and upload the file to Translation tool
+      - name: Update Translation
+        shell: bash
+        env:
+          TRANSLATIONS_TOKEN: ${{ secrets.TRANSLATIONS_TOKEN_PROD }}
+        run: >
+          ${{env.FETCH_TOOLS_PATH}}/add_update_segment.sh
+          -t "${{github.event.inputs.file_type}}"
+          -k "${{github.event.inputs.key}}"
+          -v "${{github.event.inputs.value}}"
+          -p "${{github.event.inputs.plural}}"

@@ -1,0 +1,42 @@
+.page {
+  padding: 24px;
+}
+
+.richText {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.richText :where(p, ul, ol, blockquote, h1, h2, h3, h4, h5, h6) {
+  margin-block: 0 0.75em;
+}
+
+.richText :where(p, ul, ol, blockquote, h1, h2, h3, h4, h5, h6):last-child {
+  margin-bottom: 0;
+}
+
+.richText :where(ul, ol) {
+  padding-left: 1.4em;
+  list-style-position: outside;
+}
+
+.richText :where(ul) {
+  list-style: disc;
+}
+
+.richText :where(ol) {
+  list-style: decimal;
+}
+
+.richText :where(img, video) {
+  max-width: 100%;
+  height: auto;
+}
+
+.richText :where(video) {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  border-radius: 6px;
+  background: #f3f4f6;
+}

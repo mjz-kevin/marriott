@@ -1,0 +1,12 @@
+mutation androidCancelOrder($input: CancelOrderLineItemInput!) {
+    cancelOrderLineItem(input: $input) {
+        ... on CancelOrderLineItemConfirmationRequiredResponse {
+            cost {
+                ...amountFields
+            }
+            status {
+                ...responseStatus
+            }
+        }
+    }
+}

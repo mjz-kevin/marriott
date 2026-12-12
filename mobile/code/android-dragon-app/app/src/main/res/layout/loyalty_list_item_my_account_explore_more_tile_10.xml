@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.my_accounts.adapter_model.MyAccountExploreMoreTileItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.my_accounts.adapter_model.ExploreMoreTileItemAction" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Card.Type1"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:onClick="@{() -> adapterAction.onExploreMoreItemClicked(item.destinationUrl)}">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/my_account_explore_more_image_view"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                app:imageUrl="@{item.imageUrl}"
+                app:placeHolderDrawable="@{@drawable/ic_error_promotion_landing_10}" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/ic_promotion_background_drawable_10" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/my_account_explore_more_title_text_view"
+                style="@style/Text.SubTitle.Large.Inverse"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_medium"
+                android:paddingStart="@dimen/space_large"
+                android:paddingEnd="@dimen/space_large"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:text="@{item.headerText}"
+                app:layout_constraintBottom_toTopOf="@+id/my_account_explore_more_description_text_view"
+                tools:text="Title" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/my_account_explore_more_description_text_view"
+                style="@style/Text.Body.Small.Inverse"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_large"
+                android:paddingStart="@dimen/space_large"
+                android:paddingEnd="@dimen/space_large"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:text="@{item.descriptionText}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                tools:text="Description" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+
+</layout>

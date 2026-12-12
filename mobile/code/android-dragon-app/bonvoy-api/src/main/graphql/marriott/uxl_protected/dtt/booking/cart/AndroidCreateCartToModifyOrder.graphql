@@ -1,0 +1,16 @@
+mutation androidCreateCartToModifyOrder($input: CommerceCreateCartToModifyOrderInput!) {
+    commerce {
+        cart {
+            createCartToModifyOrder(input: $input) {
+                ...AndroidCommerceCreateCartToModifyOrderResponse
+            }
+        }
+    }
+}
+
+fragment AndroidCommerceCreateCartToModifyOrderResponse on CommerceCreateCartToModifyOrderResponse {
+    cart {
+        ...AndroidCommerceCart
+        ...AndroidDttResponseStatus
+    }
+}

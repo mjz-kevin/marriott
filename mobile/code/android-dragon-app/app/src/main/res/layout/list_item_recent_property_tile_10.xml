@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.RecentlyViewedTileItemActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.RecentlyViewedTileItem" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/recentPropertyCardRootView"
+        style="@style/Card.Type1"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:onClick="@{()-> adapterAction.onRecentlyViewedItemClicked(item.type, item.itemCode, item.itemTypeCode)}"
+        app:index="@{item.itemIndex}"
+        app:loadMoreResId="@{R.string.IMAGE_GALLERY_SWIPE_TO_LOAD_MORE_ADA}"
+        app:size="@{item.totalCards}"
+        app:stringResId="@{R.string.BOOKING_HOME_CARD_ADA_FORMAT}"
+        app:tileDescription="@{item.tileDescription}"
+        tools:layout_height="104dp"
+        tools:layout_width="311dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/recent_property_image_view"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:background="@color/card_border_default"
+                android:scaleType="fitXY"
+                app:errorDrawableRes="@{R.drawable.default_image_blank_10}"
+                app:glideImageUrl="@{item.imageUrl}"
+                app:alternateDrawableRes="@{item.defaultImageRes}"
+                app:skeletonLoader="@{skeletonRecentPropertyImageView}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintWidth_percent=".34"
+                tools:src="@drawable/mbop_default_01" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/skeleton_recent_property_image_view"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:cardCornerRadius="@dimen/border_radius_card_sharp"
+                android:importantForAccessibility="no"
+                app:layout_constraintBottom_toBottomOf="@id/recent_property_image_view"
+                app:layout_constraintEnd_toEndOf="@id/recent_property_image_view"
+                app:layout_constraintStart_toStartOf="@id/recent_property_image_view"
+                app:layout_constraintTop_toTopOf="@id/recent_property_image_view"
+                app:skeleton_background="@color/card_border_default" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/recent_property_offer_text_view"
+                style="@style/Text.Label.Overlay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_large"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:placeholderQuantityWithVisibility="@{item.offerBannerValue}"
+                app:pluralsResourceId="@{R.plurals.HOTEL_OFFER_BANNER_TEXT}"
+                tools:text="3 Offers" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/recent_property_title_textview"
+                style="@style/Text.SubTitle.Medium"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:gravity="center_vertical"
+                android:layout_marginHorizontal="@dimen/space_large"
+                android:importantForAccessibility="no"
+                app:autoSizeTextType="@integer/auto_text_size_enabled"
+                app:layout_constraintHeight_max="wrap"
+                android:text="@{item.title}"
+                app:layout_constraintBottom_toTopOf="@id/recent_property_subtitle_textview"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/recent_property_image_view"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_chainStyle="packed"
+                tools:text="Hi-Lo Hotel, Autograph Collection" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/recent_property_subtitle_textview"
+                style="@style/Text.SubTitle.Small.Alternate"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layout_constraintHeight_max="wrap"
+                app:layout_constraintHeight_percent=".3"
+                android:layout_marginHorizontal="@dimen/space_large"
+                android:layout_marginTop="@dimen/space_small"
+                android:importantForAccessibility="no"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/recent_property_image_view"
+                app:layout_constraintTop_toBottomOf="@id/recent_property_title_textview"
+                app:layout_constraintVertical_chainStyle="packed"
+                app:textWithVisibility="@{item.subTitle}"
+                tools:text="June 24 – 26"
+                tools:visibility="visible" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+</layout>

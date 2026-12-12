@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*.test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+bdd_features_base_dir = "tests/mobile/features/"
+addopts = ["-v", "-s", "--tb=short", "--timeout=300", "--alluredir=.reports"]
+markers = [
+    "smoke: Smoke tests (critical path)",
+    "regression: Full regression suite",
+    "sanity: Quick sanity checks",
+    "android: Android-specific tests",
+    "ios: iOS-specific tests",
+    "mockAPI: need mitmproxy to mock API response",
+    "resetAPP: need reset APP before start case",
+    "debug: for local debug",
+    "demo: for demo case",
+    "AI: to improve AI (e.g. locate ele)",
+    "PlatinumUser: Platinum User",
+    "SilverUser: Silver Elite User",
+    "MemberUser: Member User",
+    "GoldUser: Gold User",
+    "TitaniumUser: Titanium User",
+    "AmbassadorUser: Ambassador User",
+]

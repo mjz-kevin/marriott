@@ -1,0 +1,6 @@
+fragment iOSChinaCommerceCreateCartResultsFragment on CommerceCreateCartResults {
+    cart {
+        ...iOSChinaCommerceCartFragment
+        ...iOSChinaDttResponseStatusFragment
+    }
+}

@@ -1,0 +1,43 @@
+fragment CustomerPaymentMethod on CustomerPaymentMethod {
+    id
+    type {
+        code
+        label
+        description
+    }
+    issuerType {
+        code
+        label
+        description
+    }
+    encodedData
+    nickname
+    expiration {
+        month
+        year
+    }
+    panLast4
+    tokenizedPAN
+    purpose {
+        code
+        label
+        description
+    }
+    cobrand {
+        issuer {
+            code
+            label
+            description
+        }
+        issuerProduct {
+            code
+            label
+            description
+        }
+    }
+    freedomPayToken
+    revisionToken
+    preferred
+    createTimestamp
+    updateTimestamp
+}

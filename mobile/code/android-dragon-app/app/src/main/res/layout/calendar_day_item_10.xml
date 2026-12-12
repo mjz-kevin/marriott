@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.ui.common.calendar_view.adapter_items.CalendarDayItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.ui.common.calendar_view.adapter_items.CalendarDayItemSelectedActions" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/item_calendar_day_rootview"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clickable="@{item.viewState.enabled}"
+        android:contentDescription="@{item.viewState.contentDescription}"
+        android:enabled="@{item.viewState.enabled}"
+        android:importantForAccessibility="@{item.viewState.enabled}"
+        android:onClick="@{() -> adapterAction.dateSelected(item.currentCalendar)}"
+        app:accessibilityRole="@{@string/BUTTON_ADA}"
+        app:selected="@{item.viewState.showDaySelectedCircle || item.viewState.showStartSelectedShadow}">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/calendar_day_center_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent=".50" />
+
+        <View
+            android:id="@+id/calendar_day_start_divider"
+            style="@style/Divider.Vertical"
+            android:layout_width="@dimen/border_width_thin"
+            android:layout_height="0dp"
+            android:importantForAccessibility="no"
+            android:visibility="@{item.viewState.isSaturday}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <View
+            android:id="@+id/calendar_day_end_divider"
+            style="@style/Divider.Vertical"
+            android:layout_width="@dimen/border_width_thin"
+            android:layout_height="0dp"
+            android:importantForAccessibility="no"
+            android:visibility="@{item.viewState.isSunday}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <View
+            android:id="@+id/calendar_day_start_selected_view"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:colorBackground="@{item.shadowColor}"
+            android:importantForAccessibility="no"
+            android:visibility="@{item.viewState.showStartSelectedShadow}"
+            app:layout_constraintBottom_toBottomOf="@id/calendar_day_item_date_subtext_layout"
+            app:layout_constraintEnd_toEndOf="@id/calendar_day_center_guideline"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/calendar_day_item_date_subtext_layout"
+            tools:visibility="gone" />
+
+        <View
+            android:id="@+id/calendar_day_end_selected_view"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:colorBackground="@{item.shadowColor}"
+            android:importantForAccessibility="no"
+            android:visibility="@{item.viewState.showEndSelectedShadow}"
+            app:layout_constraintBottom_toBottomOf="@id/calendar_day_item_date_subtext_layout"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/calendar_day_center_guideline"
+            app:layout_constraintTop_toTopOf="@id/calendar_day_item_date_subtext_layout"
+            tools:visibility="gone"/>
+
+        <View
+            android:id="@+id/calendar_day_selected_view"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/booking_calendar_day_selected_background_10"
+            android:importantForAccessibility="no"
+            android:visibility="@{item.viewState.showDaySelectedCircle}"
+            app:layout_constraintBottom_toBottomOf="@id/calendar_day_item_date_subtext_layout"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toEndOf="@id/calendar_day_item_date_subtext_layout"
+            app:layout_constraintStart_toStartOf="@id/calendar_day_item_date_subtext_layout"
+            app:layout_constraintTop_toTopOf="@id/calendar_day_item_date_subtext_layout"
+            tools:visibility="gone"/>
+
+        <LinearLayout
+            android:id="@+id/calendar_day_item_centered_date_layout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="@id/calendar_day_selected_view"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/calendar_day_selected_view"
+            android:gravity="center"
+            tools:visibility="gone">
+
+            <TextView
+                android:id="@+id/calendar_day_item_top_date_text_view"
+                style="@style/Text.Label.XSmall"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="none"
+                android:maxLines="1"
+                android:autoSizeTextType="uniform"
+                android:autoSizeMinTextSize="8sp"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:includeFontPadding="false"
+                android:text="@{item.viewState.holidayLabel}"
+                android:textAlignment="center"
+                android:textColor="@{item.viewState.holidayTextColor}"
+                android:visibility="@{item.viewState.shouldShowHolidayWhenOnlyDisplayingDate}"
+                app:layout_constraintBottom_toTopOf="@id/calendar_day_item_centered_date_text_view"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="中秋节" />
+            <!-- NOTE: modifying the tools:visibility for this^ subtext_layout hides the china holiday text on the regular calendar view -->
+
+            <TextView
+                android:id="@+id/calendar_day_item_centered_date_text_view"
+                style="@style/Text.SubTitle.Small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:includeFontPadding="false"
+                android:text="@{item.viewState.dayLabel}"
+                android:textAlignment="center"
+                android:textColor="@{item.viewState.dateTextColor}"
+                android:visibility="@{item.viewState.showDateOnly}"
+                app:layout_constraintBottom_toBottomOf="@id/calendar_day_selected_view"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/calendar_day_selected_view"
+                tools:text="29" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/calendar_day_item_date_subtext_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="50dp"
+            android:minWidth="50dp"
+            android:visibility="@{item.viewState.showDateOnly ? View.INVISIBLE : View.VISIBLE}"
+            android:gravity="center"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:visibility="visible">
+            <!-- NOTE: modifying the tools:visibility for this^ subtext_layout hides the flex calendar view -->
+            <!-- NOTE: use "invisible" or "visible" - do NOT use "gone" -->
+            <!-- NOTE: this group is only used for Preview purposes and should NOT actually be used programmatically at runtime -->
+
+            <TextView
+                android:id="@+id/calendar_day_item_holiday_text_view"
+                style="@style/Text.Label.XSmall"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:autoSizeMinTextSize="8sp"
+                android:ellipsize="none"
+                android:maxLines="1"
+                android:autoSizeTextType="uniform"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:text="@{item.viewState.holidayLabel}"
+                android:textAlignment="center"
+                android:textColor="@{item.viewState.holidayTextColor}"
+                android:visibility="@{item.viewState.shouldShowHolidayWhenDisplayingDateAndPrice}"
+                app:layout_constraintBottom_toTopOf="@+id/calendar_day_item_date_text_view"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="中秋节"
+                tools:visibility="visible" />
+            <!-- NOTE: modifying the tools:visibility for this^ subtext_layout hides the china holiday text on the flex calendar view -->
+
+            <TextView
+                android:id="@+id/calendar_day_item_date_text_view"
+                style="@style/Text.SubTitle.Small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:text="@{item.viewState.dayLabel}"
+                android:textAlignment="center"
+                android:textColor="@{item.viewState.dateTextColor}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="29" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/calendar_day_item_rate_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center">
+
+                <TextView
+                    android:id="@+id/calendar_day_item_subtext_text_view"
+                    style="@style/Text.Label.XSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="2dp"
+                    android:autoSizeMinTextSize="8sp"
+                    android:autoSizeTextType="@integer/auto_text_size_enabled"
+                    android:gravity="center"
+                    android:importantForAccessibility="no"
+                    android:maxLines="1"
+                    android:text="@{item.viewState.subText}"
+                    android:textColor="@{item.viewState.subTextColor}"
+                    android:visibility="visible"
+                    app:isNumericAbbreviation="@{true}"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    tools:text="$1119" />
+
+                <com.marriott.components.skeleton.SkeletonComponent
+                    android:id="@+id/calendar_day_item_subtext_skeleton_text_view"
+                    android:layout_width="@dimen/space_xlarge"
+                    android:layout_height="@dimen/space_medium"
+                    android:layout_marginTop="@dimen/space_small"
+                    android:visibility="@{item.viewState.isLoading}"
+                    app:cardCornerRadius="@dimen/border_radius_sm"
+                    app:layout_constraintEnd_toEndOf="@id/calendar_day_item_subtext_text_view"
+                    app:layout_constraintStart_toStartOf="@id/calendar_day_item_subtext_text_view"
+                    app:layout_constraintTop_toTopOf="@id/calendar_day_item_subtext_text_view"
+                    app:skeleton_background="@color/card_border_default"
+                    tools:visibility="gone" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

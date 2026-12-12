@@ -1,0 +1,20 @@
+fragment iOSChinaUXLElevatedTokenRequiredErrorFragment on ElevatedTokenRequiredError {
+  emailAddress
+  mfaOptions
+  phones {
+	number {
+	  countryCode
+	  original
+	  international
+	  national
+	  display
+	  areaCityCode
+	  extension
+	  number
+	}
+	type {
+	  code
+	}
+  }
+  sessionId
+}

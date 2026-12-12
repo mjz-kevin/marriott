@@ -1,0 +1,29 @@
+query androidUserAccountProgramPartners($customerId: ID!) {
+    loyaltyInformation(customerId: $customerId) {
+        programPartners {
+            relationshipList {
+                ... on ProgramPartnerRelationshipList {
+                    relationships {
+                        relationshipId
+                        relationshipType {
+                            code
+                            lookup
+                        }
+                        relatedEntityId
+                        attributes {
+                            key
+                            value
+                        }
+                    }
+                }
+            }
+            coBrands {
+                partner {
+                    code
+                    description
+                    label
+                }
+            }
+        }
+    }
+}

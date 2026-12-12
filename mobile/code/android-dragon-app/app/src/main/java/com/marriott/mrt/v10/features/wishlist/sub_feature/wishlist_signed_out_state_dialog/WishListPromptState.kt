@@ -1,0 +1,3 @@
+package com.marriott.mrt.v10.features.wishlist.sub_feature.wishlist_signed_out_state_dialog
+
+class WishListPromptState

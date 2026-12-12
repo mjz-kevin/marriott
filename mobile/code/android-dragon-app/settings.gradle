@@ -1,0 +1,10 @@
+include ':app', ':lockframework', ':components', ':core'
+include ':bonvoy-api'
+include ':bonvoy-components'
+include ':core-test'
+include ':bonvoy-network-monitoring'
+include ':bonvoy-network-monitoring-no-op'
+include ':tencent-clientattest-stub'
+
+include ':detekt'
+project(':detekt').projectDir = file('config/detekt')

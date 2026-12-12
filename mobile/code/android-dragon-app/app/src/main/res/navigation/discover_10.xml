@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/discover"
+    app:startDestination="@id/discoverFragment">
+
+    <fragment
+        android:id="@+id/discoverFragment"
+        android:name="com.marriott.mrt.v10.features.discovery.view.DiscoverFragment"
+        android:label="DiscoverFragment">
+
+        <deepLink
+            android:id="@+id/discoverFragmentDeeplinkWithTarget"
+            app:uri="marriott://mobile?fid=discover&amp;tab={tab}&amp;section={section}" />
+        <deepLink
+            android:id="@+id/discoverFragmentDeeplinkWithTarget_cn"
+            app:uri="marriottcn://mobile?fid=discover&amp;tab={tab}&amp;section={section}" />
+    
+
+        <argument
+            android:name="tab"
+            android:defaultValue=""
+            app:argType="string" />
+
+        <argument
+            android:name="section"
+            android:defaultValue=""
+            app:argType="string" />
+
+        <action
+            android:id="@+id/action_discoverFragment_to_posterFragment"
+            app:destination="@+id/posterFragment"
+            app:enterAnim="@anim/navigation_slide_in_up" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/posterFragment"
+        android:name="com.marriott.mrt.v10.features.discovery.inspiration.daily_poster.page.PosterFragment"
+        android:label="PosterFragment">
+
+        <deepLink
+            android:id="@+id/posterFragmentDeeplink"
+            app:uri="marriott://mobile?fid=dailypos" />
+        <deepLink
+            android:id="@+id/posterFragmentDeeplink_cn"
+            app:uri="marriottcn://mobile?fid=dailypos" />
+    
+
+        <action
+            android:id="@+id/action_posterFragment_to_discoverFragment"
+            app:destination="@+id/discoverFragment"
+            app:popUpTo="@id/discoverFragment" />
+    </fragment>
+    <!-- This Join destination exists for deep linking only. The normal flow is in sign_in_10.xml graph. -->
+    <dialog
+        android:id="@+id/joinDialogFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sign_in.sub_features.join.view.JoinDialogFragment"
+        android:label="JoinBonvoyDialogFragment"
+        tools:layout="@layout/loyalty_fragment_join_dialog_10">
+        <deepLink
+            android:id="@+id/joinDeepLink"
+            app:uri="marriott://mobile?fid=jmr" />
+        <deepLink
+            android:id="@+id/joinDeepLink_cn"
+            app:uri="marriottcn://mobile?fid=jmr" />
+
+        <action
+            android:id="@+id/action_joinDialogFragment_to_viewTermsWebViewFragment"
+            app:destination="@id/viewTermsWebViewFragment" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/viewTermsWebViewFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sub_features.view_terms.view.ViewTermsWebViewDialogFragment"
+        android:label="ViewTermsWebViewFragment">
+        <argument
+            android:name="url"
+            app:argType="string" />
+
+        <argument
+            android:name="title"
+            android:defaultValue=""
+            app:argType="string"
+            app:nullable="false" />
+
+        <argument
+            android:name="showButton"
+            android:defaultValue="false"
+            app:argType="boolean" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/loggedOutChangePasswordDialogFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sign_in.sub_features.change_password.view.LoggedOutChangePasswordDialogFragment"
+        android:label="LoggedOutChangePasswordDialogFragment"
+        tools:layout="@layout/loyalty_fragment_logged_out_change_password_10">
+        <deepLink
+            android:id="@+id/changePassword"
+            app:uri=".*/loyalty/myAccount/newPasswordForm.mi?resetToken={CHANGE_PASSWORD_RESET_TOKEN}" />
+    </dialog>
+
+    <include app:graph="@navigation/loyalty_sign_in_10" />
+    <include app:graph="@navigation/loyalty_shared_wishlist_10" />
+    <include app:graph="@navigation/shared_components_10" />
+
+</navigation>

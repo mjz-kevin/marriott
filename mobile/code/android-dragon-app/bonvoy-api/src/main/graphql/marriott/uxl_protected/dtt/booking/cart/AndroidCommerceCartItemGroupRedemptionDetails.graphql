@@ -1,0 +1,35 @@
+fragment AndroidCommerceCartItemGroupRedemptionDetails on CommerceCartItemGroupRedemptionDetails {
+    awardsDifferential {
+        redeemCurrencyType
+        value
+    }
+    fullPointsRecommendation {
+        pointsPurchaseInfo {
+            additionalPointsRequiredCost {
+                ...AndroidDttMonetaryAmount
+            }
+            additionalPointsRequiredRounded
+            canUserPurchasePoints
+            isFullPoints
+            pointPurchaseIncrementUnit
+            pointPurchaseIncrementUnitCost {
+                ...AndroidDttMonetaryAmount
+            }
+            totalPointsCost
+        }
+        pointsRequiredToRedeem
+        totalNumberOfNights
+    }
+    hasEnoughPoints
+    isAwardsAvailable
+    pointsBalance
+    pointsRedemptionFreeNightDates
+    pointsRequiredToRedeem
+    redemptionOptionSelection
+    redemptionRequestIndicators {
+        isApplyFnaWithTopOff
+        isFreeNightAwardRequired
+        isFullPointsRequired
+    }
+    remainPurchasePoints
+}

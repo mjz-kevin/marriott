@@ -1,0 +1,42 @@
+query iOSChinaTripsReservationFolioDetailsQuery(
+    $input: PmsReservationFolioInput!,
+    $limit: Int!,
+    $offset: Int!
+) {
+    hotelOperations {
+        pms {
+            reservationFolioDetails(input: $input, limit: $limit, offset: $offset) {
+                cursorId
+                folioTransactionDetailsConnection {
+                    edges {
+                        node {
+                            lineItemNo
+                            folioId
+                            chargeCode
+                            transDesc
+                            revenueDate
+                            roomNumber
+                            transactionAmt {
+                                value
+                                currencyCode
+                                numberOfDecimals
+                            }
+                            transactionTS
+                            transType
+                            suppressionFlag
+                            summarizeFlag
+                        }
+                    }
+                    pageInfo {
+                        hasNextPage
+                        hasPreviousPage
+                    }
+                }
+                errors {
+                    code
+                    message
+                }
+            }
+        }
+    }
+}

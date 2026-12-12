@@ -1,0 +1,30 @@
+mutation androidAddCustomerFeatures($input: AddCustomerFeaturesInput!) {
+    addCustomerFeatures(input: $input) {
+        customer {
+            featuresByGroup {
+                ...FeaturesByGroupFields
+            }
+        }
+    }
+}
+
+fragment FeaturesByGroupFields on CustomerFeatures {
+    ancillaryFeatures {
+        ...CustomerFeatureDetails
+    }
+    privacyConsentFeatures {
+        ...CustomerFeatureDetails
+    }
+    preferencesFeatures {
+        ...CustomerFeatureDetails
+    }
+}
+
+fragment CustomerFeatureDetails on CustomerFeature {
+      feature {
+        code
+        enumCode
+        description
+      }
+      value
+}

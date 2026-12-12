@@ -1,0 +1,11 @@
+mutation androidHrtUpdateCustomerAuthPreference($input: HrtUpdateCustomerAuthPreferenceInput!) {
+    highRiskTransaction {
+        updateCustomerAuthPreference(input: $input) {
+            ... on HrtUpdateCustomerAuthPreferenceSuccessResponse {
+                mfaOptIn
+            }
+            ...responseStatus
+            ...ElevatedTokenRequiredError
+        }
+    }
+}

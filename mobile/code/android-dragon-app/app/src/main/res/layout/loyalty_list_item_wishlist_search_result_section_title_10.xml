@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.wishlist.wishListDetails.view_model.WishListFiltersResultViewModel" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.wishlist.wishListDetails.adapter.WishListFilterSectionTileItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:onClick="@{() -> item.toggleVisibility()}"
+        android:orientation="vertical"
+        app:accessibilityRole="@{@string/BUTTON_ADA}">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/wish_list_item_filter_section_tile_header_title_text_view"
+            style="@style/Text.SubTitle.Large"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:textResIdWithVisibility="@{item.headerTitleText}"
+            tools:text="@string/BRANDS_TITLE" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/wish_list_item_filter_section_tile_header_selected_count_text_view"
+            style="@style/Text.SubTitle.Large"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/space_medium"
+            app:layout_constraintBottom_toBottomOf="@id/wish_list_item_filter_section_tile_header_title_text_view"
+            app:layout_constraintStart_toEndOf="@id/wish_list_item_filter_section_tile_header_title_text_view"
+            app:layout_constraintTop_toTopOf="@id/wish_list_item_filter_section_tile_header_title_text_view"
+            app:placeholderValueWithVisibility="@{item.selectedCount}"
+            app:stringResourceId="@{item.wishlistSelectionText}"
+            tools:text="(2)" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/wish_list_item_filter_section_tile_recycler_view"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/wish_list_item_filter_section_tile_header_title_text_view"
+            app:setTileItems="@{item.sectionTileItems}"
+            tools:itemCount="4"
+            tools:listitem="@layout/loyalty_wishlist_item_search_result_filter_checkbox_tile_10" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/wish_list_item_filter_section_tile_expand_collapse_text"
+            style="@style/Text.Button.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> item.toggleVisibility()}"
+            android:paddingTop="@dimen/space_large"
+            android:paddingBottom="@dimen/space_large"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/wish_list_item_filter_section_tile_recycler_view"
+            app:textResIdWithVisibility="@{item.showHideAmenitiesLabelResId}"
+            tools:text="@string/SEARCH_FILTER_VIEW_ALL_LABEL" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

@@ -1,0 +1,78 @@
+pipeline:
+  name: iOS Dragon App Testflight Prod
+  identifier: iOS_Dragon_App_Testflight_Prod
+  projectIdentifier: cnmobile
+  orgIdentifier: cnexperience
+  tags:
+    ios: ""
+  template:
+    templateRef: iOS_Dragon_App
+    versionLabel: latest
+    templateInputs:
+      properties:
+        ci:
+          codebase:
+            build: <+input>
+      stages:
+        - parallel:
+            - stage:
+                identifier: set_update_summary_appdome
+                type: Custom
+                spec:
+                  environment:
+                    environmentRef: ios_appdome_prod
+        - stage:
+            identifier: Build
+            type: CI
+            spec:
+              execution:
+                steps:
+                  - step:
+                      identifier: Apply_Appdome
+                      type: Run
+                      spec:
+                        envVariables:
+                          APPDOME_API_KEY: <+secrets.getValue("hashicorpvault://Vault_iOS/appdome#APPDOME_API_KEY")>
+                          APPDOME_TEAM_ID: 60f681f9-0d1a-47a1-8f22-8eabaff40b4a
+                          APPDOME_IOS_FS_ID: <+input>.default(4fa10dee-27f7-4760-a6d5-0546de4a7c50)
+            variables:
+              - name: apple_id
+                type: String
+                value: "6755413150"
+              - name: MARKETING_VERSION
+                type: String
+                value: <+input>
+      variables:
+        - name: API_BASE_URL
+          type: String
+          value: <+input>.default(https://gatewaydsapprd.marriott.com/v1/graph).selectOneFrom(https://interceptor-prod.marriott.com.cn/v1/graph,https://gatewaydsapprd.marriott.com/v1/graph,https://gatewaydsapprd.marriott.com.cn/v1/graph)
+        - name: LOCALCMS_PREVIEWSECRET
+          type: String
+          value: <+input>
+        - name: applyAppdome
+          type: String
+          value: <+input>.default(true).selectOneFrom(true,false)
+        - name: uploadTo
+          type: String
+          value: <+input>.default(Artifactory,TestFlight).selectManyFrom(Artifactory,TestFlight)
+        - name: artifactory_repo
+          type: String
+          value: cnexperience-docker-prod-local
+        - name: buildConfiguration
+          type: String
+          value: Release
+        - name: exportConfiguration
+          type: String
+          value: Testflight_Prod
+        - name: provisioningProfile
+          type: String
+          value: Bonvoy_China_App_Prod
+        - name: teamAppleId
+          type: String
+          value: 7cca0801-0f14-466e-b692-006b4d83e3a4
+        - name: appAppleId
+          type: String
+          value: "6755413150"
+        - name: EMBRACE_APP
+          type: String
+          value: 3mgr7

@@ -1,0 +1,31 @@
+# Purpose: single-stage production image for local maintenance and app serving
+FROM node:22.17.0-alpine
+WORKDIR /app
+
+# Toolchain: enable pnpm as root, then use non-root for the rest
+USER root
+RUN COREPACK_ENABLE_DOWNLOAD_PROMPT=0 corepack enable pnpm
+RUN chown -R node:node /app
+USER node
+
+# Production/runtime defaults
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV HOSTNAME=0.0.0.0
+ENV PORT=3000
+
+# Build inputs: install dependencies and compile the app
+COPY --chown=node:node package.json pnpm-lock.yaml ./
+# --ignore-scripts: skip prepare script (husky, docs generation) which needs .git and docs/ (excluded by .dockerignore)
+ARG npm_token
+RUN npm config set //registry.npmjs.org/:_authToken $npm_token
+RUN pnpm i --frozen-lockfile --ignore-scripts
+COPY --chown=node:node . .
+# rebuild only native deps skipped by --ignore-scripts (plain `pnpm rebuild` also runs root prepare, which fails without .git/docs/)
+RUN pnpm rebuild sharp esbuild
+RUN pnpm run build:compile
+
+EXPOSE 3000
+
+# Runtime: run app by default (command can be overridden for maintenance jobs)
+CMD ["pnpm", "start"]

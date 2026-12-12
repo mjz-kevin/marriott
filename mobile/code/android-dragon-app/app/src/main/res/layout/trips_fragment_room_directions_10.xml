@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.trips.sub_features.room_directions.view_model.RoomDirectionsViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.marriott.mrt.v10.ui.common.views.MListToggleView
+            tools:text="Room 1234"
+            android:id="@+id/room_number_toggle_view"
+            style="@style/MListToggle.Type1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_large"
+            android:contentDescription="@{@string/MOBILE_KEY_ROOM + viewModel.viewState.roomNumber}"
+            app:headerOneText="@string/MOBILE_KEY_ROOM"
+            app:headerTextStyle="@style/Text.SubTitle.Medium"
+            app:headerTwoText="@{viewModel.viewState.roomNumber}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/header_bottom_barrier"
+            app:isTextHidden="@{viewModel.viewState.isRoomNumberHidden}"
+            app:onToggleChangedListener="@{(isHidden) -> viewModel.showHideRoomDirectionsClick(isHidden)}" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/room_number_skeleton"
+            android:layout_width="156dp"
+            android:layout_height="12dp"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:visibility="@{viewModel.viewState.isLoading}"
+            app:cardCornerRadius="@dimen/border_radius_sm"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/header_bottom_barrier"
+            app:skeleton_background="@color/card_border_default" />
+
+        <Space
+            android:id="@+id/space"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/space_medium"
+            android:visibility="@{viewModel.viewState.isLoading}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/room_number_skeleton" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/barrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="room_number_toggle_view,room_number_skeleton,space" />
+
+        <View
+            android:id="@+id/divider"
+            style="@style/Divider.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/border_width_thin"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/barrier" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/room_directions"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:layout_marginBottom="56dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/divider"
+            app:textWithVisibility="@{viewModel.viewState.roomDirections}"
+            tools:text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/room_directions_skeleton_line_1"
+            android:layout_width="311dp"
+            android:layout_height="8dp"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_xlarge"
+            android:visibility="@{viewModel.viewState.isLoading}"
+            app:cardCornerRadius="@dimen/border_radius_sm"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/divider"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/room_directions_skeleton_line_2"
+            android:layout_width="311dp"
+            android:layout_height="8dp"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="12dp"
+            android:visibility="@{viewModel.viewState.isLoading}"
+            app:cardCornerRadius="@dimen/border_radius_sm"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/room_directions_skeleton_line_1"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/room_directions_skeleton_line_3"
+            android:layout_width="233dp"
+            android:layout_height="8dp"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="56dp"
+            android:visibility="@{viewModel.viewState.isLoading}"
+            app:cardCornerRadius="@dimen/border_radius_sm"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/room_directions_skeleton_line_2"
+            app:skeleton_background="@color/card_border_default" />
+
+        <include
+            android:id="@+id/included_header_layout"
+            layout="@layout/collapsable_header_layout_10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:hideRightButton="@{true}"
+            app:isDialog="@{true}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:onLeftAction="@{() -> viewModel.onBackClicked()}"
+            app:leftIcon="@{@drawable/ic_close_10}"
+            app:title="@{@string/STAY_ROOM_DIRECTIONS_BUTTON_TITLE}" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

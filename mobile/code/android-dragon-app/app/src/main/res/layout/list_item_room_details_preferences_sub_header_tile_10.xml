@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tool="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.reservation_details_legacy.adapter.ReservationDetailsRoomPreferenceSubHeaderTileItem" />
+    </data>
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/list_item_room_details_preferences_sub_header_text_view"
+        style="@style/Text.Overline"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clickable="false"
+        android:paddingTop="@dimen/space_large"
+        android:text="@{item.text}"
+        app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+        tool:text="Room 1" />
+</layout>

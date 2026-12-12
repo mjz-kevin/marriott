@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.text.Html" />
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.promotion_detail.view_model.NewPromotionDetailViewModel" />
+
+    </data>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <com.marriott.components.motion.MRTMotionLayout
+            android:id="@+id/collapsableLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="90dp"
+            android:background="@color/content_background"
+            android:orientation="vertical"
+            app:applyStatusInsetPadding="@{true}"
+            app:layoutDescription="@xml/collapsable_header_scene_10">
+
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/anchor_view"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/collapsable_header_large_text_view">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <androidx.constraintlayout.widget.Guideline
+                        android:id="@+id/start_header_guideline"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        app:layout_constraintGuide_begin="@dimen/space_xlarge" />
+
+                    <androidx.constraintlayout.widget.Guideline
+                        android:id="@+id/end_header_guideline"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        app:layout_constraintGuide_end="@dimen/space_xlarge" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/page_sub_header"
+                        style="@style/Text.SubTitle.Large"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_demi_xlarge"
+                        android:text="@{viewModel.viewState.promotionDetailSubTitle}"
+                        app:layout_constraintEnd_toEndOf="@id/end_header_guideline"
+                        app:layout_constraintStart_toStartOf="@id/start_header_guideline"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:text="Stay twice. Get 2,000 bonus points. Then unlock your next offer." />
+
+                    <ImageView
+                        android:id="@+id/hero_image"
+                        android:layout_width="0dp"
+                        android:layout_height="210dp"
+                        android:layout_marginTop="@dimen/space_xlarge"
+                        android:contentDescription="@{viewModel.viewState.promotionDetailImageADA}"
+                        android:scaleType="fitXY"
+                        app:imageUrl="@{viewModel.viewState.promotionDetailImageUrl}"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/page_sub_header"
+                        app:placeHolderDrawable="@{@drawable/error_image_10}"
+                        tools:src="@drawable/mbop_default_01" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/body"
+                        style="@style/Text.Body.Small"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_xlarge"
+                        app:htmlBaseUrl="@{viewModel.viewState.promotionBaseUrl}"
+                        app:htmlFlag="@{Html.FROM_HTML_SEPARATOR_LINE_BREAK_PARAGRAPH}"
+                        app:htmlText="@{viewModel.viewState.promotionDetailBody}"
+                        app:layout_constraintEnd_toEndOf="@id/end_header_guideline"
+                        app:layout_constraintStart_toStartOf="@id/start_header_guideline"
+                        app:layout_constraintTop_toBottomOf="@+id/hero_image"
+                        tools:text="Register by December 31, 2019.
+Stay twice to earn 2,000 bonus points.
+Two to three days after your second qualifying stay has been posted, you’ll automatically unlock an additional offer with Unlock More. Your additional offer will appear in your online member account and you’ll recieve an email with offer details." />
+
+                    <View
+                        android:id="@+id/divider1_view"
+                        style="@style/Divider.Horizontal"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/border_width_thin"
+                        android:layout_marginTop="@dimen/space_demi_xlarge"
+                        app:layout_constraintEnd_toEndOf="@id/end_header_guideline"
+                        app:layout_constraintStart_toStartOf="@id/start_header_guideline"
+                        app:layout_constraintTop_toBottomOf="@+id/body" />
+
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/stay_definition"
+                        style="@style/Text.Body.Small.Alternate.Inverse"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_demi_xlarge"
+                        android:paddingBottom="@dimen/space_demi_xlarge"
+                        android:textColorLink="@color/neutral_40"
+                        app:htmlBaseUrl="@{viewModel.viewState.promotionBaseUrl}"
+                        app:htmlFlag="@{Html.FROM_HTML_SEPARATOR_LINE_BREAK_PARAGRAPH}"
+                        app:htmlText="@{viewModel.viewState.promotionDetailSubBody}"
+                        app:layout_constraintEnd_toEndOf="@id/end_header_guideline"
+                        app:layout_constraintStart_toStartOf="@id/start_header_guideline"
+                        app:layout_constraintTop_toBottomOf="@+id/divider1_view"
+                        tools:text="*A 'stay' is defined as consecutive nights spent at the same hotel, regardless of check-in/check-out activity on any points-eligible rate (“Qualifying Rate”).
+Registration of your Marriott Bonvoy™ account is required. Marriott Bonvoy members who register for this promotion by December 31, 2019, will earn 2,000 bonus points (one-time) after their second stay, during the promotion earning period. The promotion earning period is for stays between October 29, 2019, and January 14, 2020, at participating Marriott Bonvoy properties. After a member completes two qualifying stays during the promotional period, an additional offer will be unlocked and become available in the member’s account within 2-3 days after the second qualifying stay is posted to the member’s account. The member will be auto-registered into the additional offer, and will receive notification via email and through their online member account. The earning period for the additional offer will be from the day the member is auto-registered through January 14, 2020. A “stay” is defined as consecutive nights spent at the same hotel, regardless of check-in/checkout activity on any points-eligible rate (“Qualifying Rate”). Rates available through most third-party online retailers and select travel agency rates do not qualify for this promotion. The offer is not transferable. Homes  Villas by Marriott International, ExecuStay®, Marriott Executive Apartments® and Marriott Vacation Club® owner-occupied weeks are not eligible for bonus points, and nights spent while redeeming an award are not eligible for bonus points. Only one room per hotel is counted toward a member’s nights or stay. A member who elects to earn miles is not eligible for this promotion. Bonus points will be awarded to the member’s account within 7-10 days after the qualifying stay. For a list of current participating brands, visit www.marriott.com/loyalty/earn/hotels.mi. All Marriott Bonvoy terms and conditions apply. See www.marriott.com/loyalty/terms/default.mi for more information. Visit the promotion landing page or call 888-MARRIOTT (888-627-7468) for complete details." />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.core.widget.NestedScrollView>
+
+            <include
+                android:id="@+id/included_header_layout"
+                layout="@layout/loyalty_promotions_collapsable_header_layout_10"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_medium"
+                app:hideRightButton="@{false}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:onLeftAction="@{() -> viewModel.onBackClicked()}"
+                app:onRightAction="@{viewModel::onSharePromotions}"
+                app:rightIcon="@{@drawable/ic_share_10}"
+                app:title="@{viewModel.viewState.promotionDetailTitle}" />
+
+        </com.marriott.components.motion.MRTMotionLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:background="@color/content_background"
+            android:orientation="vertical"
+            android:tag="@string/tag_snackbar_anchor">
+
+            <View
+                android:id="@+id/divider2_view"
+                style="@style/Divider.Horizontal"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/border_width_thin"
+                android:layout_marginBottom="@dimen/space_large"
+                app:layout_constraintBottom_toTopOf="@+id/materialButton"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/materialButton"
+                style="@style/Button.Primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_xlarge"
+                android:layout_marginEnd="@dimen/space_xlarge"
+                android:contentDescription="@string/PROMOTIONS_BUTTON_REGISTER"
+                android:enabled="@{!viewModel.viewState.registered}"
+                android:onClick="@{() -> viewModel.onRegisterClicked()}"
+                android:text="@string/PROMOTIONS_BUTTON_REGISTER"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </RelativeLayout>
+</layout>

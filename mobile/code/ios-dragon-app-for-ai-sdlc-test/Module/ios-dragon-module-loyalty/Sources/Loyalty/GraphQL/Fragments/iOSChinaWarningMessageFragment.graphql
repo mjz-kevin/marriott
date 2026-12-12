@@ -1,0 +1,7 @@
+fragment iOSChinaWarningMessageFragment on ResponseStatusWarning {
+  code
+  message
+  fields {
+	...iOSChinaWarningFieldsFragment
+  }
+}

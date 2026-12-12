@@ -1,0 +1,14 @@
+fragment AuthenticatedUser on AuthenticatedUser {
+    customerId
+    alternateCustomerId
+    accessToken
+    idToken
+    refreshToken
+    scope
+    tokenType
+    expiresIn
+    status{
+        ...responseStatus
+    }
+
+}

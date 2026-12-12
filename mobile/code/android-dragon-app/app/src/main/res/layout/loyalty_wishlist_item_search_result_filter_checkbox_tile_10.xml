@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.wishlist.wishListDetails.adapter.WishListFilterCheckBoxTileItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/wish_list_search_results_filter_tile_root_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clickable="@{item.initialIsEnabled}"
+        android:onClick="@{() -> item.onFilterClicked()}"
+        android:importantForAccessibility="yes"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp">
+
+        <ImageView
+            android:id="@+id/wish_list_search_results_filter_icon_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/space_demi_xlarge"
+            android:adjustViewBounds="true"
+            android:importantForAccessibility="no"
+            android:paddingEnd="@dimen/space_large"
+            android:scaleType="fitCenter"
+            app:tint="@{item.amenitiesItemColor}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcWithVisibility="@{item.iconResId}"
+            tools:src="@drawable/ic_pool_10"
+            tools:visibility="visible" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/wish_list_search_results_filter_label_text_view"
+            style="@style/Text.Body.Medium"
+            android:textColor="@{item.amenitiesItemColor}"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:focusable="false"
+            android:maxLines="1"
+            android:paddingEnd="@dimen/space_small"
+            android:text="@{item.label}"
+            android:enabled="@{item.initialIsEnabled}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/wish_list_search_results_filter_checkbox"
+            app:layout_constraintStart_toEndOf="@id/wish_list_search_results_filter_icon_image_view"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Header One" />
+
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/wish_list_search_results_filter_checkbox"
+            style="@style/Input.CheckBox"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="@{item.isChecked}"
+            android:clickable="false"
+            android:focusable="false"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:enabled="@{item.initialIsEnabled}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

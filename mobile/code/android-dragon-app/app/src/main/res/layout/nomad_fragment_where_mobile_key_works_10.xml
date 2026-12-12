@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.trips.sub_features.mobile_key.education.where_mobile_key_works.view_model.WhereMobileKeyWorksViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            app:layout_constraintTop_toBottomOf="@+id/header_bottom_barrier">
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/start_header_guideline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_begin="@dimen/space_xlarge" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/end_header_guideline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_end="@dimen/space_xlarge" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/where_mobile_key_works_header"
+                style="@style/Text.SubTitle.Medium"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_large"
+                android:layout_marginEnd="@dimen/space_medium"
+                android:importantForAccessibility="yes"
+                android:text="@string/MOBILE_KEY_WHERE_IT_WORKS_LONG_DESCRIPTION"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/end_header_guideline"
+                app:layout_constraintStart_toStartOf="@id/start_header_guideline" />
+
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/where_mobile_key_works_list"
+                style="@style/Text.SubTitle.Medium"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_large"
+                android:layout_marginEnd="@dimen/space_medium"
+                android:importantForAccessibility="yes"
+                android:text="@{viewModel.viewState.whereMobileKeyWorks}"
+                android:layout_marginBottom="@dimen/space_xxlarge"
+                app:layout_constraintEnd_toStartOf="@id/end_header_guideline"
+                app:layout_constraintStart_toStartOf="@id/start_header_guideline"
+                app:layout_constraintTop_toBottomOf="@+id/where_mobile_key_works_header"
+                app:layout_constraintBottom_toBottomOf="parent"
+                tools:text="@string/MOBILE_KEY_STAY_ACCEPT_TC" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <include
+            android:id="@+id/included_header_layout"
+            layout="@layout/collapsable_header_layout_10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_medium"
+            app:hideLeftButton="@{false}"
+            app:hideRightButton="@{true}"
+            app:isDialog="@{true}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:leftIcon="@{@drawable/ic_close_10}"
+            app:leftIconContentDescription="@{@string/CLOSE_ADA}"
+            app:onLeftAction="@{()-> viewModel.goBack()}"
+            app:title="@{@string/MOBILE_KEY_WHERE_IT_WORKS}" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

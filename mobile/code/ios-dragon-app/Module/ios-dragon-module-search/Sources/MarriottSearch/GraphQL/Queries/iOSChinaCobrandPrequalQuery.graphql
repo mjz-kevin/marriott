@@ -1,0 +1,20 @@
+
+query iOSChinaCobrandPrequalQuery($id: ID!, $input: PrequalInput!) {
+   customer(id: $id) {
+     coBrand {
+       prequal(input: $input) {
+         modelOutputs {
+           parameter
+           parameterValue
+         }
+         offerIdentifier
+         placementGroup
+         prequalMessageCode
+         offers {
+           acquisitionSourceCode
+         }
+         firmOfferOfCreditComplete
+       }
+     }
+   }
+ }

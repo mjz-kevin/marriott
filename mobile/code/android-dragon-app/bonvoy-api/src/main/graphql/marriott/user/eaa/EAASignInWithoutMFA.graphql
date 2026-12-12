@@ -1,0 +1,6 @@
+query androidEAASignInUserWithoutMFA($input: SignInUserInput!){
+    signInUser(input: $input) {
+        ...AuthenticatedUser
+        ...OneTimePasswordRequiredUser
+    }
+}

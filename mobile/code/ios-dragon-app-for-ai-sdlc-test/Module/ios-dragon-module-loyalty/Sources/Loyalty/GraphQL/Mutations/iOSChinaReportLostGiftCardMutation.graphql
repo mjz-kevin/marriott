@@ -1,0 +1,24 @@
+mutation iOSChinaReportLostGiftCardMutation($input: CommercePaymentGiftCardReportLostCardInput!) {
+  commerce {
+    payment {
+      giftcard {
+        reportLostCard(input: $input) @contentError(
+          options: {
+            overrides: [
+              {
+                codesToReplace: ["fallback"]
+                replaceWithCode: "LOY-MOB-GC-404"
+              }
+            ]
+          }
+        ) {
+          ... on CommercePaymentGiftCardReportLostCardResponseSuccess {
+            cardISO
+            serialNumber
+          }
+          ...iOSChinaStatusFragment
+        }
+      }
+    }
+  }
+}

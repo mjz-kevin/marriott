@@ -1,0 +1,15 @@
+mutation androidCreateOrder($input: CommerceCreateOrderInput!) {
+    commerce {
+        order {
+            createOrder(input: $input) {
+                ...AndroidCreateCommerceOrder
+                ...AndroidDttResponseStatus
+            }
+        }
+    }
+}
+
+fragment AndroidCreateCommerceOrder on CommerceCreateOrderResponse {
+    ...AndroidCommerceOrder
+    ...AndroidDttResponseStatus
+}

@@ -1,0 +1,10 @@
+query iOSChinaProductByIdTermsAndConditionsQuery($productId: ID!) {
+    commerce {
+        product {
+            productById(id: $productId) {
+                ...iOSChinaHotelRoomTermsAndConditionsFragment
+                ...iOSChinaDttResponseStatusFragment
+            }
+        }
+    }
+}

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Picker" />
+    <!--
+    DATE PICKER
+    -->
+    <style name="Picker.DatePicker" parent="Picker.DatePicker.Default" />
+
+    <style name="Widget.MaterialComponents.MaterialCalendar.MonthNavigationButton" parent="Base.Widget.MaterialComponents.MaterialCalendar.NavigationButton">
+        <item name="android:textColor">@color/icon_default</item>
+        <item name="iconTint">@color/icon_default</item>
+    </style>
+
+    <style name="Picker.DatePicker.Default" parent="android:Widget.Material.Light.DatePicker">
+        <item name="android:datePickerMode">spinner</item>
+        <item name="android:calendarViewShown">false</item>
+        <item name="colorControlNormal">@color/neutral_30</item>
+        <item name="android:textColorPrimary">@color/base_10</item>
+        <item name="android:textSize">@dimen/text_size_subtitle_x_large</item>
+        <item name="android:fontFamily">@font/swiss721bt_medium</item>
+    </style>
+    <!--
+    TIME PICKER
+    -->
+    <style name="Picker.TimePicker" parent="Picker.TimePicker.Default" />
+
+    <style name="Picker.TimePicker.Default" parent="android:Widget.Material.Light.TimePicker">
+        <item name="android:timePickerMode">spinner</item>
+        <item name="colorControlNormal">@color/neutral_30</item>
+        <item name="android:textColorPrimary">@color/base_10</item>
+        <item name="android:textSize">@dimen/text_size_subtitle_x_large</item>
+        <item name="android:fontFamily">@font/swiss721bt_medium</item>
+    </style>
+</resources>

@@ -1,0 +1,39 @@
+query androidPropertyPhotoTours($marshaCode : ID!){
+    hotelPhotoTours(propertyId: $marshaCode) {
+        ...HotelPhotoTour
+    }
+}
+
+fragment HotelPhotoTour on HotelPhotoTour {
+    images {
+        captions{
+            alternateText,
+            marketingCaption,
+            title
+        }
+        metadata {
+            aspectRatio {
+                code,
+                description
+            }
+            imageFile
+        }
+        roomTags {
+            roomAttributes{
+                id
+            }
+            roomPools {
+                id
+            }
+            roomTypes {
+                id
+            }
+        }
+        index,
+        name
+    }
+    photoCategory {
+        code,
+        description
+    }
+}

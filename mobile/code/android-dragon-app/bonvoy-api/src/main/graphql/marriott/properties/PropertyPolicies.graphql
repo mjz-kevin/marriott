@@ -1,0 +1,17 @@
+query androidPropertyPolicies($marshaCode : ID!){
+    property(id : $marshaCode){
+        policies {
+            checkInTime
+            checkOutTime
+            petsAllowed
+            petsPolicyDescription
+            petsPolicyDetails{
+                refundableFee
+                nonRefundableFee
+                numberAllowed
+                additionalPetFee
+                maxWeight
+            }
+        }
+    }
+}

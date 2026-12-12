@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/anchor_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/space_demi_xlarge">
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/earn_summary_icon"
+            android:layout_width="78dp"
+            android:layout_height="12dp"
+            android:layout_marginStart="@dimen/space_medium"
+            android:layout_marginEnd="@dimen/space_large"
+            app:cardCornerRadius="12dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:skeleton_background="@color/card_border_default"
+            tools:src="@drawable/ic_ico_elitestatus_10" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/earn_summary_text_one"
+            style="@style/Text.SubTitle.Large"
+            android:layout_width="156dp"
+            android:layout_height="8dp"
+            android:layout_marginStart="@dimen/space_medium"
+            android:layout_marginTop="@dimen/space_medium"
+            app:cardCornerRadius="12dp"
+            app:layout_constraintBottom_toTopOf="@id/earn_summary_text_two"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/earn_summary_icon"
+            app:skeleton_background="@color/card_border_default"/>
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/earn_summary_text_two"
+            style="@style/Text.SubTitle.Large"
+            android:layout_width="156dp"
+            android:layout_height="8dp"
+            android:layout_marginStart="@dimen/space_medium"
+            android:layout_marginTop="@dimen/space_medium"
+            app:cardCornerRadius="12dp"
+            app:layout_constraintBottom_toTopOf="@id/divider"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/earn_summary_text_one"
+            app:skeleton_background="@color/card_border_default"/>
+
+        <com.google.android.material.divider.MaterialDivider
+            android:id="@+id/divider"
+            android:layout_width="0dp"
+            style="@style/Divider.Horizontal"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            app:layout_constraintTop_toBottomOf="@id/earn_summary_text_two"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

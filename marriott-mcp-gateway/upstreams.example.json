@@ -1,0 +1,63 @@
+{
+  "_comment": "Official MCP upstreams forwarded by the gateway. stdio = one child per user; cred_env maps child env var -> field of that user's credential (see bind.py). Packages are the AI-SDLC offline bundles unpacked under ~/.marriott-mcp-gateway/mcp-offline (no npx at runtime). Harness/Figma are reached directly (the local proxy returns 502 for node fetch); add proxy vars to pass_env only where an upstream needs it.",
+  "harness": {
+    "transport": "stdio",
+    "backend": "harness",
+    "prefix": "harness",
+    "command": "node",
+    "args": [
+      "~/.marriott-mcp-gateway/mcp-offline/harness-mcp-v2/node_modules/harness-mcp-v2/build/index.js"
+    ],
+    "env": {
+      "HARNESS_BASE_URL": "https://marriott.harness.io"
+    },
+    "pass_env": [
+      "NODE_EXTRA_CA_CERTS"
+    ],
+    "cred_env": {
+      "HARNESS_API_KEY": "api_key",
+      "HARNESS_ACCOUNT_ID": "account_id"
+    }
+  },
+  "figma": {
+    "transport": "stdio",
+    "backend": "figma",
+    "prefix": "figma",
+    "command": "node",
+    "args": [
+      "~/.marriott-mcp-gateway/mcp-offline/figma-developer-mcp/node_modules/figma-developer-mcp/dist/bin.js",
+      "--stdio"
+    ],
+    "pass_env": [
+      "NODE_EXTRA_CA_CERTS"
+    ],
+    "cred_env": {
+      "FIGMA_API_KEY": "token"
+    }
+  },
+  "github": {
+    "transport": "stdio",
+    "backend": "github",
+    "prefix": "gh",
+    "command": "node",
+    "args": [
+      "~/.marriott-mcp-gateway/mcp-offline/github-mcp-server-js/node_modules/github-mcp-server-js/dist/cli.js"
+    ],
+    "env": {
+      "GITHUB_SERVER_URL": "git.marriott.com",
+      "GITHUB_PERMISSION": "read-write"
+    },
+    "pass_env": [
+      "HTTPS_PROXY",
+      "HTTP_PROXY",
+      "NO_PROXY",
+      "https_proxy",
+      "http_proxy",
+      "no_proxy",
+      "NODE_EXTRA_CA_CERTS"
+    ],
+    "cred_env": {
+      "GITHUB_TOKEN": "token"
+    }
+  }
+}

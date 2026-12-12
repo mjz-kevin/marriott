@@ -1,0 +1,17 @@
+query androidFolio($input: FolioInput!) {
+    folio(input: $input) {
+        id
+        basicInformation {
+            ...FolioBasicInformation
+        }
+        accomodations {
+            ...FolioAccommodations
+        }
+        total {
+            ...MonetaryAmountValues
+        }
+        splits {
+            ...FolioSplit
+        }
+    }
+}

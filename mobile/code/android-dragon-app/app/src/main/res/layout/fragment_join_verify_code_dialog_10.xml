@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.loyalty.sign_in.sub_features.join.cn_mobile_auth_otp_validation.view_model.JoinVerifyCodeDialogViewModel" />
+    </data>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/anchor_view"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@color/base_background"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/cn_otp_common_step_count">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/cn_otp_common_top_constraintLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@color/content_background">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/cn_otp_common_member_number_text_input_layout"
+                        style="@style/Input.TextInputLayout.Clear"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_xlarge"
+                        android:layout_marginTop="@dimen/space_medium"
+                        android:layout_marginEnd="@dimen/space_xlarge"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/cn_otp_edit_text"
+                            style="@style/Input.TextInputEditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="@string/OTP_SUBMIT_TEXTFIELD_LABEL_TEXT"
+                            android:inputType="number"
+                            android:singleLine="true"
+                            android:text="@{viewModel.viewState.otpCode}"
+                            app:textWatcher="@{viewModel.otpCodeWatcher}" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/cn_otp_common_resend_code_button"
+                        style="@style/Text.Body.Small"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/space_xlarge"
+                        android:background="@drawable/bg_join_resend_code_10"
+                        android:enabled="@{viewModel.viewState.enableResendOtp}"
+                        android:gravity="center"
+                        android:onClick="@{()->viewModel.onRequestCode()}"
+                        android:paddingHorizontal="@dimen/space_large"
+                        android:text="@{viewModel.viewState.resendText}"
+                        android:textColor="@color/base_10"
+                        app:layout_constraintBottom_toBottomOf="@+id/cn_otp_common_member_number_text_input_layout"
+                        app:layout_constraintRight_toRightOf="@+id/cn_otp_common_member_number_text_input_layout"
+                        app:layout_constraintTop_toTopOf="@+id/cn_otp_common_member_number_text_input_layout"
+                        tools:text="重新发送" />
+
+
+                    <com.marriott.mrt.v10.ui.common.views.MProgressButton
+                        android:id="@+id/cn_otp_common_continue_button"
+                        style="@style/Button.Primary.Group"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_xlarge"
+                        android:layout_marginTop="@dimen/space_xlarge"
+                        android:layout_marginEnd="@dimen/space_xlarge"
+                        android:layout_marginBottom="@dimen/space_demi_xlarge"
+                        android:onClick="@{() -> viewModel.onVerifyCode()}"
+                        app:accessibilityRole="@{@string/BUTTON_ADA}"
+                        app:buttonText="@string/OTP_SUBMIT_DONE_BUTTON_TEXT"
+                        app:contentDescriptionLoading="@string/OTP_SUBMIT_DONE_BUTTON_TEXT"
+                        app:isLoading="@{viewModel.viewState.isLoading}"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/cn_otp_common_member_number_text_input_layout"
+                        app:loadingText="@{viewModel.viewState.loadingText}" />
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/cn_otp_common_need_more_help_constraintLayout"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_demi_xlarge"
+                        android:background="@color/base_background"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/cn_otp_common_continue_button">
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/cn_otp_common_need_more_help_text"
+                            style="@style/Text.Overline"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/space_xlarge"
+                            android:paddingTop="@dimen/space_demi_xlarge"
+                            android:text="@string/NEED_MORE_HELP_TEXT"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                            android:id="@+id/cn_otp_common_need_more_help_list_link_view"
+                            style="@style/MListLink.Type4"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:onClick="@{() -> viewModel.onVisitHelpCenterClicked()}"
+                            android:paddingStart="@dimen/space_xlarge"
+                            android:paddingTop="@dimen/space_demi_xlarge"
+                            android:paddingEnd="@dimen/space_xlarge"
+                            android:paddingBottom="@dimen/space_large"
+                            app:endImageIcon="@drawable/ic_right_arrow_10"
+                            app:headerOneText="@string/VISIT_HELP_CENTER_TEXT"
+                            app:horizontalDividerVisible="true"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/cn_otp_common_need_more_help_text"
+                            app:onEndImageClickListener="@{()->viewModel.onVisitHelpCenterClicked()}" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.core.widget.NestedScrollView>
+
+            <include
+                android:id="@+id/included_header_layout"
+                layout="@layout/collapsable_header_layout_10"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_medium"
+                android:layout_marginEnd="@dimen/space_medium"
+                app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+                app:hideRightButton="@{true}"
+                app:isDialog="@{true}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:onLeftAction="@{() -> viewModel.onBackClicked()}"
+                app:title="@{@string/OTP_OPTIONS_SCREEN_TITLE_TEXT}"
+                tools:visibility="visible" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/cn_otp_common_step_count"
+                style="@style/Text.Label.XSmall"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_large"
+                android:layout_marginEnd="@dimen/space_xlarge"
+                android:paddingBottom="@dimen/space_medium"
+                android:text="@string/OTP_OPTIONS_SCREEN_INFO_TEXT"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/collapsable_header_large_text_view"
+                tools:text="@string/OTP_OPTIONS_SCREEN_INFO_TEXT"
+                tools:ignore="UnknownIdInLayout,NotSibling" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </RelativeLayout>
+</layout>

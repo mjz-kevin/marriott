@@ -1,0 +1,16 @@
+mutation androidConfirmDeviceRegistration($input: HotelOpsConfirmDeviceRegistrationInput!) {
+    hotelOperations {
+        guestServices {
+            confirmDeviceRegistration(input: $input) {
+                ... on HotelOpsConfirmDeviceRegistration {
+                    isDeviceRegistered
+                }
+                ... on HotelOpsConfirmDeviceRegistrationErrors {
+                    errors {
+                        ...AndroidDttResponseStatus
+                    }
+                }
+            }
+        }
+    }
+}

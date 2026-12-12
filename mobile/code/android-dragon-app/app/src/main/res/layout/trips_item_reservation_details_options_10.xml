@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.reservation_details_legacy.adapter.ReservationDetailsOptionsActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.reservation_details_legacy.adapter.ReservationDetailsOptionsItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/reservation_details_options_constraint_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/content_background"
+        android:paddingStart="@dimen/space_xlarge"
+        android:paddingTop="@dimen/space_large"
+        android:paddingEnd="@dimen/space_xlarge"
+        android:paddingBottom="@dimen/space_demi_xlarge">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/reservation_details_cancel_reservation_text"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:drawableEnd="@drawable/ic_arrow_right_10"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:gravity="start"
+            android:onClick="@{() -> adapterAction.onCancelClicked()}"
+            android:paddingTop="@dimen/space_medium"
+            android:paddingBottom="@dimen/space_medium"
+            android:text="@string/CANCEL_RESERVATION_BUTTON_TITLE"
+            android:visibility="@{item.cancellable}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/reservation_details_cancel_some_room"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:drawableEnd="@drawable/ic_arrow_right_10"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:gravity="start"
+            android:onClick="@{() -> adapterAction.onCancelSomeRoomClicked()}"
+            android:paddingTop="@dimen/space_medium"
+            android:paddingBottom="@dimen/space_medium"
+            android:text="@string/RESERVATION_CANCELLATION_PARTIAL_ROOMS"
+            android:visibility="@{item.multiRoom}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/reservation_details_cancel_reservation_text" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/reservation_details_modify_reservation_text"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:drawableEnd="@drawable/ic_arrow_right_10"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:gravity="start"
+            android:onClick="@{() -> adapterAction.onModifyClicked()}"
+            android:paddingTop="@dimen/space_medium"
+            android:paddingBottom="@dimen/space_medium"
+            android:text="@string/MODIFY_RESERVATION_BUTTON_TITLE"
+            android:visibility="@{item.modifiable}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/reservation_detail_barrier" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/reservation_detail_barrier"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="reservation_details_cancel_reservation_text,
+            reservation_details_cancel_some_room"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/reservation_details_book_another_room_text"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:drawableEnd="@drawable/ic_arrow_right_10"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:gravity="start"
+            android:onClick="@{() -> adapterAction.onBookAnotherClicked()}"
+            android:paddingTop="@dimen/space_medium"
+            android:paddingBottom="@dimen/space_medium"
+            android:text="@string/RESERVATION_BOOK_ANOTHER_ROOM_TITLE"
+            android:visibility="@{item.showBookAnotherRoom}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/reservation_details_modify_reservation_text" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/reservation_details_request_nua_text"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:drawableEnd="@drawable/ic_arrow_right_10"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:gravity="start"
+            android:onClick="@{() -> adapterAction.onRequestNUALinkClicked()}"
+            android:paddingTop="@dimen/space_medium"
+            android:paddingBottom="@dimen/space_medium"
+            android:text="@string/SNA_REQUEST_HEADER"
+            android:visibility="@{item.showRequestNUA}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/reservation_details_book_another_room_text" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

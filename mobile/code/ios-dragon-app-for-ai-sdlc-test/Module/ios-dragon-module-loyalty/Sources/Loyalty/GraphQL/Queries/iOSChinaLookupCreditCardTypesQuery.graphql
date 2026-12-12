@@ -1,0 +1,12 @@
+query iOSChinaLoyaltyLookupCreditCardTypesQuery {
+  lookupCreditCardTypes {
+    label
+    lookups {
+      code
+      label
+      description
+      icon
+      allowedInProfile
+    }
+  }
+}

@@ -1,0 +1,16 @@
+mutation iOSChinaCreateCartToModifyOrderMutation($input: CommerceCreateCartToModifyOrderInput!) {
+    commerce {
+        cart {
+            createCartToModifyOrder(input: $input) {
+                ...iOSChinaCommerceCreateCartToModifyOrderResponse
+            }
+        }
+    }
+}
+
+fragment iOSChinaCommerceCreateCartToModifyOrderResponse on CommerceCreateCartToModifyOrderResponse {
+    cart {
+        ...iOSChinaCommerceCartFragment
+        ...iOSChinaDttResponseStatusFragment
+    }
+}

@@ -1,0 +1,8 @@
+mutation androidCreateGuestList($input: CreateGuestListInput!) {
+    createGuestList(input: $input) {
+        id
+        status {
+            ...responseStatus
+        }
+    }
+}

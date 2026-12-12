@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.common.mfa.view_model.UpdateMobileNumberViewModel" />
+    </data>
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:applyStatusInsetPadding="@{true}">
+
+        <include
+            android:id="@+id/included_header_layout"
+            layout="@layout/collapsable_header_layout_10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_medium"
+            android:layout_marginEnd="@dimen/space_medium"
+            app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+            app:hideLeftButton="@{true}"
+            app:isDialog="@{true}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:onRightAction="@{() -> viewModel.onCloseClicked()}"
+            app:rightIcon="@{@drawable/ic_close_10}"
+            app:title="@{@string/EXTRA_SECURITY_TITLE}" />
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/anchor_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toTopOf="@+id/update_phone_skip_button"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/header_bottom_barrier">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/update_phone_number_sub_text"
+                    style="@style/Text.Label.XSmall"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_xlarge"
+                    android:layout_marginTop="@dimen/space_large"
+                    android:layout_marginEnd="@dimen/space_xlarge"
+                    android:text="@string/EXTRA_SECURITY_SUB_TITLE"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/update_phone_number_label_text_view"
+                    style="@style/Text.Body.XSmall.Alternate"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:paddingBottom="@dimen/space_medium"
+                    android:text="@string/EDIT_PROFILE_MOBILE_PHONE_TITLE"
+                    app:layout_constraintStart_toEndOf="@+id/update_phone_start_guideline"
+                    app:layout_constraintTop_toBottomOf="@id/update_phone_number_sub_text" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/update_phone_number_country_code_text_input_layout"
+                    style="@style/Input.TextInputLayout.DropdownMenu.HintDisabled"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="100dp"
+                    app:layout_constraintStart_toEndOf="@+id/update_phone_start_guideline"
+                    app:layout_constraintTop_toBottomOf="@+id/update_phone_number_label_text_view">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/update_phone_number_identifier_text_view"
+                        style="@style/Input.AutoCompleteTextView.DropdownMenu.HintDisabled"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:autofillHints=".AUTOFILL_HINT_PHONE_COUNTRY_CODE"
+                        android:maxLines="1"
+                        android:onClick="@{() -> viewModel.openDialingCodeDropDown()}"
+                        android:paddingVertical="@dimen/space_small"
+                        android:text="@{viewModel.viewState.countryCodeSelected}"
+                        tools:text="+123" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/update_phone_input_layout"
+                    style="@style/Input.TextInputLayout.Clear"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="4dp"
+                    app:errorMessageResId="@{viewModel.viewState.phoneNumberErrorMsg}"
+                    app:hintEnabled="false"
+                    app:layout_constraintBaseline_toBaselineOf="@+id/update_phone_number_country_code_text_input_layout"
+                    app:layout_constraintEnd_toStartOf="@+id/update_phone_end_guideline"
+                    app:layout_constraintStart_toEndOf="@+id/update_phone_number_country_code_text_input_layout"
+                    app:layout_constraintTop_toBottomOf="@+id/update_phone_number_label_text_view">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/update_phone_edit_text"
+                        style="@style/Input.TextInputEditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:autofillHints=".AUTOFILL_HINT_PHONE_NUMBER"
+                        android:imeOptions="actionNext"
+                        android:inputType="phone"
+                        android:paddingVertical="@dimen/space_small"
+                        android:text="@{viewModel.viewState.mobilePhoneNumber}"
+                        app:phoneWatcher="@{viewModel.mobileTextWatcher}" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/update_phone_start_guideline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_begin="@dimen/space_xlarge" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/update_phone_end_guideline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_end="@dimen/space_xlarge" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <com.marriott.mrt.v10.ui.common.views.MProgressButton
+            android:id="@+id/update_phone_continue_button"
+            style="@style/Button.Primary.Group"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginVertical="@dimen/space_demi_xlarge"
+            android:onClick="@{() -> viewModel.handleSubmitButtonClick()}"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:buttonText="@string/EXTRA_SECURITY_CONTINUE"
+            app:contentDescriptionLoading="Continue"
+            app:isLoading="@{viewModel.viewState.doneButtonLoading}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:loadingText="@string/EXTRA_SECURITY_CONTINUE" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/update_phone_skip_button"
+            style="@style/Button.Text.Arrow"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:onClick="@{() -> viewModel.onCloseClicked()}"
+            android:paddingBottom="@dimen/space_demi_xlarge"
+            android:tag="@string/tag_snackbar_anchor"
+            android:text="@string/EXTRA_SECURITY_SKIP_TITLE"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:layout_constraintBottom_toTopOf="@+id/update_phone_continue_button"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

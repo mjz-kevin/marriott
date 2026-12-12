@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="MRTHeightDimensionView">
+        <attr name="height_ratio" format="float" />
+        <attr name="ratio_screen_height" format="boolean" />
+    </declare-styleable>
+    <declare-styleable name="SkeletonComponent">
+        <attr name="skeleton_background" format="reference|color" />
+    </declare-styleable>
+
+    <declare-styleable name="ExpandableTextView">
+        <attr name="collapsed_line_count" format="integer" />
+        <attr name="expand_text" format="string" />
+        <attr name="collapse_text" format="string" />
+        <attr name="body_text" format="string" />
+        <attr name="body_style" format="reference" />
+        <attr name="action_style" format="reference" />
+        <attr name="action_underline" format="boolean" />
+        <attr name="action_color" format="reference" />
+        <attr name="action_drawable" format="reference" />
+    </declare-styleable>
+
+    <declare-styleable name="MessageInlineView">
+        <attr name="message_icon" format="reference" />
+        <attr name="message_icon_color" format="reference" />
+        <attr name="message_header_style" format="reference" />
+        <attr name="message_header_color" format="reference" />
+        <attr name="message_header" format="string" />
+        <attr name="message_body_style" format="reference" />
+        <attr name="message_body_color" format="reference" />
+        <attr name="message_body" format="string" />
+        <attr name="message_body_icon" format="reference" />
+        <attr name="message_body_icon_color" format="reference" />
+        <attr name="message_button_style" format="reference" />
+        <attr name="message_button_text" format="string" />
+        <attr name="message_button_icon" format="reference" />
+        <attr name="message_button_icon_color" format="reference" />
+        <attr name="message_button_text_color" format="reference" />
+        <attr name="message_close_button_color" format="reference" />
+    </declare-styleable>
+
+    <declare-styleable name="CardLoyaltyButtonView">
+        <attr name="loyalty_button_content_color" format="reference" />
+        <attr name="loyalty_button_icon" format="reference" />
+        <attr name="loyalty_button_text" format="string" />
+        <attr name="loyalty_button_text_style" format="reference" />
+    </declare-styleable>
+
+    <declare-styleable name="CardButtonView">
+        <attr name="card_show_more_label" format="string" />
+        <attr name="card_show_more_icon" format="reference" />
+        <attr name="card_show_less_label" format="string" />
+        <attr name="card_show_less_icon" format="reference" />
+        <attr name="card_icon_color" format="reference" />
+    </declare-styleable>
+
+    <declare-styleable name="ControlToggleView">
+        <attr name="control_toggle_left_label" format="string" />
+        <attr name="control_toggle_right_label" format="string" />
+        <attr name="control_toggle_label_text_color" format="reference" />
+        <attr name="control_toggle_label_style" format="reference" />
+        <attr name="control_toggle_group_bg" format="reference" />
+        <attr name="control_toggle_button_bg" format="reference" />
+    </declare-styleable>
+
+    <declare-styleable name="ListItemNotificationView">
+        <attr name="notification_icon" format="reference" />
+        <attr name="notification_icon_card_view_background_color" format="reference" />
+        <attr name="notification_icon_card_view_stroke_color" format="reference" />
+        <attr name="notification_title_text" format="string" />
+        <attr name="notification_title_text_style" format="reference" />
+        <attr name="notification_tooltip_text_style" format="reference" />
+        <attr name="notification_tooltip_text" format="string" />
+        <attr name="notification_tooltip_text_color" format="reference" />
+        <attr name="notification_tooltip_icon_color" format="reference" />
+    </declare-styleable>
+
+    <declare-styleable name="CardMobileKeySetup">
+        <attr name="card_mobile_key_title" format="string" />
+        <attr name="card_mobile_key_title_style" format="reference" />
+        <attr name="card_mobile_key_subtitle" format="string" />
+        <attr name="card_mobile_key_subtitle_style" format="reference" />
+        <attr name="card_mobile_key_button_title" format="string" />
+        <attr name="card_mobile_key_button_style" format="reference" />
+        <attr name="card_mobile_key_icon_complete" format="reference" />
+        <attr name="card_mobile_key_icon_incomplete" format="reference" />
+        <attr name="card_mobile_key_icon_complete_color" format="color" />
+        <attr name="card_mobile_key_icon_incomplete_color" format="color" />
+        <attr name="card_mobile_key_background_complete_color" format="color" />
+        <attr name="card_mobile_key_background_incomplete_color" format="color" />
+        <attr name="card_mobile_key_text_color" format="color" />
+    </declare-styleable>
+
+    <declare-styleable name="MapTileView">
+        <attr name="latitude" format="float" />
+        <attr name="longitude" format="float" />
+        <attr name="countryCode" format="string" />
+        <attr name="marker" format="reference" />
+        <attr name="zoom" format="float" />
+        <attr name="draggable" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="ZoomableImageView">
+        <attr name="interceptParentTouch" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="MRTMediaPlayer">
+        <!--Indicates whether we want to play the video by default or not, ignored if accessibility preferences indicate minimal movement-->
+        <attr name="auto_play" format="boolean" />
+        <!--Indicates whether we want to play volume by default or not. Defaults to false. User will have to tap to hear audio when false.-->
+        <attr name="auto_play_audio" format="boolean" />
+        <!--Indicates whether the Video Player should be cleaned up when the view goes to pause. You want this to true if the Video is in a Recycler View, false otherwise.-->
+        <attr name="destroy_on_pause" format="boolean" />
+        <!--Indicates whether the video should loop continuously. By default true. False will play only once. -->
+        <attr name="loop_video" format="boolean" />
+        <!--Indicates whether we should show the default mute/unmute button. Will only display if player controls are also displayed. -->
+        <attr name="show_mute_button" format="boolean" />
+    </declare-styleable>
+
+</resources>

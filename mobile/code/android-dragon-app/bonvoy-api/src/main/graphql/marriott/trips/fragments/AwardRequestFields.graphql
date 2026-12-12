@@ -1,0 +1,12 @@
+fragment awardRequest on LineItemAwardRequests {
+    roomTypes {
+        id
+    }
+    status {
+        ...codeDescriptionFields
+    }
+    type {
+        code
+        description
+    }
+}

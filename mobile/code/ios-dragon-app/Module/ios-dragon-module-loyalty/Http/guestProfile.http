@@ -1,0 +1,338 @@
+
+
+### LOGIN
+
+run ./shared/login.http
+
+
+### QRCODE
+
+# @graphql 
+POST https://{{host}}/v1/graph/query/dragonGuestProfile HTTP/1.1
+Accept-Language: en-US 
+apollographql-client-version: 10.38.0
+apollographql-client-name: {{client_id}}
+authorization: Bearer {{LOGIN.response.body.$.data.signInUser.accessToken}}
+content-type: application/json
+graphql-operation-signature: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+x-apollo-operation-id: {{$uuid}}
+x-apollo-operation-name: dragonGuestProfile
+x-request-id: {{$uuid}} - {{$randomInt}}
+X-REQUEST-TYPE: GraphQL
+
+query dragonGuestProfile($customerId: ID!) {
+  customer(id: $customerId) {
+	mfaOptIn
+	  loyaltyInformation {
+        nightlyUpgradeAwards {
+            available {
+                details {
+                    count
+                    expirationDate
+                }
+            }
+        }
+        certificates {
+            edges {
+                node {
+                    expirationDate
+                    awardType {
+                        description
+                    }
+                }
+            }
+        }
+		customerId
+		rewards {
+		  achieveLevelReasonCode
+		  number
+		  lifetimePoints
+		  currentPointBalance
+		  currentPointsBalanceDistribution {
+			marriottVacationsWorldwidePoints
+		  }
+		  currency {
+			code
+			description
+		  }
+		  programs {
+			code
+			description
+		  }
+		  encryptedNumber
+		  level {
+			code
+			description
+		  }
+		  levelType {
+			code
+			description
+		  }
+		  nextLevel {
+			code
+			description
+		  }
+		  nextLevelType {
+			code
+			description
+		  }
+		  totalRevenue
+		  otpOverride
+		  partners {
+			account
+			code
+			description
+			preferred
+		  }
+		  enrollmentDate
+		  eliteLifetimeLevel {
+			code
+			description
+		  }
+		  datePointsExpire
+		  lastQualifyingActivityDate
+		  eliteLifetimeNights
+		  eliteNightsToAchieveNext
+		  eliteNightsToRenewCurrent
+		  fiveStar
+		  vistanaPointsExpired
+		  isExempt
+		  eliteTenure {
+			details {
+			  years
+			  code
+			  description
+			}
+		  }
+          ambassadorInfo {
+            email
+            name
+            phone
+            workHours {
+                schedule
+            }
+          }
+		}
+		suiteNightAwards {
+		  total
+		  used
+		  forfeit
+		  used
+		  available {
+			count
+			details {
+			  count
+			  issueDate
+			  expirationDate
+			}
+		  }
+		  expired {
+			count
+			details {
+			  count
+			  issueDate
+			  expirationDate
+			}
+		  }
+		  guaranteed
+		  requested
+		}
+		certificates {
+		  total
+		  edges {
+			node {
+			  awardType {
+				code
+				description
+				label
+			  }
+			  benefitKey
+			  certificateKey
+			  certificateNumber
+			  expirationDate
+			  isCancellable
+			  issueDate
+			  numberOfNights
+			  points
+			  types {
+				code
+				description
+				label
+			  }
+			}
+		  }
+		}
+		promotions {
+		  edges {
+			node {
+			  ... on LoyaltyPromotion {
+				earningDescription
+				hurdleBalance
+				hurdleAchieved
+				id
+				isPropertyPromotion
+				name
+				sourceOfEnrollment
+				autoRegistered
+				earnings {
+				  description
+				}
+				offers {
+				  id
+				  name
+				  hurdle {
+					hurdleType {
+					  code
+					  label
+					  description
+					  enumCode
+					}
+					maximumHurdle
+					startDate
+					endDate
+				  }
+				  descriptions {
+					promotionId
+					offerId
+					name
+					descriptions {
+					  key
+					  value
+					}
+				  }
+				}
+				sourceOfEnrollment
+				progressTracked
+				ranking
+				state {
+				  code
+				  description
+				}
+			  }
+			}
+		  }
+		  total
+		}
+		rewardsSummary {
+		  yearly {
+			nonStayNights
+			nonStayNightsDetails {
+			  code
+			  description
+			  subtotal
+			}
+			paidNights
+			stayNights
+			totalNights
+			totalRevenue
+			redemptionNights
+			year
+		  }
+		}
+		programPartners {
+		  associations {
+			association {
+			  code
+			  codeType
+			  description
+			}
+		  }
+		  coBrands {
+			partner {
+			  code
+			  label
+			  description
+			  enumCode
+			}
+		  }
+		  href
+		  id
+		  links {
+			rel
+			href
+		  }
+		  relationshipList {
+			... on ProgramPartnerRelationshipList {
+			  relationships {
+				relationshipId
+				relationshipType {
+				  code
+				  lookup
+				}
+				relatedEntityId
+				attributes {
+				  key
+				  value
+				}
+			  }
+			}
+		  }
+		}
+	  }
+	  profile {
+		name {
+		  fullName
+		  givenName
+		  surname
+		}
+		localizedName {
+		  givenName
+		  surname
+		}
+		  localizedLanguage {
+			  ...fragmentCodeLookup
+		  }
+		birthday
+		preferredLanguage {
+		  code
+		  description
+		}
+	  }
+	contactInformation {
+		...UserContactInformation
+	}
+  }
+}
+
+fragment UserContactInformation on CustomerContactInformation {
+	phones{
+		country {
+			...fragmentCodeLookup
+		}
+		type {
+			...fragmentCodeLookup
+		}
+		number
+	}
+	emails{
+		address
+		primary
+		suspendEmailCommunications
+	}
+	addresses {
+		type
+		primary
+		isMailable
+		address {
+			line1
+			line2
+			city
+			stateProvince
+			country {
+				...fragmentCodeLookup
+			}
+			postalCode
+		}
+	}
+}
+fragment fragmentCodeLookup on Lookup {
+  code
+  description
+  enumCode
+  label
+}
+ 
+{
+   "customerId": "{{LOGIN.response.body.$.data.signInUser.alternateCustomerId}}"
+}
+

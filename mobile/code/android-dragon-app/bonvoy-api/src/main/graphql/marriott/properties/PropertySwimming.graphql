@@ -1,0 +1,45 @@
+query androidPropertySwimming($marshaCode : ID!){
+    property(id : $marshaCode){
+        swimming {
+            edges {
+                node {
+                    id,
+                    name,
+                    onProperty,
+                    operationHours,
+                    featured,
+                    description,
+                    details,
+                    category {
+                        code,
+                        description
+                    },
+                    contactInformation {
+                        address {
+                            city,
+                            country {
+                                code,
+                                description
+                            },
+                            line1,
+                            postalCode,
+                            stateProvince
+                        },
+                        emails,
+                        phones
+                    },
+                    distanceDetails {
+                        description,
+                        direction,
+                        unit {
+                            code,
+                            description
+                        },
+                        value
+                    },
+                }
+            }
+            total
+        }
+    }
+}

@@ -1,0 +1,21 @@
+query androidCustomerWishlist($customerId: ID!) {
+    customerWishlist(customerId: $customerId) {
+        ... on WishlistResponse {
+            __typename
+            lastModifiedDate
+            wishlists {
+                __typename
+                endDate
+                id
+                name
+                numberOfGuests
+                numberOfRooms
+                startDate
+                properties {
+                    id
+                }
+            }
+        }
+        ...responseStatus
+    }
+}

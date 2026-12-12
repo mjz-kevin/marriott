@@ -1,0 +1,23 @@
+query iOSChinaTripsCrmTokenQuery($input: HotelOpsCrmTokenInput!) {
+    hotelOperations {
+        guestServices {
+            crmToken(input: $input) {
+                ... on HotelOpsCrmToken {
+                    expiresIn
+                    token
+                }
+                ... on HotelOpsCrmTokenResponseErrors {
+                    errors {
+                        code
+                        errors {
+                            code
+                            devMessage
+                            message
+                        }
+                        httpStatus
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.account_hub.earn_redeem_pages.adapter.EarnRedeemHeaderTileItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/earn_redeem_header_title_item_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/space_semi_large"
+        tools:visibility="visible">
+
+        <View
+            android:id="@+id/earn_redeem_header_divider_view"
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/space_medium"
+            android:visibility="@{item.dividerVisibility}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:visibility="visible" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/earn_redeem_header_title_text_view"
+            style="@style/Text.SubTitle.Large"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:drawablePadding="@dimen/space_small"
+            android:ellipsize="end"
+            android:importantForAccessibility="yes"
+            android:maxLines="1"
+            app:drawableEndIconRes="@{item.headerIconRes}"
+            app:drawableTint="@color/icon_default"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/earn_redeem_header_divider_view"
+            app:textWithVisibility="@{item.title}"
+            tools:drawableEnd="@drawable/ic_dining_10"
+            tools:text="Dining"
+            tools:visibility="visible" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/earn_redeem_header_sub_title_text_view"
+            style="@style/Text.Body.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_small"
+            android:ellipsize="end"
+            android:importantForAccessibility="yes"
+            android:maxLines="2"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/earn_redeem_header_title_text_view"
+            app:textWithVisibility="@{item.subTitle}"
+            tools:text="Earn on all eligible hotel dining purchases, plus enjoy more rewards with our partners"
+            tools:visibility="visible" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

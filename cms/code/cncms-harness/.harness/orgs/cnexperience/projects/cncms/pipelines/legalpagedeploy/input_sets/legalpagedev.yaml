@@ -1,0 +1,67 @@
+inputSet:
+  name: legalpage-dev
+  tags: {}
+  identifier: legalpagedev
+  orgIdentifier: cnexperience
+  projectIdentifier: cncms
+  pipeline:
+    identifier: legalpagedeploy
+    properties:
+      ci:
+        codebase:
+          build:
+            type: branch
+            spec:
+              branch: develop
+    stages:
+      - stage:
+          identifier: deploy_to_kubernetes
+          type: Deployment
+          spec:
+            service:
+              serviceInputs:
+                serviceDefinition:
+                  type: Kubernetes
+                  spec:
+                    manifests:
+                      - manifest:
+                          identifier: helmvalues
+                          type: Values
+                          spec:
+                            store:
+                              type: Github
+                              spec:
+                                branch: develop
+                    artifacts:
+                      primary:
+                        sources:
+                          - identifier: legal_page_app
+                            type: DockerRegistry
+                            spec:
+                              tag: dev
+            environment:
+              environmentRef: dev
+              infrastructureDefinitions:
+                - identifier: milzackshareddevrcnsh
+    variables:
+      - name: image_tag
+        type: String
+        value: dev
+      - name: cn_cms_subgraph_url
+        type: String
+        value: https://dxp-dev.marriott.com.cn/api/subgraph
+      - name: legal_page_static_slugs
+        type: String
+        value: privacy-policy,terms-and-conditions
+      - name: next_public_cms_server_url
+        type: String
+        value: https://dxp-dev.marriott.com.cn
+      - name: next_public_server_url
+        type: String
+        value: https://travelpartner-dev.marriott.com.cn
+      - name: next_public_asset_prefix
+        type: String
+        value: /legal-pages
+      - name: media_assets_base_url
+        type: String
+        value: https://media.middleware.dev.marriott.com.cn

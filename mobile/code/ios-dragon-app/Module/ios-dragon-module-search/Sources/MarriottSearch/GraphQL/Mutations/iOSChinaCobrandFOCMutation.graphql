@@ -1,0 +1,6 @@
+
+mutation iOSChinaCobrandFOCMutation($id: ID!, $offerId: String!) {
+  coBrandFirmOfferOfCredit(customerId: $id, offerId: $offerId) {
+    offersIdentifier
+  }
+}

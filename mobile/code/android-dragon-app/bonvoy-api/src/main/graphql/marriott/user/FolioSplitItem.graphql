@@ -1,0 +1,9 @@
+fragment FolioSplitItem on FolioSplitItem {
+    transactionDate
+    type
+    description
+    reference
+    amount {
+        ...MonetaryAmountValues
+    }
+}

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/space_demi_xlarge">
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/cms_slug_text_input_layout"
+            style="@style/Input.TextInputLayout.Clear"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:hintEnabled="false"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <com.google.android.material.textfield.TextInputEditText
+                style="@style/Input.TextInputEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="master"
+                android:inputType="text"
+                android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textview.MaterialTextView
+            style="@style/Text.Body.XSmall.Alternate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/space_small"
+            android:text="Letters, numbers, hyphens, and underscores only. Leave empty to use master."
+            app:layout_constraintStart_toStartOf="@+id/cms_slug_text_input_layout"
+            app:layout_constraintTop_toBottomOf="@+id/cms_slug_text_input_layout" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

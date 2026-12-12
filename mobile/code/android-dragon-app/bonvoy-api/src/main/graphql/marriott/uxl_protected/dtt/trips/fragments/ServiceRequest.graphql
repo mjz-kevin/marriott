@@ -1,0 +1,22 @@
+fragment AndroidServiceRequests on HotelOpsActiveStayServiceRequestConnection {
+    edges {
+        node {
+            status {
+                description
+                code
+            }
+            service {
+                category {
+                    code
+                    description
+                }
+                code
+                description
+            }
+            quantity
+            id
+            dueDate
+            issueDate
+        }
+    }
+}

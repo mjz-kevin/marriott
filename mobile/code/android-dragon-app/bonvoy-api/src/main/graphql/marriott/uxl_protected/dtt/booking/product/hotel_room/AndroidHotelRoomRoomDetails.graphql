@@ -1,0 +1,12 @@
+fragment AndroidHotelRoomRoomDetails on HotelRoomDetails {
+    baseOccupancy
+    extraPersonStart
+    maximumAdultOccupancy
+    maximumChildOccupancy
+    maximumNumberExtraGuests
+    maximumNumberParticipant
+    roomSize {
+        squareFeet
+        squareMeters
+    }
+}

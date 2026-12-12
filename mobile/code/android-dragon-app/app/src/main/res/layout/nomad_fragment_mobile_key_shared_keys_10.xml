@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.trips.sub_features.mobile_key.shared_keys.view_model.MobileKeySharedKeysViewModel" />
+    </data>
+
+    <com.marriott.components.motion.MRTMotionLayout
+        android:id="@+id/shared_keys_root_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/content_background"
+        android:orientation="vertical"
+        app:applyStatusInsetPadding="@{true}"
+        app:layoutDescription="@xml/collapsable_header_scene_10"
+        tools:context=".v10.features.trips.sub_features.mobile_key.share.view.MobileKeySharedKeysFragment">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/anchor_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/header_bottom_barrier">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/mobile_shared_keys_room_number_view"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_large"
+                app:cardBackgroundColor="@color/base_background"
+                app:cardCornerRadius="@dimen/border_radius_sm"
+                app:cardElevation="0dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <com.marriott.mrt.v10.ui.common.views.MListToggleView
+                    android:id="@+id/mobile_shared_keys_room_number_m_toggle_view"
+                    style="@style/MListToggle.Type1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="@dimen/space_large"
+                    android:paddingTop="12dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="12dp"
+                    app:headerOneText="@string/MOBILE_KEY_ROOM"
+                    app:headerTwoText="@{viewModel.viewState.roomNumber}"
+                    app:isTextHidden="@{viewModel.viewState.isRoomNumberHidden}"
+                    app:onToggleChangedListener="@{(isHidden) -> viewModel.onRoomNumberToggle(isHidden)}"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:visibility="visible" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+                android:id="@+id/mobile_shared_keys_swipe_refresh_layout"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:background="@color/content_background"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/mobile_shared_keys_room_number_view"
+                app:onRefreshListener="@{() -> viewModel.onRefresh()}">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/shared_keys_recycler_view"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:paddingTop="@dimen/space_large"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintBottom_toTopOf="@id/share_your_key_layout"
+                app:layout_constraintTop_toBottomOf="@id/mobile_shared_keys_room_number_view"
+                app:setTileItems="@{viewModel.viewState.mobileKeySharedKeysItemList}"
+                tools:visibility="gone" />
+
+            </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/share_your_key_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:visibility="@{viewModel.viewState.isSharedKeysAvailable &amp;&amp; viewModel.viewState.showShareKeyButton}"
+                app:layout_constraintBottom_toBottomOf="parent">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/share_key_button"
+                    style="@style/Button.Primary.Medium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{()->viewModel.onShareYourKeyButtonClicked()}"
+                    android:text="@string/MOBILE_KEY_SHARING_SHARE_YOUR_KEY_BUTTON_TITLE"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:foreground="?android:attr/selectableItemBackground"
+                    android:onClick="@{() -> viewModel.onEducationTextClicked()}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.5"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/share_key_button">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/shared_keys_about_sharing_text_view"
+                        style="@style/Text.Body.XSmall.Alternate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingTop="@dimen/space_large"
+                        android:paddingEnd="@dimen/space_small"
+                        android:paddingBottom="@dimen/space_large"
+                        android:text="@string/MOBILE_KEY_SHARING_SHARED_KEYS_ABOUT_SHARING"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <ImageView
+                        android:layout_width="12dp"
+                        android:layout_height="12dp"
+                        android:src="@drawable/ic_info_10"
+                        app:layout_constraintBottom_toBottomOf="@+id/shared_keys_about_sharing_text_view"
+                        app:layout_constraintStart_toEndOf="@+id/shared_keys_about_sharing_text_view"
+                        app:layout_constraintTop_toTopOf="@+id/shared_keys_about_sharing_text_view"
+                        app:tint="@color/action_disabled_alternate" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <include
+            android:id="@+id/included_header_layout"
+            layout="@layout/collapsable_header_layout_10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_medium"
+            app:hideRightButton="@{true}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:onLeftAction="@{() -> viewModel.navigateBack()}"
+            app:title="@{@string/MOBILE_KEY_SHARING_MANAGEMENT_TITLE}" />
+
+    </com.marriott.components.motion.MRTMotionLayout>
+
+</layout>

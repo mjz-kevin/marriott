@@ -1,0 +1,70 @@
+package com.marriott.mrt.bonvoy_components.theme.loyalty
+
+/**
+ * Constants for loyalty level codes and level types.
+ *
+ * Mirrors RewardLevelTypes in the app module.
+ */
+object LoyaltyConstants {
+    // Level codes (RewardLevelTypes.LevelCode)
+    const val LEVEL_CODE_BASIC = "R"
+    const val LEVEL_CODE_SILVER = "S"
+    const val LEVEL_CODE_GOLD = "G"
+    const val LEVEL_CODE_PLATINUM = "P"
+
+    // Level types (RewardLevelTypes.LevelType)
+    const val LEVEL_TYPE_BASIC_MRD_MEMBER = "MRD"
+    const val LEVEL_TYPE_BASIC_MGD_MEMBER = "MGD"
+
+    const val LEVEL_TYPE_SILVER_LIFETIME_MEMBER = "SLR"
+    const val LEVEL_TYPE_SILVER_ACHIEVER_MEMBER = "SAC"
+    const val LEVEL_TYPE_SILVER_REFERRAL_MEMBER = "SAR"
+
+    const val LEVEL_TYPE_GOLD_LIFETIME_MEMBER = "GLR"
+    const val LEVEL_TYPE_GOLD_ACHIEVER_MEMBER = "GAC"
+    const val LEVEL_TYPE_GOLD_REFERRAL_MEMBER = "GAR"
+
+    const val LEVEL_TYPE_PLATINUM_LIFETIME_MEMBER = "PLR"
+    const val LEVEL_TYPE_PLATINUM_ACHIEVER_MEMBER = "PAC"
+    const val LEVEL_TYPE_PLATINUM_REFERRAL_MEMBER = "PAR"
+
+    const val LEVEL_TYPE_TITANIUM_ACHIEVER_MEMBER = "PPC"
+    const val LEVEL_TYPE_TITANIUM_REFERRAL_MEMBER = "PPR"
+    const val LEVEL_TYPE_TITANIUM_LIFETIME_ELITE_MEMBER = "PL7"
+
+    const val LEVEL_TYPE_AMBASSADOR_ACHIEVER_MEMBER = "PFS"
+    const val LEVEL_TYPE_AMBASSADOR_REFERRAL_MEMBER = "PFR"
+
+    val BASIC_CODES = setOf(
+        LEVEL_CODE_BASIC,
+        LEVEL_TYPE_BASIC_MRD_MEMBER,
+        LEVEL_TYPE_BASIC_MGD_MEMBER
+    )
+    val SILVER_CODES = setOf(
+        LEVEL_CODE_SILVER,
+        LEVEL_TYPE_SILVER_LIFETIME_MEMBER,
+        LEVEL_TYPE_SILVER_ACHIEVER_MEMBER,
+        LEVEL_TYPE_SILVER_REFERRAL_MEMBER
+    )
+    val GOLD_CODES = setOf(
+        LEVEL_CODE_GOLD,
+        LEVEL_TYPE_GOLD_LIFETIME_MEMBER,
+        LEVEL_TYPE_GOLD_ACHIEVER_MEMBER,
+        LEVEL_TYPE_GOLD_REFERRAL_MEMBER
+    )
+    val PLATINUM_CODES = setOf(
+        LEVEL_CODE_PLATINUM,
+        LEVEL_TYPE_PLATINUM_LIFETIME_MEMBER,
+        LEVEL_TYPE_PLATINUM_ACHIEVER_MEMBER,
+        LEVEL_TYPE_PLATINUM_REFERRAL_MEMBER
+    )
+    val TITANIUM_CODES = setOf(
+        LEVEL_TYPE_TITANIUM_ACHIEVER_MEMBER,
+        LEVEL_TYPE_TITANIUM_REFERRAL_MEMBER,
+        LEVEL_TYPE_TITANIUM_LIFETIME_ELITE_MEMBER
+    )
+    val AMBASSADOR_CODES = setOf(
+        LEVEL_TYPE_AMBASSADOR_ACHIEVER_MEMBER,
+        LEVEL_TYPE_AMBASSADOR_REFERRAL_MEMBER
+    )
+}

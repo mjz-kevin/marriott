@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.wishlist.signed_out_state.view_model.WishlistSignedOutViewModel" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/base_background">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/start_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_begin="@dimen/space_xlarge" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/end_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_end="@dimen/space_xlarge" />
+
+        <com.airbnb.lottie.LottieAnimationView
+            android:id="@+id/wishlist_signed_out_state_video_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:scaleType="centerCrop"
+            app:lottie_autoPlay="false"
+            app:lottie_autoPlayOnResume="@{true}"
+            app:layout_constraintHeight_percent="@dimen/signed_out_image_height_percent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:lottie_rawRes="@raw/wishlist_signed_out"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/wishlist_signed_out_state_headline_text_view"
+            style="@style/Text.SubTitle.XLarge"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:text="@string/WISHLIST_SIGNED_OUT_TITLE"
+            android:gravity="center_horizontal"
+            app:layout_constraintTop_toBottomOf="@+id/wishlist_signed_out_state_video_view"
+            app:layout_constraintEnd_toStartOf="@+id/end_guideline"
+            app:layout_constraintStart_toEndOf="@+id/start_guideline" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/wishlist_signed_out_state_body_text_view"
+            style="@style/Text.Body.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_small"
+            android:layout_marginTop="@dimen/space_medium"
+            android:layout_marginEnd="@dimen/space_small"
+            android:gravity="center_horizontal"
+            android:text="@string/WISHLIST_SIGNED_OUT_SIGN_IN_TITLE"
+            app:layout_constraintEnd_toStartOf="@+id/end_guideline"
+            app:layout_constraintStart_toEndOf="@+id/start_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/wishlist_signed_out_state_headline_text_view" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/wishlist_signed_out_state_signin_or_join_button"
+            style="@style/Button.Primary.Medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            android:minWidth="180dp"
+            android:onClick="@{() -> viewModel.onPrimaryButtonClicked()}"
+            android:text="@{viewModel.viewState.isFirstSignIn ? @string/LOGIN_PAGE_JOIN_MARRIOTT_BONVOY : @string/SIGN_IN_JOIN_SCREEN_MENU_TITLE}"
+            app:layout_constraintEnd_toStartOf="@+id/end_guideline"
+            app:layout_constraintStart_toEndOf="@+id/start_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/wishlist_signed_out_state_body_text_view" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/wishlist_signed_out_secondary_button"
+            style="@style/Button.Text.Arrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="20dp"
+            android:gravity="center_vertical"
+            android:onClick="@{() -> viewModel.onSecondaryButtonClicked()}"
+            android:text="@{viewModel.viewState.isFirstSignIn ? @string/SIGN_IN_JOIN_SCREEN_MENU_TITLE : @string/LOGIN_PAGE_JOIN_MARRIOTT_BONVOY}"
+            app:layout_constraintEnd_toStartOf="@+id/end_guideline"
+            app:layout_constraintStart_toEndOf="@+id/start_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/wishlist_signed_out_state_signin_or_join_button" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

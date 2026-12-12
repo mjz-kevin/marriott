@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/guest_experience_date_cta_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/space_xlarge"
+        android:importantForAccessibility="no">
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/guest_experience_skeleton_primary_cta"
+            android:layout_width="311dp"
+            android:layout_height="40dp"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            app:cardCornerRadius="100dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:skeleton_background="@color/card_border_default" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/guest_experience_dates_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="@dimen/space_demi_xlarge"
+            app:layout_constraintTop_toBottomOf="@+id/guest_experience_skeleton_primary_cta">
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_checkin_end"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.32" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_checkout_end"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.71" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/guest_experience_check_in_date_text_skeleton"
+                android:layout_width="78dp"
+                android:layout_height="8dp"
+                app:cardCornerRadius="@dimen/border_radius_sm"
+                app:layout_constraintEnd_toStartOf="@id/guideline_checkin_end"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:skeleton_background="@color/card_border_default" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/guest_experience_check_in_time_text_skeleton"
+                android:layout_width="65dp"
+                android:layout_height="8dp"
+                android:layout_marginTop="@dimen/space_medium"
+                app:cardCornerRadius="@dimen/border_radius_sm"
+                app:layout_constraintStart_toStartOf="@id/guest_experience_check_in_date_text_skeleton"
+                app:layout_constraintTop_toBottomOf="@id/guest_experience_check_in_date_text_skeleton"
+                app:skeleton_background="@color/card_border_default" />
+
+            <View
+                android:id="@+id/guest_experience_check_in_date_divider"
+                style="@style/Divider.Vertical"
+                android:layout_width="1dp"
+                android:layout_height="0dp"
+                android:importantForAccessibility="no"
+                app:layout_constraintBottom_toBottomOf="@id/guest_experience_check_in_time_text_skeleton"
+                app:layout_constraintStart_toEndOf="@id/guideline_checkin_end"
+                app:layout_constraintTop_toTopOf="@id/guest_experience_check_in_date_text_skeleton" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/guest_experience_check_out_date_text_skeleton"
+                android:layout_width="78dp"
+                android:layout_height="8dp"
+                app:cardCornerRadius="@dimen/border_radius_sm"
+                app:layout_constraintEnd_toStartOf="@id/guideline_checkout_end"
+                app:layout_constraintStart_toEndOf="@id/guest_experience_check_in_date_divider"
+                app:layout_constraintTop_toTopOf="parent"
+                app:skeleton_background="@color/card_border_default" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/guest_experience_check_out_time_text_skeleton"
+                android:layout_width="65dp"
+                android:layout_height="8dp"
+                android:layout_marginTop="@dimen/space_medium"
+                app:cardCornerRadius="@dimen/border_radius_sm"
+                app:layout_constraintStart_toStartOf="@id/guest_experience_check_out_date_text_skeleton"
+                app:layout_constraintTop_toBottomOf="@id/guest_experience_check_out_date_text_skeleton"
+                app:skeleton_background="@color/card_border_default" />
+
+            <View
+                android:id="@+id/guest_experience_check_out_date_divider"
+                style="@style/Divider.Vertical"
+                android:layout_width="1dp"
+                android:layout_height="0dp"
+                android:importantForAccessibility="no"
+                app:layout_constraintBottom_toBottomOf="@id/guest_experience_check_out_time_text_skeleton"
+                app:layout_constraintStart_toEndOf="@id/guideline_checkout_end"
+                app:layout_constraintTop_toTopOf="@id/guest_experience_check_out_date_text_skeleton" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/guest_experience_number_Nights_skeleton"
+                android:layout_width="18dp"
+                android:layout_height="8dp"
+                app:cardCornerRadius="@dimen/border_radius_sm"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/guest_experience_check_out_date_divider"
+                app:layout_constraintTop_toTopOf="parent"
+                app:skeleton_background="@color/card_border_default" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/guest_experience_nights_skeleton"
+                android:layout_width="65dp"
+                android:layout_height="8dp"
+                android:layout_marginTop="@dimen/space_medium"
+                app:cardCornerRadius="@dimen/border_radius_sm"
+                app:layout_constraintStart_toStartOf="@id/guest_experience_number_Nights_skeleton"
+                app:layout_constraintTop_toBottomOf="@id/guest_experience_number_Nights_skeleton"
+                app:layout_constraintEnd_toEndOf="@id/guest_experience_number_Nights_skeleton"
+                app:skeleton_background="@color/card_border_default" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

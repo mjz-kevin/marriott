@@ -1,0 +1,73 @@
+# params/20261012-111433_t1_harness-invoke-params.yaml
+# 本次触发交给 harness-invoke 的完整参数集（C3 规则：触发前落盘，不得事后补）
+run_id: cms-cncms-test-main
+trigger: 1
+invoked_skill: harness-invoke
+invoked_at: 2026-10-12T11:14:33+0800
+invoked_by: cicd-agent
+
+profile: cms-test # ~/.cursor/profiles/cms-test.yaml（profile-select resolve 已确认）
+
+target_selection:
+  app: cncms # 按 app 唯一匹配 mcp.harness.pipelines
+  target_env: test # 解析出的目标环境；不在 high_risk_envs[stg,prod] 内 → 低环境，无需人工确认门禁
+
+source:
+  kind: branch
+  ref: main
+  head_sha: f5377692ccd2960c8dbb7335caffb14830a06b6c
+
+pipeline_match:
+  id: cncms_cicd_custom
+  name: cncms-CICD
+  base_url: https://marriott.harness.io
+  org_id: cnexperience
+  project_id: cncms
+  template: org.CICD@2.1.9-cncms
+
+# 晋级链约束：模板 allowStageExecutions: true，限定 stage 子集执行。
+# 不限定会从 Deploy_Dev 一路晋级到 Deploy_Production。
+stage_execution:
+  stages: [CI, Setup_CD, Deploy_Test] # env_stages.test
+  excluded: [Deploy_Dev, Deploy_Staging, Deploy_Perf, Deploy_Production]
+  rationale: >-
+    各 Deploy stage 均 service.useFromStage: Setup_CD，故 Setup_CD 必须与目标
+    Deploy stage 同时执行；跳过 Deploy_Dev 为人工确认口径。
+
+runtime_variables:
+  # --- CI stage ---
+  customtag: test20261012 # 人工指定；同时作为构建产物 tag 与部署 artifact tag
+  app: cncms # 模板默认值
+  dockerfilename: Dockerfile-marriott-fat # 模板默认值
+  Build_and_Push.timeout: 30m # 模板默认值
+  Pre_Build_Step.steps: "" # 无默认值，人工确认置空
+  Post_Build_Step.steps: "" # 无默认值，人工确认置空
+  # --- codebase ---
+  codebase.build: { type: branch, spec: { branch: main } }
+  # --- Setup_CD stage（env_inputs.test）---
+  Setup_CD.environmentRef: test # 人工确认：与 Deploy_Test 对齐，避免取默认值 dev 导致 override 错配
+  Setup_CD.serviceRef: cncms
+  Setup_CD.infrastructureDefinitions: milzackshareddevrcnsh # test 环境下命名空间 cnexp-cncms-test
+  Predeployment_step.steps: "" # 无默认值，人工确认置空
+  # --- Deploy_Test stage ---
+  Deploy_Test.environments.values: test # env_param
+  chg_number: "" # 无默认值，人工确认置空
+  create_monitored_service_enabled: "false" # 模板默认值
+  dynatrace_key_requests: "" # 无默认值，人工确认置空
+  run_events: "" # 无默认值，人工确认置空
+  tosca_enabled: "false" # 模板默认值
+  Send_Deployment_Results.cc: "" # 无默认值，人工确认置空
+  canary_increment_list: "27" # 模板默认值
+  deploy_timeout: 10m # 模板默认值
+  # 本次不涉及任何凭据类输入；若出现则只记键名、值记为 ***
+
+high_env:
+  required: false # target_env=test 不在 high_risk_envs[stg, prod]
+  confirmation_record: null
+
+poll:
+  as_resolved_by_skill: true # mode=server_wait, timeout_seconds=3600
+
+notes: >-
+  首次按新版 profile/skill 契约触发。预期风险：若 Harness 拒绝空值入参，
+  按 S4 规则只回报它点名要的字段，不得用猜测值重试。

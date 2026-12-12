@@ -1,0 +1,10 @@
+mutation iOSChinaCreateCartMutation($input: CommerceCreateCartInput!) {
+    commerce {
+        cart {
+            createCart(input: $input) {
+                ...iOSChinaCommerceCreateCartResultsFragment
+                ...iOSChinaDttResponseStatusFragment
+            }
+        }
+    }
+}

@@ -1,0 +1,70 @@
+inputSet:
+  name: prod-deploy
+  tags: {}
+  identifier: proddeploy
+  orgIdentifier: cnexperience
+  projectIdentifier: cncms
+  pipeline:
+    identifier: memberdaycicd
+    properties:
+      ci:
+        codebase:
+          build:
+            type: branch
+            spec:
+              branch: develop
+    stages:
+      - stage:
+          identifier: deploy_to_kubernetes
+          type: Deployment
+          spec:
+            service:
+              serviceInputs:
+                serviceDefinition:
+                  type: Kubernetes
+                  spec:
+                    manifests:
+                      - manifest:
+                          identifier: helmvalues
+                          type: Values
+                          spec:
+                            store:
+                              type: Github
+                              spec:
+                                branch: develop
+                    artifacts:
+                      primary:
+                        sources:
+                          - identifier: member_day_app
+                            type: DockerRegistry
+                            spec:
+                              tag: changeme
+            environments:
+              values:
+                - environmentRef: prod
+                  deployToAll: true
+                  infrastructureDefinitions:
+                    - identifier: milzacksharedprodrcnsh
+                    - identifier: milzacksharedprodrcnsz
+    variables:
+      - name: image_tag
+        type: String
+        value: changeme
+      - name: cn_cms_subgraph_url
+        type: String
+        value: https://dxp.marriott.com.cn/api/subgraph
+      - name: member_day_static_slugs
+        type: String
+        value: member-day1
+      - name: next_public_cms_server_url
+        type: String
+        value: https://dxp.marriott.com.cn
+      - name: next_public_server_url
+        type: String
+        value: https://travelpartner.marriott.com.cn
+      - name: next_public_asset_prefix
+        type: String
+        value: /member-day
+      - name: media_assets_base_url
+        type: String
+        value: https://media.middleware.dev.marriott.com.cn

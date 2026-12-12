@@ -1,0 +1,59 @@
+{
+	"id": "3667f4b9-f847-4684-80b1-1907fc353891",
+	"href": "https://gatewaydsaptst1.marriott.com/v2/carts/3667f4b9-f847-4684-80b1-1907fc353891",
+	"links": [{
+		"rel": "consumers",
+		"href": "https://gatewaydsaptst1.marriott.com/v2/consumers/85EDF74F8C3DB9981BB0938B73E233A50.U1"
+	}],
+	"rateAmounts": [{
+		"rateMode": {
+			"code": "cart-grand-total",
+			"description": "订单费用总计，含所有项目、所有数量、所有附加费用、所有税项和费用以及所有积分",
+			"lookup": "https://gatewaydsaptst1.marriott.com/v2/lookups/rate-mode-types"
+		},
+		"rateUnit": {
+			"code": "per-stay",
+			"description": "全部房费按套餐价格收取",
+			"lookup": "https://gatewaydsaptst1.marriott.com/v2/lookups/rate-unit-types"
+		},
+		"amount": {
+			"originCurrency": "USD",
+			"originValue": 147771,
+			"originValueDecimalPoint": 2,
+			"localeCurrency": "CNY",
+			"localeValue": 147771,
+			"localeValueDecimalPoint": 2
+		}
+	}],
+	"items": [{
+		"lineItem": 1,
+		"certsAvailable": false,
+		"links": [{
+			"rel": "products",
+			"href": "https://gatewaydsaptst1.marriott.com/v2/products/TEFYQld8QVAwSnxLSU5HfDIwMjUtMDgtMjB8MjAyNS0wOC0yN3wxYjBjMjJlZS0xOTA0LTRkN2MtOWM4Zi1lMGZkODc1NGRiMzU"
+		}, {
+			"id": "LAXBW",
+			"rel": "properties",
+			"href": "https://gatewaydsaptst1.marriott.com/v2/properties/LAXBW"
+		}, {
+			"rel": "carts.total-pricing",
+			"href": "https://gatewaydsaptst1.marriott.com/v2/carts/3667f4b9-f847-4684-80b1-1907fc353891/items/1/total-pricing"
+		}, {
+			"rel": "carts.items.total-pricing",
+			"href": "https://gatewaydsaptst1.marriott.com/v2/carts/3667f4b9-f847-4684-80b1-1907fc353891/items/1/total-pricing"
+		}],
+		"quantity": 1,
+		"addOns": [{
+			"id": "P8",
+			"description": "携带宠物",
+			"startDate": "2025-08-20",
+			"endDate": "2025-08-27",
+			"status": {
+				"code": "on request",
+				"description": "无法保证满足要求",
+				"lookup": "https://gatewaydsaptst1.marriott.com/v2/lookups/add-on-status-types"
+			},
+			"ordinal": 1
+		}]
+	}]
+}

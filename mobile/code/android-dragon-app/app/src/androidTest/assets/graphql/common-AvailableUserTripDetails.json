@@ -1,0 +1,351 @@
+{
+	"data": {
+		"order": {
+			"__typename": "Order",
+			"id": "80768919",
+			"items": [{
+				"__typename": "OrderLineItem",
+				"id": "80768919.ODA3Njg5MTlfaXRlbQ==",
+				"requestedBy": "bWFycmlvdHRfYW5kcm9pZDosODA3Njg5MTksU0NITkVJREVSLEtBTUVST04sMjAyNS0wNy0xNSwyMDI1LTA3LTE3VDE3OjU2OjMxWg==",
+				"accertifyTransactionId": null,
+				"stayWithDeviceId": {
+					"__typename": "Stay",
+					"estimatedTimeOfArrival": "15:00:00",
+					"estimatedTimeOfDeparture": "11:00:00",
+					"hasUserSetCheckOutTime": false,
+					"isLateCheckoutConfirmed": null,
+					"mobileDiningEnabled": false,
+					"digitalKeyEnabled": false,
+					"digitalKeyRegistrationStatus": {
+						"__typename": "Lookup",
+						"code": "Unknown",
+						"description": "移动设备注册状态未知"
+					},
+					"digitalKeyStatus": null,
+					"housekeeping": {
+						"serviceLevel": null,
+						"optionSelected": null,
+						"frequency": null,
+						"source": null
+					},
+					"deviceLinked": false,
+					"status": {
+						"__typename": "Lookup",
+						"code": "checkoutEligible",
+						"description": "已于前台人工登记入住，您现可手机退房"
+					},
+					"stayStatus": {
+						"__typename": "Lookup",
+						"code": "None",
+						"description": "目前受限，尚无法登记入住"
+					},
+					"currencyOption": {
+						"__typename": "Lookup",
+						"code": "None",
+						"description": "无货币选项"
+					},
+					"altPropertyCurrencyOption": {
+						"__typename": "Lookup",
+						"code": "None",
+						"description": "无货币选项"
+					},
+					"nonRoomAccessInformation": [],
+					"inStayMobileKeyEligible": false,
+					"roomInformation": [],
+					"parkingOptions": [],
+					"isKeyShareEligible": false,
+					"maxKeyShareLimit": "3",
+					"sharedKeyTokenExpirationPeriod": null,
+					"sharedKeyInformation": []
+				},
+				"basicInformation": {
+					"__typename": "LineItemBasicInformation",
+					"cancellationNumber": null,
+					"startDate": "2025-07-15",
+					"endDate": "2025-07-17",
+					"status": {
+						"__typename": "Lookup",
+						"code": "Reserved",
+						"description": "预订已完成"
+					},
+					"lengthOfStay": 2,
+					"isRedemption": false,
+					"certificateAttached": null,
+					"isCancellable": true,
+					"isModifiable": true,
+					"svoOwner": false,
+					"isOTA": false,
+					"creatorId": "Marriott",
+					"creatorChannelId": "WWWMW",
+					"agent": {
+						"id": null
+					}
+				},
+				"product": {
+					"__typename": "HotelRoom",
+					"id": "TEFTUE18UkVHQXxLSU5HfDIwMjUtMDctMTV8MjAyNS0wNy0xN3xmMWMwMjhhNy0wMzc3LTQ1MGYtOGY2MC05ZGIwMTI0MWUzNTE",
+					"basicInformation": {
+						"type": "king"
+					},
+					"descriptions": {
+						"name": "美高梅公园酒店",
+						"description": "客房, 1 张特大床"
+					},
+					"rateDetails": [{
+						"name": "灵活房价",
+						"description": "需付押金",
+						"rateAmounts": [{
+							"amount": {
+								"__typename": "MonetaryAmountValues",
+								"origin": {
+									"__typename": "MonetaryAmount",
+									"currency": "USD",
+									"value": 17500,
+									"valueDecimalPoint": 2
+								},
+								"locale": {
+									"__typename": "MonetaryAmount",
+									"currency": "CNY",
+									"value": 126910,
+									"valueDecimalPoint": 2
+								}
+							},
+							"points": null,
+							"freeNightsPoints": null,
+							"rateMode": {
+								"__typename": "Lookup",
+								"code": "room-rate",
+								"description": "每单位房价含单人定价和基于费用的属性"
+							}
+						}],
+						"id": "REGA",
+						"startDate": "2025-07-15",
+						"ratePlanType": {
+							"__typename": "Lookup",
+							"code": "24.RPT",
+							"description": "标准房价"
+						},
+						"isGuestViewable": true,
+						"isFreeNight": false,
+						"fnaTopOffPoints": 0,
+						"certificateNumber": null,
+						"marketCode": "12REGA",
+						"miniHotelCode": null
+					}, {
+						"name": "灵活房价",
+						"description": "需付押金",
+						"rateAmounts": [{
+							"amount": {
+								"__typename": "MonetaryAmountValues",
+								"origin": {
+									"__typename": "MonetaryAmount",
+									"currency": "USD",
+									"value": 17500,
+									"valueDecimalPoint": 2
+								},
+								"locale": {
+									"__typename": "MonetaryAmount",
+									"currency": "CNY",
+									"value": 126910,
+									"valueDecimalPoint": 2
+								}
+							},
+							"points": null,
+							"freeNightsPoints": null,
+							"rateMode": {
+								"__typename": "Lookup",
+								"code": "room-rate",
+								"description": "每单位房价含单人定价和基于费用的属性"
+							}
+						}],
+						"id": "REGA",
+						"startDate": "2025-07-16",
+						"ratePlanType": {
+							"__typename": "Lookup",
+							"code": "24.RPT",
+							"description": "标准房价"
+						},
+						"isGuestViewable": true,
+						"isFreeNight": false,
+						"fnaTopOffPoints": 0,
+						"certificateNumber": null,
+						"marketCode": "12REGA",
+						"miniHotelCode": null
+					}],
+					"termsAndConditions": {
+						"mustAcceptTermsAndConditions": false,
+						"verificationRequired": false,
+						"rules": [{
+							"type": {
+								"__typename": "Lookup",
+								"code": "AD",
+								"description": "预付押金政策"
+							},
+							"descriptions": ["为确保您能获享此特别房价，我们将于 2025-07-12 从您的信用卡收取 198.42 USD的预付款。如果所显示日期为过去的日期，押金将于确认后到期并处理。"],
+							"nonRefundable": null,
+							"includesTax": false
+						}, {
+							"type": {
+								"__typename": "Lookup",
+								"code": "CF",
+								"description": "取消费用"
+							},
+							"descriptions": ["请注意，如果您需在该期限后取消预订，我们将收取 198.42 USD的费用。如果您已经支付预付款，我们将扣留全部或部分预付款。如果您尚未支付预付款，我们将从您的信用卡中扣除。"],
+							"nonRefundable": false,
+							"includesTax": true
+						}, {
+							"type": {
+								"__typename": "Lookup",
+								"code": "DI",
+								"description": "押金说明"
+							},
+							"descriptions": ["请注意，仅接受信用卡预付。"],
+							"nonRefundable": null,
+							"includesTax": null
+						}, {
+							"type": {
+								"__typename": "Lookup",
+								"code": "CP",
+								"description": "取消政策"
+							},
+							"descriptions": ["您可于酒店当地时间夜间 11:59 之前免费取消您的预订，截止日期为 2025-07-11。"],
+							"nonRefundable": null,
+							"includesTax": null
+						}]
+					}
+				},
+				"quantity": 1,
+				"guests": [{
+					"primaryGuest": {
+						"name": {
+							"givenName": "KAMERON",
+							"surname": "SCHNEIDER"
+						},
+						"addresses": [{
+							"line2": null,
+							"line1": "11 12TH STREET",
+							"country": {
+								"__typename": "Lookup",
+								"code": "US",
+								"description": "美国"
+							},
+							"city": "NEW YORK",
+							"stateProvince": "NY",
+							"postalCode": "12361",
+							"type": {
+								"code": "H"
+							}
+						}],
+						"phones": [{
+							"number": "0001-3564573522"
+						}, {
+							"number": "3564573522"
+						}],
+						"emails": [{
+							"address": "KAMERON_S@YOPMAIL.COM"
+						}]
+					},
+					"rewardsNumber": "525235638"
+				}],
+				"addOns": null,
+				"paymentMethods": [{
+					"id": "518a49a4-8726-4ff4-9d66-25e705dbd8ef",
+					"type": {
+						"__typename": "Lookup",
+						"code": "8.PMT",
+						"description": "信用卡押金"
+					},
+					"asPayment": true,
+					"creditCards": [{
+						"number": "9411249944271765",
+						"lastFourDigits": "1765",
+						"type": {
+							"__typename": "Lookup",
+							"code": "M",
+							"description": "万事达卡"
+						},
+						"cardHolderName": "Don Van Vliet",
+						"expirationDate": {
+							"month": 6,
+							"year": 2034
+						}
+					}]
+				}],
+				"property": {
+					"id": "LASPM"
+				},
+				"totalPricing": {
+					"childAges": [],
+					"numberInParty": 1,
+					"rateAmountsByMode": {
+						"grandTotal": {
+							"amount": {
+								"__typename": "MonetaryAmountValues",
+								"origin": {
+									"__typename": "MonetaryAmount",
+									"currency": "USD",
+									"value": 51021,
+									"valueDecimalPoint": 2
+								},
+								"locale": {
+									"__typename": "MonetaryAmount",
+									"currency": "CNY",
+									"value": 370004,
+									"valueDecimalPoint": 2
+								}
+							}
+						},
+						"totalTaxesPerQuantity": {
+							"amount": {
+								"__typename": "MonetaryAmountValues",
+								"origin": {
+									"__typename": "MonetaryAmount",
+									"currency": "USD",
+									"value": 6021,
+									"valueDecimalPoint": 2
+								},
+								"locale": {
+									"__typename": "MonetaryAmount",
+									"currency": "CNY",
+									"value": 43664,
+									"valueDecimalPoint": 2
+								}
+							}
+						},
+						"pointsPerQuantity": null
+					},
+					"fees": [{
+						"costType": {
+							"__typename": "Lookup",
+							"code": "12.FTT",
+							"description": "度假酒店费用"
+						},
+						"rateAmountsByMode": {
+							"totalFeeItemPerPerQuantity": {
+								"amount": {
+									"__typename": "MonetaryAmountValues",
+									"origin": {
+										"__typename": "MonetaryAmount",
+										"currency": "USD",
+										"value": 10000,
+										"valueDecimalPoint": 2
+									},
+									"locale": {
+										"__typename": "MonetaryAmount",
+										"currency": "CNY",
+										"value": 72520,
+										"valueDecimalPoint": 2
+									}
+								}
+							}
+						}
+					}]
+				}
+			}],
+			"rateAmounts": [{
+				"points": null,
+				"freeNightsPoints": null
+			}]
+		}
+	}
+}

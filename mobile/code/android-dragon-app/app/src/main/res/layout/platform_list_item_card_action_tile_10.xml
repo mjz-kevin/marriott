@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.booking.adapter_model.CardActionTileActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.booking.adapter_model.CardActionTileItem" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/list_item_card_action_button"
+        style="@style/Card.Type2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/space_xlarge"
+        android:layout_marginVertical="@dimen/space_demi_xlarge"
+        android:clickable="true"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:onClick="@{() -> adapterAction.onActionTileClicked()}">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/item_card_action_start_icon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="20dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:srcWithVisibility="@{item.startIconResId}"
+                app:tint="@{item.startIconColorResId}"
+                tools:src="@drawable/ic_free_night_certificates_10"
+                tools:tint="@color/icon_decorative" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/item_card_action_text"
+                style="@style/Text.SubTitle.Large"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@{item.labelResId}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/item_card_action_end_icon"
+                app:layout_constraintStart_toEndOf="@id/item_card_action_start_icon"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="@string/RESERVATION_REVIEW_USE_FREE_NIGHT_AWARDS_TEXT" />
+
+            <ImageView
+                android:id="@+id/item_card_action_end_icon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="20dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:srcWithVisibility="@{item.endIconResId}"
+                app:tint="@{item.endIconColorResId}"
+                tools:src="@drawable/ic_button_plus_10"
+                tools:tint="@color/icon_default" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+</layout>

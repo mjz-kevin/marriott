@@ -1,0 +1,21 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application tools:ignore="MissingApplicationIcon">
+        <activity
+            android:name=".v10.features.common.splash_screen.MainSplashScreenActivity"
+            android:exported="true">
+            <!-- For umeng testing -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="um.${UMENG_APP_KEY}" />
+            </intent-filter>
+
+        </activity>
+    </application>
+
+</manifest>

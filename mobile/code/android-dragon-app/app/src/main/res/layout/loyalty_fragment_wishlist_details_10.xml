@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.wishlist.wishListDetails.view_model.WishListDetailsViewModel" />
+    </data>
+
+    <com.marriott.components.motion.MRTMotionLayout
+        android:id="@+id/collapsableLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/content_background"
+        android:orientation="vertical"
+        app:applyStatusInsetPadding="@{true}"
+        app:layoutDescription="@xml/collapsable_header_scene_10">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/anchor_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:background="@color/content_background"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/collapsable_header_large_text_view">
+
+            <include
+                layout="@layout/loyalty_fragment_wishlist_details_skeleton_10"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:visibility="@{viewModel.viewState.dataLoading}" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/wishlist_details_recycler_view"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:clipToPadding="false"
+                android:paddingHorizontal="@dimen/space_xlarge"
+                android:paddingTop="@dimen/space_large"
+                android:paddingBottom="@dimen/space_xlarge"
+                android:visibility="@{!viewModel.viewState.dataLoading}"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:setTileItems="@{viewModel.viewState.wishListDetailsItems}"
+                tools:listitem="@layout/loyalty_list_item_wishlist_details_tile_10" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/map_view_button"
+                style="@style/Button.Primary.Medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_small"
+                android:minWidth="130dp"
+                android:onClick="@{()-> viewModel.onWishlistDetailsMapViewClicked()}"
+                android:text="@string/WISHLIST_DETAIL_MAP_VIEW_TITLE"
+                android:visibility="@{viewModel.viewState.isMapViewVisible}"
+                app:icon="@drawable/ic_map_10"
+                app:layout_constraintBottom_toBottomOf="@id/wishlist_details_recycler_view"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <include
+            android:id="@+id/included_header_layout"
+            layout="@layout/collapsable_header_layout_10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_medium"
+            android:layout_marginEnd="@dimen/space_medium"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:onLeftAction="@{() -> viewModel.navigateBack()}"
+            app:onRightAction="@{viewModel::onWishListDetailsOptionClicked}"
+            app:rightIcon="@{@drawable/ic_more_10}"
+            app:rightIconContentDescription="@{@string/WISHLIST_OPTIONS_ADA}"
+            app:title="@{viewModel.viewState.title}" />
+
+    </com.marriott.components.motion.MRTMotionLayout>
+</layout>

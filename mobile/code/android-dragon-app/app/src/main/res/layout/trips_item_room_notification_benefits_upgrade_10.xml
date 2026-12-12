@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.room_notification.adapter.RoomNotificationBenefitsUpgradeItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/room_notifications_member_banner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/space_demi_xlarge"
+        android:minHeight="40dp"
+        app:colorBackground="@{item.rewardLevelColor}">
+
+        <ImageView
+            android:id="@+id/room_notification_member_banner_image"
+            android:layout_width="18dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:src="@drawable/ic_vip_10"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/base_20" />
+
+        <com.google.android.material.textview.MaterialTextView
+            style="@style/Text.Label.XSmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_large"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            android:gravity="start"
+            android:textColor="@color/base_20"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/room_notification_member_banner_image"
+            app:layout_constraintTop_toTopOf="parent"
+            app:placeholderValue="@{item.eliteStatus}"
+            app:stringResourceId="@{R.string.ROOM_NOTIFICATION_MEMBER_LEVEL_UPGRADE_TITLE}"
+            tools:text="@string/ROOM_NOTIFICATION_MEMBER_LEVEL_UPGRADE_TITLE" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

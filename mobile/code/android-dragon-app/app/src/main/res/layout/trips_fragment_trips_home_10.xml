@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.trips.sub_features.home.view_model.TripsViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/content_background"
+        app:applyStatusInsetPadding="@{true}">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/trips_textView"
+            style="@style/Text.Title.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/app_margin"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:text="@string/MY_TRIPS_PAGE_TAB_BAR_ITEM_TITLE"
+            android:contentDescription="@string/TRIPS_HEADER_ADA"
+            app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/chat_with_us_icon_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="@dimen/app_margin"
+            app:touchPadding="@{@dimen/space_large}"
+            android:paddingTop="2dp"
+            android:contentDescription="@{viewModel.viewState.chatContentDescription}"
+            android:foreground="?android:attr/selectableItemBackground"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:onClick="@{() -> viewModel.onNavigateToChatConversations()}"
+            android:src="@drawable/ic_chat_with_us_10"
+            app:layout_constraintTop_toTopOf="@id/trips_textView"
+            app:layout_constraintBottom_toBottomOf="@+id/trips_textView"
+            app:tint="@color/icon_default" />
+
+        <ImageView
+            android:id="@+id/chat_with_us_badge_icon"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:layout_marginEnd="30dp"
+            android:importantForAccessibility="no"
+            android:onClick="@{() -> viewModel.onNavigateToChatConversations()}"
+            android:src="@drawable/badge_icon_with_stroke_10"
+            android:visibility="@{viewModel.viewState.newChat}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/chat_with_us_icon_image_view"
+            app:layout_constraintTop_toTopOf="@id/chat_with_us_icon_image_view" />
+
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/trips_tab_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            app:layout_constraintTop_toBottomOf="@id/trips_textView"
+            app:tabContentStart="@dimen/app_margin"
+            app:tabIndicatorColor="@color/accent_10"
+            app:tabIndicatorFullWidth="false"
+            app:tabIndicator="@drawable/bg_tab_selected_10"
+            app:tabIndicatorGravity="bottom"
+            app:tabMinWidth="0dp"
+            app:tabMode="scrollable"
+            app:tabPadding="@dimen/space_medium"
+            app:tabPaddingBottom="@dimen/space_demi_xlarge"
+            app:tabTextAppearance="@style/Text.SubTitle.Medium" />
+
+        <View
+            android:id="@+id/tabs_divider"
+            style="@style/Divider.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/border_width_thin"
+            app:layout_constraintTop_toBottomOf="@+id/trips_tab_layout" />
+
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/swipe_refresh_layout"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:background="@color/content_background"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tabs_divider"
+            app:onRefreshListener="@{() -> viewModel.onRefresh()}">
+
+            <androidx.viewpager2.widget.ViewPager2
+                android:id="@+id/trips_pager"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:background="@color/base_background"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/trips_tab_layout"
+                app:setPages="@{viewModel.viewState.tripsListItems}"
+                app:tabLayout="@{tripsTabLayout}"
+                app:tabTitle="@{viewModel.viewState.tabTitle}" />
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

@@ -1,0 +1,8 @@
+query androidPropertyBasicInformationList($ids: [ID!]!, $useDacMedia: Boolean = false) {
+    propertiesByIds(ids: $ids) {
+        ...PropertyBasicInformation
+    }
+    contactlessFeatures(propertyIds: $ids) {
+        ...ContactlessFeatures
+    }
+}

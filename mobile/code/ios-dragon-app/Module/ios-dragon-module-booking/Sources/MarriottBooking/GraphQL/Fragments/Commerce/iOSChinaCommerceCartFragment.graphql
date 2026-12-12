@@ -1,0 +1,64 @@
+fragment iOSChinaCommerceCartFragment on CommerceCart {
+    id
+    itemGroups {
+        id
+        items {
+            id
+            quantity
+            productType {
+                ...iOSChinaCommerceCartProductTypeHotelRoomFragment
+            }
+            redemptionDetail {
+                ...iOSChinaCommerceCartItemRedemptionDetailsFragment
+            }
+            totalPricing {
+                fees {
+                    ...iOSChinaDttMonetaryAmountFragment
+                }
+                subtotal {
+                    ...iOSChinaDttMonetaryAmountFragment
+                }
+                taxes {
+                    ...iOSChinaDttMonetaryAmountFragment
+                }
+                total {
+                    ...iOSChinaDttMonetaryAmountFragment
+                }
+            }
+        }
+        redemptionDetail {
+            ...iOSChinaCommerceCartItemGroupRedemptionDetailsFragment
+        }
+        totalPricing {
+            fees {
+                ...iOSChinaDttMonetaryAmountFragment
+            }
+            subtotal {
+                ...iOSChinaDttMonetaryAmountFragment
+            }
+            taxes {
+                ...iOSChinaDttMonetaryAmountFragment
+            }
+            total {
+                ...iOSChinaDttMonetaryAmountFragment
+            }
+        }
+    }
+    redemptionDetail {
+        pointsRequiredToRedeem
+    }
+    totalPricing {
+        taxes {
+            ...iOSChinaDttMonetaryAmountFragment
+        }
+        fees {
+            ...iOSChinaDttMonetaryAmountFragment
+        }
+        subtotal {
+            ...iOSChinaDttMonetaryAmountFragment
+        }
+        grandTotal {
+            ...iOSChinaDttMonetaryAmountFragment
+        }
+    }
+}

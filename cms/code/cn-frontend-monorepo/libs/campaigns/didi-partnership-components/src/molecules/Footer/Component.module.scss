@@ -1,0 +1,77 @@
+.footer {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  color: #1e293b;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.declaration {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: center;
+  padding: 20px 16px;
+}
+
+.declarationText {
+  font-size: 12px;
+  line-height: 18px;
+  color: #707070;
+  margin: 0;
+}
+
+.ctaSection {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.ctaButton {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 12px;
+  line-height: 20px;
+  color: rgba(28, 28, 28, 1);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: #575b6e;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #64748b;
+    outline-offset: 2px;
+  }
+}
+
+.brandSection {
+  display: flex;
+  justify-content: center;
+  margin-top: 45px;
+}
+
+.brandText {
+  font-size: 12px;
+  line-height: 16px;
+  color: #94a3b8;
+  letter-spacing: 0.5px;
+}
+
+.brandImage {
+  max-width: 100%;
+  background-color: #fff;
+  object-fit: contain;
+  margin-bottom: 30px;
+}

@@ -1,0 +1,64 @@
+fragment AndroidCommerceCart on CommerceCart {
+    id
+    itemGroups {
+        id
+        items {
+            id
+            quantity
+            productType {
+                ...AndroidCommerceCartProductTypeHotelRoom
+            }
+            redemptionDetail {
+                ...AndroidCommerceCartItemRedemptionDetails
+            }
+            totalPricing {
+                fees {
+                    ...AndroidDttMonetaryAmount
+                }
+                subtotal {
+                    ...AndroidDttMonetaryAmount
+                }
+                taxes {
+                    ...AndroidDttMonetaryAmount
+                }
+                total {
+                    ...AndroidDttMonetaryAmount
+                }
+            }
+        }
+        redemptionDetail {
+            ...AndroidCommerceCartItemGroupRedemptionDetails
+        }
+        totalPricing {
+            fees {
+                ...AndroidDttMonetaryAmount
+            }
+            subtotal {
+                ...AndroidDttMonetaryAmount
+            }
+            taxes {
+                ...AndroidDttMonetaryAmount
+            }
+            total {
+                ...AndroidDttMonetaryAmount
+            }
+        }
+    }
+    redemptionDetail {
+        pointsRequiredToRedeem
+    }
+    totalPricing {
+        taxes {
+            ...AndroidDttMonetaryAmount
+        }
+        fees {
+            ...AndroidDttMonetaryAmount
+        }
+        subtotal {
+            ...AndroidDttMonetaryAmount
+        }
+        grandTotal {
+            ...AndroidDttMonetaryAmount
+        }
+    }
+}

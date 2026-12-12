@@ -1,0 +1,77 @@
+meta {
+  name: dragonMutateCommunicationPreferences
+  type: graphql
+  seq: 1
+}
+
+post {
+  url: https://{{host}}/v1/graph/query/{{requestName}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation dragonMutateCommunicationPreferences(
+    $input: UpdateCustomerCommunicationOptionsInput!
+  ) {
+    updateCustomerCommunicationOptions(input: $input) {
+      revisionToken
+      options {
+        type {
+          code
+          label
+          description
+        }
+        method {
+          code
+          label
+          description
+        }
+        subscribed
+      }
+      status {
+        ... on ResponseStatus {
+          code
+          httpStatus
+          messages {
+            dev {
+              id
+              field
+              message
+            }
+            user {
+              id
+              field
+              message
+            }
+          }
+        }
+      }
+    }
+  }
+  
+}
+
+body:graphql:vars {
+  {
+    "input": {
+      "customerId": "{{alternateCustomerId}}",
+      "revisionToken": "{{revisionToken}}",
+      "options": [
+        {
+          "type": {
+            "code": "TRNS"
+          },
+          "method": {
+            "code": "SMS"
+          },
+          "subscribed": true
+        }
+      ]
+    }
+  }
+}
+
+vars:post-response {
+  revisionToken: res.body.data.updateCustomerCommunicationOptions.revisionToken
+}

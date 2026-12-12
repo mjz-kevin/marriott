@@ -1,0 +1,5 @@
+query androidLookupCustomerProfiles($input: LookupCustomerProfilesInput!) {
+  lookupCustomerProfiles(input: $input) {
+    ...responseStatus
+  }
+}

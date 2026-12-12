@@ -1,0 +1,8 @@
+fragment tripsBasicInformationFields on LineItemBasicInformation {
+    cancellationNumber
+    startDate
+    endDate
+    status {
+        ...codeDescriptionFields
+    }
+}

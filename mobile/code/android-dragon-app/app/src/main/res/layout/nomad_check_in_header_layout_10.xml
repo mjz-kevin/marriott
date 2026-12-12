@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.trips.sub_features.check_in.view_model.CheckInViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/check_in_header_constraint_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/content_background"
+        android:foreground="?android:attr/selectableItemBackground">
+
+        <ImageView
+            android:id="@+id/check_in_header_hero_property_image_view"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:contentDescription="@{@string/IMAGE_ROLE_ADA}"
+            android:foreground="@color/overlay_solid"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            app:glideImageUrl="@{viewModel.viewState.propertyImageUrl}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:skeletonLoader="@{checkInHeaderHeroPropertySkeletonView}"
+            tools:src="@drawable/default_image_blank_10" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/check_in_header_hero_property_skeleton_view"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toBottomOf="@id/check_in_header_hero_property_image_view"
+            app:layout_constraintEnd_toEndOf="@id/check_in_header_hero_property_image_view"
+            app:layout_constraintStart_toStartOf="@id/check_in_header_hero_property_image_view"
+            app:layout_constraintTop_toTopOf="@id/check_in_header_hero_property_image_view"
+            app:skeleton_background="@color/overlay_solid" />
+
+        <ImageView
+            android:id="@+id/check_in_back_image_view"
+            style="@style/ImageView.Back.Arrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_xxlarge"
+            android:contentDescription="@string/BACK_ADA"
+            android:onClick="@{()->viewModel.navigateBack()}"
+            android:padding="@dimen/space_large"
+            android:src="@{@drawable/ic_arrow_back_10}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/icon_default_dark" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

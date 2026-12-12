@@ -1,0 +1,30 @@
+{
+  "configurations" : [
+    {
+      "id" : "9A3B0071-34A1-459B-B850-EA7C1CB238CA",
+      "name" : "Configuration 1",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "testExecutionOrdering" : "random",
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "skippedTests" : [
+        "TripDetailTests\/testPastTripDetailPage()",
+        "TripsBaseTest",
+        "TripsLandingPageTripsCardsTests\/testTripCards()"
+      ],
+      "target" : {
+        "containerPath" : "container:TripsHarnessApp.xcodeproj",
+        "identifier" : "D034BBA02D13183E001E809E",
+        "name" : "TripsHarnessAppUITests"
+      }
+    }
+  ],
+  "version" : 1
+}

@@ -1,0 +1,29 @@
+packages:
+  - apps/**/*
+  - libs/**/*
+overrides:
+  axios@1.16.0: 1.18.0
+  brace-expansion@5.0.6: 5.0.9
+  brace-expansion@1.1.16: 1.1.18
+  brace-expansion@2.1.2: 2.1.4
+  brace-expansion@5.0.8: 5.0.9
+  dompurify@3.4.8: 3.4.13
+  js-yaml@4.3.0: 4.3.1
+  postcss@8.4.31: 8.5.23
+  postcss@8.5.15: 8.5.23
+  postcss@8.5.18: 8.5.23
+  sharp@0.34.5: 0.35.3
+  uuid@8.3.2: 14.0.0
+  undici@7.28.0: 7.29.0
+  fast-uri@3.1.4: 3.1.6
+  decode-uri-component@0.4.1: 0.5.0
+  nanoid@3.3.16: 3.3.18
+
+allowBuilds:
+  "@parcel/watcher": true
+  "@swc/core": true
+  esbuild: true
+  less: true
+  nx: true
+  sharp: true
+  unrs-resolver: true

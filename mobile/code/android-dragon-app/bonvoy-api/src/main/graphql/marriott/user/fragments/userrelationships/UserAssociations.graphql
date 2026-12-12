@@ -1,0 +1,23 @@
+fragment UserResidentAssociations on ResidenceOwnerPartnerRelationship {
+    relationshipId
+    relationshipType
+    type
+    status
+}
+
+fragment UserFranchiseAssociations on AssociationPartnerRelationshipByType {
+    franchiseOwner{
+        relationshipId
+        associationCode
+        associationType
+    }
+}
+
+fragment ClubMemberAssociations on AssociationPartnerRelationshipByType {
+    ritzCarltonClubMember{
+        relationshipId
+        associationCode
+        associationType
+    }
+
+}

@@ -1,0 +1,14 @@
+fragment SearchLowestAvailableRateConnection on SearchLowestAvailableRatesConnection {
+    total
+    edges {
+        node {
+            property {
+                id
+            }
+            distance
+            rates {
+                ...SearchLowestAvailableRate
+            }
+        }
+    }
+}

@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.wishlist.wishListDetails.adapter.WishListDetailsTileActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.wishlist.wishListDetails.adapter.WishListDetailsItem" />
+
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Card.Type1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/space_demi_xlarge"
+        android:importantForAccessibility="no"
+        android:onClick="@{() -> adapterAction.onClickWishlistDetailCard(item.propertyCode)}"
+        app:clickAnimation="@{true}">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="20dp">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/wishlist_gallery_recycler_view"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipToPadding="false"
+                android:focusable="true"
+                android:foreground="@drawable/bg_property_image_overlay_gradient_10"
+                android:importantForAccessibility="no"
+                android:minHeight="223dp"
+                android:nestedScrollingEnabled="false"
+                android:onClick="@{() -> adapterAction.onClickWishlistDetailCard(item.propertyCode)}"
+                android:orientation="horizontal"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:restoreStartPosition="@{true}"
+                app:setTileItems="@{item.galleryTileItems}"
+                app:startPosition="@{item.startingPos}"
+                tools:listitem="@layout/loyalty_list_item_wishlist_gallery_title_10" />
+
+            <include
+                android:id="@+id/carousel_indicator"
+                layout="@layout/carousel_indicator_layout_10"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_large"
+                android:importantForAccessibility="no"
+                app:layout_constraintBottom_toBottomOf="@id/wishlist_gallery_recycler_view"
+                app:layout_constraintEnd_toEndOf="@id/wishlist_gallery_recycler_view"
+                app:layout_constraintStart_toStartOf="@id/wishlist_gallery_recycler_view" />
+
+            <ImageView
+                android:id="@+id/wishlist_details_logo_image_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_large"
+                android:layout_marginBottom="@dimen/space_large"
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no"
+                android:maxWidth="@dimen/wishlist_brand_logo_overlay_max_width"
+                android:maxHeight="@dimen/wishlist_brand_logo_overlay_max_height"
+                android:scaleType="fitCenter"
+                app:brandLogo="@{item.brandCode}"
+                app:hasUniqueLogo="@{item.propertyHasUniqueLogo}"
+                app:layout_constraintBottom_toBottomOf="@+id/wishlist_gallery_recycler_view"
+                app:layout_constraintStart_toStartOf="@+id/wishlist_gallery_recycler_view"
+                app:tint="@color/base_20"
+                tools:src="@drawable/ic_brand_cy_10" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/wishlist_details_save_image_view"
+                style="@style/Button.Primary.Square"
+                android:layout_width="@dimen/space_xlarge"
+                android:layout_height="@dimen/space_xlarge"
+                android:layout_marginHorizontal="@dimen/space_large"
+                android:layout_marginTop="@dimen/space_large"
+                android:contentDescription="@string/SAVE_TO_WISHLIST_TITLE"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:icon="@drawable/ic_heart_filled_wish_list_10"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/wishlist_details_name_text_view"
+                style="@style/Text.SubTitle.Medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_large"
+                android:importantForAccessibility="yes"
+                android:paddingHorizontal="@dimen/space_large"
+                android:text="@{item.hotelName}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/wishlist_gallery_recycler_view"
+                tools:text="Le Meridian Piccadilly" />
+
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/wishlist_details_name_bottom_barrier"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="bottom"
+                app:barrierMargin="@dimen/space_small"
+                app:constraint_referenced_ids="wishlist_details_name_text_view" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/wishlist_details_start_guideline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_begin="@dimen/space_large" />
+
+            <ImageView
+                android:id="@+id/first_amenity_rating_image_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_medium"
+                android:foregroundGravity="center_vertical"
+                android:paddingEnd="@dimen/space_medium"
+                android:src="@drawable/ic_ico_star_filled_10"
+                android:visibility="@{!item.reviews.empty}"
+                app:layout_constraintBottom_toBottomOf="@+id/amenities_text_view"
+                app:layout_constraintStart_toStartOf="@id/wishlist_details_start_guideline"
+                app:layout_constraintTop_toTopOf="@id/wishlist_details_name_bottom_barrier"
+                app:tint="@color/action_disabled_alternate" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/wishlist_details_rating_text_view"
+                style="@style/Text.Label.XSmall"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@{item.reviewsRatingADA}"
+                android:drawablePadding="@dimen/space_small"
+                android:importantForAccessibility="yes"
+                app:layout_constraintBottom_toBottomOf="@id/first_amenity_rating_image_view"
+                app:layout_constraintStart_toEndOf="@id/first_amenity_rating_image_view"
+                app:layout_constraintTop_toTopOf="@id/first_amenity_rating_image_view"
+                app:textWithVisibility="@{item.reviews}"
+                tools:text="4.8(23)" />
+
+            <View
+                android:id="@+id/wishlist_details_divider_image_view"
+                style="@style/Divider.Vertical"
+                android:layout_width="1dp"
+                android:layout_height="0dp"
+                android:layout_marginStart="8dp"
+                android:importantForAccessibility="no"
+                android:paddingHorizontal="@dimen/space_medium"
+                android:visibility="@{!item.reviews.empty}"
+                app:layout_constraintBottom_toBottomOf="@id/amenities_text_view"
+                app:layout_constraintStart_toEndOf="@+id/wishlist_details_rating_text_view"
+                app:layout_constraintTop_toTopOf="@id/wishlist_details_rating_text_view" />
+
+            <ImageView
+                android:id="@+id/first_amenity_image_view"
+                android:layout_width="18dp"
+                android:layout_height="0dp"
+                android:src="@{item.firstAmenityImage}"
+                app:layoutMarginStart="@{item.reviews.empty ? @dimen/space_none : @dimen/space_medium}"
+                app:layout_constraintBottom_toBottomOf="@+id/amenities_text_view"
+                app:layout_constraintStart_toEndOf="@id/wishlist_details_divider_image_view"
+                app:layout_constraintTop_toTopOf="@id/wishlist_details_rating_text_view"
+                app:tint="@color/action_disabled_alternate"
+                tools:layout_marginStart="@dimen/space_medium"
+                tools:src="@drawable/ic_dining_10" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/amenities_text_view"
+                style="@style/Text.Label.XSmall"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:gravity="start|center_vertical"
+                android:importantForAccessibility="yes"
+                android:paddingStart="@dimen/space_small"
+                android:text="@{item.firstAmenityText}"
+                app:layout_constraintStart_toEndOf="@id/first_amenity_image_view"
+                app:layout_constraintTop_toTopOf="@id/wishlist_details_rating_text_view"
+                tools:text="Restaurants" />
+
+            <ImageView
+                android:id="@+id/second_amenity_image_view"
+                android:layout_width="18dp"
+                android:layout_height="0dp"
+                android:layout_marginStart="@dimen/space_medium"
+                android:src="@{item.secondAmenityImage}"
+                app:layout_constraintBottom_toBottomOf="@+id/amenities_text_view"
+                app:layout_constraintStart_toEndOf="@id/amenities_text_view"
+                app:layout_constraintTop_toTopOf="@id/wishlist_details_rating_text_view"
+                app:tint="@color/action_disabled_alternate"
+                tools:src="@drawable/ic_dining_10" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/second_amenities_text_view"
+                style="@style/Text.Label.XSmall"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:ellipsize="end"
+                android:gravity="start|center_vertical"
+                android:importantForAccessibility="yes"
+                android:paddingStart="@dimen/space_small"
+                android:paddingEnd="@dimen/space_small"
+                android:singleLine="true"
+                android:text="@{item.secondAmenityText}"
+                app:layout_constraintBottom_toBottomOf="@+id/amenities_text_view"
+                app:layout_constraintEnd_toStartOf="@+id/ellipsis_text_view"
+                app:layout_constraintStart_toEndOf="@id/second_amenity_image_view"
+                app:layout_constraintTop_toTopOf="@id/wishlist_details_rating_text_view"
+                tools:text="Restaurants" />
+
+            <View
+                android:id="@+id/ellipsis_text_view"
+                android:layout_width="@dimen/space_medium"
+                android:layout_height="wrap_content"
+                app:layout_constraintBottom_toBottomOf="@+id/amenities_text_view"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/amenities_text_view" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    </com.google.android.material.card.MaterialCardView>
+
+
+</layout>

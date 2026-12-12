@@ -1,0 +1,48 @@
+name: Sonarqube
+# Runs sonar task uploading to central Sonaqube server
+
+on:
+  workflow_dispatch:
+  # 10pm EST daily
+  # schedule:
+  #   - cron: "0 3 * * *"
+
+
+env:
+  secretKeyFile: secret_android_api_keys.json
+  vaultSecretGroup: bonvoy-android
+  vaultNameSpace : 'bonvoy-app-prod'
+  sonarLogin: 39a6f7b104288c36824fb41e0673b008bbef0c73
+  
+jobs:
+  build:
+    runs-on: [ self-hosted, AWS-Mac-Android ]
+    steps:
+
+      - uses: actions/checkout@v3
+        with:
+          ref: ${{env.branchName}}
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 16
+      - name: set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - name: Local Setup JDK
+        run: |
+          .github/scripts/add-jdk-certs.sh
+      - name: Setup Android SDK
+        uses: mobile/setup-android@main
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+      - name: Call Vault to fetch API Secrets
+        run: |
+          ${{github.workspace}}/.github/scripts/VaultSecret.sh -r ${{ secrets.VAULT_ROLE_ID }} -s ${{ secrets.VAULT_SECRET_ID }} -n ${{env.vaultNameSpace}} -S ${{env.vaultSecretGroup}} -o ${{env.secretKeyFile}}
+      - name: Build For Sonarqube
+#         if: ${{ false }}
+        run: ./gradlew jacocoCoverage sonar -Dsonar.projectKey=bmad -Dsonar.host.url=https://sonarqube.tools.marriott.com -Dsonar.login=39a6f7b104288c36824fb41e0673b008bbef0c73 --no-build-cache
+ 

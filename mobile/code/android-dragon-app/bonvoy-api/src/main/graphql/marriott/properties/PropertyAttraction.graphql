@@ -1,0 +1,20 @@
+query androidPropertyAttractions($propertyId: ID!) {
+  property(id: $propertyId) {
+    attractions {
+      edges {
+        node {
+          id
+          name
+          category {
+            description
+          }
+          url
+          contactInformation {
+            phones
+            emails
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/reservation_details_stay_info_constraint_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/content_background"
+        android:paddingHorizontal="@dimen/space_xlarge">
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/stay_information_skeleton_forth_row"
+            android:layout_width="156dp"
+            android:layout_height="8dp"
+            android:layout_marginTop="24dp"
+            app:cardCornerRadius="4dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/stay_information_skeleton_third_row"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/stay_information_skeleton_third_row"
+            android:layout_width="156dp"
+            android:layout_height="8dp"
+            android:layout_marginTop="24dp"
+            app:cardCornerRadius="4dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/stay_information_skeleton_second_row"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/stay_information_skeleton_second_row"
+            android:layout_width="156dp"
+            android:layout_height="8dp"
+            android:layout_marginTop="20dp"
+            app:cardCornerRadius="4dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/reservation_details_stay_information_text"
+            app:skeleton_background="@color/card_border_default" >
+
+        </com.marriott.components.skeleton.SkeletonComponent>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/reservation_details_stay_information_text"
+            style="@style/Text.Overline.Default"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            android:text="@string/RESERVATION_REVIEW_STAY_HEADER_TITLE"
+            app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <View
+            android:id="@+id/reservation_details_stay_info_divider"
+            style="@style/Divider.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/border_width_thin"
+            android:layout_marginTop="26dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/stay_information_skeleton_forth_row" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

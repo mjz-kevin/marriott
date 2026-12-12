@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="HardcodedText,RtlSymmetry">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.common.debug.sub_features.website_overrides.view_model.adapter_model.WebsiteOverrideItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.common.debug.sub_features.website_overrides.view_model.adapter_model.WebsiteOverrideActions" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:onClick="@{() -> adapterAction.onWebsiteOverrideSelected(item)}"
+        android:paddingHorizontal="@dimen/app_margin"
+        android:paddingVertical="@dimen/space_large">
+
+        <ImageView
+            android:id="@+id/arrow_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_arrow_right_10"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/icon_default" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/original_url_label_text_view"
+            style="@style/Text.Label.XSmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingEnd="@dimen/space_small"
+            android:paddingBottom="@dimen/space_small"
+            android:text="Original"
+            app:layout_constraintEnd_toStartOf="@+id/arrow_image_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/original_url_text_view"
+            style="@style/Text.Body.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingEnd="@dimen/space_small"
+            android:text="@{item.originalUrl}"
+            app:layout_constraintEnd_toStartOf="@+id/arrow_image_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/original_url_label_text_view"
+            tools:text="https://marriott.com/originalUrl" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/override_url_label_text_view"
+            style="@style/Text.Label.XSmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/space_medium"
+            android:paddingEnd="@dimen/space_small"
+            android:paddingBottom="@dimen/space_small"
+            android:text="Override"
+            app:layout_constraintEnd_toStartOf="@+id/arrow_image_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/original_url_text_view" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/override_url_text_view"
+            style="@style/Text.Body.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingEnd="@dimen/space_small"
+            android:text="@{item.overrideUrl}"
+            app:layout_constraintEnd_toStartOf="@+id/arrow_image_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/override_url_label_text_view"
+            tools:text="https://uat3.marriott.com/overrideUrl" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

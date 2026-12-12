@@ -1,0 +1,39 @@
+mutation iOSChinaMutateCommunicationPreferencesMutation($input: UpdateCustomerCommunicationOptionsInput!) {
+	updateCustomerCommunicationOptions(input: $input) {
+		revisionToken
+		options {
+		  type {
+			code
+			label
+			description
+		  }
+		  method {
+			code
+			label
+			description
+		  }
+		  subscribed
+		}
+		status {
+			... on ResponseStatus {
+				code
+				httpStatus
+				messages {
+					dev {
+						id
+						field
+						message
+					}
+					user {
+						id
+						field
+						message
+					}
+				}
+			}
+		}
+	}
+}
+
+
+

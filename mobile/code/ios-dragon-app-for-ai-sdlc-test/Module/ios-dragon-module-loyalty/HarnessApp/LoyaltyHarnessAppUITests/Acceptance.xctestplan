@@ -1,0 +1,82 @@
+{
+  "configurations" : [
+    {
+      "id" : "E18620D0-0710-46C1-B30C-43D230350CD8",
+      "name" : "Configuration 1",
+      "options" : {
+        "language" : "zh-Hans"
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "language" : "zh-Hans",
+    "region" : "CN",
+    "testExecutionOrdering" : "random",
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "selectedTests" : [
+        "AccountActivityTests\/testAccountActivity()",
+        "AccountActivityTests\/testActivityAccount()",
+        "AccountActivityTests\/testMonthlyBalances()",
+        "AccountActivityTests\/testNoAccountActivities()",
+        "AccountHomePageTests\/testAccountHomePage()",
+        "AccountHomePageTests\/testNotAmbassador()",
+        "AccountPageTests\/testAccountPage()",
+        "AccountPageTests\/testNotAmbassador()",
+        "BenefitsAmbassadorTierTests\/testAmbassadorBenefits()",
+        "BenefitsGoldTierTests\/testGoldBenefits()",
+        "BenefitsMemberTierTests\/testMemberBenefits()",
+        "BenefitsPlatinumTierTests\/testPlatinumBenefits()",
+        "BenefitsSilverTierTests\/testSilverBenefits()",
+        "BenefitsTests\/testBenefitsTiles()",
+        "BenefitsTests\/testMemberSupporyPage()",
+        "BenefitsTierTests\/testGoldBenefits()",
+        "BenefitsTierTests\/testMemberBenefits()",
+        "BenefitsTierTests\/testSilverBenefits()",
+        "BenefitsTileTests\/testBenefitsTiles()",
+        "BenefitsTitaniumTierTests\/testTitaniumBenefits()",
+        "LoyaltyCardTests\/testLoyaltyCard()",
+        "MemberSupportTest\/testAmbassadorSupportPage()",
+        "MemberSupportTest\/testMemberSupportPage()",
+        "MemberSupportTest\/testMemberSupporyPage()",
+        "MyProfilePageTests\/testMyProfilePage()",
+        "NighsActivityTests\/testNightsActivity()",
+        "NightsActivityTests\/testNightsActivity()",
+        "PaymentMethodRemoveTests\/testRemovePaymentMethod()",
+        "PaymentMethodTests\/testAddModifyPaymentMethodFlow()",
+        "PaymentMethodTests\/testEditExpiredPaymentMethods()",
+        "PaymentMethodTests\/testPaymentMethods()",
+        "PersonalInfoTests\/testPersonalInfoPage()",
+        "PersonalInfoUpdateTests\/testUpdatePersonalInfo()",
+        "PreferencesCommunicationTests\/testCommunicationPreference()",
+        "PreferencesEarningAndRewardsTests\/testEarningAndRewards()",
+        "PreferencesFolioTests\/testFolioDeliveryPreference()",
+        "PreferencesFoodAndBeverageTests\/testFoodAndBeverage()",
+        "PreferencesInterestsAndPassionsTests\/testInterests()",
+        "PreferencesInterestsTests\/testInterests()",
+        "PreferencesRoomTest\/testRoomPreferences()",
+        "PrivacyAccountManagementTests\/testPrivacyAndAccount()",
+        "PromotionsTests\/testNewPromos()",
+        "PromotionsTests\/testPromoRegistration()",
+        "RemovePaymentTests\/testEditExpiredPaymentMethods()",
+        "RemovePaymentTests\/testRemovePaymentMethod()",
+        "RewardsTests\/testEmptyRewards()",
+        "RewardsTests\/testNoFreeNightAwards()",
+        "RewardsTests\/testNoNightlyUpgrades()",
+        "RewardsTests\/testRewards()",
+        "UpdatePersonalInfoTests\/testUpdatePersonalInfo()",
+        "WishlistTests\/testEmptyWishlist()",
+        "WishlistTests\/testExistingWishlist()",
+        "WishlistTests\/testWishlists()"
+      ],
+      "target" : {
+        "containerPath" : "container:LoyaltyHarnessApp.xcodeproj",
+        "identifier" : "29A2ED9F2CAF614200038244",
+        "name" : "LoyaltyHarnessAppUITests"
+      }
+    }
+  ],
+  "version" : 1
+}

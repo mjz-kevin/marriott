@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.loyalty.sign_in.sub_features.look_up_member_number.view_model.LookUpMemberNumberDialogViewModel" />
+    </data>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <include
+                android:id="@+id/included_header_layout"
+                layout="@layout/collapsable_header_layout_10"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_medium"
+                android:layout_marginEnd="@dimen/space_medium"
+                app:hideRightButton="@{true}"
+                app:isDialog="@{true}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:onLeftAction="@{() -> viewModel.onBackClicked()}"
+                app:title="@{@string/FORGOT_MEMBER_NUMBER_TITLE}" />
+
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/anchor_view"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:background="@color/base_background"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/collapsable_header_large_text_view"
+                tools:ignore="UnknownIdInLayout,NotSibling">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/content_background">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/look_up_member_number_top_constraint_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingBottom="@dimen/space_xlarge"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+
+                        <com.marriott.components.messages.MessageInlineView
+                            android:id="@+id/look_up_member_number_api_error_message_inline_view"
+                            style="@style/MessageInline.Error"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/space_xlarge"
+                            android:layout_marginTop="@dimen/space_xlarge"
+                            android:layout_marginEnd="@dimen/space_xlarge"
+                            android:layout_marginBottom="@dimen/space_demi_xlarge"
+                            android:visibility="gone"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:messageWithVisibility="@{viewModel.viewState.apiError}"
+                            app:message_body="@string/FORGOT_MEMBER_NUMBER_NOT_FOUND_MESSAGE"
+                            tools:visibility="visible" />
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/look_up_member_number_email_text_input_layout"
+                            style="@style/Input.TextInputLayout.Clear"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/space_xlarge"
+                            android:layout_marginTop="@dimen/space_large"
+                            android:layout_marginEnd="@dimen/space_xlarge"
+                            app:errorMessageResId="@{viewModel.viewState.emailErrorMsg}"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/look_up_member_number_api_error_message_inline_view">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/look_up_member_number_email_edit_text"
+                                style="@style/Input.TextInputEditText"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:clickable="@{!viewModel.viewState.isSubmitButtonLoading}"
+                                android:focusable="@{!viewModel.viewState.isSubmitButtonLoading}"
+                                android:focusableInTouchMode="@{!viewModel.viewState.isSubmitButtonLoading}"
+                                android:hint="@string/FORGOT_MEMBER_NUMBER_EMAIL"
+                                android:inputType="textEmailAddress"
+                                app:textWatcher="@{viewModel.email}" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.flexbox.FlexboxLayout
+                            android:id="@+id/look_up_member_number_name_flexboxlayout"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_demi_xlarge"
+                            android:paddingStart="@dimen/space_xlarge"
+                            android:paddingEnd="@dimen/space_xlarge"
+                            app:dividerDrawableVertical="@drawable/ic_transparent_medium_divider_10"
+                            app:flexDirection="row"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/look_up_member_number_email_text_input_layout"
+                            app:showDividerVertical="middle">
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                android:id="@+id/look_up_member_number_first_name_text_input_layout"
+                                style="@style/Input.TextInputLayout.Clear"
+                                android:layout_width="@dimen/space_xxxlarge"
+                                android:layout_height="wrap_content"
+                                app:errorMessageResId="@{viewModel.viewState.firstNameErrorMsg}"
+                                app:layout_flexGrow="1">
+
+                                <com.google.android.material.textfield.TextInputEditText
+                                    android:id="@+id/look_up_member_number_first_name_edit_text"
+                                    style="@style/Input.TextInputEditText"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:clickable="@{!viewModel.viewState.isSubmitButtonLoading}"
+                                    android:focusable="@{!viewModel.viewState.isSubmitButtonLoading}"
+                                    android:focusableInTouchMode="@{!viewModel.viewState.isSubmitButtonLoading}"
+                                    android:hint="@string/FORGOT_MEMBER_NUMBER_FIRST_NAME_LABEL"
+                                    android:imeOptions="actionNext"
+                                    android:inputType="textCapWords"
+                                    android:maxLength="@integer/first_name_max_length"
+                                    android:nextFocusForward="@id/look_up_member_number_last_name_edit_text"
+                                    android:singleLine="true"
+                                    app:textWatcher="@{viewModel.firstName}" />
+                            </com.google.android.material.textfield.TextInputLayout>
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                android:id="@+id/look_up_member_number_last_name_text_input_layout"
+                                style="@style/Input.TextInputLayout.Clear"
+                                android:layout_width="@dimen/space_xxxlarge"
+                                android:layout_height="wrap_content"
+                                app:errorMessageResId="@{viewModel.viewState.lastNameErrorMsg}"
+                                app:layout_flexGrow="1">
+
+                                <com.google.android.material.textfield.TextInputEditText
+                                    android:id="@+id/look_up_member_number_last_name_edit_text"
+                                    style="@style/Input.TextInputEditText"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:clickable="@{!viewModel.viewState.isSubmitButtonLoading}"
+                                    android:focusable="@{!viewModel.viewState.isSubmitButtonLoading}"
+                                    android:focusableInTouchMode="@{!viewModel.viewState.isSubmitButtonLoading}"
+                                    android:hint="@string/FORGOT_MEMBER_NUMBER_LAST_NAME_LABEL"
+                                    android:imeOptions="actionDone"
+                                    android:inputType="textCapWords"
+                                    android:maxLength="@integer/last_name_max_length"
+                                    android:singleLine="true"
+                                    app:textWatcher="@{viewModel.lastName}" />
+                            </com.google.android.material.textfield.TextInputLayout>
+                        </com.google.android.flexbox.FlexboxLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/look_up_member_number_country_title_input_layout"
+                            style="@style/Input.TextInputLayout.DropdownMenu"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/space_xlarge"
+                            android:layout_marginTop="@dimen/space_demi_xlarge"
+                            android:layout_marginEnd="@dimen/space_xlarge"
+                            android:layout_marginBottom="@dimen/space_xlarge"
+                            android:hint="@string/FORM_ITEM_COUNTRY_TITLE"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/look_up_member_number_name_flexboxlayout">
+
+                            <AutoCompleteTextView
+                                style="@style/Input.AutoCompleteTextView.DropdownMenu"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                app:dropDownItemList="@{viewModel.viewState.countryNameList}"
+                                app:selectedPosition="@={viewModel.countrySelection}" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/look_up_member_number_instructions_text_view"
+                            style="@style/Text.Body.Small"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_demi_xlarge"
+                            android:paddingStart="@dimen/space_xlarge"
+                            android:paddingEnd="@dimen/space_xlarge"
+                            android:text="@string/FORGOT_MEMBER_NUMBER_FORM_INSTRUCTIONS_LABEL"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/look_up_member_number_country_title_input_layout" />
+
+                        <com.marriott.mrt.v10.ui.common.views.MProgressButton
+                            android:id="@+id/look_up_member_number_submit_button"
+                            style="@style/Button.Primary.Group"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/space_xlarge"
+                            android:layout_marginTop="@dimen/space_xlarge"
+                            android:onClick="@{() -> viewModel.lookUpMemberNumberPerform()}"
+                            app:buttonText="@string/FORGOT_MEMBER_NUMBER_SUBMIT_BUTTON_TITLE"
+                            app:contentDescriptionLoading="@string/FORGOT_MEMBER_NUMBER_SUBMIT_BUTTON_TITLE"
+                            app:isLoading="@{viewModel.viewState.isSubmitButtonLoading}"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/look_up_member_number_instructions_text_view"
+                            app:loadingText="@string/FORGOT_MEMBER_NUMBER_SUBMIT_BUTTON_TITLE"
+                            tools:enabled="false" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                        android:id="@+id/look_up_member_number__need_more_help_list_link_view"
+                        style="@style/MListLink.Type5"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/base_background"
+                        android:onClick="@{() -> viewModel.onVisitHelpCenterClicked()}"
+                        android:paddingStart="@dimen/space_xlarge"
+                        android:paddingTop="@dimen/space_xlarge"
+                        android:paddingEnd="@dimen/space_xlarge"
+                        app:endImageIcon="@{viewModel.viewState.helpCenterEndImageIcon}"
+                        app:headerOneText="@{viewModel.viewState.helpCenterTitle}"
+                        app:horizontalDividerVisible="true"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/look_up_member_number_top_constraint_layout"
+                        app:onEndImageClickListener="@{() -> viewModel.onVisitHelpCenterClicked()}"
+                        app:overlineText="@string/NEED_MORE_HELP_TEXT" />
+
+                    <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                        android:id="@+id/look_up_member_number_privacy_statement_view"
+                        style="@style/MListLink.Type5"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/base_background"
+                        android:onClick="@{() -> viewModel.onPrivacyStatementClicked()}"
+                        android:paddingStart="@dimen/space_xlarge"
+                        android:paddingTop="@dimen/space_xlarge"
+                        android:paddingEnd="@dimen/space_xlarge"
+                        android:paddingBottom="@dimen/space_xlarge"
+                        app:endImageIcon="@drawable/ic_arrow_right_10"
+                        app:headerOneText="@string/LOGIN_PAGE_DATA_PRIVACY_CENTER"
+                        app:horizontalDividerVisible="true"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/look_up_member_number__need_more_help_list_link_view"
+                        app:onEndImageClickListener="@{() -> viewModel.onPrivacyStatementClicked()}" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.core.widget.NestedScrollView>
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </RelativeLayout>
+
+</layout>
+

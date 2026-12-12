@@ -1,0 +1,496 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ArgumentListWrapping:BottomSheet.kt$( BonvoyTheme.colors.contentBackground, RoundedCornerShape( BonvoyTheme.generalDimens.border_radius_demi_xlarge, BonvoyTheme.generalDimens.border_radius_demi_xlarge ) )</ID>
+    <ID>ArgumentListWrapping:BrandDemo.kt$( "Card Text &amp; BG", com.marriott.mrt.bonvoy_components.composables.Text.Type.TITLE, com.marriott.mrt.bonvoy_components.composables.Text.Size.SMALL, modifier = Modifier.padding(40.dp) )</ID>
+    <ID>ArgumentListWrapping:BrandDemo.kt$( text = if (selectedBrandIndex &gt;= 0) BrandObjects.get( selectedBrandIndex ).name else "Select a brand code", type = TextField.Type.DROPDOWN, dropdownItems = BrandObjects.map { it.name }, onDropdownItemSelected = { index, value -&gt; selectedBrandIndex = index brandCode = BrandObjects.get(selectedBrandIndex).code }, onValueChange = { })</ID>
+    <ID>ArgumentListWrapping:BrandDemo.kt$(text = "TextLink", type = com.marriott.mrt.bonvoy_components.composables.Text.Type.BODY, textSize = Text.Size.MEDIUM)</ID>
+    <ID>ArgumentListWrapping:BrandDemo.kt$(title = "Color Overrides", message = "Background, TextLink, and Icon. Note all text, including text buttons, get the text override color.", positiveAction = "Confirm", negativeAction = "Dismiss", maxHeight = false, dialogCallback = { showDialog = !showDialog } )</ID>
+    <ID>ArgumentListWrapping:Button.kt$( StaticBonvoyColors.overlay_solid, StaticBonvoyColors.overlay_solid_inverse )</ID>
+    <ID>ArgumentListWrapping:Button.kt$( StaticBonvoyColors.overlay_solid_inverse, StaticBonvoyColors.overlay_solid )</ID>
+    <ID>ArgumentListWrapping:Button.kt$( color = labelColor ?: brandCodeColor ?: brandColorOverrides.text ?: it.color)</ID>
+    <ID>ArgumentListWrapping:Button.kt$( icon = android.R.drawable.ic_input_add, iconContentDescription = "Demo", type = PrimaryButton.Type.ROUND )</ID>
+    <ID>ArgumentListWrapping:Button.kt$( icon = android.R.drawable.ic_input_add, iconContentDescription = "Demo", type = PrimaryButton.Type.SQUARE )</ID>
+    <ID>ArgumentListWrapping:Button.kt$( icon = android.R.drawable.ic_input_add, iconContentDescription = "Demo", type = PrimaryButton.Type.SQUARE_INVERSE )</ID>
+    <ID>ArgumentListWrapping:Button.kt$( icon = android.R.drawable.ic_input_add, iconContentDescription = "Demo", type = SecondaryButton.Type.ROUND )</ID>
+    <ID>ArgumentListWrapping:Button.kt$( label = "Button Primary Medium Disabled", type = PrimaryButton.Type.MEDIUM, enabled = false )</ID>
+    <ID>ArgumentListWrapping:Button.kt$( label = "Button Primary Medium Icon", type = PrimaryButton.Type.MEDIUM, icon = android.R.drawable.ic_input_add )</ID>
+    <ID>ArgumentListWrapping:Button.kt$( label = "Button Primary Small Disabled", type = PrimaryButton.Type.SMALL, enabled = false )</ID>
+    <ID>ArgumentListWrapping:Button.kt$( label = "Button Primary Small Icon", type = PrimaryButton.Type.SMALL, icon = android.R.drawable.ic_input_add )</ID>
+    <ID>ArgumentListWrapping:Button.kt$( label = "Progress Button", loadingText = "Loading...", isLoading = isProgressButtonLoading )</ID>
+    <ID>ArgumentListWrapping:Button.kt$( label = "Small Progress Button", loadingText = "Loading...", isLoading = isProgressButtonLoading, type = PrimaryButton.Type.SMALL )</ID>
+    <ID>ArgumentListWrapping:Button.kt$( round = true, icon = android.R.drawable.ic_input_add, iconContentDescription = "Demo" )</ID>
+    <ID>ArgumentListWrapping:Button.kt$( width = generalDimens.border_width_medium, color = borderColor )</ID>
+    <ID>ArgumentListWrapping:Button.kt$("dropDownText")</ID>
+    <ID>ArgumentListWrapping:Button.kt$(horizontal = 24.dp, vertical = 16.dp)</ID>
+    <ID>ArgumentListWrapping:Button.kt$(text = it, style = style, maxLines = 1, modifier = Modifier.onSizeChanged { textHeight = with(density) { it.height.toDp() } })</ID>
+    <ID>ArgumentListWrapping:Button.kt$(text = label, style = textStyle, textDecoration = textDecoration, modifier = Modifier.testTag("dropDownText"))</ID>
+    <ID>ArgumentListWrapping:ButtonFilterChip.kt$( if (checked) { BonvoyTheme.colors.actionBackground } else { BonvoyTheme.colors.contentBackground }, RoundedCornerShape(50) )</ID>
+    <ID>ArgumentListWrapping:ButtonFilterChip.kt$(Modifier .padding( horizontal = BonvoyTheme.generalDimens.space_small, vertical = BonvoyTheme.generalDimens.space_medium ) .shadow(elevation = 3.dp, RoundedCornerShape(50)) .background( if (checked) { BonvoyTheme.colors.actionBackground } else { BonvoyTheme.colors.contentBackground }, RoundedCornerShape(50) ) .clickable { onClick() } .padding( horizontal = BonvoyTheme.generalDimens.space_large, vertical = BonvoyTheme.generalDimens.space_medium ) )</ID>
+    <ID>ArgumentListWrapping:Card.kt$( "Card Type 1", Text.Type.TITLE, Text.Size.SMALL, modifier = Modifier.padding(40.dp) )</ID>
+    <ID>ArgumentListWrapping:Card.kt$( "Card Type 10", Text.Type.TITLE, Text.Size.SMALL, modifier = Modifier.padding(40.dp) )</ID>
+    <ID>ArgumentListWrapping:Card.kt$( "Card Type 11", Text.Type.TITLE, Text.Size.SMALL, modifier = Modifier.padding(40.dp) )</ID>
+    <ID>ArgumentListWrapping:Card.kt$( "Card Type 2", Text.Type.TITLE, Text.Size.SMALL, modifier = Modifier.padding(40.dp) )</ID>
+    <ID>ArgumentListWrapping:Card.kt$( "Card Type 3", Text.Type.TITLE, Text.Size.SMALL, modifier = Modifier.padding(40.dp) )</ID>
+    <ID>ArgumentListWrapping:Card.kt$( "Card Type 4", Text.Type.TITLE, Text.Size.SMALL, modifier = Modifier.padding(40.dp) )</ID>
+    <ID>ArgumentListWrapping:Card.kt$( "Card Type 5", Text.Type.TITLE, Text.Size.SMALL, modifier = Modifier.padding(40.dp) )</ID>
+    <ID>ArgumentListWrapping:Card.kt$( "Card Type 6", Text.Type.TITLE, Text.Size.SMALL, modifier = Modifier.padding(40.dp) )</ID>
+    <ID>ArgumentListWrapping:Card.kt$( "Card Type 7", Text.Type.TITLE, Text.Size.SMALL, modifier = Modifier.padding(40.dp) )</ID>
+    <ID>ArgumentListWrapping:Card.kt$( "Card Type 8", Text.Type.TITLE, Text.Size.SMALL, modifier = Modifier.padding(40.dp) )</ID>
+    <ID>ArgumentListWrapping:Card.kt$( "Card Type 9", Text.Type.TITLE, Text.Size.SMALL, modifier = Modifier.padding(40.dp) )</ID>
+    <ID>ArgumentListWrapping:Card.kt$( color = alternateBorderColor, style = Stroke( width = with(density) { 1.dp.toPx() }, pathEffect = PathEffect.dashPathEffect( floatArrayOf(dashWidth, dashWidth), 0f ) ), cornerRadius = CornerRadius(dashWidth) )</ID>
+    <ID>ArgumentListWrapping:Card.kt$( floatArrayOf(dashWidth, dashWidth), 0f )</ID>
+    <ID>ArgumentListWrapping:CarouselIndicator.kt$( modifier = Modifier.fillMaxSize(), lazyListState, flingBehavior = rememberSnapFlingBehavior( lazyListState = lazyListState ) )</ID>
+    <ID>ArgumentListWrapping:CarouselIndicator.kt$(Modifier .size(if (selected) 5.dp else 4.dp) .applyIf(!selected) { graphicsLayer { alpha = 0.7f } } .background( BonvoyTheme.colors.actionBackgroundInverse, RoundedCornerShape(50) ))</ID>
+    <ID>ArgumentListWrapping:Checkbox.kt$( checked = checked, onCheckedChange = onCheckedChanged, interactionSource = interactionSource, enabled = enabled, colors = colors, modifier = Modifier.testTag("checkbox") )</ID>
+    <ID>ArgumentListWrapping:Checkbox.kt$( text = label, Modifier.padding(start = 8.dp).testTag("checkboxText"), style = finalStyle )</ID>
+    <ID>ArgumentListWrapping:Checkbox.kt$(interactionSource = interactionSource, indication = null, enabled = enabled &amp;&amp; onCheckedChanged != null, onClickLabel = context.getString(R.string.TOGGLE_ADA), onClick = { onCheckedChanged?.invoke(!checked) })</ID>
+    <ID>ArgumentListWrapping:Chip.kt$(Modifier .background( BonvoyTheme.colors.actionTertiary, RoundedCornerShape(BonvoyTheme.generalDimens.border_radius_m) ) .clickable( remember { MutableInteractionSource() }, indication = ripple() ) { onClick() } .padding(12.dp) .padding(end = 4.dp) )</ID>
+    <ID>ArgumentListWrapping:ChipFilter.kt$( label = "Filter", activatedText = "Filter", applied = true, dropdownType = true )</ID>
+    <ID>ArgumentListWrapping:ChipFilter.kt$( label = "Filter", activatedText = "Filter", dropdownType = true )</ID>
+    <ID>ArgumentListWrapping:ChipFilter.kt$( modifier = modifier .semantics { testTagsAsResourceId = true } .height(generalDimens.space_xlarge) .background( color = if (isInactive) { colors.baseBackground } else { colors.actionTertiary }, shape = RoundedCornerShape(generalDimens.border_radius_sm) ) .clipToBounds() .border( BorderStroke( width = generalDimens.border_width_thin, color = borderColor ?: if (isInactive) { colors.borderDefault } else { colors.actionBorder } ), shape = RoundedCornerShape(generalDimens.border_radius_sm) ) .applyIf(onClick != null) { clickable( role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = ripple(), onClickLabel = label ) { onClick?.invoke() } } .padding(start = generalDimens.space_small, end = generalDimens.space_medium) .semantics(mergeDescendants = true) {} .clearAndSetSemantics { contentDescription = chipFilterDescription }, verticalAlignment = Alignment.CenterVertically )</ID>
+    <ID>ArgumentListWrapping:ChipFilter.kt$( painter = painterResource(R.drawable.ic_check_mark_10), contentDescription = null, tint = colors.iconDefault, modifier = Modifier .padding(horizontal = generalDimens.space_small) .size(16.dp) )</ID>
+    <ID>ArgumentListWrapping:ChipFilter.kt$( text = activatedText ?: label, style = textStyles.textButtonSmall, color = labelColor, modifier = Modifier .applyIf(actualCounter == null &amp;&amp; !applied) { padding( start = generalDimens.space_medium ).testTag("chipFilterText") } .applyIf(!dropdownType) { padding(end = 2.dp) } )</ID>
+    <ID>ArgumentListWrapping:CollapsibleHeaderLayout.kt$( Icons.AutoMirrored.Default.ArrowBack, null, tint = BonvoyTheme.colors.iconAction )</ID>
+    <ID>ArgumentListWrapping:CollapsibleHeaderLayout.kt$( Icons.Default.FavoriteBorder, null, tint = BonvoyTheme.colors.iconAction )</ID>
+    <ID>ArgumentListWrapping:CollapsibleHeaderLayout.kt$( Modifier .applyIf(leftAction != null) { padding(start = 16.dp) } .applyIf(rightActions != null) { padding(end = 8.dp) } .graphicsLayer { alpha = topTitleAlpha } .weight(1f), contentAlignment = Alignment.CenterStart )</ID>
+    <ID>ArgumentListWrapping:CollapsibleHeaderLayout.kt$( Modifier .constrainAs(content) { bottom.linkTo(parent.bottom, 0.dp) width = Dimension.matchParent height = if (expandedContentHeightSet) { Dimension.value(with(density) { expandedHeightPx.toDp() }) } else { Dimension.wrapContent } } .onSizeChanged { if (!expandedContentHeightSet) { expandedHeightPx = it.height.toFloat() if (requestExpandedContentHeightSet()) { expandedContentHeightSet = true } } })</ID>
+    <ID>ArgumentListWrapping:CollapsibleHeaderLayout.kt$( it, Text.Type.OVERLINE, Text.Size.MEDIUM, modifier = Modifier .padding(top = 8.dp) .padding(horizontal = 32.dp) .testTag("overLineText") )</ID>
+    <ID>ArgumentListWrapping:CollapsibleHeaderLayout.kt$( modifier = Modifier.padding(8.dp), text = "Item $item", type = Text.Type.SUB_TITLE, textSize = Text.Size.SMALL )</ID>
+    <ID>ArgumentListWrapping:CollapsibleHeaderLayout.kt$( modifier = modifier .fillMaxWidth() .then(appBarDragModifier), color = containerColor )</ID>
+    <ID>ArgumentListWrapping:CollapsibleHeaderLayout.kt$( title, Text.Type.SUB_TITLE, Text.Size.MEDIUM, Modifier.padding(vertical = 24.dp), maxLines = 2, overflow = TextOverflow.Ellipsis )</ID>
+    <ID>ArgumentListWrapping:CollapsibleHeaderLayout.kt$( title, Text.Type.TITLE, Text.Size.SMALL, modifier = Modifier.weight(1f).testTag("pageTitle") )</ID>
+    <ID>ArgumentListWrapping:CollapsibleHeaderLayout.kt$(modifier = Modifier .fillMaxWidth() .padding(start = 32.dp, end = 28.dp) .applyIf(textButton == null) { padding(end = 4.dp) } .padding(top = if (overline != null) 8.dp else 0.dp), verticalAlignment = Alignment.Top )</ID>
+    <ID>ArgumentListWrapping:DemoUI.kt$( "Button 1", action = {}, hapticType = HapticType.HAPTIC_TYPE_ACTION )</ID>
+    <ID>ArgumentListWrapping:DemoUI.kt$( "Dismiss", action = {})</ID>
+    <ID>ArgumentListWrapping:DemoUI.kt$( "Dismiss", action = {}, hapticType = HapticType.HAPTIC_TYPE_DEFAULT )</ID>
+    <ID>ArgumentListWrapping:DemoUI.kt$( Modifier .fillMaxWidth() .height(200.dp))</ID>
+    <ID>ArgumentListWrapping:DemoUI.kt$( hostState = snackbarHostState, snackbar = { snackbarData -&gt; snackbarDelegate.ShowSnackbar() })</ID>
+    <ID>ArgumentListWrapping:DemoUI.kt$( message = "Showing Default Snackbar", primaryAction = SnackbarAction( "Button 1", action = {}, hapticType = HapticType.HAPTIC_TYPE_ACTION ), dismissAction = SnackbarAction( "Dismiss", action = {}, hapticType = HapticType.HAPTIC_TYPE_DEFAULT ), context = context )</ID>
+    <ID>ArgumentListWrapping:DemoUI.kt$( message = "Showing Error Snackbar", dismissAction = SnackbarAction( "Dismiss", action = {}), context = context )</ID>
+    <ID>ArgumentListWrapping:DemoUI.kt$( snackbarHost = { SnackbarHost( hostState = snackbarHostState, snackbar = { snackbarData -&gt; snackbarDelegate.ShowSnackbar() }) })</ID>
+    <ID>ArgumentListWrapping:Dialog.kt$(4.dp)</ID>
+    <ID>ArgumentListWrapping:Dialog.kt$(DialogSelection.Cancel)</ID>
+    <ID>ArgumentListWrapping:Dialog.kt$(color =brandColorOverrides.background ?: colors.cardBackground, shape = RoundedCornerShape(4.dp))</ID>
+    <ID>ArgumentListWrapping:Dialog.kt$(label = "Max Height Dialog", type = PrimaryButton.Type.SMALL)</ID>
+    <ID>ArgumentListWrapping:Dialog.kt$(label = "Uncancellable Dialog", type = PrimaryButton.Type.SMALL)</ID>
+    <ID>ArgumentListWrapping:Dialog.kt$(modifier .background(color =brandColorOverrides.background ?: colors.cardBackground, shape = RoundedCornerShape(4.dp)) .applyIf(maxHeight) { fillMaxHeight() } .padding(generalDimens.space_demi_xlarge))</ID>
+    <ID>ArgumentListWrapping:Dialog.kt$(onDismissRequest = { if (cancelable) dialogCallback.invoke(DialogSelection.Cancel) }, modifier = modifier)</ID>
+    <ID>ArgumentListWrapping:Dialog.kt$(title = "Max Height Dialog", message = "Simple Dialog Message. Positive and Negative actions and cancellation all dismiss the dialog. Max height set to true.", positiveAction = "Confirm", negativeAction = "Dismiss", maxHeight = true, dialogCallback = { showMaxHeightDialog = !showMaxHeightDialog } )</ID>
+    <ID>ArgumentListWrapping:Dialog.kt$(title = "Simple Dialog Title", message = "Simple Dialog Message. Positive and Negative actions and cancellation all dismiss the dialog", positiveAction = "Confirm", negativeAction = "Dismiss", maxHeight = false, dialogCallback = { show2ActionDialog = !show2ActionDialog } )</ID>
+    <ID>ArgumentListWrapping:Dialog.kt$(title = "Simple Dialog Title", message = "Simple Dialog Message. Single action and cancellation dismiss the dialog", positiveAction = "Dismiss", dialogCallback = { show1ActionDialog = !show1ActionDialog } )</ID>
+    <ID>ArgumentListWrapping:Dialog.kt$(title = "Uncancellable Dialog Title", message = "Uncancellable Dialog Message. Positive and Negative actions dismiss the dialog but clicking outside or clicking back do not", positiveAction = "Confirm", negativeAction = "Dismiss", cancelable = false, dialogCallback = { showUncancellableDialog = !showUncancellableDialog } )</ID>
+    <ID>ArgumentListWrapping:DroppdownDialog.kt$( stringResource(it), Text.Type.BODY, Text.Size.SMALL, modifier = Modifier.padding( vertical = BonvoyTheme.generalDimens.space_large, horizontal = BonvoyTheme.generalDimens.border_radius_demi_xlarge ), colorType = Text.ColorType.ALTERNATE )</ID>
+    <ID>ArgumentListWrapping:DroppdownDialog.kt$(item, Text.Type.BODY, Text.Size.LARGE, Modifier .clickable { onClosed(index) } .padding(vertical = BonvoyTheme.generalDimens.space_demi_large) )</ID>
+    <ID>ArgumentListWrapping:ImagePagination.kt$( "$current/$max", Text.Type.OVERLINE, Text.Size.MEDIUM, colorType = Text.ColorType.CUSTOM(BonvoyTheme.colors.defaultTextInverse), modifier = Modifier.testTag("imageCounter") )</ID>
+    <ID>ArgumentListWrapping:ImagePagination.kt$( painterResource( R.drawable.ic_photos_10 ), null, modifier = Modifier .padding(end = BonvoyTheme.generalDimens.space_small) .size(20.dp) .testTag("imageCountIcon"), colorFilter = ColorFilter.tint(BonvoyTheme.colors.defaultTextInverse) )</ID>
+    <ID>ArgumentListWrapping:InlineMessage.kt$( "Button", rightIcon = R.drawable.ic_visibility_on, padding = PaddingValues( start = 0.dp, end = 4.dp, top = 4.dp, bottom = 4.dp ) )</ID>
+    <ID>ArgumentListWrapping:InlineMessage.kt$( start = 0.dp, end = 4.dp, top = 4.dp, bottom = 4.dp )</ID>
+    <ID>ArgumentListWrapping:LayeredStandardCard.kt$( start = generalDimens.space_large, top = generalDimens.space_large )</ID>
+    <ID>ArgumentListWrapping:ListInlineAddress.kt$( {}, addressHeader1Text = "1535 Broadway, \n New York, NY 10036", addressHeader2Text = "+1 (541) 753-0199", overline = "Address", header1BrandCode = "AK" )</ID>
+    <ID>ArgumentListWrapping:ListLink.kt$( Modifier .constrainAs(dividerRef) { top.linkTo(centerRef.bottom, 16.dp) start.linkTo(parent.start) end.linkTo(parent.end) width = Dimension.fillToConstraints } .height(1.dp) .background(BonvoyTheme.colors.divider))</ID>
+    <ID>ArgumentListWrapping:ListLink.kt$( painterResource(R.drawable.ic_arrow_right), null, modifier = Modifier.padding(start = 8.dp).testTag("rowRightArrow"), colorFilter = ColorFilter.tint(BonvoyTheme.colors.iconDefault) )</ID>
+    <ID>ArgumentListWrapping:ListLink.kt$(BonvoyTheme.colors.iconDefault)</ID>
+    <ID>ArgumentListWrapping:ListLink.kt$(R.drawable.ic_alert)</ID>
+    <ID>ArgumentListWrapping:ListLink.kt$(painterResource(R.drawable.ic_alert), null, colorFilter = ColorFilter.tint(BonvoyTheme.colors.iconDefault))</ID>
+    <ID>ArgumentListWrapping:ListSwitch.kt$( painterResource(iconRes), null, Modifier.size(24.dp), tint = BonvoyTheme.colors.iconDefault )</ID>
+    <ID>ArgumentListWrapping:ListToggle.kt$( header1 = "Room", header2 = "36125", displayType = ListToggleType.CELL, header2Hidden = true )</ID>
+    <ID>ArgumentListWrapping:ListToggle.kt$( modifier .fillMaxWidth() .applyIf(displayType == ListToggleType.CELL) { background(colors.baseBackground, RoundedCornerShape(6.dp)).padding( generalDimens.space_large ) })</ID>
+    <ID>ArgumentListWrapping:ListToggle.kt$( start = headerRef.end, end = parent.end, startMargin = 4.dp, bias = 1f )</ID>
+    <ID>ArgumentListWrapping:ListToggle.kt$(painter = painterResource( if (hidden) R.drawable.ic_visibility_on else R.drawable.ic_visibility_off ), contentDescription = iconDescription, modifier = Modifier .padding(4.dp) .size(24.dp) .clickable { onToggleChanged?.invoke(!hidden) hidden = !hidden view.announceForAccessibility(if (hidden) hiddenDescription else shownDescription) } .constrainAs(iconRef) { top.linkTo(parent.top) bottom.linkTo(parent.bottom) end.linkTo(parent.end) linkTo( start = headerRef.end, end = parent.end, startMargin = 4.dp, bias = 1f ) }, tint = iconTint )</ID>
+    <ID>ArgumentListWrapping:ListToggle.kt$(text = headerText, style = headerTextStyle, modifier = Modifier.constrainAs(headerRef) { start.linkTo(parent.start) top.linkTo(parent.top) bottom.linkTo(parent.bottom) }.semantics { contentDescription = headerDescription })</ID>
+    <ID>ArgumentListWrapping:RadioButton.kt$( checked = selectedButtonIndex == 0, label = "Radio Button 1" )</ID>
+    <ID>ArgumentListWrapping:RadioButton.kt$( checked = selectedButtonIndex == 1, label = "Radio Button 2" )</ID>
+    <ID>ArgumentListWrapping:RadioButton.kt$( checked = selectedButtonIndex == 3, label = "Radio Button 3", textStyle = textStyles.textButtonLarge )</ID>
+    <ID>ArgumentListWrapping:RadioButton.kt$( it, style = finalTextStyle, modifier = Modifier.padding(start = 10.dp).testTag("radioText") )</ID>
+    <ID>ArgumentListWrapping:RadioButton.kt$(Modifier .semantics(true) { contentDescription = context.getString( if (checked) R.string.CHECKED_STATE_ADA else R.string.UNCHECKED_STATE_ADA ) } .then(modifier) .clickable(onClick != null &amp;&amp; enabled, onClick = onClick ?: {}), verticalAlignment = Alignment.CenterVertically )</ID>
+    <ID>ArgumentListWrapping:SingleChoiceDialog.kt$( stringResource(it), Text.Type.BODY, Text.Size.SMALL, modifier = Modifier.padding( vertical = BonvoyTheme.generalDimens.space_large, horizontal = BonvoyTheme.generalDimens.border_radius_demi_xlarge ), colorType = Text.ColorType.ALTERNATE )</ID>
+    <ID>ArgumentListWrapping:SingleTitleCollapsibleHeaderLayout.kt$( Icons.Default.FavoriteBorder, null, tint = BonvoyTheme.colors.iconAction )</ID>
+    <ID>ArgumentListWrapping:SingleTitleCollapsibleHeaderLayout.kt$( Modifier .applyIf(leftAction != null) { padding(start = 16.dp) } .applyIf(rightActions != null) { padding(end = 8.dp) } .weight(1f), contentAlignment = Alignment.CenterStart )</ID>
+    <ID>ArgumentListWrapping:SingleTitleCollapsibleHeaderLayout.kt$( Modifier .constrainAs(contentRef) { top.linkTo(titleRowRef.bottom) width = Dimension.matchParent height = Dimension.wrapContent } .onSizeChanged { if (!expandedContentHeightSet) { expandedContentHeightPx = it.height.toFloat() expandedContentHeightSet = true } })</ID>
+    <ID>ArgumentListWrapping:SingleTitleCollapsibleHeaderLayout.kt$( modifier = Modifier.padding(8.dp), text = "Item $item", type = Text.Type.SUB_TITLE, textSize = Text.Size.SMALL )</ID>
+    <ID>ArgumentListWrapping:SingleTitleCollapsibleHeaderLayout.kt$( title, Text.Type.TITLE, Text.Size.SMALL, Modifier.graphicsLayer { val collapseProgress = -((scrollBehavior?.state?.heightOffset ?: 0f) / totalExpandedHeightPx) val clampedProgress = collapseProgress.coerceIn(0f, 1f) val smallTitleSize = 16f val bigTitleSize = 30f val scale = 1f - (1f - smallTitleSize / bigTitleSize) * clampedProgress scaleX = scale scaleY = scale val padding = if (content != null) paddingDemiXLargePx else 0f val translationFactor = 1 + ((scrollBehavior?.state?.heightOffset ?: 0f) / totalExpandedHeightPx) translationY = (padding + expandedTitleHeightPx) * translationFactor translationX = with(density) { (if (leftAction != null) 40.dp else 0.dp).toPx() * -translationFactor } }, colorType = if (backgroundBrush != null) Text.ColorType.INVERSE else Text.ColorType.DEFAULT )</ID>
+    <ID>ArgumentListWrapping:SingleTitleCollapsibleHeaderLayout.kt$( with(density) { expandedContentHeight.toPx() })</ID>
+    <ID>ArgumentListWrapping:SingleTitleCollapsibleHeaderLayout.kt$( with(density) { expandedTitleHeight.toPx() })</ID>
+    <ID>ArgumentListWrapping:SingleTitleCollapsibleHeaderLayout.kt$(title, Text.Type.TITLE, Text.Size.SMALL, Modifier .onSizeChanged { if (!expandedTitleHeightSet) { val padding = if (content == null) paddingDemiXLargePx else 0f expandedTitleHeightPx = it.height.toFloat() + padding expandedTitleHeightSet = true } } .graphicsLayer { alpha = 0f })</ID>
+    <ID>ArgumentListWrapping:SkeletonLoader.kt$( animation = tween( durationMillis = ((screenWidth + (shimmerWidth * 2)) / 2.2f).toInt(), delayMillis = 1500, easing = LinearEasing ), repeatMode = RepeatMode.Restart )</ID>
+    <ID>ArgumentListWrapping:SkeletonLoader.kt$( durationMillis = ((screenWidth + (shimmerWidth * 2)) / 2.2f).toInt(), delayMillis = 1500, easing = LinearEasing )</ID>
+    <ID>ArgumentListWrapping:SkeletonLoader.kt$( initialValue = -shimmerWidthBuffer, targetValue = screenWidth, animationSpec = infiniteRepeatable( animation = tween( durationMillis = ((screenWidth + (shimmerWidth * 2)) / 2.2f).toInt(), delayMillis = 1500, easing = LinearEasing ), repeatMode = RepeatMode.Restart ), label = "shimmer" )</ID>
+    <ID>ArgumentListWrapping:SkeletonLoader.kt$(Modifier.padding(bottom=4.dp), size = SkeletonSize.LARGE, length = SkeletonLength.EIGHTH, showShimmer)</ID>
+    <ID>ArgumentListWrapping:SkeletonLoader.kt$(Modifier.padding(bottom=4.dp), size = SkeletonSize.LARGE, length = SkeletonLength.FULL, showShimmer)</ID>
+    <ID>ArgumentListWrapping:SkeletonLoader.kt$(Modifier.padding(bottom=4.dp), size = SkeletonSize.LARGE, length = SkeletonLength.HALF, showShimmer)</ID>
+    <ID>ArgumentListWrapping:SkeletonLoader.kt$(Modifier.padding(bottom=4.dp), size = SkeletonSize.LARGE, length = SkeletonLength.QUARTER, showShimmer)</ID>
+    <ID>ArgumentListWrapping:SkeletonLoader.kt$(Modifier.padding(bottom=4.dp), size = SkeletonSize.LARGE, length = SkeletonLength.THREE_QUARTERS, showShimmer)</ID>
+    <ID>ArgumentListWrapping:SkeletonLoader.kt$(Modifier.padding(bottom=4.dp), size = SkeletonSize.MEDIUM, length = SkeletonLength.EIGHTH, showShimmer)</ID>
+    <ID>ArgumentListWrapping:SkeletonLoader.kt$(Modifier.padding(bottom=4.dp), size = SkeletonSize.MEDIUM, length = SkeletonLength.FULL, showShimmer)</ID>
+    <ID>ArgumentListWrapping:SkeletonLoader.kt$(Modifier.padding(bottom=4.dp), size = SkeletonSize.MEDIUM, length = SkeletonLength.HALF, showShimmer)</ID>
+    <ID>ArgumentListWrapping:SkeletonLoader.kt$(Modifier.padding(bottom=4.dp), size = SkeletonSize.MEDIUM, length = SkeletonLength.QUARTER, showShimmer)</ID>
+    <ID>ArgumentListWrapping:SkeletonLoader.kt$(Modifier.padding(bottom=4.dp), size = SkeletonSize.MEDIUM, length = SkeletonLength.THREE_QUARTERS, showShimmer)</ID>
+    <ID>ArgumentListWrapping:SkeletonLoader.kt$(Modifier.padding(bottom=4.dp), size = SkeletonSize.SMALL, length = SkeletonLength.EIGHTH, showShimmer)</ID>
+    <ID>ArgumentListWrapping:SkeletonLoader.kt$(Modifier.padding(bottom=4.dp), size = SkeletonSize.SMALL, length = SkeletonLength.FULL, showShimmer)</ID>
+    <ID>ArgumentListWrapping:SkeletonLoader.kt$(Modifier.padding(bottom=4.dp), size = SkeletonSize.SMALL, length = SkeletonLength.HALF, showShimmer)</ID>
+    <ID>ArgumentListWrapping:SkeletonLoader.kt$(Modifier.padding(bottom=4.dp), size = SkeletonSize.SMALL, length = SkeletonLength.QUARTER, showShimmer)</ID>
+    <ID>ArgumentListWrapping:SkeletonLoader.kt$(Modifier.padding(bottom=4.dp), size = SkeletonSize.SMALL, length = SkeletonLength.THREE_QUARTERS, showShimmer)</ID>
+    <ID>ArgumentListWrapping:SkeletonLoader.kt$(bottom = 10.dp)</ID>
+    <ID>ArgumentListWrapping:SkeletonLoader.kt$(bottom=4.dp)</ID>
+    <ID>ArgumentListWrapping:SkeletonLoader.kt$(label = "Toggle Skeleton Loader", type=PrimaryButton.Type.SMALL, modifier = Modifier.padding(bottom = 10.dp))</ID>
+    <ID>ArgumentListWrapping:SkeletonLoader.kt$(screenWidth, shimmerHeight, translateAnimation.value )</ID>
+    <ID>ArgumentListWrapping:Snackbar.kt$( "Button 1", textColor = colors.defaultTextInverse, {})</ID>
+    <ID>ArgumentListWrapping:Snackbar.kt$( "Button 1", textColor = colors.iconDecorative, {})</ID>
+    <ID>ArgumentListWrapping:Snackbar.kt$( "Dismiss", icon = R.drawable.ic_close_10, action = {})</ID>
+    <ID>ArgumentListWrapping:Snackbar.kt$( "Dismiss", textColor = colors.defaultTextInverse, {})</ID>
+    <ID>ArgumentListWrapping:Snackbar.kt$( "Dismiss", textColor = colors.iconDecorative, {})</ID>
+    <ID>ArgumentListWrapping:Snackbar.kt$( context = context, modifier = Modifier.padding( end = generalDimens.space_large ) )</ID>
+    <ID>ArgumentListWrapping:Snackbar.kt$( painter = painterResource(icon), contentDescription = text, tint = iconColor ?: colors.actionButtonGroup, modifier = Modifier .clickable { hapticType?.let { HapticUtils.performHapticFeedback(context, it) } action.invoke() } .then(modifier))</ID>
+    <ID>ArgumentListWrapping:Snackbar.kt$( painter = painterResource(id = icon), tint = iconColor, contentDescription = null, modifier = Modifier.padding(end = generalDimens.space_demi_large) )</ID>
+    <ID>ArgumentListWrapping:Snackbar.kt$( text = text, style = BonvoyStaticTextStyles.textBodySmall( textColor ?: colors.toastButtonText ), modifier = Modifier .clickable( onClickLabel = text ) { hapticType?.let { HapticUtils.performHapticFeedback(context, it) } action.invoke() } .then(modifier))</ID>
+    <ID>ArgumentListWrapping:Snackbar.kt$(context = context, modifier = Modifier.padding(vertical = generalDimens.space_large).padding(start = generalDimens.space_large))</ID>
+    <ID>ArgumentListWrapping:Snackbar.kt$(start = generalDimens.space_large)</ID>
+    <ID>ArgumentListWrapping:Snackbar.kt$(vertical = generalDimens.space_large)</ID>
+    <ID>ArgumentListWrapping:Snackbar.kt$SnackbarDelegate$( message = message, duration = finalDuration )</ID>
+    <ID>ArgumentListWrapping:Stepper.kt$( Modifier .size(iconCircleSize) .border(width = 1.dp, color = if (minusEnabled) colors.actionBorder else colors.actionBorderDisabled, RoundedCornerShape(100)) .clickable(enabled = minusEnabled) { onMinusClick() })</ID>
+    <ID>ArgumentListWrapping:Stepper.kt$( Modifier .size(iconCircleSize) .border(width = 1.dp, color = if (plusEnabled) colors.actionBorder else colors.actionBorderDisabled, RoundedCornerShape(100)) .clickable(enabled = plusEnabled) { onPlusClick() })</ID>
+    <ID>ArgumentListWrapping:Stepper.kt$( itemCount = 0, modifier = Modifier.width(108.dp), type = StepperType.FIXED, minusEnabled = false, plusEnabled = true, onMinusClick = {}, onPlusClick = {})</ID>
+    <ID>ArgumentListWrapping:Stepper.kt$( itemCount = 0, modifier = Modifier.width(108.dp), type = StepperType.FIXED, size = StepperSize.SMALL, minusEnabled = false, plusEnabled = true, onMinusClick = {}, onPlusClick = {})</ID>
+    <ID>ArgumentListWrapping:Stepper.kt$( itemCount = 0, modifier = Modifier.width(108.dp), type = StepperType.FLEXIBLE, minusEnabled = false, plusEnabled = true, onMinusClick = {}, onPlusClick = {})</ID>
+    <ID>ArgumentListWrapping:Stepper.kt$( itemCount = 0, modifier = Modifier.width(108.dp), type = StepperType.FLEXIBLE, size = StepperSize.SMALL, minusEnabled = false, plusEnabled = true, onMinusClick = {}, onPlusClick = {})</ID>
+    <ID>ArgumentListWrapping:Stepper.kt$( itemCount = 4, modifier = Modifier.width(108.dp), type = StepperType.FIXED, minusEnabled = true, plusEnabled = true, onMinusClick = {}, onPlusClick = {})</ID>
+    <ID>ArgumentListWrapping:Stepper.kt$( itemCount = 4, modifier = Modifier.width(108.dp), type = StepperType.FIXED, size = StepperSize.SMALL, minusEnabled = true, plusEnabled = true, onMinusClick = {}, onPlusClick = {})</ID>
+    <ID>ArgumentListWrapping:Stepper.kt$( itemCount = 4, modifier = Modifier.width(108.dp), type = StepperType.FLEXIBLE, minusEnabled = true, plusEnabled = true, onMinusClick = {}, onPlusClick = {})</ID>
+    <ID>ArgumentListWrapping:Stepper.kt$( itemCount = 4, modifier = Modifier.width(108.dp), type = StepperType.FLEXIBLE, size = StepperSize.SMALL, minusEnabled = true, plusEnabled = true, onMinusClick = {}, onPlusClick = {})</ID>
+    <ID>ArgumentListWrapping:Stepper.kt$( itemCount = 6, modifier = Modifier.width(108.dp), type = StepperType.FIXED, minusEnabled = true, plusEnabled = false, onMinusClick = {}, onPlusClick = {})</ID>
+    <ID>ArgumentListWrapping:Stepper.kt$( itemCount = 6, modifier = Modifier.width(108.dp), type = StepperType.FIXED, size = StepperSize.SMALL, minusEnabled = true, plusEnabled = false, onMinusClick = {}, onPlusClick = {})</ID>
+    <ID>ArgumentListWrapping:Stepper.kt$( itemCount = 6, modifier = Modifier.width(108.dp), type = StepperType.FLEXIBLE, minusEnabled = true, plusEnabled = false, onMinusClick = {}, onPlusClick = {})</ID>
+    <ID>ArgumentListWrapping:Stepper.kt$( itemCount = 6, modifier = Modifier.width(108.dp), type = StepperType.FLEXIBLE, size = StepperSize.SMALL, minusEnabled = true, plusEnabled = false, onMinusClick = {}, onPlusClick = {})</ID>
+    <ID>ArgumentListWrapping:Stepper.kt$( text = itemCount.toString(), type = Text.Type.SUB_TITLE, textSize = Text.Size.X_LARGE, textAlign = TextAlign.Center )</ID>
+    <ID>ArgumentListWrapping:Stepper.kt$(100)</ID>
+    <ID>ArgumentListWrapping:Stepper.kt$(text = "Fixed Large", type = Text.Type.LABEL, textSize = Text.Size.X_SMALL)</ID>
+    <ID>ArgumentListWrapping:Stepper.kt$(text = "Fixed Small", type = Text.Type.LABEL, textSize = Text.Size.X_SMALL)</ID>
+    <ID>ArgumentListWrapping:Stepper.kt$(text = "Flexible Large", type = Text.Type.LABEL, textSize = Text.Size.X_SMALL)</ID>
+    <ID>ArgumentListWrapping:Stepper.kt$(text = "Flexible Small", type = Text.Type.LABEL, textSize = Text.Size.X_SMALL)</ID>
+    <ID>ArgumentListWrapping:Stepper.kt$(width = 1.dp, color = if (minusEnabled) colors.actionBorder else colors.actionBorderDisabled, RoundedCornerShape(100))</ID>
+    <ID>ArgumentListWrapping:Stepper.kt$(width = 1.dp, color = if (plusEnabled) colors.actionBorder else colors.actionBorderDisabled, RoundedCornerShape(100))</ID>
+    <ID>ArgumentListWrapping:String.kt$( this, regionCode, PhoneNumberUtil.Leniency.POSSIBLE, Long.MAX_VALUE )</ID>
+    <ID>ArgumentListWrapping:StringTest.kt$StringTest$("Some random characters with a phone number 1-234-567-8901 and a second number (987) 654 3210 and then some more text")</ID>
+    <ID>ArgumentListWrapping:StringTest.kt$StringTest$("Some random characters with a phone number 1-234-567-8901 and a second number (987) 654 3210")</ID>
+    <ID>ArgumentListWrapping:StringTest.kt$StringTest$(result.text)</ID>
+    <ID>ArgumentListWrapping:Tabs.kt$( "Tab 1", "Tab 2" )</ID>
+    <ID>ArgumentListWrapping:Tabs.kt$( // listOf( // "Tab 1", "Tab 2", "Tab 3", "Tab with long name 3", "Tab with long 4", // "Tab 5", "Tab 6" // ), listOf( "Tab 1", "Tab 2" ), selectedTabIndex, { selectedTabIndex = it })</ID>
+    <ID>ArgumentListWrapping:Tabs.kt$( Modifier .width(textWidth) .padding(top = 22.dp) .height(3.dp) .background( brandCode?.let { BonvoyTheme.brandColor(it).icon } ?: brandColorOverrides.icon ?: BonvoyTheme.colors.iconDecorative, RoundedCornerShape(topStart = 100.dp, topEnd = 100.dp)))</ID>
+    <ID>ArgumentListWrapping:Tabs.kt$( brandCode?.let { BonvoyTheme.brandColor(it).icon } ?: brandColorOverrides.icon ?: BonvoyTheme.colors.iconDecorative, RoundedCornerShape(topStart = 100.dp, topEnd = 100.dp))</ID>
+    <ID>ArgumentListWrapping:Tabs.kt$( modifier = modifier.fillMaxWidth().testTag("rowScroll"), horizontalArrangement = horizontalArrangement, contentPadding = contentPadding, state = rowState )</ID>
+    <ID>ArgumentListWrapping:Tabs.kt$( tabName, Text.Type.SUB_TITLE, Text.Size.MEDIUM, colorType = Text.ColorType.ALTERNATE, modifier = Modifier .padding(bottom = 25.dp) .onSizeChanged { textWidth = with(density) { it.width.toDp() } }.testTag("unSelectedTab"))</ID>
+    <ID>ArgumentListWrapping:Tabs.kt$( tabName, Text.Type.SUB_TITLE, Text.Size.MEDIUM, maxLines = 1, modifier = Modifier.onSizeChanged { textWidth = with(density) { it.width.toDp() } }.testTag("selectedTab"))</ID>
+    <ID>ArgumentListWrapping:Text.kt$( "Body Large Alternate", Text.Type.BODY, Text.Size.LARGE, colorType = Text.ColorType.ALTERNATE )</ID>
+    <ID>ArgumentListWrapping:Text.kt$( "Body Medium Alternate", Text.Type.BODY, Text.Size.MEDIUM, colorType = Text.ColorType.ALTERNATE )</ID>
+    <ID>ArgumentListWrapping:Text.kt$( "Body Small Alternate", Text.Type.BODY, Text.Size.SMALL, colorType = Text.ColorType.ALTERNATE )</ID>
+    <ID>ArgumentListWrapping:Text.kt$( "Body XSmall Alternate", Text.Type.BODY, Text.Size.X_SMALL, colorType = Text.ColorType.ALTERNATE )</ID>
+    <ID>ArgumentListWrapping:Text.kt$( "Label Small Alternate", Text.Type.LABEL, Text.Size.SMALL, colorType = Text.ColorType.ALTERNATE )</ID>
+    <ID>ArgumentListWrapping:Text.kt$( "Label XSmall Alternate", Text.Type.LABEL, Text.Size.X_SMALL, colorType = Text.ColorType.ALTERNATE )</ID>
+    <ID>ArgumentListWrapping:Text.kt$( "Overline Alternate", Text.Type.OVERLINE, Text.Size.MEDIUM, colorType = Text.ColorType.ALTERNATE )</ID>
+    <ID>ArgumentListWrapping:Text.kt$( "SubTitle Large Alternate", Text.Type.SUB_TITLE, Text.Size.LARGE, colorType = Text.ColorType.ALTERNATE )</ID>
+    <ID>ArgumentListWrapping:Text.kt$( "SubTitle Medium Alternate", Text.Type.SUB_TITLE, Text.Size.MEDIUM, colorType = Text.ColorType.ALTERNATE )</ID>
+    <ID>ArgumentListWrapping:Text.kt$( "SubTitle Small Alternate", Text.Type.SUB_TITLE, Text.Size.SMALL, colorType = Text.ColorType.ALTERNATE )</ID>
+    <ID>ArgumentListWrapping:Text.kt$( "SubTitle XLarge Alternate", Text.Type.SUB_TITLE, Text.Size.X_LARGE, colorType = Text.ColorType.ALTERNATE )</ID>
+    <ID>ArgumentListWrapping:Text.kt$( adjustedStyle.fontSize, adjustedStyle.fontSize, placeholderVerticalAlign = PlaceholderVerticalAlign.Center )</ID>
+    <ID>ArgumentListWrapping:Text.kt$( id = R.drawable.ic_alert)</ID>
+    <ID>ArgumentListWrapping:Text.kt$( text, type = Text.Type.BODY, textSize = Text.Size.X_SMALL, colorType = if (BonvoyTheme.darkTheme) Text.ColorType.DEFAULT else Text.ColorType.INVERSE )</ID>
+    <ID>ArgumentListWrapping:Text.kt$("endIcon", InlineTextContent( Placeholder( adjustedStyle.fontSize, adjustedStyle.fontSize, placeholderVerticalAlign = PlaceholderVerticalAlign.Center ) ) { inlineEndIcon() })</ID>
+    <ID>ArgumentListWrapping:TextField.kt$( "Item 1", "Item 2", "Item 3", "Item 4", "Item 5", "Item 6", "Item 7" )</ID>
+    <ID>ArgumentListWrapping:TextField.kt$( horizontal = 16.dp, vertical = 8.dp )</ID>
+    <ID>ArgumentListWrapping:TextField.kt$( painter = painterResource(id = R.drawable.ic_alert), contentDescription = null, tint = colors.iconDefault, modifier = Modifier.padding(end = 8.dp) )</ID>
+    <ID>CyclomaticComplexMethod:Button.kt$@Composable fun PrimaryButton( modifier: Modifier = Modifier, label: String? = null, enabled: Boolean = true, type: PrimaryButton.Type = PrimaryButton.Type.LARGE, @DrawableRes icon: Int? = null, iconContentDescription: String? = null, isLoading: Boolean = false, loadingText: String? = null, inverse: Boolean = false, onClick: () -&gt; Unit )</ID>
+    <ID>CyclomaticComplexMethod:Card.kt$@OptIn(ExperimentalFoundationApi::class) @Composable fun Card( type: Card.Type, modifier: Modifier = Modifier, onClick: (() -&gt; Unit)? = null, onLongClick: (() -&gt; Unit)? = null, customShape: Shape? = null, customBorder: BorderStroke? = null, customElevation: Dp? = null, content: @Composable ColumnScope.() -&gt; Unit )</ID>
+    <ID>CyclomaticComplexMethod:DynamicImage.kt$@OptIn(ExperimentalGlideComposeApi::class) @Composable fun DynamicImage( url: String, contentDescription: String? = null, modifier: Modifier = Modifier, @DrawableRes loadingDrawable: Int? = null, loadingPainter: Painter? = null, @DrawableRes errorDrawable: Int? = null, errorPainter: Painter? = null, contentScale: ContentScale = ContentScale.Fit, tint: Color? = null, alignment: Alignment = Alignment.Center, needMapUrl: Boolean = true )</ID>
+    <ID>CyclomaticComplexMethod:ListLink.kt$@Composable fun ListLink( modifier: Modifier = Modifier, type: ListLink.Type = ListLink.Type.LARGE, overline: String? = null, body: String? = null, header1: String? = null, header2: String? = null, badgeCounter: Int? = null, showMarker: Boolean = false, innerPadding: PaddingValues = PaddingValues(top = BonvoyTheme.generalDimens.space_large), autosizeText: Boolean = true, header1MaxLines: Int = 1, bodyStyle: TextStyle = BonvoyTheme.textStyles.textBodySmall, startImage: @Composable (() -&gt; Unit)? = null, endImage: @Composable (() -&gt; Unit)? = null, horizontalDivider: Boolean = false, showBodySkeletonLoader: Boolean = false, onClick: (() -&gt; Unit)? = null )</ID>
+    <ID>CyclomaticComplexMethod:SingleTitleCollapsibleHeaderLayout.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun SingleRowTopAppBar( title: String, content: @Composable (() -&gt; Unit)? = null, leftAction: @Composable (() -&gt; Unit)? = null, rightActions: @Composable (RowScope.() -&gt; Unit)? = null, windowInsets: WindowInsets = TopAppBarDefaults.windowInsets, scrollBehavior: TopAppBarScrollBehavior?, backgroundBrush: Brush? = null )</ID>
+    <ID>CyclomaticComplexMethod:Text.kt$@Composable fun Text( text: AnnotatedString, type: Text.Type, textSize: Text.Size, modifier: Modifier = Modifier, colorType: Text.ColorType = Text.ColorType.DEFAULT, textAlign: TextAlign? = null, autoSizeTextConstraint: AutoSizeTextConstraint? = null, maxLines: Int = Int.MAX_VALUE, minLines: Int = 1, overflow: TextOverflow = TextOverflow.Clip, textDecoration: TextDecoration? = null, brandCode: String? = null, inlineEndIcon: @Composable (() -&gt; Unit)? = null, shadow: Shadow? = null, onTextLayout: ((TextLayoutResult) -&gt; Unit)? = null )</ID>
+    <ID>CyclomaticComplexMethod:TextField.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun TextField( text: TextFieldValue, onValueChange: (TextFieldValue) -&gt; Unit, modifier: Modifier = Modifier, type: TextField.Type = TextField.Type.DEFAULT, hint: String? = null, error: String? = null, hideErrorIcon: Boolean = false, enabled: Boolean = true, singleLine: Boolean = true, maxLines: Int = if (singleLine) 1 else Int.MAX_VALUE, inputType: TextField.InputType = TextField.InputType.TEXT, leadingIcon: @Composable (() -&gt; Unit)? = null, trailingIcon: @Composable (() -&gt; Unit)? = null, imeAction: ImeAction? = null, keyboardActions: KeyboardActions? = null, dropdownItems: List&lt;String&gt;? = null, onDropdownIconSelected: (() -&gt; Unit)? = null, onDropdownItemSelected: ((index: Int, value: String) -&gt; Unit)? = null )</ID>
+    <ID>DestructuringDeclarationWithTooManyEntries:ListLink.kt$val (overlineRef, centerRef, startImageRef, dividerRef) = createRefs()</ID>
+    <ID>DestructuringDeclarationWithTooManyEntries:TextField.kt$val (startIconRef, textFieldRef, hintRef, proxyHintRef, underlineRef, errorRef, iconRef) = createRefs()</ID>
+    <ID>FinalNewline:BottomSheet.kt$com.marriott.mrt.bonvoy_components.composables.BottomSheet.kt</ID>
+    <ID>FinalNewline:BrandDemo.kt$com.marriott.mrt.bonvoy_components.demo.BrandDemo.kt</ID>
+    <ID>FinalNewline:Button.kt$com.marriott.mrt.bonvoy_components.composables.Button.kt</ID>
+    <ID>FinalNewline:ButtonFilterChip.kt$com.marriott.mrt.bonvoy_components.composables.ButtonFilterChip.kt</ID>
+    <ID>FinalNewline:Card.kt$com.marriott.mrt.bonvoy_components.composables.Card.kt</ID>
+    <ID>FinalNewline:CarouselIndicator.kt$com.marriott.mrt.bonvoy_components.composables.CarouselIndicator.kt</ID>
+    <ID>FinalNewline:CarouselIndicatorTest.kt$com.marriott.mrt.bonvoy_components.composables.CarouselIndicatorTest.kt</ID>
+    <ID>FinalNewline:Checkbox.kt$com.marriott.mrt.bonvoy_components.composables.Checkbox.kt</ID>
+    <ID>FinalNewline:ChipFilter.kt$com.marriott.mrt.bonvoy_components.composables.ChipFilter.kt</ID>
+    <ID>FinalNewline:Dialog.kt$com.marriott.mrt.bonvoy_components.composables.Dialog.kt</ID>
+    <ID>FinalNewline:Divider.kt$com.marriott.mrt.bonvoy_components.composables.Divider.kt</ID>
+    <ID>FinalNewline:Dropdown.kt$com.marriott.mrt.bonvoy_components.composables.Dropdown.kt</ID>
+    <ID>FinalNewline:DroppdownDialog.kt$com.marriott.mrt.bonvoy_components.composables.DroppdownDialog.kt</ID>
+    <ID>FinalNewline:DynamicImage.kt$com.marriott.mrt.bonvoy_components.dynamic_image.DynamicImage.kt</ID>
+    <ID>FinalNewline:ExpandableText.kt$com.marriott.mrt.bonvoy_components.composables.ExpandableText.kt</ID>
+    <ID>FinalNewline:ImagePagination.kt$com.marriott.mrt.bonvoy_components.composables.ImagePagination.kt</ID>
+    <ID>FinalNewline:InfiniteHorizontalPager.kt$com.marriott.mrt.bonvoy_components.composables.InfiniteHorizontalPager.kt</ID>
+    <ID>FinalNewline:InfiniteLazyRow.kt$com.marriott.mrt.bonvoy_components.composables.InfiniteLazyRow.kt</ID>
+    <ID>FinalNewline:InlineMessage.kt$com.marriott.mrt.bonvoy_components.composables.InlineMessage.kt</ID>
+    <ID>FinalNewline:LayeredStandardCard.kt$com.marriott.mrt.bonvoy_components.composables.LayeredStandardCard.kt</ID>
+    <ID>FinalNewline:ListInlineAddress.kt$com.marriott.mrt.bonvoy_components.composables.ListInlineAddress.kt</ID>
+    <ID>FinalNewline:ListLink.kt$com.marriott.mrt.bonvoy_components.composables.ListLink.kt</ID>
+    <ID>FinalNewline:ListSwitch.kt$com.marriott.mrt.bonvoy_components.composables.ListSwitch.kt</ID>
+    <ID>FinalNewline:ListToggle.kt$com.marriott.mrt.bonvoy_components.composables.ListToggle.kt</ID>
+    <ID>FinalNewline:Modifier.kt$com.marriott.mrt.bonvoy_components.extension.Modifier.kt</ID>
+    <ID>FinalNewline:RadioButton.kt$com.marriott.mrt.bonvoy_components.composables.RadioButton.kt</ID>
+    <ID>FinalNewline:SignedOutView.kt$com.marriott.mrt.bonvoy_components.composables.SignedOutView.kt</ID>
+    <ID>FinalNewline:SingleChoiceDialog.kt$com.marriott.mrt.bonvoy_components.composables.SingleChoiceDialog.kt</ID>
+    <ID>FinalNewline:SkeletonLoader.kt$com.marriott.mrt.bonvoy_components.composables.SkeletonLoader.kt</ID>
+    <ID>FinalNewline:Snackbar.kt$com.marriott.mrt.bonvoy_components.composables.Snackbar.kt</ID>
+    <ID>FinalNewline:Stepper.kt$com.marriott.mrt.bonvoy_components.composables.Stepper.kt</ID>
+    <ID>FinalNewline:String.kt$com.marriott.mrt.bonvoy_components.extension.String.kt</ID>
+    <ID>FinalNewline:StringTest.kt$com.marriott.mrt.bonvoy_components.extension.StringTest.kt</ID>
+    <ID>FinalNewline:Switch.kt$com.marriott.mrt.bonvoy_components.composables.Switch.kt</ID>
+    <ID>FinalNewline:SwitchLegacy.kt$com.marriott.mrt.bonvoy_components.composables.SwitchLegacy.kt</ID>
+    <ID>FinalNewline:Tabs.kt$com.marriott.mrt.bonvoy_components.composables.Tabs.kt</ID>
+    <ID>FinalNewline:Text.kt$com.marriott.mrt.bonvoy_components.composables.Text.kt</ID>
+    <ID>FinalNewline:TextField.kt$com.marriott.mrt.bonvoy_components.composables.TextField.kt</ID>
+    <ID>FinalNewline:Theme.kt$com.marriott.mrt.bonvoy_components.theme.Theme.kt</ID>
+    <ID>ForEachOnRange:CarouselIndicator.kt$0 until min(maximumIndicatorCount, itemCount)</ID>
+    <ID>ForbiddenImport:CarouselIndicator.kt$import android.annotation.SuppressLint</ID>
+    <ID>ForbiddenImport:CollapsibleHeaderLayout.kt$import android.annotation.SuppressLint</ID>
+    <ID>ImportOrdering:CarouselIndicator.kt$import android.annotation.SuppressLint import android.content.res.Configuration import android.util.Log import androidx.compose.foundation.ExperimentalFoundationApi import androidx.compose.foundation.ScrollState import androidx.compose.foundation.background import androidx.compose.foundation.border import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior import androidx.compose.foundation.horizontalScroll import androidx.compose.foundation.layout.Arrangement import androidx.compose.foundation.layout.Box import androidx.compose.foundation.layout.Column import androidx.compose.foundation.layout.Row import androidx.compose.foundation.layout.aspectRatio import androidx.compose.foundation.layout.fillMaxSize import androidx.compose.foundation.layout.fillMaxWidth import androidx.compose.foundation.layout.padding import androidx.compose.foundation.layout.size import androidx.compose.foundation.layout.width import androidx.compose.foundation.lazy.LazyListState import androidx.compose.foundation.lazy.LazyRow import androidx.compose.foundation.lazy.LazyColumn import androidx.compose.foundation.lazy.rememberLazyListState import androidx.compose.foundation.pager.HorizontalPager import androidx.compose.foundation.pager.VerticalPager import androidx.compose.foundation.pager.PagerState import androidx.compose.foundation.pager.rememberPagerState import androidx.compose.foundation.rememberScrollState import androidx.compose.foundation.shape.RoundedCornerShape import androidx.compose.foundation.verticalScroll import androidx.compose.runtime.Composable import androidx.compose.runtime.LaunchedEffect import androidx.compose.runtime.getValue import androidx.compose.runtime.mutableIntStateOf import androidx.compose.runtime.mutableStateOf import androidx.compose.runtime.remember import androidx.compose.runtime.setValue import androidx.compose.ui.Alignment import androidx.compose.ui.Modifier import androidx.compose.ui.graphics.Color import androidx.compose.ui.graphics.graphicsLayer import androidx.compose.ui.tooling.preview.Preview import androidx.compose.ui.unit.dp import com.marriott.mrt.bonvoy_components.extension.applyIf import com.marriott.mrt.bonvoy_components.theme.BonvoyTheme import kotlin.math.ceil import kotlin.math.max import kotlin.math.min import kotlin.math.roundToInt</ID>
+    <ID>ImportOrdering:Dropdown.kt$import androidx.compose.foundation.background import androidx.compose.foundation.layout.Box import androidx.compose.foundation.layout.padding import androidx.compose.material3.DropdownMenu import androidx.compose.material3.DropdownMenuItem import androidx.compose.runtime.Composable import androidx.compose.runtime.getValue import androidx.compose.runtime.mutableStateOf import androidx.compose.runtime.remember import androidx.compose.runtime.setValue import androidx.compose.ui.Modifier import androidx.compose.ui.graphics.Color import androidx.compose.ui.res.stringResource import androidx.compose.ui.unit.dp import com.marriott.mrt.bonvoy_components.theme.BonvoyTheme import com.marriott.mrt.bonvoy_components.R</ID>
+    <ID>Indentation:AComponentDropdown.kt$ </ID>
+    <ID>Indentation:AutoSizeText.kt$ </ID>
+    <ID>Indentation:BaseComposeViewModel.kt$BaseComposeViewModel$ </ID>
+    <ID>Indentation:BottomSheet.kt$ </ID>
+    <ID>Indentation:BrandColors.kt$ </ID>
+    <ID>Indentation:BrandColors.kt$BrandColorOverrides$ </ID>
+    <ID>Indentation:BrandColors.kt$BrandColorPack$ </ID>
+    <ID>Indentation:BrandColors.kt$BrandColors$ </ID>
+    <ID>Indentation:BrandConstants.kt$ </ID>
+    <ID>Indentation:BrandDemo.kt$ </ID>
+    <ID>Indentation:Button.kt$ </ID>
+    <ID>Indentation:ButtonFilterChip.kt$ </ID>
+    <ID>Indentation:Card.kt$ </ID>
+    <ID>Indentation:CarouselIndicator.kt$ </ID>
+    <ID>Indentation:Checkbox.kt$ </ID>
+    <ID>Indentation:Chip.kt$ </ID>
+    <ID>Indentation:ChipFilter.kt$ </ID>
+    <ID>Indentation:CollapsableHeaderScreen.kt$ </ID>
+    <ID>Indentation:CollapsableHeaderScreen.kt$&lt;no name provided&gt;$ </ID>
+    <ID>Indentation:CollapsedHeader.kt$ </ID>
+    <ID>Indentation:CollapsibleHeaderLayout.kt$ </ID>
+    <ID>Indentation:Color.kt$ </ID>
+    <ID>Indentation:Color.kt$BonvoyColors$ </ID>
+    <ID>Indentation:Color.kt$StaticBonvoyGradientColors$ </ID>
+    <ID>Indentation:DemoUI.kt$ </ID>
+    <ID>Indentation:Dialog.kt$ </ID>
+    <ID>Indentation:Divider.kt$ </ID>
+    <ID>Indentation:Dropdown.kt$ </ID>
+    <ID>Indentation:DroppdownDialog.kt$ </ID>
+    <ID>Indentation:DynamicImage.kt$ </ID>
+    <ID>Indentation:ExpandableText.kt$ </ID>
+    <ID>Indentation:ExpandedHeader.kt$ </ID>
+    <ID>Indentation:HapticUtils.kt$HapticUtils$ </ID>
+    <ID>Indentation:ImagePagination.kt$ </ID>
+    <ID>Indentation:InfiniteHorizontalPager.kt$ </ID>
+    <ID>Indentation:InfiniteLazyRow.kt$ </ID>
+    <ID>Indentation:InlineMessage.kt$ </ID>
+    <ID>Indentation:LayeredStandardCard.kt$ </ID>
+    <ID>Indentation:ListInlineAddress.kt$ </ID>
+    <ID>Indentation:ListLink.kt$ </ID>
+    <ID>Indentation:ListSwitch.kt$ </ID>
+    <ID>Indentation:ListToggle.kt$ </ID>
+    <ID>Indentation:MTextDropdown.kt$ </ID>
+    <ID>Indentation:MTextDropdownItem.kt$ </ID>
+    <ID>Indentation:MTextInput.kt$ </ID>
+    <ID>Indentation:MTextInputClear.kt$ </ID>
+    <ID>Indentation:MTextInputPassword.kt$ </ID>
+    <ID>Indentation:Modifier.kt$ </ID>
+    <ID>Indentation:RadioButton.kt$ </ID>
+    <ID>Indentation:SignedOutView.kt$ </ID>
+    <ID>Indentation:SingleChoiceDialog.kt$ </ID>
+    <ID>Indentation:SingleTitleCollapsibleHeaderLayout.kt$ </ID>
+    <ID>Indentation:Skeleton.kt$ </ID>
+    <ID>Indentation:SkeletonLoader.kt$ </ID>
+    <ID>Indentation:Stepper.kt$ </ID>
+    <ID>Indentation:String.kt$ </ID>
+    <ID>Indentation:StringTest.kt$StringTest$ </ID>
+    <ID>Indentation:Switch.kt$ </ID>
+    <ID>Indentation:SwitchLegacy.kt$ </ID>
+    <ID>Indentation:Tabs.kt$ </ID>
+    <ID>Indentation:Text.kt$ </ID>
+    <ID>Indentation:TextField.kt$ </ID>
+    <ID>Indentation:Theme.kt$ </ID>
+    <ID>Indentation:Type.kt$ </ID>
+    <ID>Indentation:Type.kt$BonvoyStaticTextStyles$ </ID>
+    <ID>Indentation:Type.kt$BonvoyTextStyles$ </ID>
+    <ID>LongComposableMethod:Button.kt$@Composable fun PrimaryButton( modifier: Modifier = Modifier, label: String? = null, enabled: Boolean = true, type: PrimaryButton.Type = PrimaryButton.Type.LARGE, @DrawableRes icon: Int? = null, iconContentDescription: String? = null, isLoading: Boolean = false, loadingText: String? = null, inverse: Boolean = false, onClick: () -&gt; Unit )</ID>
+    <ID>LongComposableMethod:Button.kt$@Composable internal fun ButtonPreview()</ID>
+    <ID>LongComposableMethod:Card.kt$@Composable internal fun CardPreview()</ID>
+    <ID>LongComposableMethod:Card.kt$@Preview @Suppress("LongMethod") @Composable fun PreviewCards()</ID>
+    <ID>LongComposableMethod:ChipFilter.kt$@OptIn(ExperimentalComposeUiApi::class) @Composable fun ChipFilter( label: String, labelColor: Color = Color.Unspecified, modifier: Modifier = Modifier, activatedText: String? = null, counter: Int? = null, applied: Boolean = false, dropdownType: Boolean = false, borderColor: Color? = null, onClick: (() -&gt; Unit)? = null )</ID>
+    <ID>LongComposableMethod:CollapsibleHeaderLayout.kt$@Composable internal fun CollapsibleHeaderPreview()</ID>
+    <ID>LongComposableMethod:CollapsibleHeaderLayout.kt$@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class) @Composable internal fun TwoRowsTopAppBar( expandedContent: @Composable () -&gt; Unit, collapsedContent: @Composable () -&gt; Unit, modifier: Modifier = Modifier, leftAction: @Composable (() -&gt; Unit)? = null, rightActions: @Composable (RowScope.() -&gt; Unit)? = null, collapsedBackgroundModifier: Modifier = Modifier, windowInsets: WindowInsets = TopAppBarDefaults.windowInsets, containerColor: Color = BonvoyTheme.colors.contentBackground, requestExpandedContentHeightSet: () -&gt; Boolean = { true }, scrollBehavior: TopAppBarScrollBehavior? )</ID>
+    <ID>LongComposableMethod:ListLink.kt$@Composable fun ListLink( modifier: Modifier = Modifier, type: ListLink.Type = ListLink.Type.LARGE, overline: String? = null, body: String? = null, header1: String? = null, header2: String? = null, badgeCounter: Int? = null, showMarker: Boolean = false, innerPadding: PaddingValues = PaddingValues(top = BonvoyTheme.generalDimens.space_large), autosizeText: Boolean = true, header1MaxLines: Int = 1, bodyStyle: TextStyle = BonvoyTheme.textStyles.textBodySmall, startImage: @Composable (() -&gt; Unit)? = null, endImage: @Composable (() -&gt; Unit)? = null, horizontalDivider: Boolean = false, showBodySkeletonLoader: Boolean = false, onClick: (() -&gt; Unit)? = null )</ID>
+    <ID>LongComposableMethod:ListLink.kt$@Composable internal fun ListLinkPreview()</ID>
+    <ID>LongComposableMethod:MTextInput.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun MTextInput( value: String, onValueChange: (String) -&gt; Unit, modifier: Modifier = Modifier, label: String = "", enabled: Boolean = true, readOnly: Boolean = false, isError: Boolean = false, visualTransformation: VisualTransformation = VisualTransformation.None, keyboardOptions: KeyboardOptions = KeyboardOptions.Default, keyboardActions: KeyboardActions = KeyboardActions.Default, singleLine: Boolean = true, maxLines: Int = if (singleLine) 1 else Int.MAX_VALUE, minLines: Int = 1, interactionSource: MutableInteractionSource = remember { MutableInteractionSource() }, supportingText: String? = null, trailingIcon: @Composable (() -&gt; Unit)? = null, leadingIcon: @Composable (() -&gt; Unit)? = null, )</ID>
+    <ID>LongComposableMethod:SingleTitleCollapsibleHeaderLayout.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun SingleRowTopAppBar( title: String, content: @Composable (() -&gt; Unit)? = null, leftAction: @Composable (() -&gt; Unit)? = null, rightActions: @Composable (RowScope.() -&gt; Unit)? = null, windowInsets: WindowInsets = TopAppBarDefaults.windowInsets, scrollBehavior: TopAppBarScrollBehavior?, backgroundBrush: Brush? = null )</ID>
+    <ID>LongComposableMethod:Text.kt$@Composable fun Text( text: AnnotatedString, type: Text.Type, textSize: Text.Size, modifier: Modifier = Modifier, colorType: Text.ColorType = Text.ColorType.DEFAULT, textAlign: TextAlign? = null, autoSizeTextConstraint: AutoSizeTextConstraint? = null, maxLines: Int = Int.MAX_VALUE, minLines: Int = 1, overflow: TextOverflow = TextOverflow.Clip, textDecoration: TextDecoration? = null, brandCode: String? = null, inlineEndIcon: @Composable (() -&gt; Unit)? = null, shadow: Shadow? = null, onTextLayout: ((TextLayoutResult) -&gt; Unit)? = null )</ID>
+    <ID>LongComposableMethod:TextField.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun TextField( text: TextFieldValue, onValueChange: (TextFieldValue) -&gt; Unit, modifier: Modifier = Modifier, type: TextField.Type = TextField.Type.DEFAULT, hint: String? = null, error: String? = null, hideErrorIcon: Boolean = false, enabled: Boolean = true, singleLine: Boolean = true, maxLines: Int = if (singleLine) 1 else Int.MAX_VALUE, inputType: TextField.InputType = TextField.InputType.TEXT, leadingIcon: @Composable (() -&gt; Unit)? = null, trailingIcon: @Composable (() -&gt; Unit)? = null, imeAction: ImeAction? = null, keyboardActions: KeyboardActions? = null, dropdownItems: List&lt;String&gt;? = null, onDropdownIconSelected: (() -&gt; Unit)? = null, onDropdownItemSelected: ((index: Int, value: String) -&gt; Unit)? = null )</ID>
+    <ID>MagicNumber:BottomSheet.kt$50</ID>
+    <ID>MagicNumber:Button.kt$3000</ID>
+    <ID>MagicNumber:ButtonFilterChip.kt$50</ID>
+    <ID>MagicNumber:Card.kt$50</ID>
+    <ID>MagicNumber:CarouselIndicator.kt$0.7f</ID>
+    <ID>MagicNumber:CarouselIndicator.kt$10</ID>
+    <ID>MagicNumber:CarouselIndicator.kt$50</ID>
+    <ID>MagicNumber:CarouselIndicator.kt$9</ID>
+    <ID>MagicNumber:CollapsibleHeaderLayout.kt$0.01f</ID>
+    <ID>MagicNumber:CollapsibleHeaderLayout.kt$0.5f</ID>
+    <ID>MagicNumber:CollapsibleHeaderLayout.kt$20</ID>
+    <ID>MagicNumber:ExpandableText.kt$180f</ID>
+    <ID>MagicNumber:LayeredStandardCard.kt$156f</ID>
+    <ID>MagicNumber:LayeredStandardCard.kt$311</ID>
+    <ID>MagicNumber:ListLink.kt$50</ID>
+    <ID>MagicNumber:RadioButton.kt$3</ID>
+    <ID>MagicNumber:SignedOutView.kt$0.6f</ID>
+    <ID>MagicNumber:SingleTitleCollapsibleHeaderLayout.kt$16f</ID>
+    <ID>MagicNumber:SingleTitleCollapsibleHeaderLayout.kt$30f</ID>
+    <ID>MagicNumber:SingleTitleCollapsibleHeaderLayout.kt$40</ID>
+    <ID>MagicNumber:SkeletonLoader.kt$100</ID>
+    <ID>MagicNumber:SkeletonLoader.kt$26.43</ID>
+    <ID>MagicNumber:SkeletonLoader.kt$SkeletonLength.EIGHTH$.125f</ID>
+    <ID>MagicNumber:SkeletonLoader.kt$SkeletonLength.HALF$.5f</ID>
+    <ID>MagicNumber:SkeletonLoader.kt$SkeletonLength.QUARTER$.25f</ID>
+    <ID>MagicNumber:SkeletonLoader.kt$SkeletonLength.THREE_QUARTERS$.75f</ID>
+    <ID>MagicNumber:Stepper.kt$100</ID>
+    <ID>MagicNumber:SwitchLegacy.kt$0xFF464646</ID>
+    <ID>MagicNumber:SwitchLegacy.kt$0xFF515151</ID>
+    <ID>MagicNumber:SwitchLegacy.kt$0xFF797979</ID>
+    <ID>MagicNumber:SwitchLegacy.kt$0xFF828282</ID>
+    <ID>MagicNumber:TextField.kt$21</ID>
+    <ID>MultiLineIfElse:BrandDemo.kt$"Select a brand code"</ID>
+    <ID>MultiLineIfElse:BrandDemo.kt$BrandObjects.get( selectedBrandIndex ).name</ID>
+    <ID>MultiLineIfElse:Checkbox.kt$CheckboxDefaults.colors( checkedColor = BonvoyTheme.colors.actionBackground, uncheckedColor = BonvoyTheme.colors.checkboxUnchecked, disabledCheckedColor = BonvoyTheme.colors.actionDisabled, disabledUncheckedColor = BonvoyTheme.colors.actionDisabled, disabledIndeterminateColor = BonvoyTheme.colors.actionDisabled, checkmarkColor = BonvoyTheme.colors.baseBackground )</ID>
+    <ID>MultiLineIfElse:Checkbox.kt$CheckboxDefaults.colors( checkedColor = BonvoyTheme.colors.messageBackgroundError, uncheckedColor = BonvoyTheme.colors.messageBorderError, disabledCheckedColor = BonvoyTheme.colors.messageBackgroundError, disabledUncheckedColor = BonvoyTheme.colors.messageBorderError, disabledIndeterminateColor = BonvoyTheme.colors.messageBackgroundError, checkmarkColor = BonvoyTheme.colors.baseBackground )</ID>
+    <ID>MultiLineIfElse:Checkbox.kt$textStyle</ID>
+    <ID>MultiLineIfElse:Checkbox.kt$textStyle.copy( color = BonvoyTheme.colors.actionDisabled )</ID>
+    <ID>MultiLineIfElse:InlineMessage.kt$mapOf()</ID>
+    <ID>MultiLineIfElse:Switch.kt$Material3Switch( checked = checked, onCheckedChange = onCheckedChange, modifier = modifier, enabled = enabled, )</ID>
+    <ID>MultiLineIfElse:Switch.kt$SwitchLegacy( checked = checked, onCheckedChange = onCheckedChange, modifier = modifier, enabled = enabled, )</ID>
+    <ID>NestedBlockDepth:CarouselIndicator.kt$internal fun calculateIndicatorPositionForCarousel( selectedIndex: Int, itemCount: Int, indicatorCount: Int ): Int</ID>
+    <ID>NewLineAtEndOfFile:BottomSheet.kt$com.marriott.mrt.bonvoy_components.composables.BottomSheet.kt</ID>
+    <ID>NewLineAtEndOfFile:BrandDemo.kt$com.marriott.mrt.bonvoy_components.demo.BrandDemo.kt</ID>
+    <ID>NewLineAtEndOfFile:Button.kt$com.marriott.mrt.bonvoy_components.composables.Button.kt</ID>
+    <ID>NewLineAtEndOfFile:ButtonFilterChip.kt$com.marriott.mrt.bonvoy_components.composables.ButtonFilterChip.kt</ID>
+    <ID>NewLineAtEndOfFile:Card.kt$com.marriott.mrt.bonvoy_components.composables.Card.kt</ID>
+    <ID>NewLineAtEndOfFile:CarouselIndicator.kt$com.marriott.mrt.bonvoy_components.composables.CarouselIndicator.kt</ID>
+    <ID>NewLineAtEndOfFile:CarouselIndicatorTest.kt$com.marriott.mrt.bonvoy_components.composables.CarouselIndicatorTest.kt</ID>
+    <ID>NewLineAtEndOfFile:Checkbox.kt$com.marriott.mrt.bonvoy_components.composables.Checkbox.kt</ID>
+    <ID>NewLineAtEndOfFile:ChipFilter.kt$com.marriott.mrt.bonvoy_components.composables.ChipFilter.kt</ID>
+    <ID>NewLineAtEndOfFile:Dialog.kt$com.marriott.mrt.bonvoy_components.composables.Dialog.kt</ID>
+    <ID>NewLineAtEndOfFile:Divider.kt$com.marriott.mrt.bonvoy_components.composables.Divider.kt</ID>
+    <ID>NewLineAtEndOfFile:Dropdown.kt$com.marriott.mrt.bonvoy_components.composables.Dropdown.kt</ID>
+    <ID>NewLineAtEndOfFile:DroppdownDialog.kt$com.marriott.mrt.bonvoy_components.composables.DroppdownDialog.kt</ID>
+    <ID>NewLineAtEndOfFile:DynamicImage.kt$com.marriott.mrt.bonvoy_components.dynamic_image.DynamicImage.kt</ID>
+    <ID>NewLineAtEndOfFile:ExpandableText.kt$com.marriott.mrt.bonvoy_components.composables.ExpandableText.kt</ID>
+    <ID>NewLineAtEndOfFile:ImagePagination.kt$com.marriott.mrt.bonvoy_components.composables.ImagePagination.kt</ID>
+    <ID>NewLineAtEndOfFile:InfiniteHorizontalPager.kt$com.marriott.mrt.bonvoy_components.composables.InfiniteHorizontalPager.kt</ID>
+    <ID>NewLineAtEndOfFile:InfiniteLazyRow.kt$com.marriott.mrt.bonvoy_components.composables.InfiniteLazyRow.kt</ID>
+    <ID>NewLineAtEndOfFile:InlineMessage.kt$com.marriott.mrt.bonvoy_components.composables.InlineMessage.kt</ID>
+    <ID>NewLineAtEndOfFile:LayeredStandardCard.kt$com.marriott.mrt.bonvoy_components.composables.LayeredStandardCard.kt</ID>
+    <ID>NewLineAtEndOfFile:ListInlineAddress.kt$com.marriott.mrt.bonvoy_components.composables.ListInlineAddress.kt</ID>
+    <ID>NewLineAtEndOfFile:ListLink.kt$com.marriott.mrt.bonvoy_components.composables.ListLink.kt</ID>
+    <ID>NewLineAtEndOfFile:ListSwitch.kt$com.marriott.mrt.bonvoy_components.composables.ListSwitch.kt</ID>
+    <ID>NewLineAtEndOfFile:ListToggle.kt$com.marriott.mrt.bonvoy_components.composables.ListToggle.kt</ID>
+    <ID>NewLineAtEndOfFile:Modifier.kt$com.marriott.mrt.bonvoy_components.extension.Modifier.kt</ID>
+    <ID>NewLineAtEndOfFile:RadioButton.kt$com.marriott.mrt.bonvoy_components.composables.RadioButton.kt</ID>
+    <ID>NewLineAtEndOfFile:SignedOutView.kt$com.marriott.mrt.bonvoy_components.composables.SignedOutView.kt</ID>
+    <ID>NewLineAtEndOfFile:SingleChoiceDialog.kt$com.marriott.mrt.bonvoy_components.composables.SingleChoiceDialog.kt</ID>
+    <ID>NewLineAtEndOfFile:SkeletonLoader.kt$com.marriott.mrt.bonvoy_components.composables.SkeletonLoader.kt</ID>
+    <ID>NewLineAtEndOfFile:Snackbar.kt$com.marriott.mrt.bonvoy_components.composables.Snackbar.kt</ID>
+    <ID>NewLineAtEndOfFile:Stepper.kt$com.marriott.mrt.bonvoy_components.composables.Stepper.kt</ID>
+    <ID>NewLineAtEndOfFile:String.kt$com.marriott.mrt.bonvoy_components.extension.String.kt</ID>
+    <ID>NewLineAtEndOfFile:StringTest.kt$com.marriott.mrt.bonvoy_components.extension.StringTest.kt</ID>
+    <ID>NewLineAtEndOfFile:Switch.kt$com.marriott.mrt.bonvoy_components.composables.Switch.kt</ID>
+    <ID>NewLineAtEndOfFile:SwitchLegacy.kt$com.marriott.mrt.bonvoy_components.composables.SwitchLegacy.kt</ID>
+    <ID>NewLineAtEndOfFile:Tabs.kt$com.marriott.mrt.bonvoy_components.composables.Tabs.kt</ID>
+    <ID>NewLineAtEndOfFile:Text.kt$com.marriott.mrt.bonvoy_components.composables.Text.kt</ID>
+    <ID>NewLineAtEndOfFile:TextField.kt$com.marriott.mrt.bonvoy_components.composables.TextField.kt</ID>
+    <ID>NewLineAtEndOfFile:Theme.kt$com.marriott.mrt.bonvoy_components.theme.Theme.kt</ID>
+    <ID>NoBlankLinesInChainedMethodCalls:ButtonFilterChip.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:ButtonFilterChip.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:Card.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:Chip.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:ExpandableText.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:SkeletonLoader.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:String.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:SwitchLegacy.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:Text.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:InlineMessage.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:Stepper.kt$ </ID>
+    <ID>NoMultipleSpaces:ChipFilter.kt$ </ID>
+    <ID>ParameterListWrapping:ImagePagination.kt$( current: Int, max: Int, modifier: Modifier = Modifier, onClick: (() -&gt; Unit)? = null )</ID>
+    <ID>ParameterListWrapping:Modifier.kt$(condition: Boolean, elseBlock: @Composable (Modifier.() -&gt; Modifier)? = null, block: @Composable Modifier.() -&gt; Modifier)</ID>
+    <ID>ParameterListWrapping:SkeletonLoader.kt$( modifier: Modifier = Modifier, size: SkeletonSize = SkeletonSize.MEDIUM, length: SkeletonLength = SkeletonLength.FULL, showLoading: Boolean = true )</ID>
+    <ID>ParameterListWrapping:SkeletonLoader.kt$(width: Float, height: Float, animationModifier: Float = 0f )</ID>
+    <ID>ParameterListWrapping:Tabs.kt$( tabs: List&lt;String&gt;, selectedTab: Int, onTabSelected: (Int) -&gt; Unit, modifier: Modifier = Modifier, horizontalArrangement: Arrangement.Horizontal = Arrangement.spacedBy( BonvoyTheme.generalDimens.space_demi_xlarge ), brandCode: String? = null, contentPadding: PaddingValues = PaddingValues( horizontal = BonvoyTheme.generalDimens.space_xlarge ) )</ID>
+    <ID>SpacingAroundComma:BrandConstants.kt$,</ID>
+    <ID>SpacingAroundComma:Button.kt$,</ID>
+    <ID>SpacingAroundComma:Text.kt$Text.Type.LABEL_OVERLAY$,</ID>
+    <ID>SpacingAroundCurly:ChipFilter.kt$}</ID>
+    <ID>SpacingAroundCurly:ListToggle.kt${</ID>
+    <ID>SpacingAroundCurly:ListToggle.kt$}</ID>
+    <ID>SpacingAroundOperators:Dialog.kt$=</ID>
+    <ID>SpacingAroundOperators:SkeletonLoader.kt$=</ID>
+    <ID>SpacingAroundParens:CarouselIndicator.kt$(</ID>
+    <ID>SpacingAroundParens:ChipFilter.kt$)</ID>
+    <ID>SpacingBetweenDeclarationsWithComments:BrandConstants.kt$BrandConstants$// The Ritz-Carlton Reserve's local code, only for get local info</ID>
+    <ID>ThrowsCount:Text.kt$@Composable fun Text( text: AnnotatedString, type: Text.Type, textSize: Text.Size, modifier: Modifier = Modifier, colorType: Text.ColorType = Text.ColorType.DEFAULT, textAlign: TextAlign? = null, autoSizeTextConstraint: AutoSizeTextConstraint? = null, maxLines: Int = Int.MAX_VALUE, minLines: Int = 1, overflow: TextOverflow = TextOverflow.Clip, textDecoration: TextDecoration? = null, brandCode: String? = null, inlineEndIcon: @Composable (() -&gt; Unit)? = null, shadow: Shadow? = null, onTextLayout: ((TextLayoutResult) -&gt; Unit)? = null )</ID>
+    <ID>UnnecessaryParenthesesBeforeTrailingLambda:InlineMessage.kt$()</ID>
+    <ID>Wrapping:BottomSheet.kt$( BonvoyTheme.colors.contentBackground, RoundedCornerShape( BonvoyTheme.generalDimens.border_radius_demi_xlarge, BonvoyTheme.generalDimens.border_radius_demi_xlarge ) )</ID>
+    <ID>Wrapping:BrandConstants.kt$(</ID>
+    <ID>Wrapping:BrandDemo.kt$(</ID>
+    <ID>Wrapping:BrandDemo.kt$( text = if (selectedBrandIndex &gt;= 0) BrandObjects.get( selectedBrandIndex ).name else "Select a brand code", type = TextField.Type.DROPDOWN, dropdownItems = BrandObjects.map { it.name }, onDropdownItemSelected = { index, value -&gt; selectedBrandIndex = index brandCode = BrandObjects.get(selectedBrandIndex).code }, onValueChange = { })</ID>
+    <ID>Wrapping:Button.kt$(</ID>
+    <ID>Wrapping:ButtonFilterChip.kt$(</ID>
+    <ID>Wrapping:ButtonFilterChip.kt$( if (checked) { BonvoyTheme.colors.actionBackground } else { BonvoyTheme.colors.contentBackground }, RoundedCornerShape(50) )</ID>
+    <ID>Wrapping:Card.kt$( color = alternateBorderColor, style = Stroke( width = with(density) { 1.dp.toPx() }, pathEffect = PathEffect.dashPathEffect( floatArrayOf(dashWidth, dashWidth), 0f ) ), cornerRadius = CornerRadius(dashWidth) )</ID>
+    <ID>Wrapping:CarouselIndicator.kt$(</ID>
+    <ID>Wrapping:Checkbox.kt$(</ID>
+    <ID>Wrapping:Chip.kt$(</ID>
+    <ID>Wrapping:ChipFilter.kt$( modifier = modifier .semantics { testTagsAsResourceId = true } .height(generalDimens.space_xlarge) .background( color = if (isInactive) { colors.baseBackground } else { colors.actionTertiary }, shape = RoundedCornerShape(generalDimens.border_radius_sm) ) .clipToBounds() .border( BorderStroke( width = generalDimens.border_width_thin, color = borderColor ?: if (isInactive) { colors.borderDefault } else { colors.actionBorder } ), shape = RoundedCornerShape(generalDimens.border_radius_sm) ) .applyIf(onClick != null) { clickable( role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = ripple(), onClickLabel = label ) { onClick?.invoke() } } .padding(start = generalDimens.space_small, end = generalDimens.space_medium) .semantics(mergeDescendants = true) {} .clearAndSetSemantics { contentDescription = chipFilterDescription }, verticalAlignment = Alignment.CenterVertically )</ID>
+    <ID>Wrapping:CollapsibleHeaderLayout.kt$(</ID>
+    <ID>Wrapping:CollapsibleHeaderLayout.kt$( Modifier .applyIf(leftAction != null) { padding(start = 16.dp) } .applyIf(rightActions != null) { padding(end = 8.dp) } .graphicsLayer { alpha = topTitleAlpha } .weight(1f), contentAlignment = Alignment.CenterStart )</ID>
+    <ID>Wrapping:CollapsibleHeaderLayout.kt$( modifier = modifier .fillMaxWidth() .then(appBarDragModifier), color = containerColor )</ID>
+    <ID>Wrapping:DemoUI.kt$(</ID>
+    <ID>Wrapping:DemoUI.kt$( message = "Showing Default Snackbar", primaryAction = SnackbarAction( "Button 1", action = {}, hapticType = HapticType.HAPTIC_TYPE_ACTION ), dismissAction = SnackbarAction( "Dismiss", action = {}, hapticType = HapticType.HAPTIC_TYPE_DEFAULT ), context = context )</ID>
+    <ID>Wrapping:DemoUI.kt$( message = "Showing Error Snackbar", dismissAction = SnackbarAction( "Dismiss", action = {}), context = context )</ID>
+    <ID>Wrapping:Dialog.kt$(</ID>
+    <ID>Wrapping:Dialog.kt$if (cancelable) dialogCallback.invoke(DialogSelection.Cancel)</ID>
+    <ID>Wrapping:Dialog.kt$showMaxHeightDialog = !showMaxHeightDialog</ID>
+    <ID>Wrapping:Dialog.kt$showUncancellableDialog = !showUncancellableDialog</ID>
+    <ID>Wrapping:DroppdownDialog.kt$(</ID>
+    <ID>Wrapping:ImagePagination.kt$( painterResource( R.drawable.ic_photos_10 ), null, modifier = Modifier .padding(end = BonvoyTheme.generalDimens.space_small) .size(20.dp) .testTag("imageCountIcon"), colorFilter = ColorFilter.tint(BonvoyTheme.colors.defaultTextInverse) )</ID>
+    <ID>Wrapping:ListLink.kt$(</ID>
+    <ID>Wrapping:ListToggle.kt$(</ID>
+    <ID>Wrapping:ListToggle.kt$(painter = painterResource( if (hidden) R.drawable.ic_visibility_on else R.drawable.ic_visibility_off ), contentDescription = iconDescription, modifier = Modifier .padding(4.dp) .size(24.dp) .clickable { onToggleChanged?.invoke(!hidden) hidden = !hidden view.announceForAccessibility(if (hidden) hiddenDescription else shownDescription) } .constrainAs(iconRef) { top.linkTo(parent.top) bottom.linkTo(parent.bottom) end.linkTo(parent.end) linkTo( start = headerRef.end, end = parent.end, startMargin = 4.dp, bias = 1f ) }, tint = iconTint )</ID>
+    <ID>Wrapping:ListToggle.kt${ hideActionDescription ?: context.getString(R.string.HIDE_ROOM_ADA) }</ID>
+    <ID>Wrapping:ListToggle.kt${showActionDescription ?: context.getString(R.string.SHOW_ROOM_ADA)}</ID>
+    <ID>Wrapping:RadioButton.kt$(</ID>
+    <ID>Wrapping:SingleTitleCollapsibleHeaderLayout.kt$(</ID>
+    <ID>Wrapping:SingleTitleCollapsibleHeaderLayout.kt$( Modifier .applyIf(leftAction != null) { padding(start = 16.dp) } .applyIf(rightActions != null) { padding(end = 8.dp) } .weight(1f), contentAlignment = Alignment.CenterStart )</ID>
+    <ID>Wrapping:SingleTitleCollapsibleHeaderLayout.kt$( title, Text.Type.TITLE, Text.Size.SMALL, Modifier.graphicsLayer { val collapseProgress = -((scrollBehavior?.state?.heightOffset ?: 0f) / totalExpandedHeightPx) val clampedProgress = collapseProgress.coerceIn(0f, 1f) val smallTitleSize = 16f val bigTitleSize = 30f val scale = 1f - (1f - smallTitleSize / bigTitleSize) * clampedProgress scaleX = scale scaleY = scale val padding = if (content != null) paddingDemiXLargePx else 0f val translationFactor = 1 + ((scrollBehavior?.state?.heightOffset ?: 0f) / totalExpandedHeightPx) translationY = (padding + expandedTitleHeightPx) * translationFactor translationX = with(density) { (if (leftAction != null) 40.dp else 0.dp).toPx() * -translationFactor } }, colorType = if (backgroundBrush != null) Text.ColorType.INVERSE else Text.ColorType.DEFAULT )</ID>
+    <ID>Wrapping:SingleTitleCollapsibleHeaderLayout.kt$(title, Text.Type.TITLE, Text.Size.SMALL, Modifier .onSizeChanged { if (!expandedTitleHeightSet) { val padding = if (content == null) paddingDemiXLargePx else 0f expandedTitleHeightPx = it.height.toFloat() + padding expandedTitleHeightSet = true } } .graphicsLayer { alpha = 0f })</ID>
+    <ID>Wrapping:SkeletonLoader.kt$(</ID>
+    <ID>Wrapping:SkeletonLoader.kt$( animation = tween( durationMillis = ((screenWidth + (shimmerWidth * 2)) / 2.2f).toInt(), delayMillis = 1500, easing = LinearEasing ), repeatMode = RepeatMode.Restart )</ID>
+    <ID>Wrapping:SkeletonLoader.kt$( initialValue = -shimmerWidthBuffer, targetValue = screenWidth, animationSpec = infiniteRepeatable( animation = tween( durationMillis = ((screenWidth + (shimmerWidth * 2)) / 2.2f).toInt(), delayMillis = 1500, easing = LinearEasing ), repeatMode = RepeatMode.Restart ), label = "shimmer" )</ID>
+    <ID>Wrapping:SkeletonLoader.kt$showShimmer = !showShimmer</ID>
+    <ID>Wrapping:Snackbar.kt$(</ID>
+    <ID>Wrapping:Snackbar.kt$( context = context, modifier = Modifier.padding( end = generalDimens.space_large ) )</ID>
+    <ID>Wrapping:Snackbar.kt$( text = text, style = BonvoyStaticTextStyles.textBodySmall( textColor ?: colors.toastButtonText ), modifier = Modifier .clickable( onClickLabel = text ) { hapticType?.let { HapticUtils.performHapticFeedback(context, it) } action.invoke() } .then(modifier))</ID>
+    <ID>Wrapping:Stepper.kt$(</ID>
+    <ID>Wrapping:Tabs.kt$(</ID>
+    <ID>Wrapping:Tabs.kt$( // listOf( // "Tab 1", "Tab 2", "Tab 3", "Tab with long name 3", "Tab with long 4", // "Tab 5", "Tab 6" // ), listOf( "Tab 1", "Tab 2" ), selectedTabIndex, { selectedTabIndex = it })</ID>
+    <ID>Wrapping:Tabs.kt$( tabs: List&lt;String&gt;, selectedTab: Int, onTabSelected: (Int) -&gt; Unit, modifier: Modifier = Modifier, horizontalArrangement: Arrangement.Horizontal = Arrangement.spacedBy( BonvoyTheme.generalDimens.space_demi_xlarge ), brandCode: String? = null, contentPadding: PaddingValues = PaddingValues( horizontal = BonvoyTheme.generalDimens.space_xlarge ) )</ID>
+    <ID>Wrapping:Text.kt$(</ID>
+    <ID>Wrapping:Text.kt$(painterResource( id = R.drawable.ic_alert), null, tint = colors.iconAction)</ID>
+    <ID>Wrapping:Text.kt$Icon(painterResource( id = R.drawable.ic_alert), null, tint = colors.iconAction)</ID>
+    <ID>Wrapping:TextField.kt$(</ID>
+  </CurrentIssues>
+</SmellBaseline>

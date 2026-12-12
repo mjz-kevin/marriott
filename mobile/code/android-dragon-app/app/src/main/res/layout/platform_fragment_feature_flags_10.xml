@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="HardcodedText">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.common.debug.sub_features.feature_flags.view_model.FeatureFlagsViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/content_background">
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/search_text_input_layout"
+            style="@style/Input.TextInputLayout.Clear"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_demi_xlarge"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:hint="Search"
+            app:layout_constraintEnd_toStartOf="@+id/refresh_flags_image_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <com.google.android.material.textfield.TextInputEditText
+                style="@style/Input.TextInputEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:singleLine="true"
+                app:textWatcher="@{viewModel.onSearchTextChanged}" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <ImageView
+            android:id="@+id/refresh_flags_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:onClick="@{() -> viewModel.onRefreshFlagsSelected()}"
+            android:paddingVertical="@dimen/space_medium"
+            android:paddingHorizontal="@dimen/space_demi_xlarge"
+            android:src="@drawable/ic_download_10"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/search_text_input_layout"
+            app:layout_constraintBottom_toBottomOf="@+id/search_text_input_layout"
+            app:tint="@color/icon_default"
+            android:contentDescription="Refresh flag data" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/flag_name_label_text_view"
+            style="@style/Text.Overline.Alternate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/space_demi_xlarge"
+            android:paddingTop="@dimen/space_demi_xlarge"
+            android:paddingEnd="@dimen/space_small"
+            android:paddingBottom="@dimen/space_medium"
+            android:text="Feature Flag"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/search_text_input_layout"
+            app:layout_constraintWidth_percent="0.5" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/value_label_text_view"
+            style="@style/Text.Overline.Alternate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:paddingStart="@dimen/space_small"
+            android:paddingTop="@dimen/space_demi_xlarge"
+            android:paddingEnd="@dimen/space_demi_xlarge"
+            android:paddingBottom="@dimen/space_medium"
+            android:text="Value"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/flag_name_label_text_view"
+            app:layout_constraintTop_toBottomOf="@+id/search_text_input_layout"
+            tools:ignore="RtlSymmetry" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/labels_barrier"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="flag_name_label_text_view, value_label_text_view" />
+
+        <View
+            android:id="@+id/labels_divider_view"
+            style="@style/Divider.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/border_width_thin"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/labels_barrier" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/feature_flag_recycler_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/labels_divider_view"
+            app:setTileItems="@{viewModel.viewState.featureFlagItems}"
+            app:logTag="@{`FF_DEBUG`}"
+            tools:listitem="@layout/platform_item_feature_flag_10" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

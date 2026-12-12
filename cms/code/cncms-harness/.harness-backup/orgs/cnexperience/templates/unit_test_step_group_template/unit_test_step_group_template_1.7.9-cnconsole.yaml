@@ -1,0 +1,173 @@
+template:
+  name: unit_test_step_group_template
+  identifier: unit_test_step_group_template
+  versionLabel: 1.7.9-cnconsole
+  type: StepGroup
+  orgIdentifier: cnexperience
+  tags: {}
+  spec:
+    steps:
+      - step:
+          type: Background
+          name: postgresql_background
+          identifier: postgresql_background
+          spec:
+            connectorRef: org.Artifactory_Docker
+            image: artifactory.marriott.com/cnexperience/postgres:18-alpine
+            shell: Bash
+            envVariables:
+              POSTGRES_USER: cnconsole
+              POSTGRES_DB: cnconsole
+              POSTGRES_PASSWORD: cnconsole
+      - step:
+          type: Run
+          name: postgresql_test
+          identifier: postgresql_test
+          spec:
+            connectorRef: org.Artifactory_Docker
+            image: artifactory.marriott.com/cnexperience/postgres:18-alpine
+            shell: Bash
+            command: |-
+              echo "test postgres connection"
+              for attempt in $(seq 1 30); do
+                if psql -U cnconsole -h 127.0.0.1 cnconsole -c 'select 1'; then
+                  exit 0
+                fi
+                echo "Waiting for PostgreSQL to accept connections..."
+                sleep 2
+              done
+              echo "PostgreSQL did not accept connections within 60 seconds."
+              exit 1
+            envVariables:
+              PGPASSWORD: cnconsole
+      - step:
+          type: Test
+          name: NodeJS Test Intelligence
+          identifier: NodeJS_Test_Intelligence
+          spec:
+            connectorRef: <+variable.org.dockerconnector>
+            image: artifactory.marriott.com/icd/icd-baseimages-node:24.14.1-bookworm-slim
+            shell: Bash
+            command: |-
+              #!/bin/bash
+              set -euo pipefail
+              set -x
+
+              export NODE_OPTIONS=--max_old_space_size=4096
+              export HUSKY=0
+              export ARTIFACTORY_USERNAME=<+stepGroup.variables.ARTIFACTORY_USERNAME>
+              export ARTIFACTORY_TOKEN=<+stepGroup.variables.ARTIFACTORY_TOKEN>
+
+              if [ -n "<+stepGroup.variables.CONTEXT>" ]; then
+                cd <+stepGroup.variables.CONTEXT>
+              fi
+
+              PACKAGE_JSON_PATH="<+stepGroup.variables.JSONPATH>"
+              if [ ! -f "$PACKAGE_JSON_PATH" ]; then
+                echo "ERROR: No valid package.json found at $PACKAGE_JSON_PATH."
+                exit 1
+              fi
+
+              cd "$(dirname "$PACKAGE_JSON_PATH")"
+              echo "Current directory: $(pwd)"
+              echo "Using Node version: $(node --version)"
+
+              mkdir -p /harness/bin /harness/reports /harness/.corepack
+              export PNPM_HOME=/harness/bin
+              export PATH="$PNPM_HOME:$PATH"
+              export PNPM_CONFIG_STORE_DIR=/harness/node_modules
+              export COREPACK_HOME=/harness/.corepack
+
+              corepack enable --install-directory /harness/bin
+              corepack prepare --activate
+              pnpm --version
+              pnpm config set store-dir /harness/node_modules
+              pnpm install --frozen-lockfile
+
+              MONOREPO_FLAG="<+pipeline.stages.CI.spec.execution.steps.prepare.steps.export.output.outputVariables.MONOREPO>"
+              APP_NAME="<+stage.variables.app.toLowerCase()>"
+              APP_DIR="apps/${APP_NAME}"
+
+              export PAYLOAD_SECRET="${PAYLOAD_SECRET:-ci-build-placeholder}"
+              export DATABASE_URI="${DATABASE_URI:-postgresql://cnconsole:cnconsole@127.0.0.1:5432/cnconsole}"
+              # Integration tests create and remove uniquely named test databases.
+              export TEST_DATABASE_ADMIN_URI="${TEST_DATABASE_ADMIN_URI:-postgresql://cnconsole:cnconsole@127.0.0.1:5432/postgres}"
+
+              if [ "$MONOREPO_FLAG" = "true" ] && [ -d "/harness/${APP_DIR}" ]; then
+                FORCE_COLOR=1 pnpm --filter "./${APP_DIR}" exec vitest run \
+                  --project unit \
+                  --reporter=junit \
+                  --outputFile=/harness/reports/unit_results.xml
+
+                if find "${APP_DIR}/tests/integration" -type f \( \
+                  -name '*.test.ts' -o -name '*.test.tsx' -o \
+                  -name '*.spec.ts' -o -name '*.spec.tsx' \
+                \) -print -quit | grep -q .; then
+                  FORCE_COLOR=1 pnpm --filter "./${APP_DIR}" exec vitest run \
+                    --project integration \
+                    --reporter=junit \
+                    --outputFile=/harness/reports/integration_results.xml
+                else
+                  echo "No integration test files found; skipping integration tests."
+                fi
+              else
+                FORCE_COLOR=1 pnpm exec vitest run \
+                  --project unit \
+                  --reporter=junit \
+                  --outputFile=/harness/reports/unit_results.xml
+
+                if find tests/integration -type f \( \
+                  -name '*.test.ts' -o -name '*.test.tsx' -o \
+                  -name '*.spec.ts' -o -name '*.spec.tsx' \
+                \) -print -quit | grep -q .; then
+                  FORCE_COLOR=1 pnpm exec vitest run \
+                    --project integration \
+                    --reporter=junit \
+                    --outputFile=/harness/reports/integration_results.xml
+                else
+                  echo "No integration test files found; skipping integration tests."
+                fi
+              fi
+
+              test -s /harness/reports/unit_results.xml
+              ls -la /harness/reports
+            reports:
+              type: JUnit
+              spec:
+                paths:
+                  - /harness/reports/*.xml
+            resources:
+              limits:
+                memory: 4G
+                cpu: "2"
+            intelligenceMode: false
+          when:
+            stageStatus: Success
+            condition: <+stepGroup.variables.LANGUAGE> == "nodejs"
+    variables:
+      - name: LANGUAGE
+        type: String
+        description: ""
+        required: true
+        value: <+input>
+      - name: CONTEXT
+        type: String
+        description: ""
+        required: false
+        value: <+input>
+      - name: JSONPATH
+        type: String
+        description: ""
+        required: true
+        value: <+input>
+      - name: ARTIFACTORY_USERNAME
+        type: String
+        description: ""
+        required: false
+        value: <+secrets.getValue("org.svc_username")>
+      - name: ARTIFACTORY_TOKEN
+        type: String
+        description: ""
+        required: false
+        value: <+secrets.getValue("org.artifactory_token")>
+    stageType: CI

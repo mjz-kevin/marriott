@@ -1,0 +1,23 @@
+fragment LookupsFragment on Lookups {
+    lookups {
+        code
+        description
+        label
+    }
+}
+
+query androidCustomer(
+    $type: LookupType!
+    $lookupsByTypeType2: LookupType!
+    $lookupsByTypeType3: LookupType!
+) {
+    musicOptions: lookupsByType(type: $type) {
+        ...LookupsFragment
+    }
+    sportsOption: lookupsByType(type: $lookupsByTypeType2) {
+        ...LookupsFragment
+    }
+    otherEvents: lookupsByType(type: $lookupsByTypeType3) {
+        ...LookupsFragment
+    }
+}

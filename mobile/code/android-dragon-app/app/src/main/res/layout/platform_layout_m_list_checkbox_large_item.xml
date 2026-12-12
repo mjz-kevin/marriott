@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.MListCheckBoxLargeItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/checkable_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clickable="@{item.isCheckBoxEnabled}"
+        android:focusable="true"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:onClick="@{(v) -> item.onClick(v)}">
+
+        <ImageView
+            android:id="@+id/check_box_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="21dp"
+            android:importantForAccessibility="no"
+            app:layout_constraintBottom_toBottomOf="@+id/check_box_text_view"
+            app:layout_constraintEnd_toStartOf="@+id/check_box_text_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/check_box_text_view"
+            app:srcWithVisibility="@{item.iconDrawableRes}"
+            app:tint="@color/icon_default"
+            tools:src="@drawable/ic_body_lotion_10"
+            tools:visibility="gone" />
+
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/start_check_box"
+            style="@style/Input.CheckBox"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:checked="@{item.isChecked()}"
+            android:clickable="false"
+            android:enabled="@{item.isCheckBoxEnabled}"
+            android:importantForAccessibility="no"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingVertical="21dp"
+            android:visibility="@{!item.isControlRight}"
+            app:checkableView="@{checkableLayout}"
+            app:contentDescriptionText="@{item.getContentDescriptionMessage}"
+            app:layout_constraintBottom_toBottomOf="@+id/check_box_text_view"
+            app:layout_constraintEnd_toStartOf="@+id/check_box_text_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/check_box_text_view"
+            tools:visibility="visible" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/check_box_text_view"
+            style="@style/Text.SubTitle.Large"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="19dp"
+            android:layout_marginEnd="12dp"
+            android:gravity="start"
+            android:importantForAccessibility="no"
+            android:text="@{item.checkBoxText}"
+            app:layout_constraintEnd_toStartOf="@+id/end_check_box"
+            app:layout_constraintHorizontal_bias="1.0"
+            app:layout_constraintStart_toEndOf="@+id/start_check_box"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="MListCheckBoxLarge Item" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/description_text_view"
+            style="@style/Text.Body.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="start|bottom"
+            android:importantForAccessibility="no"
+            android:paddingTop="9dp"
+            android:paddingBottom="16dp"
+            app:layout_constraintEnd_toEndOf="@+id/check_box_text_view"
+            app:layout_constraintHorizontal_bias="1.0"
+            app:layout_constraintStart_toStartOf="@+id/check_box_text_view"
+            app:layout_constraintTop_toBottomOf="@+id/check_box_text_view"
+            app:textWithVisibility="@{item.descriptionText}"
+            tools:text="Description text"
+            tools:visibility="visible" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/error_text_view"
+            style="@style/Text.Error.XSmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:drawableStart="@drawable/ic_alert_small_10"
+            android:drawablePadding="5dp"
+            android:importantForAccessibility="no"
+            android:paddingTop="7dp"
+            android:paddingBottom="17dp"
+            app:layout_constraintEnd_toEndOf="@+id/check_box_text_view"
+            app:layout_constraintHorizontal_bias="1.0"
+            app:layout_constraintStart_toStartOf="@+id/check_box_text_view"
+            app:layout_constraintTop_toBottomOf="@+id/check_box_text_view"
+            app:textWithVisibility="@{item.errorText}"
+            tools:text="Error text"
+            tools:visibility="gone" />
+
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/end_check_box"
+            style="@style/Input.CheckBox"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="@{item.isChecked()}"
+            android:clickable="false"
+            android:enabled="@{item.isCheckBoxEnabled}"
+            android:importantForAccessibility="no"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingVertical="21dp"
+            android:visibility="@{item.isControlRight}"
+            app:checkableView="@{checkableLayout}"
+            app:contentDescriptionText="@{item.getContentDescriptionMessage}"
+            app:layout_constraintBottom_toBottomOf="@+id/check_box_text_view"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/check_box_text_view"
+            tools:visibility="gone" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/large_bottom_barrier"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="check_box_image_view, start_check_box, check_box_text_view, description_text_view, error_text_view, end_check_box" />
+
+        <View
+            style="@style/Divider.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/border_width_thin"
+            android:visibility="@{item.isDividerVisible}"
+            app:layout_constraintTop_toBottomOf="@+id/large_bottom_barrier" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

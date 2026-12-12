@@ -1,0 +1,110 @@
+appEnv:
+  - name: AUTH_TRUST_HOST
+    value: "true"
+  - name: AUTH_URL
+    value: https://travelpartner.marriott.com.cn/didi
+  - name: AUTH_SECRET
+    valueFrom:
+      secretKeyRef:
+        key: AUTH_SECRET
+        name: prod-didi-renderer
+  - name: DIDI_CHANNEL_CLIENT_ID
+    value: marriott_mcom
+  - name: DIDI_CHANNEL_CLIENT_SECRET
+    valueFrom:
+      secretKeyRef:
+        key: DIDI_CHANNEL_CLIENT_SECRET
+        name: prod-didi-renderer
+  - name: NEXT_PUBLIC_CMS_SERVER_URL
+    value: https://dxp.marriott.com.cn
+  - name: NEXT_PUBLIC_CMS_JSON_PAGE_SLUG
+    value: didi-campaign-4glx76
+  - name: NEXT_PUBLIC_SERVER_URL
+    value: https://travelpartner.marriott.com.cn/didi
+  - name: MEDIA_ASSETS_BASE_URL
+    value: https://dxp-assets.marriott.com.cn
+  - name: NEXT_PUBLIC_CMS_CACHE_TTL
+    value: "180"
+  - name: REDIS_HOST
+    value: r-n9enye6ujmy66zg32u.redis.rds.aliyuncs.com
+  - name: REDIS_PORT
+    value: 6379
+  - name: REDIS_USER
+    value: r-n9enye6ujmy66zg32u
+  - name: REDIS_PASSWORD
+    valueFrom:
+      secretKeyRef:
+        key: REDIS_PASSWORD
+        name: prod-didi-renderer
+  - name: API_BASE_URL
+    value: http://didi-gateway.cnprt-cnprtch-prod.svc.cluster.local
+  - name: API_TIMEOUT_SECONDS
+    value: "12"
+  - name: TRACKING_APP_KEY
+    valueFrom:
+      secretKeyRef:
+        key: TRACKING_APP_KEY
+        name: prod-didi-renderer
+  - name: TRACKING_TRACK_DOMAIN
+    value: https://quickaplus-he-api-cn-shanghai.aliyuncs.com
+
+# FIXME: 2026-04-28 turn off probe for now, ask dev team for actual endpoint
+appReadinessProbe:
+  enabled: false
+
+appLivenessProbe:
+  enabled: false
+
+vault:
+  enabled: true
+  endpoint: "auth/cncms-nonprod/login"
+  engine_type: kv-v2
+  # credential_provider is the secret engine mount path (usually `${project-name}-${environment}`)
+  # secret_path is the secret path in secret engine
+  # here means the secret will be found in this path in vault
+  # cnpartnerch-prod/prod/partnership-service
+  credential_provider: "cncms-prod"
+  secret_path: "prod/didi-renderer"
+  kube_namespace: "cnexp-cncms-prod"
+  vaultAuthRef: cncms-prod-auth
+
+# certManager:
+#   enabled: true
+#
+# appProxy:
+#   enabled: false
+#
+# servicemesh:
+#   enabled: true
+#   ambient:
+#     enabled: true
+
+appResources:
+  limits:
+    noCpuLimit: true
+    memory: 3096Mi
+  requests:
+    cpu: 200m
+    memory: 1024Mi
+autoscaling:
+  apiVersion: autoscaling/v2
+  enabled: true
+  maxReplicas: 10
+  minReplicas: 2
+  targetCPUUtilizationPercentage: 70
+
+ingress:
+  backendProtocol: http
+  enabled: true
+  hostname: didi-renderer.cnexp-cncms-prod.prod-sz.ali.marriott.com
+  port: 3000
+  sslPassthrough: false
+  tlsDisabled: true
+
+appImage:
+  port: 3000
+  containerPort: 3000
+  targetPort: 3000
+
+nameOverride: didi-renderer
+fullnameOverride: didi-renderer

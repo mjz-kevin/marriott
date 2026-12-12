@@ -1,0 +1,68 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+plugins {
+    id 'com.android.library'
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.kapt)
+    alias(libs.plugins.kotlin.parcelize)
+    alias(libs.plugins.compose.compiler)
+}
+
+android {
+    namespace 'com.marriott.components'
+    compileSdk rootProject.ext.config.compileSdkVersion
+
+    defaultConfig {
+        minSdk rootProject.ext.config.minSdkVersion
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    buildFeatures {
+        dataBinding true
+        compose true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_17)
+        }
+    }
+}
+
+dependencies {
+    implementation libs.androidx.appcompat
+    implementation libs.androidx.core.ktx
+    implementation libs.androidx.recycler.view
+    implementation libs.kotlin
+    implementation libs.flexbox
+    implementation libs.glide.lib
+    implementation libs.lottie
+    implementation libs.androidx.activity.ktx
+    implementation libs.androidx.lifecycle.runtime
+    implementation libs.androidx.lifecycle.liveData
+    implementation libs.androidx.lifecycle.process
+    implementation libs.androidx.lifecycle.viewModel
+
+    // compose
+    implementation platform(libs.androidx.compose.bom)
+    implementation libs.androidx.compose.ui.ui
+    implementation libs.androidx.compose.runtime.android
+
+    api libs.exoplayer.core
+    api libs.exoplayer.ui
+    api libs.exoplayer.stream
+    api project(':core')
+}

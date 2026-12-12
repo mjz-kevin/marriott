@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.loyalty.account_hub.security_hub.viewModel.SecurityHubViewModel" />
+    </data>
+
+    <com.marriott.components.motion.MRTMotionLayout
+        android:id="@+id/collapsableLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/content_background"
+        android:orientation="vertical"
+        app:applyStatusInsetPadding="@{true}"
+        app:layoutDescription="@xml/collapsable_header_scene_10">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/anchor_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/header_bottom_barrier">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <com.marriott.mrt.v10.ui.common.views.MListSwitchView
+                    android:id="@+id/enhance_security_link_view"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="@dimen/space_xlarge"
+                    android:paddingVertical="@dimen/space_medium"
+                    android:visibility="@{viewModel.viewState.showMFASwitch}"
+                    app:bodyText="@string/SECURITY_PREFERENCES_SUBTITLE_LABEL"
+                    app:contentDescriptionSwitch="@{@string/ENHANCED_SECURITY_TITLE}"
+                    app:controlSwitchChecked="@{viewModel.viewState.isMFAEnabled}"
+                    app:headingText="@string/ENHANCED_SECURITY_TITLE"
+                    app:horizontalDividerVisible="true"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:mListSwitchViewOnCheckedChangeListener="@{viewModel::onEnableSecurityCheckedChanged}" />
+
+                <com.marriott.mrt.v10.ui.common.views.MListSwitchView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="@dimen/space_xlarge"
+                    android:paddingVertical="@dimen/space_medium"
+                    android:visibility="@{viewModel.viewState.isBiometricEnabled}"
+                    app:contentDescriptionSwitch="@{@string/ENABLE_BIOMETRICS}"
+                    app:controlSwitchChecked="@{viewModel.viewState.touchIdEnabled}"
+                    app:headingText="@string/ENABLE_BIOMETRICS"
+                    app:horizontalDividerVisible="false"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/enhance_security_link_view"
+                    app:mListSwitchViewOnCheckedChangeListener="@{viewModel::onTouchIdCheckedChanged}" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <include
+            android:id="@+id/included_header_layout"
+            layout="@layout/collapsable_header_layout_10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_medium"
+            android:layout_marginEnd="@dimen/space_medium"
+            app:hideRightButton="@{true}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:onLeftAction="@{() -> viewModel.onClickBack()}"
+            app:title="@{@string/SECURITY_LABEL}" />
+    </com.marriott.components.motion.MRTMotionLayout>
+
+</layout>

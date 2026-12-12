@@ -1,0 +1,7 @@
+mutation androidUpdateAmbassadorExperiencePreferences($input: SaveCustomerPreferenceExperienceInput!) {
+  saveCustomerExperiencePreferences(input: $input) {
+    status {
+      ...responseStatus
+    }
+  }
+}

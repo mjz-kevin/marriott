@@ -1,0 +1,19 @@
+query androidNUAAwardRequestsAndRoomTypes($orderId: ID!, $itemId: ID!) {
+    orderLineItem(orderId: $orderId, itemId: $itemId) {
+        awardRequests {
+            ... awardRequest
+        }
+        awardRoomTypes {
+            edges {
+                node {
+                    awardType {
+                        code
+                    }
+                    roomTypes {
+                        id
+                    }
+                }
+            }
+        }
+    }
+}

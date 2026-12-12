@@ -1,0 +1,42 @@
+mutation iOSChinaTripsCreateDigitalCheckInMutation(
+  $hotelOpsInput: HotelOpsCreateDigitalCheckInInput!
+  $includeCheckIn: Boolean! = true
+  $includeCheckOut: Boolean! = true
+  $includeCurrency: Boolean! = true
+  $includeDigitalKey: Boolean! = true
+  $includeDigitalRoom: Boolean! = true
+  $includeEligibilityInfo: Boolean! = true
+  $includeHousekeeping: Boolean! = true
+  $includeParking: Boolean! = true
+  $includeServices: Boolean! = true
+  $includeStayStatus: Boolean! = true
+) {
+  hotelOperations {
+    guestServices {
+      createDigitalCheckIn(input: $hotelOpsInput) {
+        ... on HotelOpsCreateDigitalCheckIn {
+          key {
+            guestDeviceId
+            arrivalDate
+            confirmationNumber
+            propertyCode
+            source
+            stayRequestedBy
+          }
+          stay {
+            ... on HotelOpsStay {
+              ...iOSChinaTripsHotelOpsStayFragment
+            }
+          }
+        }
+        ... on HotelOpsCreateDigitalCheckInResponseErrors {
+          errors {
+            ... on ResponseError {
+              ...iOSChinaTripsResponseStatusFragment
+            }
+          }
+        }
+      }
+    }
+  }
+}

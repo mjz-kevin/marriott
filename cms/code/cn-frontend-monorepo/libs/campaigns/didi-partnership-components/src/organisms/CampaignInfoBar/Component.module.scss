@@ -1,0 +1,172 @@
+@use '../../molecules/Theme/theme.scss' as *;
+@use '../../z-index' as z;
+
+.root {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 50px;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  padding: 15px 30px;
+  position: sticky;
+  top: 0;
+  z-index: z.$sticky;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  background-color: #ffffff;
+
+  @media (max-width: 380px) {
+    padding: 15px;
+  }
+}
+
+.bindBtn {
+  height: 32px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  background: linear-gradient(135deg, #1c1c1c 0%, #303030 50%, #707070 100%);
+  padding: 8px 16px !important;
+}
+
+/* Default partnership bar — swap class on the section for a different gradient */
+.navBarSurface_bronze {
+  background: $bronze-bg;
+  color: #ffffff;
+}
+
+.navBarSurface_silver {
+  background: $silver-bg;
+  color: #ffffff;
+}
+
+.navBarSurface_gold {
+  background: $gold-bg;
+  color: #ffffff;
+}
+
+.navBarSurface_platinum {
+  background: $platinum-bg;
+  color: #ffffff;
+}
+
+.navBarSurface_titanium {
+  background: $titanium-bg;
+  color: #ffffff;
+}
+
+.navBarSurface_ambassador {
+  background: $ambassador-bg;
+  color: #ffffff;
+}
+
+.navBarSurface_default {
+  background: $silver-bg;
+  color: #ffffff;
+}
+
+.inner {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.brand {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand__divider {
+  width: 1px;
+  height: 14px;
+  background-color: rgba(238, 238, 238, 1);
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  text-align: right;
+  gap: 4px;
+}
+
+.message {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: right;
+}
+
+.ctaButton {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  // padding:
+  padding: 8px 20px;
+  border-radius: 100px;
+  // background: #f8fafc;
+  background: linear-gradient(150deg, #1c1c1c 0%, #303030 50%, #707070 100%);
+  color: #ffffff;
+  font-size: 16px;
+  text-decoration: none;
+  white-space: nowrap;
+
+  // &:hover {
+  //   background: #fff;
+  // }
+
+  // &:focus-visible {
+  //   outline: 2px solid #f8fafc;
+  //   outline-offset: 2px;
+  // }
+}
+
+/* Tier / guest surfaces — optional; compose with `.root` if you re-enable tier-based backgrounds */
+.tierBronze {
+  background: linear-gradient(135deg, #ede0d4 0%, #d7b89c 100%);
+  color: #3d2914;
+}
+
+.tierSilver {
+  background: linear-gradient(135deg, #e8e8ea 0%, #b8bcc4 100%);
+  color: #2a2d33;
+}
+
+.tierGold {
+  background: linear-gradient(135deg, #f3e5b4 0%, #c9a227 55%, #a67c00 100%);
+  color: #3d2e00;
+}
+
+.tierPlatinum {
+  background: linear-gradient(135deg, #eef2f6 0%, #94a3b8 45%, #64748b 100%);
+  color: #1e293b;
+}
+
+.tierAmbassador {
+  background: linear-gradient(135deg, #fce7f3 0%, #c4b5fd 50%, #7c3aed 100%);
+  color: #2e1065;
+}
+
+.guest {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  color: #334155;
+}
+
+.memberDefault {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  color: #0c4a6e;
+}

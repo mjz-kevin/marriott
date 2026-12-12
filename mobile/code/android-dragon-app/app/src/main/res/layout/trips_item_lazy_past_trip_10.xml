@@ -1,0 +1,226 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.home.view_model.adapter_model.PastTripItemActionCallBack" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.home.view_model.adapter_model.LazyPastTripItem" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/past_trips_card_view"
+        style="@style/Card.Type2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/app_margin"
+        android:layout_marginVertical="12dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/property_imageView"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:adjustViewBounds="true"
+                android:contentDescription="@{item.viewState.propertyName}"
+                android:foreground="@drawable/bg_property_image_overlay_gradient_10"
+                android:onClick="@{() -> adapterAction.onPastTripImageClicked(item.viewState.propertyCode)}"
+                android:scaleType="centerCrop"
+                app:accessibilityRole="@{@string/IMAGE_ROLE_ADA}"
+                app:errorDrawableRes="@{R.drawable.default_image_blank_10}"
+                app:glideImageUrl="@{item.viewState.propertyImageURL}"
+                app:layout_constraintDimensionRatio="H,2:0.8"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:skeletonLoader="@{skeletonPropertyImageView}"
+                tools:src="@drawable/mbop_default_01" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/skeleton_property_image_view"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:cardCornerRadius="@dimen/border_radius_card_sharp"
+                app:layout_constraintBottom_toBottomOf="@id/property_imageView"
+                app:layout_constraintEnd_toEndOf="@id/property_imageView"
+                app:layout_constraintStart_toStartOf="@id/property_imageView"
+                app:layout_constraintTop_toTopOf="@id/property_imageView"
+                app:skeleton_background="@color/card_border_default" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/property_save_image_view"
+                style="@style/Button.Primary.Square"
+                android:layout_width="@dimen/space_xlarge"
+                android:layout_height="@dimen/space_xlarge"
+                android:layout_marginHorizontal="@dimen/space_medium"
+                android:layout_marginTop="@dimen/space_large"
+                android:contentDescription="@{item.wishlistContentDescriptionResID}"
+                android:onClick="@{()-> adapterAction.onHeartIconClicked(item.viewState.propertyCode)}"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:srcWithVisibility="@{item.wishlistPropertyLiveData}"
+                app:touchPadding="@{@dimen/space_large}" />
+
+            <ImageView
+                android:id="@+id/brand_logo_imageView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_demi_xlarge"
+                android:layout_marginBottom="@dimen/space_demi_xlarge"
+                android:adjustViewBounds="true"
+                android:maxWidth="@dimen/brand_logo_overlay_max_width"
+                android:maxHeight="@dimen/brand_logo_overlay_max_height"
+                android:scaleType="centerInside"
+                app:brandLogo="@{item.viewState.brandCode}"
+                app:hasUniqueLogo="@{item.viewState.propertyHasUniqueLogo}"
+                app:layout_constraintBottom_toBottomOf="@id/property_imageView"
+                app:layout_constraintStart_toStartOf="parent"
+                app:propertyCode="@{item.viewState.propertyCode}"
+                app:tint="@color/base_20"
+                tools:src="@drawable/ic_brand_edition_10" />
+
+            <View
+                android:id="@+id/past_trip_attachable_divider_1"
+                style="@style/Divider.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/border_width_thin"
+                android:layout_marginTop="@dimen/space_large"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/past_trips_points" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/past_trips_attachable_item_1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:foreground="?android:attr/selectableItemBackground"
+                android:onClick="@{() -> item.onClickHotelBill()}"
+                android:paddingHorizontal="@dimen/space_demi_xlarge"
+                android:paddingBottom="@dimen/space_large"
+                android:visibility="@{item.viewState.showHotelBill}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/past_trip_attachable_divider_1"
+                tools:visibility="visible">
+
+                <ImageView
+                    android:id="@+id/attachable_icon_1"
+                    brandCodeForIcon="@{item.viewState.brandCode}"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_medium"
+                    android:layout_marginTop="@dimen/space_large"
+                    android:src="@drawable/ic_overview_10"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <ImageView
+                    android:id="@+id/past_trips_imageView_1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:src="@drawable/ic_arrow_right_10"
+                    app:layout_constraintBottom_toBottomOf="@+id/attachable_icon_1"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/attachable_icon_1" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/past_trip_attachable_text_view_1"
+                    style="@style/Text.SubTitle.Small"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_marginStart="@dimen/space_large"
+                    android:layout_marginEnd="@dimen/space_medium"
+                    android:gravity="center_vertical"
+                    android:text="@string/STAY_FOLIO_TEXT_HOTEL_BILL"
+                    app:layout_constraintBottom_toBottomOf="@+id/attachable_icon_1"
+                    app:layout_constraintEnd_toStartOf="@+id/past_trips_imageView_1"
+                    app:layout_constraintStart_toEndOf="@+id/attachable_icon_1"
+                    app:layout_constraintTop_toTopOf="@+id/attachable_icon_1" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <View
+                android:id="@+id/past_trip_attachable_divider_2"
+                style="@style/Divider.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/border_width_thin"
+                android:layout_alignParentTop="true"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/past_trips_attachable_item_1" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/start_guideline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_begin="@dimen/space_demi_xlarge" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/end_guideline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_end="@dimen/space_demi_xlarge" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/past_trips_date"
+                style="@style/Text.Body.Small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_small"
+                android:text="@{item.viewState.tripDate}"
+                app:layout_constraintStart_toStartOf="@id/start_guideline"
+                app:layout_constraintTop_toBottomOf="@+id/past_trips_property_name"
+                tools:text="Jan 20, 2021" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/past_trips_property_name"
+                style="@style/Text.SubTitle.Medium"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_large"
+                android:text="@{item.viewState.propertyName}"
+                app:layout_constraintEnd_toStartOf="@id/end_guideline"
+                app:layout_constraintStart_toStartOf="@id/start_guideline"
+                app:layout_constraintTop_toBottomOf="@+id/property_imageView"
+                tools:text="The London Edition" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/past_trip_skeleton_hotel_name"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/space_large"
+                android:layout_marginTop="3dp"
+                android:visibility="@{item.viewState.propertyName == null}"
+                app:cardCornerRadius="@dimen/border_radius_sm"
+                app:layout_constraintEnd_toEndOf="@id/past_trips_property_name"
+                app:layout_constraintStart_toStartOf="@id/past_trips_property_name"
+                app:layout_constraintTop_toTopOf="@+id/past_trips_property_name"
+                app:skeleton_background="@color/card_border_default" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/past_trips_points"
+                style="@style/Text.Body.Small"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_small"
+                android:text="@{item.viewState.pointsText}"
+                app:layout_constraintEnd_toStartOf="@id/end_guideline"
+                app:layout_constraintStart_toStartOf="@id/start_guideline"
+                app:layout_constraintTop_toBottomOf="@+id/past_trips_date"
+                tools:text="1,400 Points Earned" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+</layout>

@@ -1,0 +1,28 @@
+{
+  "configurations" : [
+    {
+      "id" : "9A90B1B7-E1B5-422A-BB13-5FF5EEA55322",
+      "name" : "Configuration 1",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "skippedTests" : [
+        "ButtonsSnapshotTest\/testOverlay()",
+        "CollapsibleHeaderSnapshotTest"
+      ],
+      "target" : {
+        "containerPath" : "container:CommonHarnessApp.xcodeproj",
+        "identifier" : "29C61AD72CC7117100ACD673",
+        "name" : "CommonHarnessAppTests"
+      }
+    }
+  ],
+  "version" : 1
+}

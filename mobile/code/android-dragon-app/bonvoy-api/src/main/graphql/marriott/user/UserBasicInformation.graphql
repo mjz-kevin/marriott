@@ -1,0 +1,91 @@
+query androidUserBasicInformation($customerId : ID!) {
+    customer(id: $customerId) {
+        id
+        mfaOptIn
+        revisionToken
+        profile {
+            name {
+                givenName
+                surname
+            }
+            localizedName {
+                givenName
+                surname
+            }
+            preferredLanguage {
+                code
+                description
+            }
+            gender{
+                code
+                label
+                description
+            }
+            birthday
+        }
+        subscriptions{
+            guestServiceDeviceId
+            deviceId
+            subscribed
+            method{
+                description
+            }
+        }
+        communicationOptions{
+            subscribed
+            type {
+                code
+                label
+                description
+            }
+            method {
+                code
+                label
+                description
+            }
+        }
+        contactInformation {
+            ...UserContactInformation
+        }
+        wallet{
+            paymentMethods{
+                encodedData
+                expiration{
+                    year
+                    month
+                }
+                nickname
+                preferred
+                tokenizedPAN
+                type{
+                    description
+                }
+            }
+        }
+        savedProperties{
+            id
+        }
+        preferences {
+            preferences {
+                category {
+                    code
+                }
+                description
+                id
+                scope {
+                    type {
+                        code,
+                        description
+                    }
+                    value
+                }
+            }
+        }
+        featuresByGroup {
+            ...FeaturesByGroupFields
+        }
+        partnerRelationshipConnection{
+            ...UserRelationshipFields
+        }
+    }
+}

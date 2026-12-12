@@ -1,0 +1,303 @@
+# Add project specific ProGuard rules here.
+# By default, the flags in this file are appended to flags specified
+# in /Applications/Android Studio.app/sdk/tools/proguard/proguard-android.txt
+# You can edit the include path and order by changing the ProGuard
+# include property in project.properties.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# Add any project specific keep options here:
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+-dontusemixedcaseclassnames
+-dontskipnonpubliclibraryclasses
+-dontskipnonpubliclibraryclassmembers
+-dontpreverify
+-verbose
+#-dontoptimize
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+
+-keep public class * extends android.app.Service
+-keep public class * extends android.content.BroadcastReceiver
+-keep class com.tencent.android.tpush.** {*;}
+-keep class com.tencent.tpns.baseapi.** {*;}
+-keep class com.tencent.tpns.mqttchannel.** {*;}
+-keep class com.tencent.tpns.dataacquisition.** {*;}
+
+# Warning suppression
+-dontwarn java.net.**
+-dontwarn android.support.v4.**
+-dontwarn android.media.**
+-dontwarn org.joda.time.**
+-dontwarn org.junit.runners.model.InitializationError
+-dontwarn org.apache.commons.codec.binary.Base64
+-dontwarn javax.xml.stream.**
+-dontwarn javax.xml.**
+-dontwarn javax.xml.stream.events.**
+-dontwarn com.actionbarsherlock.internal.*
+-dontwarn com.xtremelabs.robolectric.**
+-dontwarn roboguice.activity.RoboMapActivity
+# Suppress warnings (temporary to help identify the actual error condition)
+-dontwarn ch.qos.**
+-dontwarn org.apache.http.**
+-dontwarn net.sf.cglib.**
+-dontwarn com.xtify.sdk.**
+-dontwarn okio.**
+-dontwarn android.net.http.AndroidHttpClient
+-dontwarn com.google.android.gms.**
+-dontwarn org.w3c.dom.bootstrap.**
+#-dontwarn com.bazaarvoice.**
+-dontwarn org.simpleframework.xml.stream.**
+-dontwarn com.qsl.faar.**
+-dontwarn com.fasterxml.jackson.**
+
+-dontwarn com.android.org.**
+-dontwarn java.lang.**
+-dontwarn android.webkit.**
+
+# Crittercism
+-dontwarn com.crittercism.**
+-keep public class com.crittercism.**
+-keepclassmembers public class com.crittercism.** {
+    *;
+}
+
+
+-keepattributes SourceFile, LineNumberTable, Signature
+
+# adobe
+-keep class com.adobe.mobile.** { *; }
+-dontwarn com.adobe.mobile.**
+
+
+# Ensighten
+-keep class com.ensighten.** { *; }
+-dontwarn com.ensighten.**
+-keep class org.acra.ACRA { *; }
+-keep class org.acra.ReportingInteractionMode { *; }
+-keep class com.bazaarvoice.**
+-keep class com.fasterxml.jackson.**
+-keepnames class org.acra.sender.HttpSender$** { *; }
+-keepnames class org.acra.ReportField { *; }
+-keep public class org.acra.ErrorReporter {
+ public void addCustomData(java.lang.String,java.lang.String);
+ public void putCustomData(java.lang.String,java.lang.String);
+ public void removeCustomData(java.lang.String);
+}
+-keep public class org.acra.ErrorReporter {
+ public void handleSilentException(java.lang.Throwable);
+}
+
+
+# OkIO
+-keep class com.squareup.okio.**
+-keepnames class com.squareup.okio.** { *; }
+
+# Jackson
+-keep class org.codehaus.jackson.** { *; }
+-keepnames class org.codehaus.jackson.** { *; }
+-keepclassmembers public final enum org.codehaus.jackson.annotate.JsonAutoDetect$Visibility {
+    public static final org.codehaus.jackson.annotate.JsonAutoDetect$Visibility *;
+}
+
+-keep public class org.codehaus.jackson..** { public protected *; }
+-dontwarn org.codehaus.**,com.fasterxml.**,org.simpleframework.**,com.google.**,org.apache.**
+
+# Rules for Google Play Services
+-keep class * extends java.util.ListResourceBundle {
+    protected Object[][] getContents();
+}
+
+-keep public class com.google.android.gms.common.internal.safeparcel.SafeParcelable {
+    public static final *** NULL;
+}
+
+-keepnames @com.google.android.gms.common.annotation.KeepName class *
+-keepclassmembernames class * {
+    @com.google.android.gms.common.annotation.KeepName *;
+}
+
+-keepnames class * implements android.os.Parcelable {
+    public static final ** CREATOR;
+}
+
+# Allow obfuscation of android.support.v7.internal.view.menu.**
+# to avoid problem on Samsung 4.2.2 devices with appcompat v21
+# see https://code.google.com/p/android/issues/detail?id=78377
+-keepnames class !android.support.v7.internal.view.menu.**,android.support.** {*;}
+
+# App specific - some of these may not apply
+-keep class com.google.** { *; }
+
+# Bazaarvoice
+-dontwarn com.bazaarvoice.**
+-keep class com.bazaarvoice.** { *;}
+-dontwarn com.fasterxml.jackson.annotation.**
+-keep class com.fasterxml.jackson.annotation.** { *;}
+-dontwarn com.fasterxml.jackson.core.**
+-keep class com.fasterxml.jackson.core.** { *;}
+-dontwarn com.fasterxml.jackson.databind.**
+-keep class com.fasterxml.jackson.databind.** { *;}
+-dontwarn org.apache.**
+-keep class org.apache.** { *; }
+-keep class com.marriott.mrt.ratings.** { *; }
+
+
+# ForeSee
+-keep class com.foresee.** { *;}
+-dontwarn com.foresee.**
+-keep class fs.** { *; }
+-dontwarn fs.**
+-keep class ch.qos.logback.classic.** { *;}
+-dontwarn ch.qos.logback.classic.**
+
+# Roboguice
+-keep class roboguice.** { *; }
+-keep class com.google.inject.** { *; }
+-keep class javax.annotation.** { *; }
+
+#Retrofit
+-dontwarn retrofit2.**
+-dontwarn rx.**
+-dontwarn com.squareup.okhttp.**
+-keep class okhttp3.internal.publicsuffix.PublicSuffixDatabase
+
+-if interface * { @retrofit2.http.* public *** *(...); }
+-keep,allowoptimization,allowshrinking,allowobfuscation class <3>
+
+-keepattributes Signature
+-keep class com.google.gson.reflect.TypeToken { *; }
+-keep class * extends com.google.gson.reflect.TypeToken
+
+-keep class sun.misc.Unsafe { *; }
+
+
+-keep public class * extends android.** { *; }
+-keep public class com.android.vending.licensing.ILicensingService
+
+-keep class com.marriott.mrt.core.network.services.** { *; }
+-keep class com.marriott.mrt.core.network.v3.** { *; }
+-keep class com.marriott.mrt.features.book_stay.reservation.add_card.model.CodeType { *; }
+
+-keep enum com.marriott.mrt.v10.core.persistence.models.shared_key.SharedKeyStatus { *; }
+-keep enum com.marriott.mrt.v10.features.loyalty.account_hub.rewards_hub.viewModel.adapter_model.RewardTypeToExplore
+-keep enum com.marriott.mrt.v10.features.loyalty.account_hub.earn_redeem_pages.model.EarnRedeemPartnerTypes
+-keep enum com.marriott.mrt.v10.features.loyalty.account_hub.earn_redeem_pages.model.EarnRedeemType
+-keep enum com.marriott.mrt.v10.features.common.debug.sub_features.clear_room_db.view_model.RoomDBTable
+-keep enum com.marriott.mrt.bonvoy_api.apollo.marriott.type.HotelRoomRateRestrictedType
+
+#SimpleXML
+-dontwarn javax.xml.stream.**
+-dontwarn javax.annotation.**
+-dontwarn com.bea.xml.stream.**
+-keep public class org.simpleframework.**{ *; }
+-keep class org.simpleframework.xml.**{ *; }
+-keep class org.simpleframework.xml.core.**{ *; }
+-keep class org.simpleframework.xml.util.**{ *; }
+
+# Kaba/Saflok
+#-include LEGIC-Mobile-Android-SDK-proguard.pro
+
+
+#SqlCipher
+-keep class net.sqlcipher.** { *; }
+#keeping json from obfuscation to avoid crashes occured in CacheUtils
+-keep class org.json.** { *; }
+
+# Baidu Map rules
+-keep class com.baidu.** { *; }
+-keep class mapsdkvi.com.** { *; }
+-keep class vi.com.gdi.bgl.android.** {*; }
+
+#Room
+-keep enum com.marriott.mrt.v10.core.persistence.models.** { *; }
+-keep class com.marriott.mrt.v10.core.persistence.models.config.** { *; }
+# Property models (Gson-serialized in Room)
+-keep class com.marriott.mrt.v10.model.property.* { *; }
+-keep enum com.marriott.mrt.v10.model.property.* { *; }
+
+#Branch.io
+-keep class com.google.android.gms.** { *; }
+
+#QR Code
+-keep class com.marriott.mrt.v10.core.repositories.qr.**{ *; }
+
+# Keep anything that is a request or response package.
+-keep class **.response.**{ *; }
+-keep class **.request.**{ *; }
+
+
+# Rules for Huawei
+-ignorewarnings
+-keepattributes *Annotation*
+-keepattributes Exceptions
+-keepattributes InnerClasses
+-keepattributes Signature
+-keepattributes SourceFile,LineNumberTable
+-keep class com.hianalytics.android.**{*;}
+-keep class com.huawei.hianalytics.**{*;}
+-keep class com.huawei.updatesdk.**{*;}
+-keep class com.huawei.hms.**{*;}
+-keep class com.huawei.agconnect.**{*;}
+
+## For Xiomi
+-keep class com.xiaomi.**{*;}
+-keep public class * extends com.xiaomi.mipush.sdk.PushMessageReceiver
+
+## For Vivo
+-dontwarn com.vivo.push.**
+-keep class com.vivo.push.**{*; }
+-keep class com.vivo.vms.**{*; }
+-keep class com.tencent.android.vivopush.VivoPushMessageReceiver{*;}
+
+## For OPPO
+-keep public class * extends android.app.Service
+-keep class com.heytap.mcssdk.** {*;}
+-keep class com.heytap.msp.push.** { *;}
+
+## For Quick Tracking
+-keep class com.umeng.** {*;}
+-keep class org.repackage.** {*;}
+
+-keep class com.quick.qt.** {*;}
+-keep class rpk.quick.qt.** {*;}
+
+-keepclassmembers class * {
+   public <init> (org.json.JSONObject);
+}
+-keepclassmembers enum * {
+    public static **[] values();
+    public static ** valueOf(java.lang.String);
+}
+
+## For Tencent EdgeOne SDK
+-keep class com.**.TNative$aa { public *; }
+-keep class com.**.TNative$aa$bb { public *; }
+-keep class com.**.TNative$bb { *; }
+-keep class com.**.TNative$bb$I { *; }
+-keep class com.tcbas.**{*;}
+-keep class com.tc.eo.**{*;}
+
+## For Tencent Wechat SDK
+-keep class com.tencent.mm.opensdk.** { *; }
+-keep class com.tencent.wxop.** { *; }
+-keep class com.tencent.mm.sdk.** { *; }
+
+## For Umeng
+#-keep class com.umeng.** {*;} // already have this rule
+#-keep class org.repackage.** {*;} // already have this rule
+#-keepclassmembers enum * {  // already have this rule
+#    public static **[] values();
+#    public static ** valueOf(java.lang.String);
+#}
+-keep class com.uyumao.** { *; }
+-keepclassmembers class * {
+   public <init> (org.json.JSONObject);
+}

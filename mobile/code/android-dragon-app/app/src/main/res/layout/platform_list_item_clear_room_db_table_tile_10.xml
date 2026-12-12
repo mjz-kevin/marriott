@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.common.debug.sub_features.clear_room_db.view.adapter_items.RoomDBTileItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:onClick="@{() -> item.onTableClicked()}"
+        android:paddingHorizontal="@dimen/app_margin"
+        android:paddingVertical="@dimen/space_large">
+
+        <ImageView
+            android:id="@+id/arrow_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_arrow_right_10"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/icon_default" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/room_db_table_name_text_view"
+            style="@style/Text.SubTitle.XLarge"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingEnd="@dimen/space_small"
+            android:paddingBottom="@dimen/space_medium"
+            android:text="@{item.roomDBTable.roomDBTableName}"
+            app:autoSizeTextType="none"
+            app:layout_constraintEnd_toStartOf="@+id/arrow_image_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Rate Type" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

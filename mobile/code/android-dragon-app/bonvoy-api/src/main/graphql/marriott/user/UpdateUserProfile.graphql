@@ -1,0 +1,12 @@
+mutation androidUpdateUserProfile($input: UpdateCustomerProfileInput!) {
+    updateCustomerProfile(input: $input) {
+        profile {
+            gender {
+                code
+            }
+        }
+        status {
+            ...responseStatus
+        }
+    }
+}

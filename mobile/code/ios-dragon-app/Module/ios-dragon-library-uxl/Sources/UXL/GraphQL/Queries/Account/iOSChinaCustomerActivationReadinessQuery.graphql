@@ -1,0 +1,13 @@
+query iOSChinaCustomerActivationReadinessQuery($customerActivationReadinessInput: CustomerActivationReadinessInput!) {
+    customerActivationReadiness(input: $customerActivationReadinessInput) {
+        email
+        number
+        programs {
+            code
+            description
+        }
+        status {
+            ...iOSChinaUXLResponseStatusFragment
+        }
+    }
+}

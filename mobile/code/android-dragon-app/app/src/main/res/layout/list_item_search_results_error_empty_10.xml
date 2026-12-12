@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.booking.sub_features.search_results.view_model.adapter_model.SearchResultsErrorEmptyItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.booking.sub_features.search_results.view_model.adapter_model.SearchResultsErrorEmptyActions" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingStart="@dimen/space_xxlarge"
+        android:paddingTop="48dp"
+        android:paddingEnd="@dimen/space_xxlarge">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/list_item_rate_type_tab_no_availability_heading_text_view"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingBottom="@dimen/space_medium"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:textResIdWithVisibility="@{item.title}" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/list_item_rate_type_tab_no_availability_description_text_view"
+            style="@style/Text.Body.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{item.message}"
+            android:textAlignment="center"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/list_item_rate_type_tab_no_availability_heading_text_view" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/list_item_rate_type_tab_no_availability_select_dates_text_view"
+            style="@style/Button.Secondary.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            android:onClick="@{() -> adapterAction.onActionSelect(item.isError)}"
+            android:paddingStart="@dimen/space_large"
+            android:paddingEnd="@dimen/space_large"
+            android:text="@{item.buttonText}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/list_item_rate_type_tab_no_availability_description_text_view" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

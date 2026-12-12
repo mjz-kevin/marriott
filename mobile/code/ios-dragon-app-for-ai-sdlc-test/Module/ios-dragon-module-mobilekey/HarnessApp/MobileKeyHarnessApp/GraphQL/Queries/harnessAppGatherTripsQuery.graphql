@@ -1,0 +1,81 @@
+query harnessAppGatherTripsQuery(
+  $customerId: ID!
+  $commerceOrderStatus: CommerceOrderSearchStatusInput!
+  $sortBy: CommerceOrderByStatusSortOrder = {
+    direction: DESC
+    field: START_DATE
+  }
+  $limit: Int = 10
+  $offset: Int = 0
+  $guestDeviceId: String
+) {
+  customer(id: $customerId) {
+    ordersByStatus(statuses: [$commerceOrderStatus], limit: $limit, offset: $offset, sortBy: $sortBy) {
+      ... on CommerceOrderConnection {
+        total
+		pageInfo {
+			hasNextPage
+			hasPreviousPage
+			previousOffset
+			currentOffset
+			nextOffset
+		}
+        edges {
+          node {
+			id
+            items {
+              productType {
+                ... on CommerceOrderItemProductTypeHotelRoom {
+                  hotelOperations(
+                    source: MOBILE
+                    guestDeviceId: $guestDeviceId
+                  ) {
+                    key {
+                      guestDeviceId
+                      arrivalDate
+                      confirmationNumber
+                      propertyCode
+                      source
+                      stayRequestedBy
+                    }
+                    stay {
+                      ... on HotelOpsStay {
+                        stayStatus {
+                          skipTheDeskStatus
+                          reservationStatus
+                        }
+                        digitalKeyInfo {
+                          keyStatus
+                          vendor
+                        }
+                      }
+                    }
+                    digitalKey {
+                      ... on HotelOpsDigitalKeyDetail {
+                        key {
+                          __typename
+                          isEligibleForKeyShare
+                          maxSharedDigitalRoomKeys
+                          keyShareTokenValidityPeriod
+                          status
+                          issuedAt
+                          expiresAt
+                          isKeyLinkedToDevice
+                          additionalAccessInformation {
+                            __typename
+                            name
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            status
+          }
+        }
+      }
+    }
+  }
+}

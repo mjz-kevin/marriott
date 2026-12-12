@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.base.CarouselBaseTileActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.base.CarouselBaseTileListItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="@dimen/space_xlarge">
+
+        <com.google.android.material.textview.MaterialTextView
+            style="@style/Text.Overline.Alternate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_small"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            android:layout_marginBottom="@dimen/space_small"
+            android:text="@{item.categoryTitleText}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Promotions" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/carousel_base_view_all_button"
+            style="@style/Button.Text.Arrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_small"
+            android:paddingBottom="@dimen/space_small"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:onClick="@{()->adapterAction.onViewAllClicked(item.tileItemType)}"
+            android:text="@string/VIEW_ALL_TITLE"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:layout_marginBottom="@dimen/space_xlarge"
+            android:clipToPadding="false"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingEnd="@dimen/space_xlarge"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintTop_toBottomOf="@+id/carousel_base_view_all_button"
+            app:setTileItems="@{item.carouselTileList}"
+            app:spaceDecoration="@{@dimen/space_large}"
+            app:tileItemWidthPercent="@{item.tileItemWidthPercent}"
+            tools:listitem="@layout/list_item_explore_more_tile_10" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

@@ -1,0 +1,668 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/sign_in"
+    app:startDestination="@id/signInDialogFragment">
+
+    <dialog
+        android:id="@+id/signInDialogFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sign_in.view.SignInDialogFragment"
+        android:label="SignInDialogFragment">
+        <action
+            android:id="@+id/action_signInDialogFragment_to_needHelpDialogFragment"
+            app:destination="@id/needHelpDialogFragment" />
+        <action
+            android:id="@+id/action_signInDialogFragment_to_webViewFragment"
+            app:destination="@id/viewTermsWebViewFragment" />
+        <action
+            android:id="@+id/action_signInDialogFragment_to_joinDialogFragment"
+            app:destination="@id/joinDialogFragment"
+            app:popUpTo="@id/signInDialogFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_signInDialogFragment_to_activateMyAccountDialogFragment"
+            app:destination="@id/activateMyAccountDialogFragment"
+            app:popUpTo="@id/signInDialogFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_signInDialogFragment_to_biometricDialogFragment"
+            app:destination="@id/biometricDialogFragment" />
+        <action
+            android:id="@+id/action_signInDialogFragment_to_mfaFragment"
+            app:destination="@id/mfaFragment" />
+        <action
+            android:id="@+id/action_signInDialogFragment_to_eaaMFAFragment"
+            app:destination="@id/eaaMFAFragment" />
+
+        <action
+            android:id="@+id/action_signInDialogFragment_to_quickLoginAddUserCredentialBottomSheetFragment"
+            app:destination="@id/quickLoginAddUserCredentialBottomSheetFragment" />
+        <argument
+            android:name="userName"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/quickLoginAddUserCredentialBottomSheetFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sign_in.sub_features.quick_login.view.QuickLoginAddUserCredentialBottomSheetFragment"
+        android:label="quickLoginAddUserCredentialBottomSheetFragment"
+        tools:layout="@layout/loyalty_fragment_add_user_dialog_10" />
+
+    <dialog
+        android:id="@+id/needHelpDialogFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sign_in.sub_features.need_help.view.NeedHelpDialogFragment"
+        android:label="NeedHelpDialogFragment">
+        <action
+            android:id="@+id/action_needHelpDialogFragment_to_resetPasswordDialogFragment"
+            app:destination="@id/resetPasswordDialogFragment" />
+        <action
+            android:id="@+id/action_needHelpDialogFragment_to_lookUpMemberNumberDialogFragment"
+            app:destination="@id/lookUpMemberNumberDialogFragment" />
+        <action
+            android:id="@+id/action_needHelpDialogFragment_to_webViewFragment"
+            app:destination="@id/viewTermsWebViewFragment" />
+        <argument
+            android:name="userName"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/activateMyAccountDialogFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sign_in.sub_features.activate_member_number.view.ActivateMemberNumberDialogFragment"
+        android:label="ActivateMyAccountDialogFragment">
+        <action
+            android:id="@+id/action_activateMyAccountDialogFragment_to_activateCustomerDialogFragment"
+            app:destination="@id/activateCustomerDialogFragment" />
+        <action
+            android:id="@+id/action_activateMyAccountDialogFragment_to_webViewFragment"
+            app:destination="@id/viewTermsWebViewFragment" />
+
+        <action
+            android:id="@+id/action_activateMyAccountDialogFragment_to_memberNumberTooltipDialogFragment"
+            app:destination="@id/memberNumberTooltipDialogFragment" />
+        <action
+            android:id="@+id/action_activateMyAccountDialogFragment_to_signInDialogFragment"
+            app:destination="@id/signInDialogFragment"
+            app:popUpTo="@id/activateMyAccountDialogFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_activateMyAccountDialogFragment_to_resetPasswordDialogFragment"
+            app:destination="@id/resetPasswordDialogFragment" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/activateCustomerDialogFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sign_in.sub_features.activate_member_number.view.ActivateCustomerDialogFragment"
+        android:label="ActivateCustomerDialogFragment">
+        <action
+            android:id="@+id/action_activateCustomerDialogFragment_to_webViewFragment"
+            app:destination="@id/viewTermsWebViewFragment" />
+        <argument
+            android:name="firstName"
+            app:argType="string"
+            app:nullable="false" />
+        <argument
+            android:name="lastName"
+            app:argType="string"
+            app:nullable="false" />
+        <argument
+            android:name="countryCode"
+            app:argType="string"
+            app:nullable="false" />
+        <argument
+            android:name="zipCode"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="memberNumber"
+            app:argType="string"
+            app:nullable="false" />
+        <argument
+            android:name="email"
+            app:argType="string"
+            app:nullable="false" />
+        <argument
+            android:name="phone"
+            app:argType="string" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/memberNumberTooltipDialogFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sign_in.sub_features.member_number_tooltip.view.MemberNumberTooltipDialogFragment"
+        android:label="MemberNumberTooltipDialogFragment">
+        <action
+            android:id="@+id/action_memberNumberTooltipDialogFragment_to_lookUpMemberNumberDialogFragment"
+            app:destination="@id/lookUpMemberNumberDialogFragment" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/resetPasswordDialogFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sign_in.sub_features.reset_password.view.ResetPasswordDialogFragment"
+        android:label="ResetPasswordDialogFragment">
+        <action
+            android:id="@+id/action_resetPasswordDialogFragment_to_lookUpMemberNumberDialogFragment"
+            app:destination="@id/lookUpMemberNumberDialogFragment" />
+        <action
+            android:id="@+id/action_resetPasswordDialogFragment_to_webViewFragment"
+            app:destination="@id/viewTermsWebViewFragment" />
+        <action
+            android:id="@+id/action_resetPasswordDialogFragment_to_chinaChangePasswordFragment"
+            app:destination="@id/chinaChangePasswordFragment" />
+        <argument
+            android:name="userName"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/chinaChangePasswordFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sign_in.sub_features.cn_change_password.view.ChinaChangePasswordFragment"
+        android:label="ChinaChangePasswordFragment"
+        tools:layout="@layout/loyalty_fragment_china_change_password_10">
+        <action
+            android:id="@+id/action_chinaChangePasswordFragment_to_chinaChangePasswordViaEmailFragment"
+            app:destination="@id/chinaChangePasswordViaEmailFragment" />
+        <argument
+            android:name="changePasswordInput"
+            app:argType="com.marriott.mrt.v10.features.loyalty.sign_in.sub_features.cn_change_password.view_model.ChangePasswordInput" />
+        <argument
+            android:name="showViaEmailChangePassword"
+            android:defaultValue="false"
+            app:argType="boolean" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/chinaChangePasswordViaEmailFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sign_in.sub_features.cn_change_password.view.ChinaChangePasswordViaEmailFragment"
+        android:label="ChinaChangePasswordViaEmailFragment">
+        <argument
+            android:name="changePasswordInput"
+            app:argType="com.marriott.mrt.v10.features.loyalty.sign_in.sub_features.cn_change_password.view_model.ChangePasswordInput" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/lookUpMemberNumberDialogFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sign_in.sub_features.look_up_member_number.view.LookUpMemberNumberDialogFragment"
+        android:label="LookUpMemberNumberDialogFragment"
+        tools:layout="@layout/loyalty_fragment_look_up_member_number_dialog_10">
+        <action
+            android:id="@+id/action_lookUpMemberNumberDialogFragment_to_webViewFragment"
+            app:destination="@id/viewTermsWebViewFragment" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/viewTermsWebViewFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sub_features.view_terms.view.ViewTermsWebViewDialogFragment"
+        android:label="ViewTermsWebViewFragment">
+        <argument
+            android:name="url"
+            app:argType="string" />
+
+        <argument
+            android:name="title"
+            android:defaultValue=""
+            app:argType="string"
+            app:nullable="false" />
+
+        <argument
+            android:name="showButton"
+            android:defaultValue="false"
+            app:argType="boolean" />
+    </dialog>
+
+    <!-- Deep link defined in home_10.xml since sign_in.xml is used as a nested graph and should not contain deep links -->
+    <dialog
+        android:id="@+id/joinDialogFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sign_in.sub_features.join.view.JoinDialogFragment"
+        android:label="JoinBonvoyDialogFragment"
+        tools:layout="@layout/loyalty_fragment_join_dialog_10">
+        <action
+            android:id="@+id/action_joinDialogFragment_to_viewTermsWebViewFragment"
+            app:destination="@id/viewTermsWebViewFragment" />
+        <argument
+            android:name="prefillJoinUserInfo"
+            android:defaultValue="@null"
+            app:argType="com.marriott.mrt.v10.core.persistence.models.join.PrefillJoinUserInfo"
+            app:nullable="true" />
+        <action
+            android:id="@+id/action_joinDialogFragment_to_countryListFragment"
+            app:destination="@id/countryListFragment" />
+        <action
+            android:id="@+id/action_joinDialogFragment_to_joinVerifyCodeDialogFragment"
+            app:destination="@id/joinVerifyCodeDialogFragment" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/joinVerifyCodeDialogFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sign_in.sub_features.join.cn_mobile_auth_otp_validation.view.JoinVerifyCodeDialogFragment"
+        android:label="JoinVerifyCodeDialogFragment"
+        tools:layout="@layout/fragment_join_verify_code_dialog_10">
+        <action
+            android:id="@+id/action_joinVerifyCodeDialogFragment_to_viewTermsWebViewFragment"
+            app:destination="@id/viewTermsWebViewFragment" />
+        <argument
+            android:name="transactionId"
+            android:defaultValue=""
+            app:argType="string"
+            app:nullable="false" />
+        <argument
+            android:name="phone"
+            android:defaultValue=""
+            app:argType="string"
+            app:nullable="false" />
+        <argument
+            android:name="checkAccountAssociation"
+            android:defaultValue="true"
+            app:argType="boolean" />
+        <argument
+            android:name="registerMobilePhone"
+            android:defaultValue="false"
+            app:argType="boolean"
+            app:nullable="false" />
+        <argument
+            android:name="isProfileRefresh"
+            android:defaultValue="false"
+            app:argType="boolean"
+            app:nullable="false" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/biometricDialogFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sub_features.biometrics.view.BiometricDialogFragment"
+        android:label="BiometricDialogFragment"
+        tools:layout="@layout/fragment_biometric_dialog_10" />
+
+    <fragment
+        android:id="@+id/onboardingFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.onboarding_phase_one.view.OnboardingFragment"
+        android:label="onboardingFragment">
+
+        <argument
+            android:name="shouldStartJoin"
+            android:defaultValue="false"
+            app:argType="boolean" />
+        <argument
+            android:name="shouldStartSignIn"
+            android:defaultValue="false"
+            app:argType="boolean" />
+
+    </fragment>
+
+    <dialog
+        android:id="@+id/welcomeCelebrationFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.celebration.view.WelcomeCelebrationFragment"
+        android:label="WelcomeCelebrationFragment">
+
+        <argument
+            android:name="celebrationType"
+            android:defaultValue=""
+            app:argType="string"
+            app:nullable="false" />
+
+    </dialog>
+
+    <dialog
+        android:id="@+id/onboardingPhaseOneWelcomeCelebrationFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.onboarding_phase_one.celebration.view.OnboardingPhaseOneWelcomeScreenFragment"
+        android:label="OnboardingPhaseOneWelcomeCelebrationFragment"
+        tools:layout="@layout/loyalty_fragment_onboarding_phase_one_welcome_celebration_10">
+
+    </dialog>
+
+    <dialog
+        android:id="@+id/marketingPushNotificationNudgeFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sub_features.nudges.marketing_push_notification.view.MarketingPushNotificationNudgeFragment"
+        android:label="MarketingPushNotificationNudgeFragment" />
+
+    <dialog
+        android:id="@+id/mrtCelebrationFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.celebration.view.MRTCelebrationFragment"
+        android:label="MRTCelebrationFragment">
+
+        <argument
+            android:name="celebrationType"
+            android:defaultValue=""
+            app:argType="string"
+            app:nullable="false" />
+
+    </dialog>
+
+    <dialog
+        android:id="@+id/featureHighlightsFragment"
+        android:name="com.marriott.mrt.v10.features.common.feature_highlights.view.FeatureHighlightsDialogFragment"
+        android:label="FeatureHighlightsFragment" />
+
+    <dialog
+        android:id="@+id/memberPromptFragment"
+        android:name="com.marriott.mrt.v10.features.booking.sub_features.member_prompt.view.MemberPromptFragment"
+        android:label="MemberPromptFragment">
+        <argument
+            android:name="isQrvMemberRate"
+            android:defaultValue="false"
+            app:argType="boolean" />
+        <argument
+            android:name="title"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="body"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="prefillJoinUserInfo"
+            android:defaultValue="@null"
+            app:argType="com.marriott.mrt.v10.core.persistence.models.join.PrefillJoinUserInfo"
+            app:nullable="true" />
+        <argument
+            android:name="pageSource"
+            android:defaultValue=""
+            app:argType="string" />
+        <argument
+            android:name="qrvRateType"
+            android:defaultValue="NONE"
+            app:argType="com.marriott.mrt.bonvoy_api.apollo.marriott.type.HotelRoomRateRestrictedType" />
+        <action
+            android:id="@+id/member_prompt_to_sign_in"
+            app:destination="@id/signInDialogFragment"
+            app:popUpTo="@id/memberPromptFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/member_prompt_to_join"
+            app:destination="@id/joinDialogFragment"
+            app:popUpTo="@id/memberPromptFragment"
+            app:popUpToInclusive="true" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/oneClickJoinFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sub_features.one_click_join.view.OneClickJoinFragment"
+        android:label="OneClickJoinFragment"
+        tools:layout="@layout/loyalty_fragment_one_click_join_10">
+        <argument
+            android:name="pageSource"
+            android:defaultValue=""
+            app:argType="string" />
+        <action
+            android:id="@+id/action_oneClickJoinFragment_to_signInDialogFragment"
+            app:destination="@id/signInDialogFragment"
+            app:popUpTo="@id/oneClickJoinFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_oneClickJoinFragment_to_joinDialogFragment"
+            app:destination="@id/joinDialogFragment"
+            app:popUpTo="@id/oneClickJoinFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_oneClickJoinFragment_to_viewTermsWebViewFragment"
+            app:destination="@id/viewTermsWebViewFragment" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/wishListPromptFragment"
+        android:name="com.marriott.mrt.v10.features.wishlist.sub_feature.wishlist_signed_out_state_dialog.WishListPromptFragment"
+        android:label="WishListPromptFragment"
+        app:popUpTo="@id/wishListPromptFragment"
+        app:popUpToInclusive="true">
+
+        <action
+            android:id="@+id/wishlist_to_join"
+            app:destination="@id/joinDialogFragment"
+            app:popUpTo="@id/wishListPromptFragment"
+            app:popUpToInclusive="true" />
+
+        <action
+            android:id="@+id/wishlist_to_sign_in"
+            app:destination="@id/signInDialogFragment"
+            app:popUpTo="@id/wishListPromptFragment"
+            app:popUpToInclusive="true" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/enableNotificationFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sub_features.nudges.enable_notification.view.EnableNotificationFragment"
+        android:label="EnableNotificationFragment">
+        <action
+            android:id="@+id/action_notification_fragment_to_welcome_fragment"
+            app:destination="@id/welcomeCelebrationFragment" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/enableNotificationNudgeFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sub_features.nudges.enable_notification.view.EnableNotificationNudgeFragment"
+        android:label="EnableNotificationNudgeFragment" />
+
+    <dialog
+        android:id="@+id/celebrationActionableSharingFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.actionable_sharing.view.CelebrationActionableSharingFragment"
+        android:label="CelebrationActionableSharingFragment">
+
+        <argument
+            android:name="celebrationType"
+            android:defaultValue=""
+            app:argType="string"
+            app:nullable="false" />
+
+    </dialog>
+
+    <dialog
+        android:id="@+id/protectYourAccountPhaseOneDialogFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.onboarding_phase_one.protect_your_account.view.ProtectYourAccountPhaseOneFragment"
+        android:label="ProtectYourAccountPhaseOneFragment">
+
+        <argument
+            android:name="shouldUpdateAuthPref"
+            android:defaultValue="false"
+            app:argType="boolean" />
+
+        <argument
+            android:name="isMFAEnabled"
+            android:defaultValue="false"
+            app:argType="boolean" />
+
+        <action
+            android:id="@+id/action_protectYourAccountPhaseOneDialogFragment_to_mfaFragment"
+            app:destination="@id/mfaFragment"
+            app:popUpTo="@+id/protectYourAccountPhaseOneDialogFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_protectYourAccountPhaseOneDialogFragment_to_enableNotificationFragment"
+            app:destination="@id/enableNotificationFragment" />
+        <action
+            android:id="@+id/action_protectYourAccountPhaseOneDialogFragment_to_marketConsentFragment"
+            app:destination="@id/marketingPushNotificationNudgeFragment" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/protectYourAccountNudgeFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sub_features.nudges.mfa.view.ProtectYourAccountNudgeFragment"
+        android:label="ProtectYourAccountNudgeFragment">
+        <action
+            android:id="@+id/action_protectYourAccountNudgeFragment_to_mfaFragment"
+            app:destination="@id/mfaFragment"
+            app:popUpTo="@+id/protectYourAccountNudgeFragment"
+            app:popUpToInclusive="true" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/eaaMFAFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sign_in.sub_features.eaa.view.EAAMFAFragment"
+        android:label="EAAMFAFragment">
+
+        <argument
+            android:name="eaaModel"
+            app:argType="com.marriott.mrt.v10.core.persistence.models.signIn.EAASignInModel" />
+
+        <argument
+            android:name="hasUserTapped"
+            android:defaultValue="false"
+            app:argType="boolean" />
+
+        <action
+            android:id="@+id/action_eaaMFAFragment_to_webViewFragment"
+            app:destination="@id/webViewFragment" />
+
+    </dialog>
+
+    <fragment
+        android:id="@+id/webViewFragment"
+        android:name="com.marriott.mrt.v10.features.web.standard.view.StandardWebViewFragment"
+        android:label="StandardWebViewFragment">
+        <argument
+            android:name="url"
+            android:defaultValue=""
+            app:argType="string" />
+
+        <argument
+            android:name="title"
+            android:defaultValue=""
+            app:argType="string" />
+    </fragment>
+
+    <dialog
+        android:id="@+id/mobileKeySharedKeysInvitationFragment"
+        android:name="com.marriott.mrt.v10.features.trips.sub_features.mobile_key.shared_keys.view.MobileKeySharedKeysInvitationFragment"
+        android:label="MobileKeySharedKeysInvitationFragment"
+        tools:layout="@layout/nomad_fragment_mobile_key_shared_keys_invitation_10">
+        <argument
+            android:name="sharedKeyToken"
+            android:defaultValue=""
+            app:argType="string"
+            app:nullable="false" />
+        <action
+            android:id="@+id/action_mobileKeySharedKeysInvitationFragment_to_viewTermsWebViewFragment"
+            app:destination="@id/viewTermsWebViewFragment" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/annualEliteProgramFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sub_features.nudges.annual_elite_program.view.AnnualEliteProgramFragment"
+        android:label="AnnualEliteProgramFragment">
+        <action
+            android:id="@+id/action_annualEliteProgramFragment_to_promotionLandingFragment"
+            app:destination="@id/promotionLandingFragment" />
+        <action
+            android:id="@+id/action_annualEliteProgramFragment_to_webViewFragment"
+            app:destination="@id/viewTermsWebViewFragment" />
+    </dialog>
+
+    <fragment
+        android:id="@+id/promotionLandingFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sub_features.promotions.view.PromotionLandingFragment"
+        android:label="allPromotionFragment"
+        tools:layout="@layout/loyalty_fragment_promotion_landing_10">
+        <argument
+            android:name="promotionId"
+            android:defaultValue=""
+            app:argType="string" />
+    </fragment>
+
+    <dialog
+        android:id="@+id/countryListFragment"
+        android:name="com.marriott.mrt.v10.features.common.country_state.view.CountryOrStateListFragment"
+        android:label="CountryListFragment">
+        <argument
+            android:name="countryCode"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="isRegionCodeSelect"
+            android:defaultValue="false"
+            app:argType="boolean" />
+        <argument
+            android:name="isStateList"
+            android:defaultValue="false"
+            app:argType="boolean" />
+
+    </dialog>
+
+    <dialog
+        android:id="@+id/messageDialogFragment"
+        android:name="com.marriott.mrt.v10.features.common.message_dialog.view.MessageDialogFragment"
+        android:label="MessageDialogFragment"
+        tools:layout="@layout/platform_fragment_message_dialog_10">
+        <argument
+            android:name="titleRes"
+            android:defaultValue="0"
+            app:argType="integer" />
+        <argument
+            android:name="bodyRes"
+            android:defaultValue="0"
+            app:argType="integer" />
+        <argument
+            android:name="titleString"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="bodyString"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="detailsResList"
+            android:defaultValue="@null"
+            app:argType="integer[]"
+            app:nullable="true" />
+        <argument
+            android:name="buttonRes"
+            android:defaultValue="0"
+            app:argType="integer" />
+        <argument
+            android:name="button2Res"
+            android:defaultValue="0"
+            app:argType="integer" />
+        <argument
+            android:name="isTitleCenterAligned"
+            android:defaultValue="false"
+            app:argType="boolean" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/profileRefreshNudgeFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sign_in.sub_features.profile_refresh.view.ProfileRefreshNudgeFragment"
+        android:label="ProfileRefreshFragment">
+
+        <action
+            android:id="@+id/action_profileRefreshFragment_to_editPersonalInformationFragment"
+            app:destination="@id/editPersonalInformationFragment" />
+
+        <action
+            android:id="@+id/action_profileRefreshFragment_to_joinVerifyCodeDialogFragment"
+            app:destination="@id/joinVerifyCodeDialogFragment" />
+
+        <argument
+            android:name="isPhoneNumberAuthEnabled"
+            android:defaultValue="true"
+            app:argType="boolean" />
+    </dialog>
+
+    <fragment
+        android:id="@+id/editPersonalInformationFragment"
+        android:name="com.marriott.mrt.v10.features.loyalty.sub_features.edit_personal_info.view.EditPersonalInformationFragment"
+        android:label="EditPersonalInformationFragment"
+        tools:layout="@layout/loyalty_fragment_edit_personal_information_10">
+
+        <action
+            android:id="@+id/action_editPersonalInformationFragment_to_cancelAndDeleteFragment"
+            app:destination="@id/cancelAndDeleteFragment" />
+
+        <action
+            android:id="@+id/action_editPersonalInformationFragment_to_webViewFragment"
+            app:destination="@id/webViewFragment" />
+
+        <argument
+            android:name="shouldTriggerProfileRefresh"
+            android:defaultValue="false"
+            app:argType="boolean" />
+    </fragment>
+    <include app:graph="@navigation/booking_location_selections_10" />
+</navigation>

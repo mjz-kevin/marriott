@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/m_side_by_side_view_title_text_view"
+            style="@style/Text.Body.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_toStartOf="@id/m_side_by_side_view_value_text_view"
+            android:text="@string/LIFETIME_MODAL_YEARS_SILVER_GOLD_PLATINUM"
+            android:focusable="true"/>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/m_side_by_side_view_value_text_view"
+            style="@style/Text.Body.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:focusable="true"/>
+
+    </RelativeLayout>
+</layout>

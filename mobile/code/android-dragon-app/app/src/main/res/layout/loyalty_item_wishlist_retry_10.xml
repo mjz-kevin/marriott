@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.wishlist.adapter.WishListRetryItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.wishlist.adapter.WishListRetryActionCallback" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="80dp"
+        android:background="@color/content_background"
+        android:paddingHorizontal="@dimen/space_xlarge">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/retry_message_text_view"
+            style="@style/Text.Body.Medium"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:ellipsize="end"
+            android:gravity="center_horizontal"
+            android:text="@{item.retryMessageResId}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="@string/HOTEL_AMENITIES_RETRY_MESSAGE" />
+
+        <Button
+            android:id="@+id/retry_button"
+            style="@style/Button.Secondary.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:onClick="@{() -> adapterAction.onRetryClicked()}"
+            android:text="@{item.buttonResId}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/retry_message_text_view"
+            tools:text="@string/HOTEL_AMENITIES_RETRY_BUTTON_LABEL" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

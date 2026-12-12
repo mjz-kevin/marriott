@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="action"
+            type="com.marriott.mrt.v10.ui.common.views.MHeroPropertyActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.ui.common.views.MHeroPropertyItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/hero_constraint_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/content_background"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:onClick="@{() -> action.onHeroViewClicked()}">
+
+        <ImageView
+            android:id="@+id/hero_property_image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clickable="@{item.buttonText != null}"
+            android:contentDescription="@{@string/IMAGE_ROLE_ADA}"
+            android:foreground="@color/overlay_solid"
+            android:importantForAccessibility="no"
+            android:onClick="@{() -> action.onHeroPropertyButtonClicked()}"
+            android:scaleType="centerCrop"
+            app:glideImageUrl="@{item.imageUrl}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:skeletonLoader="@{heroPropertySkeletonView}"
+            tools:src="@drawable/default_image_blank_10" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/hero_property_skeleton_view"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toBottomOf="@id/hero_property_image"
+            app:layout_constraintEnd_toEndOf="@id/hero_property_image"
+            app:layout_constraintStart_toStartOf="@id/hero_property_image"
+            app:layout_constraintTop_toTopOf="@id/hero_property_image"
+            app:skeleton_background="@color/overlay_solid" />
+
+        <ImageView
+            android:id="@+id/hero_property_logo_image"
+            android:layout_width="120dp"
+            android:layout_height="56dp"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter"
+            app:brandLogo="@{item.brandCode}"
+            app:hasUniqueLogo="@{item.hasUniqueLogo}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:propertyCode="@{item.propertyCode}"
+            app:tint="@color/icon_default_inverse"
+            app:topMargin="@{item.logoMarginTop}"
+            tools:src="@drawable/ic_brand_protea_10" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/hero_property_title"
+            style="@style/Text.SubTitle.Medium.Inverse"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/app_margin"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:gravity="center"
+            android:maxLines="2"
+            android:text="@{item.propertyName}"
+            app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/hero_property_logo_image"
+            tools:text="Protea Hotels" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/hero_property_button"
+            style="@style/Button.Text.Carrot.Inverse"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:onClick="@{() -> action.onHeroPropertyButtonClicked()}"
+            android:padding="0dp"
+            app:buttonTextResIdWithVisibility="@{item.buttonText}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/hero_property_title"
+            tools:text="@string/MOBILE_KEY_SHARED_KEY_HOTEL_DETAILS_LINK"
+            tools:visibility="visible" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

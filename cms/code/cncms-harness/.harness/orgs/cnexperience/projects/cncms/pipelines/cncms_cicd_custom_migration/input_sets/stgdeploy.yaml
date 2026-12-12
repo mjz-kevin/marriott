@@ -1,0 +1,260 @@
+inputSet:
+  name: stgdeploy
+  identifier: stgdeploy
+  orgIdentifier: cnexperience
+  projectIdentifier: cncms
+  pipeline:
+    identifier: cncms_cicd_custom_migration
+    template:
+      templateInputs:
+        stages:
+          - stage:
+              identifier: CI
+              template:
+                templateInputs:
+                  type: CI
+                  spec:
+                    execution:
+                      steps:
+                        - insert:
+                            identifier: Pre_Build_Step
+                            steps: ""
+                        - parallel:
+                            - stepGroup:
+                                identifier: push
+                                template:
+                                  templateInputs:
+                                    steps:
+                                      - stepGroup:
+                                          identifier: Docker_Build_and_Push
+                                          template:
+                                            templateInputs:
+                                              steps:
+                                                - step:
+                                                    identifier: Build_and_Push
+                                                    type: BuildAndPushDockerRegistry
+                                                    timeout: 30m
+                        - insert:
+                            identifier: Post_Build_Step
+                            steps: ""
+                  variables:
+                    - name: customtag
+                      type: String
+                      value: chorestgenvmby
+                    - name: app
+                      type: String
+                      value: cncms
+                    - name: dockerfilename
+                      type: String
+                      value: Dockerfile-marriott-fat
+          - parallel:
+              - stage:
+                  identifier: Setup_CD_App
+                  template:
+                    templateInputs:
+                      type: Deployment
+                      spec:
+                        environment:
+                          environmentRef: stg
+                          infrastructureDefinitions:
+                            - identifier: milzacksharedperfrcnsz
+                        service:
+                          serviceRef: cncms
+                          serviceInputs:
+                            serviceDefinition:
+                              type: Kubernetes
+                              spec:
+                                artifacts:
+                                  primary:
+                                    primaryArtifactRef: cncms
+                                    sources:
+                                      - identifier: cncms
+                                        type: DockerRegistry
+                                        spec:
+                                          tag: chorestgenvmby
+                                manifests:
+                                  - manifest:
+                                      identifier: helmvalues
+                                      type: Values
+                                      spec:
+                                        store:
+                                          type: Github
+                                          spec:
+                                            branch: chore-stg-env-mby
+                        execution:
+                          steps:
+                            - insert:
+                                identifier: Predeployment_step
+                                steps: ""
+              - stage:
+                  identifier: Setup_CD_Migration
+                  template:
+                    templateInputs:
+                      type: Deployment
+                      spec:
+                        environment:
+                          environmentRef: stg
+                          infrastructureDefinitions:
+                            - identifier: milzacksharedperfrcnsh
+                        service:
+                          serviceRef: cncmsmigration
+                          serviceInputs:
+                            serviceDefinition:
+                              type: Kubernetes
+                              spec:
+                                artifacts:
+                                  primary:
+                                    primaryArtifactRef: cncms
+                                    sources:
+                                      - identifier: cncms
+                                        type: DockerRegistry
+                                        spec:
+                                          tag: chorestgenvmby
+                                manifests:
+                                  - manifest:
+                                      identifier: helmvalues
+                                      type: Values
+                                      spec:
+                                        store:
+                                          type: Github
+                                          spec:
+                                            branch: chore-stg-env-mby
+                        execution:
+                          steps:
+                            - insert:
+                                identifier: Predeployment_step
+                                steps: ""
+          - parallel:
+              - stage:
+                  identifier: Deploy_Staging_Migration
+                  template:
+                    templateInputs:
+                      type: Deployment
+                      spec:
+                        execution:
+                          steps:
+                            - parallel:
+                                - stepGroup:
+                                    identifier: VerifyCR
+                                    template:
+                                      templateInputs:
+                                        variables:
+                                          - name: chg_number
+                                            type: String
+                                            value: ""
+                            - parallel:
+                                - stepGroup:
+                                    identifier: Create_Monitored_Service
+                                    template:
+                                      templateInputs:
+                                        variables:
+                                          - name: create_monitored_service_enabled
+                                            type: String
+                                            value: "false"
+                                          - name: dynatrace_key_requests
+                                            type: String
+                                            value: ""
+                            - stepGroup:
+                                identifier: Tosca
+                                template:
+                                  templateInputs:
+                                    variables:
+                                      - name: run_events
+                                        type: String
+                                        value: ""
+                                      - name: tosca_enabled
+                                        type: String
+                                        value: "false"
+                            - step:
+                                identifier: Send_Deployment_Results
+                                template:
+                                  templateInputs:
+                                    type: Email
+                                    spec:
+                                      cc: ""
+                        environments:
+                          values:
+                            - environmentRef: stg
+                              deployToAll: false
+                              infrastructureDefinitions:
+                                - identifier: milzacksharedperfrcnsz
+                                - identifier: milzacksharedperfrcnsh
+                      variables:
+                        - name: canary_increment_list
+                          type: String
+                          default: "27"
+                          value: "27"
+                        - name: deploy_timeout
+                          type: String
+                          default: 10m
+                          value: 10m
+              - stage:
+                  identifier: Deploy_Staging
+                  template:
+                    templateInputs:
+                      type: Deployment
+                      spec:
+                        execution:
+                          steps:
+                            - parallel:
+                                - stepGroup:
+                                    identifier: VerifyCR
+                                    template:
+                                      templateInputs:
+                                        variables:
+                                          - name: chg_number
+                                            type: String
+                                            value: ""
+                            - parallel:
+                                - stepGroup:
+                                    identifier: Create_Monitored_Service
+                                    template:
+                                      templateInputs:
+                                        variables:
+                                          - name: create_monitored_service_enabled
+                                            type: String
+                                            value: "false"
+                                          - name: dynatrace_key_requests
+                                            type: String
+                                            value: ""
+                            - stepGroup:
+                                identifier: Tosca
+                                template:
+                                  templateInputs:
+                                    variables:
+                                      - name: run_events
+                                        type: String
+                                        value: ""
+                                      - name: tosca_enabled
+                                        type: String
+                                        value: "false"
+                            - step:
+                                identifier: Send_Deployment_Results
+                                template:
+                                  templateInputs:
+                                    type: Email
+                                    spec:
+                                      cc: ""
+                        environments:
+                          values:
+                            - environmentRef: stg
+                              deployToAll: false
+                              infrastructureDefinitions:
+                                - identifier: milzacksharedperfrcnsh
+                                - identifier: milzacksharedperfrcnsz
+                      variables:
+                        - name: canary_increment_list
+                          type: String
+                          default: "27"
+                          value: "27"
+                        - name: deploy_timeout
+                          type: String
+                          default: 10m
+                          value: 10m
+        properties:
+          ci:
+            codebase:
+              build:
+                type: branch
+                spec:
+                  branch: chore-stg-env-mby

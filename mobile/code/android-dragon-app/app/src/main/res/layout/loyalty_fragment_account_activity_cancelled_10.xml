@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.account_activity.account_activity_cancelled.view_model.AccountActivityCancelledRewardsViewModel" />
+    </data>
+
+    <androidx.constraintlayout.motion.widget.MotionLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/content_background"
+        android:orientation="vertical"
+        app:applyStatusInsetPadding="@{true}"
+        app:layoutDescription="@xml/loyalty_account_details_collapsable_header_scene_10">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/anchor_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/collapsable_header_large_text_view">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/constraint_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/start_header_guideline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_begin="@dimen/space_xlarge" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/end_header_guideline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_end="@dimen/space_xlarge" />
+
+                <com.marriott.mrt.v10.ui.common.views.MSideBySideTextView
+                    android:id="@+id/account_activity_cancelled_points_earned_text_view"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xlarge"
+                    android:paddingTop="@dimen/space_large"
+                    app:layout_constraintEnd_toEndOf="@+id/end_header_guideline"
+                    app:layout_constraintStart_toStartOf="@id/start_header_guideline"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:titleStyle="@style/Text.SubTitle.Large"
+                    app:titleText="@{viewModel.viewState.description}"
+                    app:valueStyle="@style/Text.SubTitle.Large"
+                    app:valueText="@{viewModel.viewState.pointsEarnedOrAwardCount}" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/account_activity_cancelled_cancelled_date_text_view"
+                    style="@style/Text.Label.Small"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:paddingTop="@dimen/space_medium"
+                    app:layout_constraintEnd_toEndOf="@+id/end_header_guideline"
+                    app:layout_constraintStart_toStartOf="@id/start_header_guideline"
+                    app:layout_constraintTop_toBottomOf="@+id/account_activity_cancelled_points_earned_text_view"
+                    app:textWithVisibility="@{viewModel.viewState.cancelledDate}"
+                    tools:text="Canceled May 3, 2022" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/account_activity_cancelled_ordered_date_text_view"
+                    style="@style/Text.Label.Small"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:paddingTop="@dimen/space_small"
+                    android:paddingBottom="@dimen/space_large"
+                    app:layout_constraintEnd_toEndOf="@+id/end_header_guideline"
+                    app:layout_constraintStart_toStartOf="@id/start_header_guideline"
+                    app:layout_constraintTop_toBottomOf="@+id/account_activity_cancelled_cancelled_date_text_view"
+                    app:textWithVisibility="@{viewModel.viewState.orderedDate}"
+                    tools:text="Ordered May 3, 2022" />
+
+                <View
+                    style="@style/Divider.Horizontal"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/border_width_thin"
+                    android:layout_marginTop="@dimen/space_large"
+                    app:layout_constraintEnd_toEndOf="@+id/end_header_guideline"
+                    app:layout_constraintStart_toStartOf="@id/start_header_guideline"
+                    app:layout_constraintTop_toBottomOf="@id/account_activity_cancelled_ordered_date_text_view" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <include
+            android:id="@+id/included_header_layout"
+            layout="@layout/loyalty_account_details_collapsable_header_layout_10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_medium"
+            android:layout_marginEnd="@dimen/space_medium"
+            app:altBackground="@{false}"
+            app:headerOverlineText="@{viewModel.viewState.date}"
+            app:hideRightButton="@{true}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:onLeftAction="@{()->viewModel.navigateBack()}"
+            app:title="@{viewModel.viewState.title}" />
+
+    </androidx.constraintlayout.motion.widget.MotionLayout>
+</layout>

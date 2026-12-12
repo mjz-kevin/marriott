@@ -1,0 +1,192 @@
+pipeline:
+  name: legal-page-deploy
+  identifier: legalpagedeploy
+  projectIdentifier: cncms
+  orgIdentifier: cnexperience
+  tags: {}
+  properties:
+    ci:
+      codebase:
+        connectorRef: org.git
+        repoName: cn-frontend-monorepo
+        build: <+input>
+  stages:
+    - stage:
+        name: Build and Push
+        identifier: build_and_push
+        description: ""
+        type: CI
+        spec:
+          cloneCodebase: true
+          infrastructure:
+            type: KubernetesDirect
+            spec:
+              connectorRef: account.aaddevopsharness
+              namespace: aad-devops-harness
+              serviceAccountName: harness-sa
+              automountServiceAccountToken: true
+              nodeSelector: {}
+              imagePullPolicy: IfNotPresent
+              os: Linux
+          execution:
+            steps:
+              - step:
+                  type: BuildAndPushDockerRegistry
+                  name: DockerBuildAndPush
+                  identifier: docker_build_and_push
+                  timeout: 30m
+                  spec:
+                    connectorRef: org.artifactoryDocker
+                    repo: artifactory.marriott.com/<+org.name>-docker-local/<+org.name>-<+project.name>-legal-page-app
+                    tags:
+                      - <+pipeline.variables.image_tag>
+                    dockerfile: Dockerfile.legal-page
+                    context: .
+                    buildArgs:
+                      CN_CMS_SUBGRAPH_URL: <+pipeline.variables.cn_cms_subgraph_url>
+                      LEGAL_PAGE_STATIC_SLUGS: <+pipeline.variables.legal_page_static_slugs>
+                      NEXT_PUBLIC_ASSET_PREFIX: <+pipeline.variables.next_public_asset_prefix>
+                      NEXT_PUBLIC_CMS_SERVER_URL: <+pipeline.variables.next_public_cms_server_url>
+                      NEXT_PUBLIC_SERVER_URL: <+pipeline.variables.next_public_server_url>
+                      MEDIA_ASSETS_BASE_URL: <+pipeline.variables.media_assets_base_url>
+          caching:
+            enabled: false
+            paths: []
+          buildIntelligence:
+            enabled: false
+        tags: {}
+    - stage:
+        name: Deploy to Kubernetes
+        identifier: deploy_to_kubernetes
+        description: ""
+        type: Deployment
+        spec:
+          deploymentType: Kubernetes
+          service:
+            serviceRef: legalpage
+            serviceInputs:
+              serviceDefinition:
+                type: Kubernetes
+                spec:
+                  manifests:
+                    - manifest:
+                        identifier: values1
+                        type: Values
+                        spec:
+                          store:
+                            type: Github
+                            spec:
+                              branch: <+input>.default(main)
+                  artifacts:
+                    primary:
+                      primaryArtifactRef: legal_page_app
+                      sources:
+                        - identifier: legal_page_app
+                          type: DockerRegistry
+                          spec:
+                            tag: <+input>
+          environment:
+            environmentRef: <+input>
+            deployToAll: false
+            environmentInputs: <+input>
+            serviceOverrideInputs: <+input>
+            infrastructureDefinitions: <+input>
+          execution:
+            steps:
+              - parallel:
+                  - stepGroup:
+                      name: VerifyCR
+                      identifier: VerifyCR
+                      template:
+                        templateRef: account.Verify_Change_Request
+                        versionLabel: 1.0.4
+                        templateInputs:
+                          variables:
+                            - name: chg_number
+                              type: String
+                              value: <+pipeline.variables.change_request_number>
+              - step:
+                  name: Harness approval
+                  identifier: Harness_approval
+                  type: HarnessApproval
+                  timeout: 1d
+                  when:
+                    stageStatus: Success
+                    condition: <+env.type> == "Production" && <+execution.steps.VerifyCR.steps.verify_cr.output.outputVariables.BYPASS_MANUAL_APPROVAL> != "true"
+                  spec:
+                    approvalMessage: |-
+                      Please review and approve deployment of legal-page-app
+                      Environment: <+env.name>
+                      Image Tag: <+pipeline.variables.image_tag>
+                    includePipelineExecutionHistory: true
+                    approvers:
+                      minimumCount: 1
+                      disallowPipelineExecutor: false
+                      userGroups:
+                        - account.<+org.name>_<+project.name>_release_manager
+                    isAutoRejectEnabled: true
+                    approverInputs: []
+              - step:
+                  name: Rollout Deployment
+                  identifier: rolloutDeployment
+                  type: K8sRollingDeploy
+                  timeout: 10m
+                  spec:
+                    skipDryRun: false
+                    pruningEnabled: false
+            rollbackSteps:
+              - step:
+                  name: Rollback Rollout Deployment
+                  identifier: rollbackRolloutDeployment
+                  type: K8sRollingRollback
+                  timeout: 10m
+                  spec:
+                    pruningEnabled: false
+        tags: {}
+        failureStrategies:
+          - onFailure:
+              errors:
+                - AllErrors
+              action:
+                type: StageRollback
+  variables:
+    - name: change_request_number
+      type: String
+      description: ""
+      required: false
+      value: <+input>
+    - name: image_tag
+      type: String
+      description: ""
+      required: true
+      value: <+input>
+    - name: cn_cms_subgraph_url
+      type: String
+      description: ""
+      required: true
+      value: <+input>
+    - name: legal_page_static_slugs
+      type: String
+      description: ""
+      required: true
+      value: <+input>
+    - name: next_public_cms_server_url
+      type: String
+      description: ""
+      required: true
+      value: <+input>
+    - name: next_public_server_url
+      type: String
+      description: ""
+      required: true
+      value: <+input>
+    - name: next_public_asset_prefix
+      type: String
+      description: ""
+      required: true
+      value: <+input>
+    - name: media_assets_base_url
+      type: String
+      description: ""
+      required: true
+      value: <+input>

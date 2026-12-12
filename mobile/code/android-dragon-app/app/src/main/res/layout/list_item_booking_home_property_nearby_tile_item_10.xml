@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.booking.sub_features.home.view_model.adapter_model.PropertyNearbyTileAction" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.booking.sub_features.home.view_model.adapter_model.PropertyNearbyTileItem" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Card.Type1"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:onClick="@{()-> adapterAction.onPropertyNearbyItemClicked(item.propertyCode)}"
+        app:index="@{item.itemIndex}"
+        app:loadMoreResId="@{R.string.IMAGE_GALLERY_SWIPE_TO_LOAD_MORE_ADA}"
+        app:size="@{item.totalCards}"
+        app:stringResId="@{R.string.BOOKING_HOME_CARD_ADA_FORMAT}"
+        app:tileDescription="@{item.tileDescription}"
+        tools:layout_height="156dp"
+        tools:layout_width="171dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/booking_home_nearby_property_image_view"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                app:errorDrawableRes="@{R.drawable.default_image_blank_10}"
+                app:glideImageUrl="@{item.imageUrl}"
+                app:skeletonLoader="@{skeletonBookingHomeNearbyPropertyImageView}"
+                app:layout_constraintHeight_percent=".63"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:src="@drawable/mbop_default_01" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/skeleton_booking_home_nearby_property_image_view"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:cardCornerRadius="@dimen/border_radius_card_sharp"
+                android:importantForAccessibility="no"
+                app:layout_constraintBottom_toBottomOf="@id/booking_home_nearby_property_image_view"
+                app:layout_constraintEnd_toEndOf="@id/booking_home_nearby_property_image_view"
+                app:layout_constraintStart_toStartOf="@id/booking_home_nearby_property_image_view"
+                app:layout_constraintTop_toTopOf="@id/booking_home_nearby_property_image_view"
+                app:skeleton_background="@color/card_border_default" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/booking_home_nearby_property_offer_text_view"
+                style="@style/Text.Label.Overlay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_large"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:placeholderQuantityWithVisibility="@{item.offerBannerValue}"
+                app:pluralsResourceId="@{R.plurals.HOTEL_OFFER_BANNER_TEXT}"
+                tools:text="3 Offers" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/booking_home_nearby_property_title_text_view"
+                style="@style/Text.SubTitle.Small"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:background="@color/card_background"
+                android:gravity="bottom"
+                android:ellipsize="end"
+                android:importantForAccessibility="no"
+                android:includeFontPadding="false"
+                android:text="@{item.title}"
+                android:maxLines="2"
+                app:autoSizeTextType="@integer/auto_text_size_enabled"
+                android:paddingHorizontal="@dimen/space_demi_xlarge"
+                app:layout_constraintBottom_toTopOf="@id/booking_home_nearby_property_distance_text_view"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/booking_home_nearby_property_image_view"
+                app:layout_constraintVertical_chainStyle="packed"
+                tools:text="Marriott Hotels\n test" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/booking_home_nearby_property_distance_text_view"
+                style="@style/Text.Label.Small"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_medium"
+                android:layout_marginTop="@dimen/space_small"
+                android:paddingHorizontal="@dimen/space_demi_xlarge"
+                android:importantForAccessibility="no"
+                android:maxLines="1"
+                app:autoSizeTextType="@integer/auto_text_size_enabled"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/booking_home_nearby_property_title_text_view"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:textWithVisibility="@{item.distance}"
+                tools:text="0.5 mi" />
+
+            <FrameLayout
+                android:id="@+id/bottom_image_guide_view"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layout_constraintBottom_toBottomOf="@id/booking_home_nearby_property_image_view"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/white_section_barrier"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="top"
+                app:constraint_referenced_ids="bottom_image_guide_view, booking_home_nearby_property_title_text_view" />
+
+            <ImageView
+                android:id="@+id/booking_home_nearby_property_icon_image_view"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_large"
+                android:layout_marginBottom="@dimen/space_medium"
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no"
+                android:scaleType="centerInside"
+                android:src="@{item.hotelLogoImageRes}"
+                app:layout_constraintBottom_toTopOf="@id/white_section_barrier"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintWidth_percent=".37"
+                tools:src="@drawable/ic_brand_autograph_10" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+</layout>

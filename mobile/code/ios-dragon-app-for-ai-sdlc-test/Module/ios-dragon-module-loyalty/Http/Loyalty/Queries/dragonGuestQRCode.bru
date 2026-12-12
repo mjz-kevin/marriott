@@ -1,0 +1,38 @@
+meta {
+  name: dragonGuestQRCode
+  type: graphql
+  seq: 2
+}
+
+post {
+  url: https://{{host}}/v1/graph/query/{{requestName}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query dragonGuestQRCode($customerId: ID!, $deviceId: String) {
+      customer(id: $customerId) {
+          qrCode(deviceId: $deviceId) {
+              encryptedPayLoad
+              expireDateTime
+              frstn
+              lstn
+              lvlTypeId
+              refId
+              eliteLvl
+              acctStat
+              accountId
+              dateDTM
+          }
+      }
+  }
+  
+}
+
+body:graphql:vars {
+  {
+    "customerId": "{{alternateCustomerId}}",
+    "deviceId": "{{uuid}} - {{user_name}}"
+  }
+}

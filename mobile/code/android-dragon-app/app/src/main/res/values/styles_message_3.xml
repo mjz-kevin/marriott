@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--https://marriott.invisionapp.com/console/Marriott-Native-Library-3.0-ckqn0bo9zges901y4c7y8b9y7/ckqn0nn57a90j01xe2fcff1n3/inspect-->
+    <style name="MessageInline" />
+
+    <style name="MessageInline.Informative">
+        <item name="cardBackgroundColor">@android:color/transparent</item>
+        <item name="cardCornerRadius">@dimen/border_radius_card_default</item>
+        <item name="cardElevation">@dimen/shadow_none</item>
+        <item name="contentPadding">@dimen/space_large</item>
+        <item name="strokeColor">@color/border_default</item>
+        <item name="strokeWidth">@dimen/border_width_thin</item>
+        <item name="message_body_icon_color">@color/icon_alt</item>
+        <item name="message_body_style">@style/Text.Body.XSmall</item>
+        <item name="message_header_color">@color/default_text</item>
+        <item name="message_body_color">@color/default_text</item>
+        <item name="message_button_text_color">@color/default_text</item>
+        <item name="message_icon">@drawable/ic_info_10</item>
+        <item name="message_icon_color">@color/icon_default</item>
+        <item name="message_header_style">@style/Text.SubTitle.Small</item>
+        <item name="message_close_button_color">@color/icon_default</item>
+    </style>
+
+    <style name="MessageInline.Attention">
+        <item name="cardBackgroundColor">@android:color/transparent</item>
+        <item name="cardCornerRadius">@dimen/border_radius_card_default</item>
+        <item name="cardElevation">@dimen/shadow_none</item>
+        <item name="contentPadding">@dimen/space_large</item>
+        <item name="strokeColor">@color/message_border_attention</item>
+        <item name="strokeWidth">@dimen/border_width_thin</item>
+        <item name="message_body_icon_color">@color/icon_alt</item>
+        <item name="message_body_style">@style/Text.Body.XSmall</item>
+        <item name="message_header_color">@color/default_text</item>
+        <item name="message_body_color">@color/default_text</item>
+        <item name="message_button_text_color">@color/default_text</item>
+        <item name="message_icon">@drawable/ic_info_10</item>
+        <item name="message_icon_color">@color/icon_action_alt</item>
+        <item name="message_header_style">@style/Text.SubTitle.Small</item>
+        <item name="message_close_button_color">@color/icon_default</item>
+    </style>
+
+    <style name="MessageInline.Error">
+        <item name="cardBackgroundColor">@android:color/transparent</item>
+        <item name="cardCornerRadius">@dimen/border_radius_card_default</item>
+        <item name="cardElevation">@dimen/shadow_none</item>
+        <item name="contentPadding">@dimen/space_large</item>
+        <item name="strokeColor">@color/message_border_error</item>
+        <item name="strokeWidth">@dimen/border_width_thin</item>
+        <item name="message_body_icon_color">@color/icon_alt</item>
+        <item name="message_body_style">@style/Text.Body.XSmall</item>
+        <item name="message_header_color">@color/default_text</item>
+        <item name="message_body_color">@color/default_text</item>
+        <item name="message_button_text_color">@color/default_text</item>
+        <item name="message_icon">@drawable/ic_info_10</item>
+        <item name="message_icon_color">@color/message_border_error</item>
+        <item name="message_header_style">@style/Text.SubTitle.Small</item>
+        <item name="message_close_button_color">@color/icon_default</item>
+    </style>
+
+    <style name="MessageInline.Branded">
+        <item name="cardBackgroundColor">@android:color/transparent</item>
+        <item name="cardCornerRadius">@dimen/border_radius_card_default</item>
+        <item name="cardElevation">@dimen/shadow_none</item>
+        <item name="contentPadding">@dimen/space_large</item>
+        <item name="strokeColor">@color/border_default</item>
+        <item name="strokeWidth">@dimen/border_width_thin</item>
+        <item name="message_body_icon_color">@color/icon_alt</item>
+        <item name="message_body_style">@style/Text.Body.XSmall</item>
+        <item name="message_header_color">@color/default_text</item>
+        <item name="message_body_color">@color/default_text</item>
+        <item name="message_button_text_color">@color/default_text</item>
+        <item name="message_icon">@drawable/ic_info_10</item>
+        <item name="message_icon_color">@color/icon_default</item>
+        <item name="message_header_style">@style/Text.SubTitle.Small</item>
+        <item name="message_close_button_color">@color/icon_default</item>
+    </style>
+
+    <style name="MessageInline.Icon">
+        <item name="cardBackgroundColor">@android:color/transparent</item>
+        <item name="cardCornerRadius">@dimen/border_radius_card_default</item>
+        <item name="cardElevation">@dimen/shadow_none</item>
+        <item name="contentPadding">@dimen/space_large</item>
+        <item name="strokeColor">@color/border_default</item>
+        <item name="strokeWidth">@dimen/border_width_thin</item>
+        <item name="message_body_icon_color">@color/icon_alt</item>
+        <item name="message_body_style">@style/Text.Body.XSmall</item>
+        <item name="message_header_color">@color/default_text</item>
+        <item name="message_body_color">@color/default_text</item>
+        <item name="message_button_text_color">@color/default_text</item>
+        <item name="message_icon">@drawable/ic_light_bulb_10</item>
+        <item name="message_header_style">@style/Text.SubTitle.Small</item>
+        <item name="message_close_button_color">@color/icon_default</item>
+    </style>
+
+    <style name="MessageInline.Badge">
+        <item name="cardBackgroundColor">@android:color/transparent</item>
+        <item name="cardCornerRadius">@dimen/border_radius_card_default</item>
+        <item name="cardElevation">@dimen/shadow_none</item>
+        <item name="contentPadding">@dimen/space_large</item>
+        <item name="strokeColor">@color/border_default</item>
+        <item name="strokeWidth">@dimen/border_width_thin</item>
+        <item name="message_body_icon_color">@color/icon_alt</item>
+        <item name="message_body_style">@style/Text.Body.XSmall</item>
+        <item name="message_header_color">@color/default_text</item>
+        <item name="message_body_color">@color/default_text</item>
+        <item name="message_button_text_color">@color/default_text</item>
+        <item name="message_header_style">@style/Text.SubTitle.Small</item>
+        <item name="message_close_button_color">@color/icon_default</item>
+    </style>
+</resources>

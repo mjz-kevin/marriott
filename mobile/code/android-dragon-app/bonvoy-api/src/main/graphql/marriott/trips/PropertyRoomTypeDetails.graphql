@@ -1,0 +1,16 @@
+query androidPropertyRoomTypeDetails($propertyId: ID!, $roomId: ID!) {
+    property(id: $propertyId) {
+        ... on Hotel {
+            roomTypeById(roomId: $roomId) {
+                name
+                description
+                details {
+                    type {
+                        description
+                    }
+                    descriptions
+                }
+            }
+        }
+    }
+}

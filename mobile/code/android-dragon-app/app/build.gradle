@@ -1,0 +1,903 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+import java.text.SimpleDateFormat
+
+plugins {
+    id 'com.android.application'
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.kapt)
+    alias(libs.plugins.kotlin.ksp)
+    alias(libs.plugins.kotlin.parcelize)
+    id "androidx.navigation.safeargs.kotlin"
+    id 'embrace-swazzler'
+    id 'com.google.gms.google-services'
+    alias(libs.plugins.hilt.android)
+    alias(libs.plugins.compose.compiler)
+    id 'com.google.android.gms.oss-licenses-plugin'
+
+}
+
+apply from: '../gradle/git-hooks.gradle.kts'
+apply from: '../gradle/wechat-wxapi.gradle'
+
+/**
+ * Excluding all dependencies on httpcomponents solves the 400+ errors/warnings when building
+ */
+configurations {
+    ajc
+    all*.exclude group: 'org.apache.httpcomponents', module: 'httpclient'
+}
+
+allprojects {
+    repositories {
+        mavenCentral()
+        google()
+        maven {
+            // Google Maven Repository
+            url 'https://maven.google.com'
+        }
+        flatDir {
+            dirs 'libs', '../lockframework/libs', '../bonvoy-china/libs'
+        }
+        gradlePluginPortal()
+        maven {
+            url = 'https://maven.cnb.cool/tencent/cloud/EdgeOne/repo-android/-/packages/'
+            credentials {
+                username = "${getConfigBuildProperty("EDGE_ONE_REPO_USER")}"
+                password = "${getConfigBuildProperty("EDGE_ONE_REPO_PW")}"
+            }
+        }
+    }
+}
+
+def static getBuildTime() {
+    def simpleDateFormat = new SimpleDateFormat("EEE MMM d HH:mm:ss z yyyy")
+    simpleDateFormat.setTimeZone(TimeZone.getTimeZone("America/New_York"))
+    return simpleDateFormat.format(new Date())
+}
+
+
+def static getBuildNumber() {
+    return System.env.BUILD_NUMBER ? "$System.env.BUILD_NUMBER".toInteger() : 1000
+
+}
+
+def static getAppName() {
+    return "万豪旅享家"
+}
+
+def static isGoldBuild() {
+    return System.env.IS_GOLD_BUILD ? "$System.env.IS_GOLD_BUILD".toBoolean() : false
+}
+
+def static isBuildWithAppDome() {
+    return System.env.IS_APPDOME_APPLIED ? "$System.env.IS_APPDOME_APPLIED".toBoolean() : true
+}
+
+def static getLocalCmsPreviewSecret() {
+    return System.env.LOCALCMS_PREVIEWSECRET ? "$System.env.LOCALCMS_PREVIEWSECRET" : ""
+}
+
+/**
+ * App Version Settings
+ */
+def AppVersionName = "11.15.0"
+def one_app_id = "com.marriott.mrt"
+def app_name = getAppName()
+def buildNumber = getBuildNumber()
+// BRANCH Configuaration
+def branch_io_test_link = "marriott.test-app.link"
+def branch_io_alternate_test_link = "marriott.test-app.link"
+def branch_io_prod_link = "marriott.app.link"
+def branch_io_alternate_prod_link = "marriott-alternate.app.link"
+def branch_io_subdomain_link = "app.marriott.com"
+
+def map_key_name_baidu = "com.baidu.lbsapi.API_KEY"
+
+def cn_push_host_name = "com.marriott.mrt.cn"
+
+def global_scheme = "marriott"
+def cn_scheme = "marriottcn"
+
+
+task appdomify(type: Exec) {
+    //Read build path from commandline
+    def buildPath = ''
+    if (project.hasProperty("buildpath")) {
+        println "Build path found :" + buildpath
+        buildPath = buildpath
+    }
+    //Read fusion set id.If fusion set id is not passed through commandline, it should be configure with environment variable "APPDOME_ANDROID_FS_ID"
+    def fusionSetId = ''
+    if (project.hasProperty("fusionsetid")) {
+        println "Fusion set found :" + fusionsetid
+        fusionSetId = fusionsetid
+    }
+    // Read team id if available.If team id is not passed through commandline, it should be configure with environment variable "APPDOME_TEAM_ID"
+    def teamId = ''
+    if (project.hasProperty("teamid")) {
+        println "Team id found :" + teamid
+        teamId = teamid
+    }
+    // Read API key if available. If API key is not passed through commandline, it should be configure with environment variable "APPDOME_API_KEY"
+    def apiKey = ''
+    if (project.hasProperty("apikey")) {
+        apiKey = apikey
+    }
+
+    if (!buildPath.isEmpty()
+            && buildPath.lastIndexOf('/') + 1 < buildPath.length()) {
+        def buildFileName = buildPath.substring(buildPath.lastIndexOf('/') + 1)
+        def outputDir = buildPath.substring(0, buildPath.lastIndexOf('/'))
+        def outputFile = "${outputDir}/AppDome-${buildFileName}"
+        //copy release key
+        def props = new Properties()
+        props.load(new FileInputStream(project.file("release.properties")))
+        // Prepare the command to appdome the build
+        def command = new LinkedList<String>()
+        command.add("python3")
+        command.add("../tools/appdome-cli/appdome_api.py")
+        command.add("--app")
+        command.add("${buildPath}")
+        command.add("--sign_on_appdome")
+        command.add("--keystore")
+        command.add("${props.keyStore}")
+        command.add("--keystore_pass")
+        command.add("${props.keyStorePassword}")
+        command.add("--keystore_alias")
+        command.add("${props.keyAlias}")
+        command.add("--key_pass")
+        command.add("${props.keyAliasPassword}")
+        command.add("--output")
+        command.add("${outputFile}")
+        command.add("--certificate_output")
+        command.add("${outputDir}/certificate.pdf")
+        if (!fusionSetId.isEmpty()) {
+            command.add("-f")
+            command.add("${fusionSetId}")
+        }
+        if (!teamId.isEmpty()) {
+            command.add("-t")
+            command.add("${teamId}")
+        }
+        if (!apiKey.isEmpty()) {
+            command.add("-key")
+            command.add("${apiKey}")
+        }
+        //execute the command
+        commandLine command.toArray()
+    }
+
+}
+
+
+android {
+    namespace 'com.marriott.mrt'
+    compileSdk rootProject.ext.config.compileSdkVersion
+
+    defaultConfig {
+        minSdk rootProject.ext.config.minSdkVersion
+        targetSdk rootProject.ext.config.targetSdkVersion
+        versionCode buildNumber
+        versionName "${AppVersionName}"
+        buildConfigField "String", "BUILD_TIME", "\"${getBuildTime()}\""
+        buildConfigField "Boolean", "IS_GOLD_BUILD", "${isGoldBuild()}"
+        buildConfigField "Boolean", "IS_APPDOME_APPLIED", "${isBuildWithAppDome()}"
+        buildConfigField "String", "LOCALCMS_PREVIEWSECRET", "\"${getLocalCmsPreviewSecret()}\""
+        // This block is different from the one you use to link Gradle
+        // to your CMake or ndk-build script.
+        externalNativeBuild {
+            // For ndk-build, instead use the ndkBuild block.
+            cmake {
+                // Passes optional arguments to CMake.
+                arguments "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
+            }
+        }
+        // For Ui automation
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunnerArguments ["android.test.orchestrator"] = 'true'
+        testInstrumentationRunnerArguments clearPackageData: 'true'
+
+        ksp {
+            arg("room.schemaLocation", "$projectDir/schemas")
+            arg("room.incremental", "true")
+        }
+        project.ext.AppVersionName = AppVersionName
+        rootProject.prepareConfigVariables()
+    }
+
+    packagingOptions {
+        resources {
+            excludes += [
+                    'META-INF/LICENSE.txt',
+                    'META-INF/NOTICE.txt',
+                    'META-INF/DEPENDENCIES.txt',
+                    'META-INF/DEPENDENCIES',
+                    'META-INF/LICENSE.txt',
+                    'META-INF/LICENSE',
+                    'META-INF/NOTICE.txt',
+                    'META-INF/NOTICE',
+                    'META-INF/LGPL2.1'
+            ]
+        }
+        jniLibs {
+            sourceSets {
+                main {
+                    jniLibs.srcDir 'libs'
+                }
+            }
+            useLegacyPackaging false
+        }
+    }
+
+    buildFeatures {
+        dataBinding true
+        compose true
+    }
+
+    signingConfigs {
+        /**
+         * Marriott
+         */
+        debug {
+            storeFile file("debug.keystore")
+        }
+        release {
+            def actionRunner = System.getenv("IS_ACTION_RUNNER")
+            if (actionRunner != null && !!actionRunner) {
+                storeFile file("signing.keystore")
+                storePassword System.getenv("SIGNING_STORE_PASSWORD")
+                keyAlias System.getenv("SIGNING_KEY_ALIAS")
+                keyPassword System.getenv("SIGNING_KEY_PASSWORD")
+            } else {
+                def props = new Properties()
+                def signingKeyFile = "release.properties" // Marriott and One use the same key
+                props.load(new FileInputStream(project.file(signingKeyFile)))
+                storeFile project.file(props.keyStore)
+                storePassword props.keyStorePassword
+                keyAlias props.keyAlias
+                keyPassword props.keyAliasPassword
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            versionNameSuffix '-DEBUG'
+            debuggable true
+            signingConfig signingConfigs.debug
+            resValue "bool", "debug_menu_enabled_default", "true"
+
+            buildConfigField "String", "WECHAT_SDK_APP_ID", "\"${rootProject.getConfigBuildProperty("WECHAT_SDK_APP_ID_DEBUG")}\""
+        }
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.txt'
+            zipAlignEnabled true
+            resValue "bool", "debug_menu_enabled_default", "false"
+
+            buildConfigField "String", "WECHAT_SDK_APP_ID", "\"${rootProject.getConfigBuildProperty("WECHAT_SDK_APP_ID_RELEASE")}\""
+        }
+    }
+
+    flavorDimensions "environment"
+    /**
+     * This defines the product flavors, and allows us to
+     * create the separate directories and config files for each
+     */
+    productFlavors {
+        oneDev1 {
+            dimension "environment"
+            apply plugin: 'com.huawei.agconnect'
+            ext.useGoogleGcm = false
+            versionName = "${AppVersionName}-" + buildNumber + "-DEV1"
+            applicationId "${one_app_id}_dev1"
+            resValue "string", "app_name", "${app_name} Dev1"
+            resValue "string", "debug_app_name", "Debug Dev1"
+            manifestPlaceholders = [global_scheme           : "${global_scheme}",
+                                    cn_scheme               : "${cn_scheme}",
+                                    pushNotificationHostName: applicationId,
+                                    webHostName             : "mobile",
+                                    branch_io_test_mode     : "true",
+                                    branch_io_link          : "${branch_io_test_link}",
+                                    branch_io_alternate_link: "${branch_io_alternate_test_link}",
+                                    branch_io_subdomain_link: "${branch_io_subdomain_link}",
+                                    map_name                : "${map_key_name_baidu}",
+                                    map_key                 : "${getConfigBuildProperty("map_baidu_key_tst")}",
+                                    /** TPNS Keys current active endpoint - Singapore **/
+                                    XG_ACCESS_ID            : "${getConfigBuildProperty("XG_ACCESS_ID_Guangzhou_Tst")}",
+                                    XG_ACCESS_KEY           : "${getConfigBuildProperty("XG_ACCESS_KEY_Guangzhou_Tst")}",
+                                    VIVO_APPID              : "",
+                                    VIVO_APPKEY             : "",
+                                    cnPushHostName          : "${cn_push_host_name}",
+                                    UMENG_APP_KEY           : "${getConfigBuildProperty("UMENG_APP_KEY_DEV")}",
+                                    hiddenDebugEnabled      : "true",
+                                    buildType               : "dev1"
+            ]
+            buildConfigField "String", "CN_PUSH_HOST_NAME", "\"${cn_push_host_name}\""
+            buildConfigField "Boolean", "IS_PROD", Boolean.toString(false)
+            buildConfigField "String", "BRANCH_IO_LINK", "\"${branch_io_test_link}\""
+            buildConfigField "String", "BRANCH_IO_ALT_LINK", "\"${branch_io_alternate_test_link}\""
+            buildConfigField "String", "BRANCH_IO_SUBDOMAIN_LINK", "\"${branch_io_subdomain_link}\""
+            buildConfigField "Boolean", "IS_BRANCH_IO_TEST_MODE", Boolean.toString(false)
+            /** MI Push Keys **/
+            buildConfigField "String", "MI_PUSH_APP_ID", "\"${rootProject.getConfigBuildProperty("MI_PUSH_APP_ID_Tst")}\""
+            buildConfigField "String", "MI_PUSH_APP_KEY", "\"${rootProject.getConfigBuildProperty("MI_PUSH_APP_KEY_Tst")}\""
+            buildConfigField "String", "OPPO_PUSH_APP_ID", "\"${rootProject.getConfigBuildProperty("OPPO_PUSH_APP_ID_Tst")}\""
+            buildConfigField "String", "OPPO_PUSH_APP_KEY", "\"${rootProject.getConfigBuildProperty("OPPO_PUSH_APP_KEY_Tst")}\""
+        }
+        onePerf {
+            dimension "environment"
+            apply plugin: 'com.huawei.agconnect'
+            ext.useGoogleGcm = false
+            versionName = "${AppVersionName}-" + buildNumber + "-PERF"
+            applicationId "${one_app_id}_perf"
+            resValue "string", "app_name", "${app_name} Perf"
+            resValue "string", "debug_app_name", "Debug Perf"
+            manifestPlaceholders = [global_scheme           : "${global_scheme}",
+                                    cn_scheme               : "${cn_scheme}",
+                                    pushNotificationHostName: applicationId,
+                                    webHostName             : "mobile",
+                                    branch_io_test_mode     : "true",
+                                    branch_io_link          : "${branch_io_test_link}",
+                                    branch_io_alternate_link: "${branch_io_alternate_test_link}",
+                                    branch_io_subdomain_link: "${branch_io_subdomain_link}",
+                                    map_name                : "${map_key_name_baidu}",
+                                    map_key                 : "${getConfigBuildProperty("map_baidu_key_tst")}",
+                                    /** TPNS Keys current active endpoint - Singapore **/
+                                    XG_ACCESS_ID            : "${getConfigBuildProperty("XG_ACCESS_ID_Guangzhou_Tst")}",
+                                    XG_ACCESS_KEY           : "${getConfigBuildProperty("XG_ACCESS_KEY_Guangzhou_Tst")}",
+                                    VIVO_APPID              : "",
+                                    VIVO_APPKEY             : "",
+                                    cnPushHostName          : "${cn_push_host_name}",
+                                    UMENG_APP_KEY           : "${getConfigBuildProperty("UMENG_APP_KEY_DEV")}",
+                                    hiddenDebugEnabled      : "true",
+                                    buildType               : "perf"
+            ]
+            buildConfigField "String", "CN_PUSH_HOST_NAME", "\"${cn_push_host_name}\""
+            buildConfigField "Boolean", "IS_PROD", Boolean.toString(false)
+            buildConfigField "String", "BRANCH_IO_LINK", "\"${branch_io_test_link}\""
+            buildConfigField "String", "BRANCH_IO_ALT_LINK", "\"${branch_io_alternate_test_link}\""
+            buildConfigField "String", "BRANCH_IO_SUBDOMAIN_LINK", "\"${branch_io_subdomain_link}\""
+            buildConfigField "Boolean", "IS_BRANCH_IO_TEST_MODE", Boolean.toString(true)
+            buildConfigField "String", "MI_PUSH_APP_ID", "\"${rootProject.getConfigBuildProperty("MI_PUSH_APP_ID_Tst")}\""
+            buildConfigField "String", "MI_PUSH_APP_KEY", "\"${rootProject.getConfigBuildProperty("MI_PUSH_APP_KEY_Tst")}\""
+            buildConfigField "String", "OPPO_PUSH_APP_ID", "\"${rootProject.getConfigBuildProperty("OPPO_PUSH_APP_ID_Tst")}\""
+            buildConfigField "String", "OPPO_PUSH_APP_KEY", "\"${rootProject.getConfigBuildProperty("OPPO_PUSH_APP_KEY_Tst")}\""
+        }
+
+        oneProd {
+            dimension "environment"
+            apply plugin: 'com.huawei.agconnect'
+            ext.useGoogleGcm = false
+            versionName = "${AppVersionName}" + (isGoldBuild() ? "" : "-ProdTest")
+            applicationId "${one_app_id}"
+            resValue "string", "app_name", "${app_name}"
+            resValue "string", "debug_app_name", "Debug"
+            manifestPlaceholders = [global_scheme           : "${global_scheme}",
+                                    cn_scheme               : "${cn_scheme}",
+                                    pushNotificationHostName: applicationId,
+                                    webHostName             : "mobile",
+                                    branch_io_test_mode     : "false",
+                                    branch_io_link          : "${branch_io_prod_link}",
+                                    branch_io_alternate_link: "${branch_io_alternate_prod_link}",
+                                    branch_io_subdomain_link: "${branch_io_subdomain_link}",
+                                    map_name                : "${map_key_name_baidu}",
+                                    map_key                 : "${getConfigBuildProperty("map_baidu_key_prod")}",
+                                    /** TPNS Keys **/
+                                    XG_ACCESS_ID            : "${getConfigBuildProperty("XG_ACCESS_ID_Guangzhou_Prod")}",
+                                    XG_ACCESS_KEY           : "${getConfigBuildProperty("XG_ACCESS_KEY_Guangzhou_Prod")}",
+                                    VIVO_APPID              : "${getConfigBuildProperty("VIVO_APPID_prod")}",
+                                    VIVO_APPKEY             : "${getConfigBuildProperty("VIVO_APPKEY_prod")}",
+                                    cnPushHostName          : "${cn_push_host_name}",
+                                    UMENG_APP_KEY           : "${getConfigBuildProperty("UMENG_APP_KEY_PROD")}",
+                                    hiddenDebugEnabled      : "${!isGoldBuild()}",
+                                    buildType               : "prod"
+
+
+            ]
+            buildConfigField "String", "CN_PUSH_HOST_NAME", "\"${cn_push_host_name}\""
+            buildConfigField "Boolean", "IS_PROD", Boolean.toString(true)
+            buildConfigField "String", "BRANCH_IO_LINK", "\"${branch_io_prod_link}\""
+            buildConfigField "String", "BRANCH_IO_ALT_LINK", "\"${branch_io_alternate_prod_link}\""
+            buildConfigField "String", "BRANCH_IO_SUBDOMAIN_LINK", "\"${branch_io_subdomain_link}\""
+            buildConfigField "Boolean", "IS_BRANCH_IO_TEST_MODE", Boolean.toString(false)
+            /** MI Push Keys **/
+            buildConfigField "String", "MI_PUSH_APP_ID", "\"${rootProject.getConfigBuildProperty("MI_PUSH_APP_ID_Prod")}\""
+            buildConfigField "String", "MI_PUSH_APP_KEY", "\"${rootProject.getConfigBuildProperty("MI_PUSH_APP_KEY_Prod")}\""
+            buildConfigField "String", "OPPO_PUSH_APP_ID", "\"${rootProject.getConfigBuildProperty("OPPO_PUSH_APP_ID_Prod")}\""
+            buildConfigField "String", "OPPO_PUSH_APP_KEY", "\"${rootProject.getConfigBuildProperty("OPPO_PUSH_APP_KEY_Prod")}\""
+        }
+
+        oneStg {
+            dimension "environment"
+            apply plugin: 'com.huawei.agconnect'
+            ext.useGoogleGcm = false
+            versionName = "${AppVersionName}-" + buildNumber + "-STG"
+            applicationId "${one_app_id}_stg_cn"
+            resValue "string", "app_name", "${app_name} Stg"
+            resValue "string", "debug_app_name", "Debug Stg"
+            manifestPlaceholders = [global_scheme           : "${global_scheme}",
+                                    cn_scheme               : "${cn_scheme}",
+                                    pushNotificationHostName: applicationId,
+                                    webHostName             : "mobile",
+                                    branch_io_test_mode     : "true",
+                                    branch_io_link          : "${branch_io_test_link}",
+                                    branch_io_alternate_link: "${branch_io_alternate_test_link}",
+                                    branch_io_subdomain_link: "${branch_io_subdomain_link}",
+                                    map_name                : "${map_key_name_baidu}",
+                                    map_key                 : "${getConfigBuildProperty("map_baidu_key_tst")}",
+                                    /** TPNS Keys **/
+                                    XG_ACCESS_ID            : "${getConfigBuildProperty("XG_ACCESS_ID_Guangzhou_Tst")}",
+                                    XG_ACCESS_KEY           : "${getConfigBuildProperty("XG_ACCESS_KEY_Guangzhou_Tst")}",
+                                    VIVO_APPID              : "",
+                                    VIVO_APPKEY             : "",
+                                    cnPushHostName          : "${cn_push_host_name}",
+                                    UMENG_APP_KEY           : "${getConfigBuildProperty("UMENG_APP_KEY_DEV")}",
+                                    hiddenDebugEnabled      : "true",
+                                    buildType               : "stg"
+            ]
+            buildConfigField "String", "CN_PUSH_HOST_NAME", "\"${cn_push_host_name}\""
+            buildConfigField "Boolean", "IS_PROD", Boolean.toString(false)
+            buildConfigField "String", "BRANCH_IO_LINK", "\"${branch_io_test_link}\""
+            buildConfigField "String", "BRANCH_IO_ALT_LINK", "\"${branch_io_alternate_test_link}\""
+            buildConfigField "String", "BRANCH_IO_SUBDOMAIN_LINK", "\"${branch_io_subdomain_link}\""
+            buildConfigField "Boolean", "IS_BRANCH_IO_TEST_MODE", Boolean.toString(false)
+            /** MI Push Keys **/
+            buildConfigField "String", "MI_PUSH_APP_ID", "\"${rootProject.getConfigBuildProperty("MI_PUSH_APP_ID_Tst")}\""
+            buildConfigField "String", "MI_PUSH_APP_KEY", "\"${rootProject.getConfigBuildProperty("MI_PUSH_APP_KEY_Tst")}\""
+            buildConfigField "String", "OPPO_PUSH_APP_ID", "\"${rootProject.getConfigBuildProperty("OPPO_PUSH_APP_ID_Tst")}\""
+            buildConfigField "String", "OPPO_PUSH_APP_KEY", "\"${rootProject.getConfigBuildProperty("OPPO_PUSH_APP_KEY_Tst")}\""
+        }
+
+        oneTst { // Build for China - XG_ACCESS_ID & XG_ACCESS_KEY points to Singapore endpoint
+            dimension "environment"
+            getIsDefault().set(true)
+            apply plugin: 'com.huawei.agconnect'
+            ext.useGoogleGcm = false
+            versionName = "${AppVersionName}-" + buildNumber + "-TST"
+            applicationId "${one_app_id}_tst_cn"
+            resValue "string", "app_name", "${app_name} - TST"
+            resValue "string", "debug_app_name", "Debug Tst"
+            manifestPlaceholders = [global_scheme           : "${global_scheme}",
+                                    cn_scheme               : "${cn_scheme}",
+                                    pushNotificationHostName: applicationId,
+                                    webHostName             : "mobile",
+                                    branch_io_test_mode     : "true",
+                                    branch_io_link          : "${branch_io_test_link}",
+                                    branch_io_alternate_link: "${branch_io_alternate_test_link}",
+                                    branch_io_subdomain_link: "${branch_io_subdomain_link}",
+                                    map_name                : "${map_key_name_baidu}",
+                                    map_key                 : "${getConfigBuildProperty("map_baidu_key_tst")}",
+                                    /** TPNS Keys current active endpoint - Singapore **/
+                                    XG_ACCESS_ID            : "${getConfigBuildProperty("XG_ACCESS_ID_Guangzhou_Tst")}",
+                                    XG_ACCESS_KEY           : "${getConfigBuildProperty("XG_ACCESS_KEY_Guangzhou_Tst")}",
+                                    VIVO_APPID              : "",
+                                    VIVO_APPKEY             : "",
+                                    cnPushHostName          : "${cn_push_host_name}",
+                                    UMENG_APP_KEY           : "${getConfigBuildProperty("UMENG_APP_KEY_DEV")}",
+                                    hiddenDebugEnabled      : "true",
+                                    buildType               : "tst"
+            ]
+            buildConfigField "String", "CN_PUSH_HOST_NAME", "\"${cn_push_host_name}\""
+            buildConfigField "Boolean", "IS_PROD", Boolean.toString(false)
+            buildConfigField "String", "BRANCH_IO_LINK", "\"${branch_io_test_link}\""
+            buildConfigField "String", "BRANCH_IO_ALT_LINK", "\"${branch_io_alternate_test_link}\""
+            buildConfigField "String", "BRANCH_IO_SUBDOMAIN_LINK", "\"${branch_io_subdomain_link}\""
+            buildConfigField "Boolean", "IS_BRANCH_IO_TEST_MODE", Boolean.toString(false)
+            /** MI Push Keys **/
+            buildConfigField "String", "MI_PUSH_APP_ID", "\"${rootProject.getConfigBuildProperty("MI_PUSH_APP_ID_Tst")}\""
+            buildConfigField "String", "MI_PUSH_APP_KEY", "\"${rootProject.getConfigBuildProperty("MI_PUSH_APP_KEY_Tst")}\""
+            buildConfigField "String", "OPPO_PUSH_APP_ID", "\"${rootProject.getConfigBuildProperty("OPPO_PUSH_APP_ID_Tst")}\""
+            buildConfigField "String", "OPPO_PUSH_APP_KEY", "\"${rootProject.getConfigBuildProperty("OPPO_PUSH_APP_KEY_Tst")}\""
+        }
+        oneTst2 { // Build for China - XG_ACCESS_ID & XG_ACCESS_KEY points to Singapore endpoint
+            dimension 'environment'
+            apply plugin: 'com.huawei.agconnect'
+            ext.useGoogleGcm = false
+            versionName = "${AppVersionName}-" + buildNumber + "-TST2"
+            applicationId "${one_app_id}_tst2_cn"
+            resValue "string", "app_name", "${app_name} - TST2"
+            resValue "string", "debug_app_name", "Debug Tst2"
+            manifestPlaceholders = [global_scheme           : "${global_scheme}",
+                                    cn_scheme               : "${cn_scheme}",
+                                    pushNotificationHostName: applicationId,
+                                    webHostName             : "mobile",
+                                    branch_io_test_mode     : "true",
+                                    branch_io_link          : "${branch_io_test_link}",
+                                    branch_io_alternate_link: "${branch_io_alternate_test_link}",
+                                    branch_io_subdomain_link: "${branch_io_subdomain_link}",
+                                    map_name                : "${map_key_name_baidu}",
+                                    map_key                 : "${getConfigBuildProperty("map_baidu_key_tst")}",
+                                    /** TPNS Keys current active endpoint - Singapore **/
+                                    XG_ACCESS_ID            : "",
+                                    XG_ACCESS_KEY           : "",
+                                    VIVO_APPID              : "",
+                                    VIVO_APPKEY             : "",
+                                    cnPushHostName          : "${cn_push_host_name}",
+                                    UMENG_APP_KEY           : "${getConfigBuildProperty("UMENG_APP_KEY_DEV")}",
+                                    hiddenDebugEnabled      : "true",
+                                    buildType               : "tst2"
+            ]
+            buildConfigField "String", "CN_PUSH_HOST_NAME", "\"${cn_push_host_name}\""
+            buildConfigField "Boolean", "IS_PROD", Boolean.toString(false)
+            buildConfigField "String", "BRANCH_IO_LINK", "\"${branch_io_test_link}\""
+            buildConfigField "String", "BRANCH_IO_ALT_LINK", "\"${branch_io_alternate_test_link}\""
+            buildConfigField "String", "BRANCH_IO_SUBDOMAIN_LINK", "\"${branch_io_subdomain_link}\""
+            buildConfigField "Boolean", "IS_BRANCH_IO_TEST_MODE", Boolean.toString(false)
+            /** MI Push Keys : TODO:Will need to configure it later **/
+            buildConfigField "String", "MI_PUSH_APP_ID", "\"\""
+            buildConfigField "String", "MI_PUSH_APP_KEY", "\"\""
+            buildConfigField "String", "OPPO_PUSH_APP_ID", "\"\""
+            buildConfigField "String", "OPPO_PUSH_APP_KEY", "\"\""
+        }
+        oneUat2 { // Build for China - XG_ACCESS_ID & XG_ACCESS_KEY points to Singapore endpoint
+            apply plugin: 'com.huawei.agconnect'
+            ext.useGoogleGcm = false
+            versionName = "${AppVersionName}-" + buildNumber + "-UAT2"
+            applicationId "${one_app_id}_uat2_cn"
+            resValue "string", "app_name", "${app_name} - UAT2"
+            resValue "string", "debug_app_name", "Debug UAT2"
+            manifestPlaceholders = [global_scheme           : "${global_scheme}",
+                                    cn_scheme               : "${cn_scheme}",
+                                    pushNotificationHostName: applicationId,
+                                    webHostName             : "mobile",
+                                    branch_io_test_mode     : "true",
+                                    branch_io_link          : "${branch_io_test_link}",
+                                    branch_io_alternate_link: "${branch_io_alternate_test_link}",
+                                    branch_io_subdomain_link: "${branch_io_subdomain_link}",
+                                    map_name                : "${map_key_name_baidu}",
+                                    map_key                 : "${getConfigBuildProperty("map_baidu_key_uat2")}",
+                                    /** TPNS Keys current active endpoint - Singapore **/
+                                    XG_ACCESS_ID            : "${getConfigBuildProperty("XG_ACCESS_ID_Guangzhou_Uat2")}",
+                                    XG_ACCESS_KEY           : "${getConfigBuildProperty("XG_ACCESS_KEY_Guangzhou_Uat2")}",
+                                    VIVO_APPID              : "",
+                                    VIVO_APPKEY             : "",
+                                    cnPushHostName          : "${cn_push_host_name}",
+                                    UMENG_APP_KEY           : "${getConfigBuildProperty("UMENG_APP_KEY_DEV")}",
+                                    hiddenDebugEnabled      : "true",
+                                    buildType               : "uat2"
+            ]
+            buildConfigField "String", "CN_PUSH_HOST_NAME", "\"${cn_push_host_name}\""
+            buildConfigField "Boolean", "IS_PROD", Boolean.toString(false)
+            buildConfigField "String", "BRANCH_IO_LINK", "\"${branch_io_test_link}\""
+            buildConfigField "String", "BRANCH_IO_ALT_LINK", "\"${branch_io_alternate_test_link}\""
+            buildConfigField "String", "BRANCH_IO_SUBDOMAIN_LINK", "\"${branch_io_subdomain_link}\""
+            buildConfigField "Boolean", "IS_BRANCH_IO_TEST_MODE", Boolean.toString(false)
+            /** MI Push Keys : TODO:Will need to configure it later **/
+            buildConfigField "String", "MI_PUSH_APP_ID", "\"\""
+            buildConfigField "String", "MI_PUSH_APP_KEY", "\"\""
+            buildConfigField "String", "OPPO_PUSH_APP_ID", "\"\""
+            buildConfigField "String", "OPPO_PUSH_APP_KEY", "\"\""
+        }
+        
+        wiremock {
+            dimension "environment"
+            getIsDefault().set(true)
+            apply plugin: 'com.huawei.agconnect'
+            ext.useGoogleGcm = false
+            versionName = "${AppVersionName}-" + buildNumber + "-WRM"
+            applicationId "${one_app_id}_wiremock"
+            resValue "string", "app_name", "${app_name} WireMock"
+            resValue "string", "debug_app_name", "Debug WireMock"
+            manifestPlaceholders = [
+                    global_scheme           : "${global_scheme}",
+                    cn_scheme               : "${cn_scheme}",
+                    pushNotificationHostName: applicationId,
+                    webHostName             : "mobile",
+                    branch_io_test_mode     : "true",
+                    branch_io_link          : "${branch_io_test_link}",
+                    branch_io_alternate_link: "${branch_io_alternate_test_link}",
+                    branch_io_subdomain_link: "${branch_io_subdomain_link}",
+                    map_name                : "${map_key_name_baidu}",
+                    map_key                 : "${getConfigBuildProperty("map_baidu_key_tst")}",
+                    /** TPNS Keys current active endpoint - Singapore **/
+                    XG_ACCESS_ID            : "${getConfigBuildProperty("XG_ACCESS_ID_Guangzhou_Tst")}",
+                    XG_ACCESS_KEY           : "${getConfigBuildProperty("XG_ACCESS_KEY_Guangzhou_Tst")}",
+                    VIVO_APPID              : "",
+                    VIVO_APPKEY             : "",
+                    cnPushHostName          : "${cn_push_host_name}",
+                    UMENG_APP_KEY           : "${getConfigBuildProperty("UMENG_APP_KEY_DEV")}",
+                    hiddenDebugEnabled      : "true",
+                    buildType               : "wiremock",
+                    wiremockMode            : "true" // Custom placeholder if needed by app
+            ]
+            buildConfigField "String", "CN_PUSH_HOST_NAME", "\"${cn_push_host_name}\""
+            buildConfigField "Boolean", "IS_PROD", Boolean.toString(false)
+            buildConfigField "String", "BRANCH_IO_LINK", "\"${branch_io_test_link}\""
+            buildConfigField "String", "BRANCH_IO_ALT_LINK", "\"${branch_io_alternate_test_link}\""
+            buildConfigField "String", "BRANCH_IO_SUBDOMAIN_LINK", "\"${branch_io_subdomain_link}\""
+            buildConfigField "Boolean", "IS_BRANCH_IO_TEST_MODE", Boolean.toString(true)
+            buildConfigField "Boolean", "USE_WIREMOCK", "true"
+            // flag for code to detect wiremock flavor
+            buildConfigField "String", "MI_PUSH_APP_ID", "\"${rootProject.getConfigBuildProperty("MI_PUSH_APP_ID_Tst")}\""
+            buildConfigField "String", "MI_PUSH_APP_KEY", "\"${rootProject.getConfigBuildProperty("MI_PUSH_APP_KEY_Tst")}\""
+            buildConfigField "String", "OPPO_PUSH_APP_ID", "\"${rootProject.getConfigBuildProperty("OPPO_PUSH_APP_ID_Tst")}\""
+            buildConfigField "String", "OPPO_PUSH_APP_KEY", "\"${rootProject.getConfigBuildProperty("OPPO_PUSH_APP_KEY_Tst")}\""
+        }
+
+        productFlavors.each { flavor ->
+            "$flavor.name" {
+                resValue "string", "package_name", flavor.applicationId
+                resValue "string", "provider_authority", "${flavor.applicationId}.contentprovider"
+                buildConfigField "String", "PROVIDER_AUTHORITY", "\"${flavor.applicationId}.contentprovider\""
+                // Following added for Deeplink hostname
+                buildConfigField "String", "HOST_NAME_PUSH_NOTIFICATION_DEEPLINK", "\"${flavor.applicationId}\""
+                buildConfigField "String", "HOST_NAME_WEB_DEEPLINK", "\"mobile\""
+            }
+        }
+    }
+
+    // We need to disable google services for China build, therefore,following block disables the google services for the flavors
+    // which has "useGoogleGcm" set to false
+    afterEvaluate {
+        android.productFlavors.each { flavor ->
+            tasks.matching {
+                it.name.contains('GoogleServices') && it.name.contains(flavor.name.capitalize())
+            }*.enabled = flavor.ext.useGoogleGcm
+        }
+    }
+
+    /**
+     * This defines the source directories for product flavors. This allows us to declare common
+     * 'main' sources across all versions of the Marriott app
+     */
+    sourceSets {
+        productFlavors.each { flavor ->
+            if (flavor.name == "oneProdZh") {
+                "$flavor.name" {
+                    java.srcDirs = ["src/oneProd/java", "src/main/java"]
+                    res.srcDirs = ["src/oneProd/res"]
+                    assets.srcDirs = ['src/main/assets', "src/oneProd/assets"]
+                }
+            } else if (flavor.name == "oneTstZh") {
+                "$flavor.name" {
+                    java.srcDirs = ["src/oneTst/java", 'src/main/java']
+                    res.srcDirs = ["src/${flavor.name}/res"]
+                    assets.srcDirs = ['src/main/assets', "src/${flavor.name}/assets"]
+                }
+            } else if (flavor.name == "oneTst2Zh") {
+                "$flavor.name" {
+                    java.srcDirs = ["src/oneTst2/java", 'src/main/java']
+                    res.srcDirs = ["src/${flavor.name}/res"]
+                    assets.srcDirs = ['src/main/assets', "src/${flavor.name}/assets"]
+                }
+            } else if (flavor.name == "oneUat2Zh") {
+                "$flavor.name" {
+                    java.srcDirs = ["src/oneUat2/java", 'src/main/java']
+                    res.srcDirs = ["src/${flavor.name}/res"]
+                    assets.srcDirs = ['src/main/assets', "src/${flavor.name}/assets"]
+                }
+            } else {
+                "$flavor.name" {
+                    java.srcDirs = ["src/${flavor.name}/java", 'src/main/java']
+                    res.srcDirs = ["src/${flavor.name}/res"]
+                    assets.srcDirs = ['src/main/assets', "src/${flavor.name}/assets"]
+                }
+            }
+        }
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+        unitTests.includeAndroidResources = true
+        execution 'ANDROIDX_TEST_ORCHESTRATOR' // For Ui automation
+
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_17)
+        }
+    }
+
+     buildFeatures {
+        compose true
+    }
+
+    lint {
+        baseline = file("lint-baseline.xml")
+        warningsAsErrors true
+        sarifReport true
+        checkDependencies true
+        disable 'GradleDependency', 'ObsoleteLintCustomCheck', 'AndroidGradlePluginVersion'
+    }
+}
+
+dependencies {
+    //Auto Open Source Licensing
+    implementation libs.play.services.oss.licenses
+    // Used for secret key retrieval
+    implementation libs.embrace.android.sdk
+
+    // Kotlin
+    implementation libs.kotlinx.coroutines.android
+    implementation libs.kotlinx.coroutines.core
+    implementation platform(libs.firebase.bom)
+
+    implementation libs.androidx.activity.ktx
+    implementation libs.androidx.fragment.ktx
+    implementation libs.androidx.activity.compose
+    implementation libs.animation.graphics.android
+    implementation project(':components')
+    implementation project(':bonvoy-components')
+    implementation project(':bonvoy-api')
+    implementation project(':lockframework')
+    if (isGoldBuild()) {
+        implementation project(":bonvoy-network-monitoring-no-op")
+    } else {
+        implementation project(':bonvoy-network-monitoring')
+    }
+
+    // For testing only
+    testImplementation libs.junit
+    testImplementation libs.google.truth
+    testImplementation libs.coroutine.test
+    testImplementation libs.androidx.core.test
+    testImplementation libs.mockk
+    testImplementation libs.mockito.kotlin
+    testImplementation libs.kotlin.reflect
+    testImplementation project(':core-test')
+
+    // For Ui automation
+    androidTestImplementation(libs.uiautomator)
+    androidTestUtil libs.orchestrator
+    androidTestImplementation libs.runner
+    androidTestImplementation(libs.espresso.core) {
+        exclude group: 'org.hamcrest', module: 'hamcrest-library'
+    }
+    androidTestImplementation libs.wiremock.jre8
+    // Android libraries (Design, Support, AppCompat, Google Play Services, Maps, etc)
+    implementation libs.androidx.core.ktx
+    //FlexLayout Manager
+    implementation libs.flexbox
+    implementation libs.androidx.appcompat
+    implementation libs.androidx.cardview
+    implementation libs.androidx.recycler.view
+    implementation libs.androidx.lifecycle.liveData
+    implementation libs.androidx.lifecycle.runtime
+    implementation libs.androidx.lifecycle.viewModel
+    implementation libs.androidx.navigation.runtime
+    implementation libs.androidx.navigation.fragment
+    implementation libs.androidx.navigation.ui
+    implementation libs.work.runtime.ktx
+    implementation libs.play.services.auth
+    implementation libs.androidx.core.splashscreen
+    implementation libs.androidx.swiperefreshlayout
+    implementation(libs.json.smart) {
+        exclude group: 'org.ow2.asm'
+    }//here temporarily to help load for nest lib only pointing to JCenter
+
+    implementation libs.androidx.annotation
+    implementation libs.androidx.constraint.layout
+
+    //CameraX
+    implementation libs.camera.core
+    implementation libs.camera.camera2
+    implementation libs.camera.lifecycle
+    implementation libs.camera.extension
+    implementation libs.camera.view
+
+    // Google GSON library
+    implementation libs.gson
+
+    // Disk LRU cache : TODO: Should remove once CacheManager is removed
+    implementation libs.disklrucache
+
+    //Glide (Network Image Loading) to replace Picasso
+    implementation libs.glide.lib
+    implementation(libs.glide.okhttp) {
+        exclude group: 'glide-parent'
+    }
+    implementation libs.glide.annotations
+    ksp libs.glide.annotation.compiler
+
+    // Apache Commons (for StringUtils)
+    implementation libs.apache.utils
+
+    // Akamai BMP/CYFMonitor SDK (current version, as of 1/30/2025, is 4.0.3)
+    implementation(name: 'AkamaiBMP-4.0.3', ext: 'aar', group: 'com.akamai.botman', version: '4.0.3')
+
+    // Bazaar Voice
+    implementation libs.play.services.ads
+    implementation(libs.bazaarvoice.conversation.sdk)
+    implementation(libs.bazaarvoice.sdk)
+
+    // Compile libraries in the lib directory
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+
+    //Zxing core library to generate QR Code
+    implementation libs.google.zxing
+
+    // Branch.io
+    implementation libs.branch.sdk
+
+    implementation libs.androidx.room.runtime
+    ksp libs.androidx.room.compiler
+    implementation libs.androidx.room.ktx
+
+    implementation libs.androidx.biometric
+    // Adobe Enterprise Platform SDK
+    implementation platform(libs.adobe.marketing.bom)
+    implementation libs.adobe.marketing.core
+    implementation libs.adobe.marketing.campaignclassic
+    implementation libs.adobe.marketing.messaging
+    implementation libs.adobe.marketing.optimize
+    implementation libs.adobe.marketing.edge.identity
+    implementation libs.adobe.marketing.edge.default
+    implementation libs.adobe.marketing.target
+    implementation libs.adobe.marketing.analytics
+    implementation libs.adobe.marketing.identity
+    implementation libs.adobe.marketing.signal
+    implementation libs.adobe.marketing.lifecycle
+    implementation libs.adobe.marketing.userprofile
+    implementation libs.adobe.marketing.assurance
+    implementation libs.adobe.marketing.bridge
+
+    // Accertify - InAuth Library for Maglev - Fraud and Risk
+    implementation(name: 'inmobile-android-v.10.6.0', ext: 'aar')
+    implementation libs.kotlinx.serialization.json
+
+    //Hilt
+    implementation libs.hilt.android
+    implementation libs.hilt.navigation
+    implementation libs.hilt.work.manager
+
+    // Jetpack Compose
+    implementation platform(libs.androidx.compose.bom)
+    implementation libs.androidx.compose.ui.viewbinding
+
+    // TPNS
+    implementation libs.push.tpns
+    implementation libs.tpns.huawei.sdk
+    implementation libs.tpns.xiaomi.sdk
+    implementation libs.tpns.vivo.sdk
+    implementation libs.tpns.oppo.sdk
+    implementation libs.huawei.sdk
+
+    // Maps SDKs and Baidu Location Based Services
+    implementation(name: 'BaiduLBS_Android_v7_6_5', ext: 'aar')
+    implementation libs.google.map.utils
+    implementation libs.custom.chrome.tab
+    implementation libs.ml.toolkit.zh
+
+    // Tencent EdgeOne SDK
+    // NOTE: original dependency requires private Tencent Maven credentials (EDGE_ONE_REPO_USER/PW)
+    // that are unavailable for local builds, so a local stub module is used to satisfy compilation.
+    // implementation libs.tencent.clientattest.ie
+    implementation project(':tencent-clientattest-stub')
+
+    // Wechat SDK
+    implementation libs.tencent.wechat.sdk
+
+    // KSP Support on Hilt is in progress. Once KSP is fully supported on Hilt we will migrate
+    // it to KSP : https://kotlinlang.org/docs/ksp-overview.html#supported-libraries
+    kapt libs.hilt.compiler.google
+    kapt libs.hilt.compiler.default
+
+    // Quick Tracking
+    implementation libs.qt.px.common
+    debugImplementation libs.qt.sdk.monitor
+    releaseImplementation libs.qt.sdk.monitor.empty
+
+    // Umeng
+    implementation libs.um.common
+    implementation libs.um.asms
+}
+
+/**
+ * Attempts to find a config property used during the build. If this property is not found
+ * an attempt to load the values from the encrypted file is done and another check is made.
+ *
+ * @param key the name of the variable
+ * @return value of property or empty string
+ */
+def getConfigBuildProperty(String key) {
+    return rootProject.getConfigBuildProperty(key)
+}

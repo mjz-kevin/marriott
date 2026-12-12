@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.mobile_key.debug.adapter.MobileKeyVendorStatusItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/mobile_key_vendor_text_view"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_large"
+            android:text="@{item.vendorName}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Saflok" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/mobile_key_registration_status_text_view"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            android:text="@{item.registrationStatus}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Registered" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/mobile_key_downloaded_title_text_view"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            android:layout_marginEnd="@dimen/space_small"
+            android:paddingEnd="@dimen/space_small"
+            android:text="Latest Key Issued:"
+            app:layout_constraintEnd_toStartOf="@id/mobile_key_downloaded_text_view"
+            app:layout_constraintTop_toBottomOf="@id/mobile_key_registration_status_text_view"
+            tools:ignore="HardcodedText" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/mobile_key_downloaded_text_view"
+            style="@style/Text.Body.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            android:text="@{item.keyIssuedDate}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/mobile_key_registration_status_text_view"
+            tools:text="Time Time" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/mobile_key_expiration_title_text_view"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:layout_marginEnd="@dimen/space_small"
+            android:paddingEnd="@dimen/space_small"
+            android:text="Key Expiration:"
+            app:layout_constraintEnd_toStartOf="@id/mobile_key_expiration_text_view"
+            app:layout_constraintTop_toBottomOf="@id/mobile_key_downloaded_title_text_view"
+            tools:ignore="HardcodedText" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/mobile_key_expiration_text_view"
+            style="@style/Text.Body.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            android:layout_marginBottom="@dimen/space_large"
+            android:text="@{item.keyExpirationDate}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/mobile_key_expiration_title_text_view"
+            tools:text="Date Expired" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

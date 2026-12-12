@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.trips.common.timepicker.view_model.TimePickerViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/content_background"
+        android:paddingBottom="@dimen/space_demi_xlarge">
+
+        <!--Header Layout-->
+        <include
+            android:id="@+id/layout_date_header"
+            layout="@layout/platform_layout_time_picker_header_10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:viewModel="@{viewModel}" />
+
+        <!--Hour, Minute, Mode Selection Layout-->
+
+        <include
+            android:id="@+id/layout_time_selection"
+            layout="@layout/platform_layout_time_picker_selection_10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/layout_date_header"
+            android:visibility="@{!viewModel.timeMode24H}"
+            app:viewModel="@{viewModel}" />
+
+        <include
+            android:id="@+id/layout_time_selection_24H"
+            layout="@layout/platform_layout_time_picker_selection_24h_10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="@{viewModel.timeMode24H}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/layout_date_header"
+            app:viewModel="@{viewModel}" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/horizontal_barrier_time_selection"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="layout_time_selection, layout_time_selection_24H" />
+
+        <!--Cancel Button-->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/text_view_cancel"
+            style="@style/Button.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/space_demi_xlarge"
+            android:onClick="@{() -> viewModel.onCancelClicked()}"
+            android:text="@string/CANCEL_BUTTON_TITLE"
+            android:textAppearance="@style/Text.SubTitle.Medium"
+            app:touchPadding="@{@dimen/space_large}"
+            app:layout_constraintEnd_toStartOf="@+id/text_view_okay"
+            app:layout_constraintTop_toBottomOf="@+id/horizontal_barrier_time_selection"
+            tools:text="Cancel" />
+
+        <!--Okay Button-->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/text_view_okay"
+            style="@style/Button.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/space_demi_xlarge"
+            android:onClick="@{() -> viewModel.onOkayClicked()}"
+            android:text="@string/OKAY_BUTTON_TITLE"
+            android:textAppearance="@style/Text.SubTitle.Medium"
+            app:touchPadding="@{@dimen/space_large}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/horizontal_barrier_time_selection"
+            tools:text="Okay" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

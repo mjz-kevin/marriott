@@ -1,0 +1,10 @@
+query iOSChinaSearchProductsByPropertyQuery($offset: Int, $limit: Int, $search: ProductByPropertySearchInput!) {
+	commerce {
+		product {
+			searchProductsByProperty(offset: $offset, limit: $limit, search: $search) {
+				...iOSChinaProductSearchByPropertyConnectionFragment
+				...iOSChinaDttResponseStatusFragment
+			}
+		}
+	}
+}

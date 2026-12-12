@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.ui.common.views.MImageTextStackCard" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.ui.common.views.MImageTextStackCardActions" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/image_text_stack_card_root_view_tall"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/space_medium"
+        android:contentDescription="@{item.title}"
+        android:importantForAccessibility="yes"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:onClick="@{() -> adapterAction.onImageTextStackCardClicked()}"
+        app:accessibilityRole="@{@string/IMAGE_ROLE_ADA}">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/image_text_stack_card_view_tall"
+            style="@style/Card.Type7"
+            android:layout_width="147dp"
+            android:layout_height="184dp"
+            android:importantForAccessibility="no"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/image_text_stack_card_title_tall">
+
+            <ImageView
+                android:id="@+id/image_text_stack_card_image_view_tall"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:importantForAccessibility="no"
+                app:alternateDrawableRes="@{item.defaultImageRes}"
+                app:errorDrawableRes="@{R.drawable.default_image_blank_10}"
+                app:glideImageUrl="@{item.imageUrl}"
+                app:skeletonLoader="@{imageTextStackCardSkeletonViewTall}"
+                app:enableLogging="@{true}"
+                tools:src="@drawable/mbop_default_01" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/image_text_stack_card_skeleton_view_tall"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                app:cardCornerRadius="@dimen/border_radius_card_sharp"
+                app:skeleton_background="@color/card_border_default" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/image_text_stack_card_title_tall"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:ellipsize="end"
+            android:paddingTop="@dimen/space_large"
+            android:importantForAccessibility="no"
+            android:lines="2"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@id/image_text_stack_card_view_tall"
+            app:layout_constraintStart_toStartOf="@id/image_text_stack_card_view_tall"
+            app:textWithVisibility="@{item.title}"
+            tools:text="Recreation and Fitness" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

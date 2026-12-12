@@ -1,0 +1,126 @@
+# Story-Level Detailed Technical Solution Template (App)
+
+## Document Information
+
+| Item | Content |
+|------|---------|
+| Product / Feature Name | {feature_name} |
+| Version | v{version} |
+| Author | {author} |
+| Date | YYYY-MM-DD |
+| Status | Draft / Under Review / Confirmed |
+
+## Version Change Log
+
+| Version | Update Date | Change Type | Description | Author | Reviewer |
+|---------|-------------|-------------|-------------|--------|----------|
+| V1.0.0 | {YYYY/MM/DD} | A | Initial version | {author} | {reviewer} |
+
+**Type Description: A = Add | M = Modification | D = Deletion**
+
+## 1. Business Background
+
+{Briefly describe the business scenario this Story implements and the problem it solves, carried over from the PRD / Story.}
+
+## 2. Main Flow
+
+{Describe the end-to-end main flow: page entry, request timing, data loading, business exceptions, page state transitions, and navigation after key actions. Attach a flow diagram or Confluence link.}
+
+Flow diagram: {image or mermaid}
+
+## 3. Dependencies
+
+### 3.1 Interface / Data Contract
+
+{Fill each row. Optional rows not involved: write `—`.}
+
+| Item | Content |
+|------|---------|
+| Request / Trigger Timing | {On enter / refresh / login-state change} |
+| Key Fields | {`field_name`: meaning, type} |
+| Null / Failure Fallback | {Field empty → behavior; request failure → fallback strategy; must not fail silently} |
+| Prerequisite / Safelisting | {Interface safelist or other prerequisites} |
+
+### 3.2 Feature Flag / Other Configuration
+
+{List each flag or configuration item. Both platforms must read the same key; do not hardcode the default locally.}
+
+| Key | Meaning | Default | On Read Failure | Notes |
+|-----|---------|---------|-----------------|-------|
+| `{flag_key}` | {Meaning} | Off | {Default off; do not block page entry} | {Both platforms read the same key} |
+
+### 3.3 Design / Spec Source
+
+{Insert the Figma / content template / page structure spec link.}
+
+## 4. Task Breakdown
+
+{Break the Story into technical tasks; each task should be independently deliverable and testable.}
+
+| Item | Technical Task | Acceptance / Comments |
+|------|----------------|-----------------------|
+| {T-01} | {Task} | {How to verify} |
+
+## 5. Key Alignment Items (optional)
+
+{List cross-team or cross-platform items that require alignment. If none, write `—` in the table.}
+
+| Item | Focus | Alignment Method | Comments |
+|------|-------|------------------|----------|
+| {A-01} | {Focus} | {How it was aligned} | {Comments} |
+
+## 6. Risk Items (optional)
+
+{List each risk with its root cause, resulting situation, and response. If none, write `—` in the table.}
+
+| Root Cause | Resulting Situation | Response |
+|------------|---------------------|----------|
+| {R-01} | {Impact} | {Plan} |
+
+## 7. Reusable Components (optional)
+
+{List components reused or produced by this Story. If none, write `—` in the table.}
+
+| Component Name | Platform / Implementer | Usage in This Story |
+|----------------|------------------------|---------------------|
+| {Component} | {Platform / Owner} | {How it is used} |
+
+## 8. Platform Differences (iOS / Android) (optional)
+
+{List requirement points that differ by platform. If there are no differences, write `—` in the table.}
+
+| Requirement Point | iOS | Android |
+|-------------------|-----|---------|
+| {Point} | {iOS behavior} | {Android behavior} |
+
+## 9. QA Test Paths
+
+{List the suggested test path for each requirement point.}
+
+| Requirement Point | Suggested Test Path |
+|-------------------|---------------------|
+| {Point} | {Test path} |
+
+## 10. Post-Launch Monitoring
+
+{List the monitoring method for each requirement point.}
+
+| Requirement Point | Monitoring Method |
+|-------------------|-------------------|
+| {Point} | {e.g., Embrace / release success rate / logs} |
+
+## 11. State Pages / Edge Cases (optional)
+
+{List the state pages and edge cases handled. If none, write `—` in the table.}
+
+| Type | Description |
+|------|-------------|
+| State Pages | {Loading / Empty / Error} |
+
+## 12. Review Conclusion
+
+{Leave blank for reviewers — do not pre-fill before review.}
+
+| Conclusion | Action Item | Owner | Due Date |
+|------------|-------------|-------|----------|
+| | | | |

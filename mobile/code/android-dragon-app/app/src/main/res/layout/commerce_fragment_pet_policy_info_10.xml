@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.booking.sub_features.pet_policy.view_model.PetPolicyInfoViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/pet_policy_info_root_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/pet_policy_info_close_image"
+            style="@style/ImageView.Close"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/CLOSE_ADA"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:onClick="@{() -> viewModel.onCloseButtonClicked()}"
+            android:paddingStart="@dimen/space_xlarge"
+            android:paddingTop="@dimen/space_demi_xlarge"
+            android:paddingEnd="@dimen/space_xlarge"
+            android:paddingBottom="@dimen/space_demi_xlarge"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/pet_policy_info_header"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="56dp"
+            android:gravity="center_horizontal"
+            android:maxLines="2"
+            android:paddingHorizontal="@dimen/space_large"
+            android:text="@string/PETS_POLICY"
+            app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+            app:layout_constraintBottom_toBottomOf="@+id/pet_policy_info_close_image"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/pet_policy_info_close_image" />
+
+        <View
+            android:id="@+id/pet_policy_info_divider_view"
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/border_width_thin"
+            android:layout_marginTop="@dimen/space_large"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/pet_policy_info_header" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/pet_policy_info_recycler_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:paddingHorizontal="@dimen/app_margin"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintTop_toBottomOf="@+id/pet_policy_info_divider_view"
+            app:setTileItems="@{viewModel.viewState.petPolicies}"
+            tools:listitem="@layout/list_item_booking_feature_bullet_tile_10" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/pet_policy_info_service_animal_text"
+            style="@style/Text.Body.XSmall.Alternate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:onClick="@{() -> viewModel.onServiceAnimalTextClick()}"
+            android:paddingHorizontal="@dimen/app_margin"
+            android:paddingBottom="@dimen/space_xlarge"
+            android:visibility="@{viewModel.viewState.petPolicyLoaded}"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/pet_policy_info_recycler_view"
+            app:textResId="@{R.string.PET_POLICY_VISIT_TEXT}"
+            app:underlinedTextResId="@{R.string.TRAVELING_WITH_PET_INFO_FOOTER_VISIT_OUR_SITE}" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

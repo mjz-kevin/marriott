@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.mobile_key.shared_keys.adapter.SharedMobileKeyMenuItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.mobile_key.shared_keys.adapter.SharedMobileKeyMenuItemAction" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingVertical="@dimen/space_large"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:onClick="@{() -> adapterAction.onMenuItemClicked(item.titleRes)}">
+
+        <ImageView
+            android:id="@+id/action_icon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@{item.imageRes}"
+            app:layout_constraintBottom_toBottomOf="@+id/action_title"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/action_title"
+            app:tint="@color/icon_action"
+            tools:src="@drawable/ic_delete_10" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/action_title"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:gravity="center_vertical"
+            android:maxLines="1"
+            android:text="@{item.titleRes}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/action_icon"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Delete Invitation" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

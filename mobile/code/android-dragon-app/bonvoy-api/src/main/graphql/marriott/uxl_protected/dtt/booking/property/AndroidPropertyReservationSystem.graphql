@@ -1,0 +1,15 @@
+query androidPropertyReservationSystem($propertyByIdId: ID!) {
+    catalog {
+        propertyById(id: $propertyByIdId) {
+            ...AndroidPropertyHotel
+            ...AndroidDttResponseStatus
+        }
+    }
+}
+
+fragment AndroidPropertyHotel on Hotel {
+    otherPropertyInformation {
+        crsSystem
+        isDtt
+    }
+}

@@ -1,0 +1,10 @@
+mutation iOSChinaUpdateOrderLineItemMutation($input: CommerceUpdateOrderLineItemInput!) {
+    commerce {
+        order {
+            updateOrderLineItem(input: $input) {
+                ...iOSChinaCommerceOrderFragment
+                ...iOSChinaDttResponseStatusFragment
+            }
+        }
+    }
+}

@@ -1,0 +1,53 @@
+### LOGIN
+
+# @graphql
+
+POST https://{{host}}/v1/graph/query/dragonLogin HTTP/1.1
+accept-language: en-US
+X-REQUEST-TYPE: GraphQL
+apollographql-client-version: 10.38.0
+apollographql-client-name: {{client_id}}
+authorization: Basic {{client_id}}:{{client_secret}}
+content-type: application/json
+graphql-operation-name: dragonLogin
+graphql-operation-signature: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+x-apollo-operation-id: ebd5b53bced516668a4713e19ec274593063246db0ee574584337511fa84ee99
+x-apollo-operation-name: dragonLogin
+x-request-id: {{$uuid}} - {{$randomInt}}
+
+query dragonLogin($input: SignInUserInput!) { 
+    signInUser(input: $input) {  
+        ... on AuthenticatedUser {
+            customerId 
+            alternateCustomerId 
+            accessToken 
+            idToken 
+            refreshToken 
+            scope 
+            tokenType 
+            expiresIn
+        }
+        ... on OneTimePasswordRequiredResponse {
+            sessionId
+            alternateCustomerId
+            mfaOptions
+            emailAddress
+        }
+    } 
+}
+
+{
+  "input": {
+    "clientId": "marriott_android_client",
+    "deviceInformation": "5ba194d9-93df-42c2-bd83-021defd92293",
+    "grantType": "authorization_code",
+    "userName": "jmken093@marriott.com",
+    "password": "Secret1#",
+    "redirectUri": "https://www.marriott.com",
+    "responseType": "code",
+    "scope": "READ_CONSUMERS WRITE_CONSUMERS READ_LOCATIONS WRITE_TRIPS READ_TRIPS READ_STAYS WRITE_STAYS admin:READ_OTP admin:WRITE_OTP admin:AUTHENTICATE_PHONE MANAGE_ACCT_AUTH_E INVOKE_GRAPH_QRY_B",
+    "state": "currently unused by Android client"
+  }
+}
+
+

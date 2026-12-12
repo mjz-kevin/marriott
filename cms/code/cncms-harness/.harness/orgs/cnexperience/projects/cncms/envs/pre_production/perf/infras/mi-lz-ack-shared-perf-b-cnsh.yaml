@@ -1,0 +1,13 @@
+infrastructureDefinition:
+  name: mi-lz-ack-shared-perf-b-cnsh
+  identifier: milzacksharedperfbcnsh
+  orgIdentifier: cnexperience
+  projectIdentifier: cncms
+  environmentRef: perf
+  deploymentType: Kubernetes
+  type: KubernetesDirect
+  spec:
+    connectorRef: mi_lz_ack_shared_perf_b_cnsh
+    namespace: cnexp-cncms-perf
+    releaseName: <+service.name>
+  allowSimultaneousDeployments: false

@@ -1,0 +1,31 @@
+mutation androidReportLostGiftCard($input: CommercePaymentGiftCardReportLostCardInput!) {
+    commerce {
+        payment {
+            giftcard {
+                reportLostCard(input: $input)  @contentError(
+                    options: {
+                        overrides: [
+                            {
+                                codesToReplace: ["fallback"]
+                                replaceWithCode: "LOY-MOB-GC-404"
+                            }
+                        ]
+                    }
+                ) {
+                    ... on CommercePaymentGiftCardReportLostCardResponseSuccess {
+                        cardISO
+                        serialNumber
+                    }
+                    ... on ResponseError {
+                        code
+                        httpStatus
+                        errors {
+                            code
+                            message
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

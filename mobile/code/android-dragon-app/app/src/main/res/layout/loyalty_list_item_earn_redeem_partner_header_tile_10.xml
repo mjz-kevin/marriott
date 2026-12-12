@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.account_hub.earn_redeem_pages.earn_redeem_partners.adapter_model.EarnRedeemPartnerHeaderTile" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_xlarge">
+
+        <ImageView
+            android:id="@+id/earn_redeem_partner_marriott_logo_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_marriott_bonvoy_logo_10"
+            app:layout_constraintEnd_toStartOf="@id/earn_redeem_partner_logo_divider_view"
+            app:layout_constraintHorizontal_chainStyle="packed"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="@id/earn_redeem_partner_logo_image_view"/>
+
+        <View
+            android:id="@+id/earn_redeem_partner_logo_divider_view"
+            android:layout_width="1dp"
+            android:layout_height="0dp"
+            android:layout_marginHorizontal="@dimen/space_large"
+            android:background="@color/divider"
+            app:layout_constraintBottom_toBottomOf="@id/earn_redeem_partner_marriott_logo_image_view"
+            app:layout_constraintEnd_toStartOf="@id/earn_redeem_partner_logo_image_view"
+            app:layout_constraintStart_toEndOf="@id/earn_redeem_partner_marriott_logo_image_view"
+            app:layout_constraintTop_toTopOf="@id/earn_redeem_partner_marriott_logo_image_view" />
+
+        <ImageView
+            android:id="@+id/earn_redeem_partner_logo_image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:importantForAccessibility="no"
+            android:src="@{item.icon}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/earn_redeem_partner_logo_divider_view"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/ic_starbucks_10" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/earn_redeem_partner_header_text_view"
+            style="@style/Text.Body.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:gravity="center"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/earn_redeem_partner_marriott_logo_image_view"
+            app:textResIdWithVisibility="@{item.title}"
+            tools:text="Test Header"/>
+
+        <View
+            android:id="@+id/earn_redeem_partner_horizontal_divider_view"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:background="@color/divider"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/earn_redeem_partner_header_text_view" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

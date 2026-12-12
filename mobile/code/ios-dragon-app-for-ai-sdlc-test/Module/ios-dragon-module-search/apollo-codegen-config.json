@@ -1,0 +1,38 @@
+{
+  "schemaNamespace" : "ShopUXLGraph",
+  "input" : {
+    "operationSearchPaths" : [
+      "./Sources/MarriottSearch/**/*.graphql"
+    ],
+    "schemaSearchPaths" : [
+      "**/*.graphqls"
+    ]
+  },
+  "output" : {
+    "testMocks" : {
+      "none" : {
+      }
+    },
+    "schemaTypes" : {
+      "path" : "./Sources/MarriottSearch/GraphQL/Generated",
+      "moduleType" : {
+        "embeddedInTarget" : {
+          "name" : "MarriottSearch",
+          "accessModifier": "public"
+        }
+      }
+    },
+    "operations" : {
+      "inSchemaModule" : {
+      }
+    }
+  },
+  "options": {
+      "pruneGeneratedFiles": true,
+      "appendSchemaTypeFilenameSuffix": true,
+      "selectionSetInitializers": {
+        "namedFragments": true,
+        "operations": true
+      }
+  }
+}

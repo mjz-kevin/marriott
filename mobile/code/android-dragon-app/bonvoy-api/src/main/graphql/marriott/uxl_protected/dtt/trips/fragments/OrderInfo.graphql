@@ -1,0 +1,217 @@
+fragment AndroidOrderInfo on CommerceOrder {
+    id
+    items {
+        id
+        paymentTrackingId
+        basicInformation {
+            agent {
+                id
+            }
+            isCancellable
+            isModifiable
+            isOta
+            lengthOfStay
+            isRedemption
+            isSvoOwner
+            creatorId
+            creatorChannelId
+            cancellationNumber
+            startDate
+            endDate
+            confirmationNumber
+            migratedConfirmationNumber
+            sourceOfRate
+        }
+        productType {
+            ... on CommerceOrderItemProductTypeHotelRoom {
+                reservationType
+                segments {
+                    isSleepingRoom
+                    availableAddOns @include(if: $includeAvailableNRPs) {
+                        ... on HotelRoomAvailableAddOns {
+                            nonRoomProductAddOns {
+                                ... AndroidHotelRoomNrpAddOns
+                            }
+                        }
+                    }
+                    product {
+                        ... on CommerceOrderProductHotelRoom {
+                            id
+                            basicInformation {
+                                type
+                            }
+                            hotelRoomDescriptions: descriptions {
+                                name
+                                description
+                            }
+                            rate {
+                                isGuestViewable
+                                ratePlanType {
+                                    ...AndroidLookup
+                                }
+                            }
+                            rateDetails {
+                                name
+                                description
+                                startDate
+                                fnaTopOffPoints
+                                rate {
+                                    ... on RateAmountCash {
+                                        amount {
+                                            ...AndroidDttMonetaryAmount
+                                        }
+                                    }
+                                    ... on RateAmountCashAndPoints {
+                                        amount {
+                                            ...AndroidDttMonetaryAmount
+                                        }
+                                        points
+                                        freeNightsPoints
+                                    }
+                                    ... on RateAmountPoints {
+                                        points
+                                        freeNightsPoints
+                                    }
+                                }
+                                isFna
+                                isFreeNight
+                                marketCode
+                                ratePlanType
+                                ratePlanTypeDescription
+                                id
+                            }
+                            termsAndConditions {
+                                mustAcceptTermsAndConditions
+                                verificationRequired
+                                rules {
+                                    type {
+                                        ...AndroidLookup
+                                    }
+                                    descriptions
+                                    nonRefundable
+                                }
+                            }
+                            quantity
+                            totalPricing {
+                                feeDetails {
+                                    amount {
+                                        ...AndroidDttMonetaryAmount
+                                    }
+                                    code
+                                    description
+                                }
+                            }
+                            guestCount {
+                                childAges
+                                numberInParty
+                            }
+                        }
+                        ... on HotelRoomNrpAddOns {
+                            ...AndroidHotelRoomNrpAddOns
+                        }
+                    }
+                    addOns {
+                        id
+                        description
+                        category {
+                            ...AndroidLookup
+                        }
+                        requestCode
+                        status
+                        startDate
+                        endDate
+                    }
+                }
+                hotelOperations(guestDeviceId: $guestDeviceId, source: MOBILE) {
+                    stay {
+                        ...AndroidHotelOpsStay
+                    }
+                    digitalKey {
+                        ... on HotelOpsDigitalKeyDetail{
+                            key {
+                                additionalAccessInformation {
+                                    name
+                                }
+                                isKeyLinkedToDevice
+                                issuedAt
+                                lockVendor
+                                isEligibleForKeyShare
+                                keyShareTokenValidityPeriod
+                                maxSharedDigitalRoomKeys
+                                status
+                            }
+                            sharedKeys {
+                                ...AndroidRecipientSharedMobileKey
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        guestList {
+            ... on CommerceOrderGuestList {
+                primaryGuest {
+                    name {
+                        givenName
+                        surname
+                    }
+                    addresses {
+                        line1
+                        line2
+                        countryCode
+                        city
+                        stateProvinceCode
+                        postalCode
+                        type
+                    }
+                    emails {
+                        address
+                    }
+                    phones {
+                        number {
+                            number
+                        }
+                    }
+                }
+            }
+        }
+        property {
+            ... on Hotel {
+                id
+            }
+        }
+        paymentMethods {
+            id
+            description
+            creditCards {
+                number
+                lastFourDigits
+                expirationDate {
+                    month
+                    year
+                }
+                type {
+                    typeEnum
+                    description
+                }
+                cardHolderName
+            }
+        }
+        reservationRevisionNumber
+        requestedBy
+    }
+    redemptionDetail {
+        totalPoints
+        totalFreeNightsPoints
+    }
+    numberOfRooms
+    totalPricing {
+        grandTotal {
+            ...AndroidDttMonetaryAmount
+        }
+        taxes {
+            ...AndroidDttMonetaryAmount
+        }
+    }
+    orderRevisionNumber
+}

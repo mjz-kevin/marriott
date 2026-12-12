@@ -1,0 +1,5 @@
+mutation androidRegisterCustomerDevice($input: RegisterCustomerDeviceInput!) {
+    registerCustomerDevice(input: $input) {
+        registrationStatus
+    }
+}

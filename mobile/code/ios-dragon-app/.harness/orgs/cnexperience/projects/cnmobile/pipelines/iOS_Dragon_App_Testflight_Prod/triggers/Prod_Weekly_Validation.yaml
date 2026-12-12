@@ -1,0 +1,19 @@
+trigger:
+  name: Prod Weekly Validation
+  identifier: Prod_Weekly_Validation
+  enabled: true
+  stagesToExecute: []
+  tags: {}
+  orgIdentifier: cnexperience
+  projectIdentifier: cnmobile
+  pipelineIdentifier: iOS_Dragon_App_Testflight_Prod
+  source:
+    type: Scheduled
+    spec:
+      type: Cron
+      spec:
+        expression: 0 0 * * SUN
+        type: UNIX
+  pipelineBranchName: develop
+  inputSetRefs:
+    - validate_app

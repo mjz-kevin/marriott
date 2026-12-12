@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.reservation_details_legacy.adapter.ReservationDetailsStayInformationActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.reservation_details_legacy.adapter.ReservationDetailsStayInformationItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/reservation_details_stay_info_constraint_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/content_background"
+        android:paddingHorizontal="@dimen/space_xlarge">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/reservation_details_stay_information_text"
+            style="@style/Text.Overline.Default"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            android:text="@string/RESERVATION_REVIEW_STAY_HEADER_TITLE"
+            app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/reservation_details_number_of_nights_text"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:clickable="@{item.isModifiable}"
+            android:drawableEnd="@{item.isModifiable ? @drawable/ic_arrow_right_10 : null}"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:gravity="start"
+            android:onClick="@{() -> adapterAction.onModifyClicked()}"
+            android:paddingTop="@dimen/space_large"
+            android:paddingBottom="@dimen/space_medium"
+            android:text="@{item.numberOfNights}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/reservation_details_stay_information_text"
+            tools:text="Jan 23-26 (3 Nights)" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/reservation_details_number_of_rooms_text"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:clickable="@{item.isModifiable}"
+            android:drawableEnd="@{item.isModifiable ? @drawable/ic_arrow_right_10 : null}"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:gravity="start"
+            android:onClick="@{() -> adapterAction.onModifyClicked()}"
+            android:paddingVertical="@dimen/space_medium"
+            android:text="@{item.reservationDetailsNumberOfRoomsText}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/reservation_details_number_of_nights_text"
+            tools:text="1 Room, 1 Guest Per Room" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/reservation_details_room_type_text"
+            style="@style/Text.SubTitle.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:clickable="@{item.isModifiable}"
+            android:drawableEnd="@{item.isModifiable ? @drawable/ic_arrow_right_10 : null}"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:gravity="start"
+            android:onClick="@{() -> adapterAction.onModifyClicked()}"
+            android:paddingVertical="@dimen/space_medium"
+            android:text="@{item.roomDescription}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/reservation_details_number_of_rooms_text"
+            tools:text="Guest Room, 1 King" />
+
+        <com.marriott.components.messages.MessageInlineView
+            android:id="@+id/fliggy_reservation_message_inline_view"
+            app:layout_constraintTop_toBottomOf="@+id/reservation_details_room_type_text"
+            style="@style/MessageInline.Informative"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:visibility="@{item.showMessage}"
+            app:headerMessageWithVisibility="@{item.messageHeader}"
+            app:messageWithVisibility="@{item.messageBody}"
+            app:message_icon="@drawable/ic_alert_10" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/barrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="fliggy_reservation_message_inline_view, reservation_details_room_type_text" />
+
+        <View
+            android:id="@+id/reservation_details_stay_info_divider"
+            style="@style/Divider.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/border_width_thin"
+            android:layout_marginTop="@dimen/space_large"
+            android:visibility="@{item.showMessage}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/barrier" />
+
+        <View
+            android:id="@+id/reservation_details_stay_info_divider2"
+            style="@style/Divider.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/border_width_thin"
+            android:layout_marginTop="@dimen/space_medium"
+            android:visibility="@{!item.showMessage}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/barrier" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

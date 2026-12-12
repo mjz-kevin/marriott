@@ -1,0 +1,14 @@
+mutation iOSChinaMutateUserPersonalInformationMutation($payload : UpdateCustomerPersonalInformationInput!){
+    updateCustomerPersonalInformation(input :$payload){
+        personalInformation {
+            birthday
+            preferredLanguage {
+                code
+            }
+        }
+
+        status {
+            ...iOSChinaLoyaltyResponseStatusFragment
+        }
+    }
+}

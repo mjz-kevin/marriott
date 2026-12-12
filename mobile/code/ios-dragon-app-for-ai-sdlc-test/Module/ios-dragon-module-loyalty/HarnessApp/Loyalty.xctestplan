@@ -1,0 +1,31 @@
+{
+  "configurations" : [
+    {
+      "id" : "AB7E4FCF-504F-4B96-B108-0973FB507CB4",
+      "name" : "Configuration 1",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "skippedTests" : {
+        "suites" : [
+          {
+            "name" : "ServicePlayground"
+          }
+        ]
+      },
+      "target" : {
+        "containerPath" : "container:..",
+        "identifier" : "LoyaltyTests",
+        "name" : "LoyaltyTests"
+      }
+    }
+  ],
+  "version" : 2
+}

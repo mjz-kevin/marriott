@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.sna.view.SuiteNightAwardsFooterItem" />
+    </data>
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/sna_footer_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/base_background"
+        android:paddingStart="@dimen/space_xlarge"
+        android:paddingTop="@dimen/space_demi_xlarge"
+        android:paddingEnd="@dimen/space_xlarge"
+        android:paddingBottom="@dimen/space_demi_xlarge"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/sna_footer_caption_text_view"
+            style="@style/Text.SubTitle.Large"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@{item.aboutFooterCaption}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/sna_footer_subtitle_text_view"
+            style="@style/Text.Body.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:text="@{item.aboutSubTitle}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/sna_footer_caption_text_view" />
+
+        <View
+            android:id="@+id/sna_footer_divider_view"
+            style="@style/Divider.Horizontal"
+            android:layout_height="@dimen/border_width_thin"
+            android:layout_width="0dp"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/sna_footer_subtitle_text_view" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/sna_footer_note_text_view"
+            style="@style/Text.Body.Small.Alternate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:text="@{item.awardsNote}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/sna_footer_divider_view" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

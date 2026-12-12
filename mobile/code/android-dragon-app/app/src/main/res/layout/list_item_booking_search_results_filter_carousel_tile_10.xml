@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.booking.sub_features.search_results.view_model.adapter_model.SearchResultsFilterActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.booking.sub_features.search_results.view_model.adapter_model.SearchResultsFilterCarouselTileItem" />
+    </data>
+
+    <com.marriott.mrt.v10.ui.common.views.MChipFilter
+        android:id="@+id/item_search_results_filter_chip"
+        android:layout_width="wrap_content"
+        android:layout_height="32sp"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:onClick="@{()->adapterAction.onFilterButtonClicked(item.filterLabel)}"
+        app:chipActivatedText="@{item.filterActivatedText}"
+        app:chipCounter="@{item.filterCount}"
+        app:chipEndIconImage="@{R.drawable.ic_dropdown_down_10}"
+        app:chipLabel="@{item.filterLabel}"
+        tools:chipLabel="Filter" />
+
+</layout>

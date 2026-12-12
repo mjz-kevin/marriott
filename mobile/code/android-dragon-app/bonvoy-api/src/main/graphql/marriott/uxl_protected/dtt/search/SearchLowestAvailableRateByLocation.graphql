@@ -1,0 +1,17 @@
+query androidSearchLowestAvailableRateByLocation(
+    $search: SearchLowestAvailableRatesByLocationInput!
+    $limit: Int
+    $sort: SearchLowestAvailableRatesSort
+    $offset: Int
+) {
+    search {
+        lowestAvailableRates {
+            searchByLocation(search: $search, limit: $limit, sort: $sort, offset: $offset) {
+                ...SearchLowestAvailableRateConnection
+                status {
+                    ...AndroidDttResponseStatus
+                }
+            }
+        }
+    }
+}

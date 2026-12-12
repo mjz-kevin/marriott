@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.nights_detail.view_model.adapter_model.NightsDetailsPreviousYearsItem" />
+
+    </data>
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/nights_details_previous_years_text_view"
+        style="@style/Text.SubTitle.Medium"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@{item.yearSelected ? @color/neutral_20 : @android:color/transparent}"
+        android:paddingStart="@dimen/space_large"
+        android:paddingTop="@dimen/space_medium"
+        android:paddingEnd="@dimen/space_large"
+        android:paddingBottom="@dimen/space_medium"
+        android:text="@{item.year}"
+        android:textColor="@{item.selectedYearTextColor}" />
+</layout>

@@ -1,0 +1,213 @@
+pipeline:
+  name: cncms-integrity
+  identifier: cncms_integrity
+  projectIdentifier: cncms
+  orgIdentifier: cnexperience
+  tags: {}
+  properties:
+    ci:
+      codebase:
+        connectorRef: org.git
+        repoName: cncms
+        build: <+input>
+        lfs: true
+  stages:
+    - stage:
+        name: integrity
+        identifier: integrity
+        type: CI
+        spec:
+          cloneCodebase: true
+          infrastructure:
+            type: KubernetesDirect
+            spec:
+              connectorRef: account.aaddevopsharness
+              namespace: aad-devops-harness
+              serviceAccountName: harness-sa
+              automountServiceAccountToken: true
+              nodeSelector: {}
+              imagePullPolicy: IfNotPresent
+              os: Linux
+          execution:
+            steps:
+              - step:
+                  type: Background
+                  name: postgresql_background
+                  identifier: postgresql_background
+                  spec:
+                    connectorRef: org.Artifactory_Docker
+                    image: artifactory.marriott.com/cnexperience/postgres:18-alpine
+                    shell: Bash
+                    envVariables:
+                      POSTGRES_USER: cncms
+                      POSTGRES_DB: cncms
+                      POSTGRES_PASSWORD: cncms
+              - step:
+                  type: Background
+                  name: redis_background
+                  identifier: redis_background
+                  spec:
+                    connectorRef: org.Artifactory_Docker
+                    image: artifactory.marriott.com/cnexperience/redis:8.6.2-alpine3.23
+                    shell: Bash
+              - step:
+                  type: Run
+                  name: install_deps
+                  identifier: install_deps
+                  timeout: 15m
+                  spec:
+                    connectorRef: <+variable.org.dockerconnector>
+                    image: icd-docker-local/icd-baseimages-node:22.19.0-bookworm-slim
+                    shell: Bash
+                    command: |-
+                      set -ex
+                      export HUSKY=0
+                      export NODE_OPTIONS=--max_old_space_size=4096
+
+                      command -v git >/dev/null 2>&1 || (apt-get update && apt-get install -y --no-install-recommends git ca-certificates)
+                      git config --global --add safe.directory "$(pwd)"
+
+                      npm config set @payloadcms:registry https://registry.npmjs.org
+                      npm config set //registry.npmjs.org/:_authToken "<+secrets.getValue('org.payloadcms-npm-token')>"
+
+                      corepack enable pnpm
+                      printf 'public-hoist-pattern[]=drizzle-kit\n' > .npmrc
+                      pnpm install --frozen-lockfile --ignore-scripts
+                      pnpm rebuild sharp esbuild
+
+                      cp .harness/ci-test.env .env
+                    runAsUser: "0"
+              - step:
+                  type: Run
+                  name: migration_drift
+                  identifier: migration_drift
+                  timeout: 10m
+                  when:
+                    stageStatus: Success
+                    condition: <+codebase.build.type> == "PR"
+                  spec:
+                    connectorRef: <+variable.org.dockerconnector>
+                    image: icd-docker-local/icd-baseimages-node:22.19.0-bookworm-slim
+                    shell: Bash
+                    command: |-
+                      set -ex
+                      corepack enable pnpm
+                      pnpm migration:drift
+                    runAsUser: "0"
+              - step:
+                  type: GitClone
+                  name: clone_main_ref
+                  identifier: clone_main_ref
+                  spec:
+                    connectorRef: org.git
+                    repoName: cncms
+                    cloneDirectory: /harness/main-ref
+                    build:
+                      type: branch
+                      spec:
+                        branch: main
+              - step:
+                  type: Run
+                  name: migration_linearity
+                  identifier: migration_linearity
+                  timeout: 5m
+                  spec:
+                    connectorRef: <+variable.org.dockerconnector>
+                    image: icd-docker-local/icd-baseimages-node:22.19.0-bookworm-slim
+                    shell: Bash
+                    command: |-
+                      set -e
+                      MAIN=/harness/main-ref/src/migrations
+                      CUR=src/migrations
+                      ts() { ls "$1" 2>/dev/null | sed -nE 's#^([0-9]{8}_[0-9]{6})_.*\.ts$#\1#p' | sort -u; }
+                      ts "$MAIN" > /tmp/main_ts
+                      ts "$CUR"  > /tmp/cur_ts
+                      latest=$(tail -1 /tmp/main_ts)
+                      echo "main 最新 migration: ${latest:-<none>}"
+                      flagged=0
+                      for t in $(comm -13 /tmp/main_ts /tmp/cur_ts); do
+                        if [ -n "$latest" ] && { [[ "$t" < "$latest" ]] || [[ "$t" == "$latest" ]]; }; then
+                          echo "ERROR: 新增 migration $t 排在 main 最新 ($latest) 之前/相同 — 非线性"
+                          flagged=1
+                        fi
+                      done
+                      [ "$flagged" = 1 ] && exit 1 || echo "Migrations linear with main."
+                    runAsUser: "0"
+              - step:
+                  type: Run
+                  name: artifact_drift
+                  identifier: artifact_drift
+                  timeout: 20m
+                  spec:
+                    connectorRef: <+variable.org.dockerconnector>
+                    image: icd-docker-local/icd-baseimages-node:22.19.0-bookworm-slim
+                    shell: Bash
+                    command: |-
+                      set -ex
+                      apt-get update
+                      apt-get install -y --no-install-recommends git git-lfs ca-certificates
+
+                      command -v git >/dev/null 2>&1 || (apt-get update && apt-get install -y --no-install-recommends git ca-certificates)
+                      git config --global --add safe.directory "$(pwd)"
+                      git lfs pull
+                      corepack enable pnpm
+                      for i in $(seq 1 30); do
+                        if (echo > /dev/tcp/localhost/5432) >/dev/null 2>&1; then break; fi
+                        sleep 2
+                      done
+
+                      pnpm run migration:apply
+                      pnpm generate:all
+
+                        if ! git diff --quiet -- \
+                          src/generated \
+                          src/federation/generated \
+                          src/app/'(payload)'/admin/importMap.js; then
+                          echo "ERROR: Generated artifacts out of sync — run 'pnpm generate:all' and commit."
+                          git --no-pager diff --stat -- \
+                          src/generated \
+                          src/federation/generated \
+                          src/app/'(payload)'/admin/importMap.js
+                          exit 1
+                        fi
+                    runAsUser: "0"
+              - step:
+                  type: Test
+                  name: NodeJS Test Intelligence
+                  identifier: NodeJS_Test_Intelligence
+                  spec:
+                    connectorRef: <+variable.org.dockerconnector>
+                    image: icd-docker-local/icd-baseimages-node:22.19.0-bookworm-slim
+                    shell: Bash
+                    command: |-
+                      #!/bin/bash
+                      set -ex
+                      export NODE_OPTIONS=--max_old_space_size=4096
+                      export HUSKY=0
+
+                      # Set npm configs for payloadcms
+                      npm config set @payloadcms:registry https://registry.npmjs.org
+                      npm config set //registry.npmjs.org/:_authToken "<+secrets.getValue('org.payloadcms-npm-token')>"
+
+                      corepack enable pnpm
+                      printf 'public-hoist-pattern[]=drizzle-kit\n' > .npmrc
+                      pnpm install --frozen-lockfile --ignore-scripts
+                      pnpm rebuild sharp esbuild
+
+                      cp .harness/ci-test.env .env
+
+                      pnpm test
+                    reports:
+                      type: JUnit
+                      spec:
+                        paths:
+                          - /harness/reports/*.xml
+                    runAsUser: "0"
+                    resources:
+                      limits:
+                        memory: 8G
+                        cpu: "4"
+                    intelligenceMode: false
+          caching:
+            enabled: false
+        description: ""

@@ -1,0 +1,19 @@
+// ============================================================
+// Shared z-index scale for all didi-partnership components.
+// Import with: @use '../../z-index' as z;
+//
+// Layers (lowest → highest):
+//   page-content  – normal flow content (carousels, banners)
+//   sticky        – sticky headers, info bars
+//   overlay       – modal / drawer backdrops
+//   modal         – modal & drawer panels
+//   tooltip       – tooltips, popovers (above modals)
+//   toast         – toast notifications (above everything)
+// ============================================================
+
+$page-content: 1;
+$sticky: 2;
+$overlay: 300;
+$modal: 400;
+$tooltip: 500;
+$toast: 600;

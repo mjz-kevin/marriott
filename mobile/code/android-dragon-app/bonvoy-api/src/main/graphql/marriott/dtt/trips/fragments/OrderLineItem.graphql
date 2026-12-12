@@ -1,0 +1,77 @@
+fragment AndroidOrderItem on CommerceOrderItem {
+    id
+    paymentTrackingId
+    basicInformation {
+        agent {
+            id
+        }
+        isCancellable
+        isModifiable
+        isOta
+        lengthOfStay
+        isRedemption
+        isSvoOwner
+        creatorId
+        creatorChannelId
+        cancellationNumber
+        startDate
+        endDate
+        confirmationNumber
+        migratedConfirmationNumber
+        sourceOfRate
+    }
+    productType {
+        ...AndroidCommerceOrderItemProductTypeHotelRoom
+    }
+    guestList {
+        ... on CommerceOrderGuestList {
+            primaryGuest {
+                name {
+                    givenName
+                    surname
+                }
+                addresses {
+                    line1
+                    line2
+                    countryCode
+                    city
+                    stateProvinceCode
+                    postalCode
+                    type
+                }
+                emails {
+                    address
+                }
+                phones {
+                    number {
+                        number
+                    }
+                }
+            }
+        }
+    }
+    property {
+        ... on Hotel {
+            id
+        }
+    }
+    paymentMethods {
+        id
+        description
+        creditCards {
+            number
+            lastFourDigits
+            expirationDate {
+                month
+                year
+            }
+            type {
+                typeEnum
+                description
+            }
+            cardHolderName
+        }
+    }
+    reservationRevisionNumber
+    requestedBy
+}

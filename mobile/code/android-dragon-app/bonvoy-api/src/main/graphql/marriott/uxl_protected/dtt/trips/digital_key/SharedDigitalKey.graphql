@@ -1,0 +1,39 @@
+query androidSharedDigitalKey($input: HotelOpsSharedDigitalKeyInput!) {
+    hotelOperations {
+        guestServices {
+            sharedDigitalKey(input: $input) {
+                ... on HotelOpsSharedDigitalKey {
+                    id
+                    key {
+                        additionalAccessInformation {
+                            id
+                            name
+                        }
+                        lockVendor
+                        status
+                        issuedAt
+                        isPhotoIdRequired
+                        guestStay {
+                            digitalRooms {
+                                directionsToElevatorsFromFrontEntrance
+                                friendlyRoom
+                                isPrimary
+                                roomNumber
+                            }
+                            eligibilityInfo {
+                                isDeviceRegistered
+                            }
+                        }
+                    }
+                    status
+                    token
+                }
+                ... on HotelOpsSharedDigitalKeyErrors {
+                    errors {
+                        ...AndroidDttResponseStatus
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,38 @@
+{
+  "schemaNamespace" : "DiscoverUXLGraph",
+  "input" : {
+    "operationSearchPaths" : [
+      "**/*.graphql"
+    ],
+    "schemaSearchPaths" : [
+      "**/*.graphqls"
+    ]
+  },
+  "output" : {
+    "testMocks" : {
+      "none" : {}
+    },
+    "schemaTypes" : {
+      "path" : "./Sources/MarriottDiscover/GraphQL/Generated",
+      "moduleType" : {
+        "embeddedInTarget": {
+            "name": "MarriottDiscover",
+            "accessModifier": "public"
+        }
+      }
+    },
+    "operations" : {
+      "inSchemaModule" : {
+      }
+    },
+    
+  },
+  "options": {
+      "pruneGeneratedFiles": true,
+      "appendSchemaTypeFilenameSuffix": true,
+      "selectionSetInitializers": {
+          "namedFragments": true,
+          "operations": true
+      }
+  }
+}

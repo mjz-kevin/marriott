@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marriott MCP Gateway</title>
+<style>
+  :root { --bg:#f6f4f1; --card:#fff; --ink:#1f1d1a; --mute:#6b665f; --line:#e4dfd8;
+          --brand:#8a1538; --ok:#1a7f37; --bad:#c62828; --warn:#a15c00; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif;
+         background:var(--bg); color:var(--ink); }
+  header { background:var(--brand); color:#fff; padding:18px 28px; }
+  header h1 { margin:0; font-size:18px; font-weight:600; }
+  header p { margin:4px 0 0; opacity:.85; font-size:13px; }
+  main { max-width:880px; margin:24px auto 60px; padding:0 18px; }
+  .steps { display:flex; gap:8px; margin-bottom:18px; }
+  .steps div { flex:1; padding:8px 10px; border-radius:6px; background:#ebe6df; color:var(--mute);
+               font-size:12px; text-align:center; }
+  .steps div.on { background:var(--brand); color:#fff; }
+  .steps div.done { background:#d7ecdc; color:var(--ok); }
+  section { background:var(--card); border:1px solid var(--line); border-radius:10px;
+            padding:20px 22px; margin-bottom:16px; }
+  section h2 { margin:0 0 4px; font-size:15px; }
+  section .hint { margin:0 0 14px; color:var(--mute); font-size:12.5px; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; }
+  .row > label { flex:1; min-width:220px; }
+  label { display:block; font-size:12px; color:var(--mute); margin-bottom:10px; }
+  input[type=text], input[type=email], input[type=password], input[type=number] {
+    display:block; width:100%; margin-top:4px; padding:8px 10px; font:inherit;
+    border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--ink); }
+  input:focus { outline:2px solid #e8c3cf; border-color:var(--brand); }
+  .tool { border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin-bottom:10px; }
+  .tool.off .fields { display:none; }
+  .tool-head { display:flex; align-items:center; gap:10px; }
+  .tool-head b { font-size:14px; }
+  .tool-head small { color:var(--mute); }
+  .tool-head .st { margin-left:auto; font-size:12px; }
+  .fields { margin-top:10px; }
+  .fields a { color:var(--brand); font-size:12px; }
+  .st.ok { color:var(--ok); } .st.bad { color:var(--bad); } .st.run { color:var(--warn); }
+  button { font:inherit; padding:8px 16px; border-radius:6px; border:1px solid var(--brand);
+           background:var(--brand); color:#fff; cursor:pointer; }
+  button.ghost { background:#fff; color:var(--brand); }
+  button.danger { background:#fff; color:var(--bad); border-color:var(--bad); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .actions { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:6px; }
+  .msg { font-size:13px; margin-top:10px; }
+  .msg.ok { color:var(--ok); } .msg.bad { color:var(--bad); }
+  pre { background:#1f1d1a; color:#f1ece4; padding:12px 14px; border-radius:8px; overflow:auto;
+        font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; white-space:pre-wrap; word-break:break-all; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  td, th { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--mute); font-weight:500; }
+  .hidden { display:none; }
+  .kv { display:grid; grid-template-columns:120px 1fr; gap:4px 12px; font-size:13px; }
+  .kv span:nth-child(odd) { color:var(--mute); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Marriott MCP Gateway</h1>
+  <p>填入各工具的 PAT → 逐个校验是你本人 → 加密封装进一个 token → 写入 Cursor → 用这个 token 调 MCP 验证成功。凭证不在服务端保存。</p>
+</header>
+<main>
+  <div class="steps">
+    <div id="s1" class="on">① 身份</div><div id="s2">② 工具凭证</div>
+    <div id="s3">③ 生成 Token</div><div id="s4">④ 接入 Cursor</div><div id="s5">⑤ MCP 验证</div>
+  </div>
+
+  <section>
+    <h2>① 你的身份</h2>
+    <p class="hint">原型阶段手动填写；生产环境由 Marriott SSO 自动带出。邮箱必须和各工具账号的邮箱一致。</p>
+    <div class="row">
+      <label>用户 ID（sub）<input id="sub" type="text" placeholder="kmeng673" autocomplete="username"></label>
+      <label>公司邮箱<input id="email" type="email" placeholder="you@marriott-sp.com" autocomplete="email"></label>
+      <label style="max-width:140px">有效期（天）<input id="days" type="number" min="1" max="90" value="30"></label>
+    </div>
+  </section>
+
+  <section>
+    <h2>② 工具凭证</h2>
+    <p class="hint">勾选要接入的工具并填入 PAT。点「校验」会用该凭证调用对应系统的 who-am-I 接口，确认属于你本人。</p>
+    <div id="tools"></div>
+    <div class="actions">
+      <button id="btnVerify" class="ghost">校验凭证</button>
+      <span class="msg" id="verifyMsg"></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>③ 生成 Token</h2>
+    <p class="hint">只有校验通过的凭证会被 AES-GCM 加密后封装进 token；只有网关能解开。</p>
+    <div class="actions"><button id="btnIssue">生成 Token</button><span class="msg" id="issueMsg"></span></div>
+    <div id="issued" class="hidden" style="margin-top:14px">
+      <div class="kv" id="issuedKv"></div>
+      <p class="hint" style="margin-top:12px">Token（只显示这一次，请勿分享）：</p>
+      <pre id="tokenBox"></pre>
+      <div class="actions"><button class="ghost" id="btnCopyToken">复制 Token</button></div>
+    </div>
+  </section>
+
+  <section id="secInstall" class="hidden">
+    <h2>④ 接入 Cursor</h2>
+    <p class="hint">一键写入 <code id="mcpPath"></code>（只替换 <code>marriott-mcp</code> 这一项，其他配置保留），或手动复制下面的配置。</p>
+    <div class="actions">
+      <button id="btnInstall">写入 Cursor mcp.json</button>
+      <button class="ghost" id="btnCopyCfg">复制配置</button>
+      <span class="msg" id="installMsg"></span>
+    </div>
+    <pre id="cfgBox" style="margin-top:12px"></pre>
+  </section>
+
+  <section id="secTest" class="hidden">
+    <h2>⑤ MCP 认证验证</h2>
+    <p class="hint">浏览器作为 MCP 客户端，用新 token 走一遍 <code>initialize → tools/list → whoami → check_connections</code>。</p>
+    <div class="actions">
+      <button id="btnTest">运行验证</button>
+      <button class="danger" id="btnRevoke">吊销此 Token</button>
+      <span class="msg" id="testMsg"></span>
+    </div>
+    <table id="testTable" class="hidden" style="margin-top:12px">
+      <thead><tr><th style="width:170px">步骤</th><th style="width:70px">结果</th><th>详情</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+</main>
+<script src="portal/app.js"></script>
+</body>
+</html>

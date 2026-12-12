@@ -1,0 +1,8 @@
+query iOSChinaPropertyBasicInformationListQuery($ids: [ID!]!) {
+    propertiesByIds(ids: $ids) {
+        ...iOSChinaPropertyInformationFragment
+    }
+    contactlessFeatures(propertyIds: $ids) {
+        ...iOSChinaCommonDataContactlessFeaturesFragment
+    }
+}

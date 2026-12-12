@@ -1,0 +1,20 @@
+headers {
+  apollographql-client-name: marriott_ios
+  apollographql-client-version: 10.38.0
+  x-request-id: {{uuid}}
+  Accept-Language: en-US
+  Content-Type: application/json
+}
+
+auth {
+  mode: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+script:pre-request {
+  bru.setVar('uuid', require("uuid").v4());
+  bru.setVar('requestName', req.getName());
+}

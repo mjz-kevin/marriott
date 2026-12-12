@@ -1,0 +1,55 @@
+fragment AndroidCommerceCartProductTypeHotelRoom on CommerceCartProductTypeHotelRoom {
+    startDate
+    endDate
+    segments {
+        id
+        isSleepingRoom
+        addOns {
+            requestCode
+            startDate
+            endDate
+            description
+            status
+            category {
+                code
+            }
+        }
+        product {
+            ...AndroidCommerceCartProductHotelRoom
+            ...AndroidHotelRoomNrpAddOns
+        }
+    }
+    warnings {
+        code
+        message
+    }
+}
+
+fragment AndroidCommerceCartProductHotelRoom on CommerceCartProductHotelRoom {
+    acceptedPaymentMethods {
+        ...AndroidHotelRoomAcceptedPaymentMethod
+    }
+    rateDetails {
+        startDate
+        endDate
+        isRedemption
+        isFna
+        isFreeNight
+        fnaTopOffPoints
+        isPointSaver
+        rate {
+            ...AndroidRateAmountCash
+            ...AndroidRateAmountCashAndPoints
+            ...AndroidRateAmountPoints
+        }
+    }
+    totalPricing {
+        feeDetails {
+            amount {
+                ...AndroidDttMonetaryAmount
+            }
+            code
+            description
+        }
+    }
+}

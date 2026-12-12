@@ -1,0 +1,39 @@
+fragment iOSChinaHotelRoomNrpAddOnsFragment on HotelRoomNrpAddOns {
+    id
+    descriptions
+    minimumQuantityAvailable
+    name
+    nonRoomProductType
+    termsAndConditions {
+        cancelFee {
+            amount {
+                ...iOSChinaDttMonetaryAmountFragment
+            }
+        }
+        freeCancellationUntil
+    }
+    totalPricing {
+        total {
+            ...iOSChinaDttMonetaryAmountFragment
+        }
+        taxes {
+            ...iOSChinaDttMonetaryAmountFragment
+        }
+        taxDetails {
+            ...iOSChinaCommerceTaxAndFeeDetailFragment
+        }
+        subtotal {
+            ...iOSChinaDttMonetaryAmountFragment
+        }
+        fees {
+            ...iOSChinaDttMonetaryAmountFragment
+        }
+        feeDetails {
+            ...iOSChinaCommerceTaxAndFeeDetailFragment
+        }
+    }
+    endDate
+    startDate
+    ratePlanCode
+    inventoryTypeCode
+}

@@ -1,0 +1,29 @@
+fragment iOSChinaHotelRoomTotalPricingFragment on HotelRoomTotalPricing {
+	quantity
+    rateModes {
+        cancelFee {
+            ...iOSChinaRateAmountCashFragment
+        }
+        grandTotal {
+            ...iOSChinaRateAmountCashFragment
+        }
+        pointsPerQuantity {
+            ...iOSChinaRateAmountPointsFragment
+        }
+        subtotalPerQuantity {
+            ...iOSChinaRateAmountCashFragment
+        }
+        subtotalPlusFeesPerQuantity {
+            ...iOSChinaRateAmountCashFragment
+        }
+        subtotalPlusMandatoryFeesPerQuantity {
+            ...iOSChinaRateAmountCashFragment
+        }
+        totalMandatoryFeesPerQuantity {
+            ...iOSChinaRateAmountCashFragment
+        }
+        totalTaxesPerQuantity {
+            ...iOSChinaRateAmountCashFragment
+        }
+    }
+}

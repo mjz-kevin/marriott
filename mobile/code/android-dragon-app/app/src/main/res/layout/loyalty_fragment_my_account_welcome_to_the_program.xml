@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.loyalty.account_hub.welcome_to_the_program.viewModel.WelcomeToTheProgramViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/video_demo_view_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <com.marriott.components.media.MRTMediaPlayer
+            android:id="@+id/account_hero_video_view"
+            style="@style/EducationalPlayer"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:autoplay="@{viewModel.viewState.shouldAutoplay}"
+            app:cacheKey="@{viewModel.viewState.videoId}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintDimensionRatio="101:180"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:mediaType="@{viewModel.viewState.videoId}"
+            app:mediaUri="@{viewModel.viewState.videoUrl}"
+            app:onMediaPlayingChange="@{viewModel.onMediaCallback}" />
+
+        <Button
+            style="@style/Button.Secondary.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xxlarge"
+            android:layout_marginRight="@dimen/space_xlarge"
+            android:onClick="@{()->viewModel.navigateBack()}"
+            android:text="@{viewModel.viewState.buttonText}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+

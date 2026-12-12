@@ -1,0 +1,64 @@
+plugins {
+    id 'com.android.library'
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.parcelize)
+}
+
+android {
+    namespace 'com.marriott.core_test'
+    compileSdk config.compileSdkVersion
+
+    defaultConfig {
+        minSdk config.minSdkVersion
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+    packagingOptions {
+        resources {
+            excludes += [
+                'META-INF/LICENSE.md',
+                'META-INF/LICENSE-notice.md'
+            ]
+        }
+    }
+}
+
+dependencies {
+    implementation project(':bonvoy-api')
+    implementation project(':core')
+
+    implementation libs.androidx.core.ktx
+    implementation libs.kotlin
+    implementation libs.androidx.lifecycle.liveData
+    implementation libs.androidx.lifecycle.runtime
+    implementation libs.androidx.lifecycle.viewModel
+    implementation libs.androidx.navigation.runtime
+    implementation libs.kotlinx.coroutines.android
+    implementation libs.kotlinx.coroutines.core
+
+    // For testing only
+    implementation libs.junit
+    implementation libs.google.truth
+    implementation libs.coroutine.test
+    implementation libs.androidx.core.test
+    implementation libs.mockk
+    implementation libs.mockito.kotlin
+    implementation libs.kotlin.reflect
+    // Following lib is needed for Branch Unit testing.
+    implementation(libs.billing)
+}

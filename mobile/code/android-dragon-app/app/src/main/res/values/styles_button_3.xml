@@ -1,0 +1,605 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+    All Button styles are defined here to align with the UI Marriott Library
+    https://marriott.invisionapp.com/overview/Marriott-Native-Library-3.0-ckqn0bo9zges901y4c7y8b9y7/screens/50104386?sortBy=1&sortOrder=1&viewLayout=2
+    -->
+    <!--
+    BUTTON PRIMARY
+    https://marriott.invisionapp.com/console/Marriott-Native-Library-3.0-ckqn0bo9zges901y4c7y8b9y7/clb1g7gra09qe013t9413f47x/play
+    -->
+    <style name="Button.Primary" parent="Button.Primary.Default" />
+
+    <style name="Button.Primary.Default" parent="Widget.Material3.Button.UnelevatedButton">
+        <item name="android:minHeight">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:paddingTop">@dimen/padding_button_primary_top</item>
+        <item name="android:paddingBottom">@dimen/padding_button_primary_bottom</item>
+        <item name="android:paddingStart">@dimen/padding_button_primary_start</item>
+        <item name="android:paddingEnd">@dimen/padding_button_primary_end</item>
+        <item name="android:textAppearance">@style/Text.Button.Large.Inverse</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">@null</item>
+        <item name="backgroundTint">@color/button_default_3</item>
+        <item name="cornerRadius">@dimen/radius_button</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_button_large</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_button_small</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:lines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Button.Primary.Inverse" parent="Button.Primary.Default">
+        <item name="android:textAppearance">@style/Text.Button.Large.Default</item>
+        <item name="backgroundTint">@color/button_inverse_3</item>
+    </style>
+    <!--
+    BUTTON PRIMARY MEDIUM
+    https://marriott.invisionapp.com/console/Marriott-Native-Library-3.0-ckqn0bo9zges901y4c7y8b9y7/clb1g7gra09qe013t9413f47x/play
+    -->
+    <style name="Button.Primary.Medium" parent="Button.Primary.Medium.Default" />
+
+    <style name="Button.Primary.Medium.Default" parent="Widget.Material3.Button.UnelevatedButton">
+        <item name="android:minHeight">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingTop">@dimen/padding_button_medium_top</item>
+        <item name="android:paddingBottom">@dimen/padding_button_medium_bottom</item>
+        <item name="android:paddingStart">@dimen/padding_button_medium_start</item>
+        <item name="android:paddingEnd">@dimen/padding_button_medium_end</item>
+        <item name="android:textAppearance">@style/Text.Button.Small.Inverse</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">@null</item>
+        <item name="backgroundTint">@color/button_default_3</item>
+        <item name="cornerRadius">@dimen/radius_button</item>
+        <item name="iconPadding">@dimen/padding_button_medium_icon</item>
+        <item name="iconSize">@dimen/size_button_medium_icon</item>
+        <item name="iconTint">@color/action_button_group_light</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_button_small</item>
+        <item name="autoSizeMinTextSize">10sp</item>
+        <item name="autoSizeStepGranularity">1sp</item>
+        <item name="android:lines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Button.Primary.Medium.Inverse" parent="Button.Primary.Medium.Default">
+        <item name="android:textAppearance">@style/Text.Button.Small.Default</item>
+        <item name="backgroundTint">@color/button_inverse_3</item>
+        <item name="iconTint">@color/action_button_group_dark</item>
+    </style>
+    <!--
+    BUTTON PRIMARY SMALL
+    https://marriott.invisionapp.com/console/Marriott-Native-Library-3.0-ckqn0bo9zges901y4c7y8b9y7/clb1g7gra09qe013t9413f47x/play
+    -->
+    <style name="Button.Primary.Small" parent="Button.Primary.Small.Default" />
+
+    <style name="Button.Primary.Small.Default" parent="Widget.Material3.Button.UnelevatedButton">
+        <item name="android:minHeight">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingTop">@dimen/padding_button_small_top</item>
+        <item name="android:paddingBottom">@dimen/padding_button_small_bottom</item>
+        <item name="android:paddingStart">@dimen/padding_button_small_start</item>
+        <item name="android:paddingEnd">@dimen/padding_button_small_end</item>
+        <item name="android:textAppearance">@style/Text.Button.Small.Inverse</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">@null</item>
+        <item name="backgroundTint">@color/button_default_3</item>
+        <item name="cornerRadius">@dimen/radius_button</item>
+        <item name="iconPadding">@dimen/padding_button_small_icon</item>
+        <item name="iconSize">@dimen/size_button_small_icon</item>
+        <item name="iconTint">@color/action_button_group_light</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_button_small</item>
+        <item name="autoSizeMinTextSize">10sp</item>
+        <item name="autoSizeStepGranularity">1sp</item>
+        <item name="android:lines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Button.Primary.Small.Inverse" parent="Button.Primary.Small.Default">
+        <item name="android:textAppearance">@style/Text.Button.Small.Default</item>
+        <item name="backgroundTint">@color/button_inverse_3</item>
+        <item name="iconTint">@color/action_button_group_dark</item>
+    </style>
+    <!--
+    BUTTON PRIMARY SMALL ELEVATED
+    https://marriott.invisionapp.com/d/main#/console/18791497/398254547/preview
+    -->
+    <style name="Button.Primary.Small.Elevated" parent="Button.Primary.Small.Elevated.Default" />
+
+    <style name="Button.Primary.Small.Elevated.Default" parent="Widget.Material3.Button">
+        <item name="android:minHeight">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingTop">@dimen/padding_button_small_top</item>
+        <item name="android:paddingBottom">@dimen/padding_button_small_bottom</item>
+        <item name="android:paddingStart">@dimen/padding_button_small_start</item>
+        <item name="android:paddingEnd">@dimen/padding_button_small_end</item>
+        <item name="android:textAppearance">@style/Text.Button.Small.Default</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">@null</item>
+        <item name="backgroundTint">@color/button_inverse_3</item>
+        <item name="cornerRadius">@dimen/radius_button</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_button_small</item>
+        <item name="autoSizeMinTextSize">10sp</item>
+        <item name="autoSizeStepGranularity">1sp</item>
+        <item name="android:lines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Button.Primary.Small.Elevated.Inverse" parent="Button.Primary.Small.Elevated.Default">
+        <item name="android:textAppearance">@style/Text.Button.Small.Inverse</item>
+        <item name="backgroundTint">@color/button_default_3</item>
+    </style>
+    <!--
+    BUTTON SECONDARY
+    https://marriott.invisionapp.com/console/Marriott-Native-Library-3.0-ckqn0bo9zges901y4c7y8b9y7/cldp4o8si02eb01aw307kgt27/play
+    -->
+    <style name="Button.Secondary.Large" parent="Button.Secondary.Large.Default" />
+
+    <style name="Button.Secondary.Large.Default" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingTop">@dimen/padding_button_secondary_top</item>
+        <item name="android:paddingBottom">@dimen/padding_button_secondary_bottom</item>
+        <item name="android:paddingStart">@dimen/padding_button_secondary_start</item>
+        <item name="android:paddingEnd">@dimen/padding_button_secondary_end</item>
+        <item name="android:textAppearance">@style/Text.Button.Large.Default</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">@null</item>
+        <item name="cornerRadius">@dimen/radius_button</item>
+        <item name="strokeColor">@color/action_border_10</item>
+        <item name="strokeWidth">@dimen/border_width_medium</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_button_large</item>
+        <item name="autoSizeMinTextSize">@dimen/text_size_button_small</item>
+        <item name="autoSizeStepGranularity">@dimen/text_size_auto_step_size</item>
+        <item name="android:lines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Button.Secondary.Large.Inverse" parent="Button.Secondary.Large.Default">
+        <item name="android:textAppearance">@style/Text.Button.Large.Inverse</item>
+        <item name="strokeColor">@color/action_border_inverse_10</item>
+    </style>
+    <!--
+    BUTTON SECONDARY SMALL
+    https://marriott.invisionapp.com/console/Marriott-Native-Library-3.0-ckqn0bo9zges901y4c7y8b9y7/cldp4o8si02eb01aw307kgt27/play
+    -->
+    <style name="Button.Secondary.Small" parent="Button.Secondary.Small.Default" />
+
+    <style name="Button.Secondary.Small.Default" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingTop">@dimen/padding_button_small_top</item>
+        <item name="android:paddingBottom">@dimen/padding_button_small_bottom</item>
+        <item name="android:paddingStart">@dimen/padding_button_small_start</item>
+        <item name="android:paddingEnd">@dimen/padding_button_small_end</item>
+        <item name="android:textAppearance">@style/Text.Button.Small.Default</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">@null</item>
+        <item name="cornerRadius">@dimen/radius_button</item>
+        <item name="iconPadding">@dimen/padding_button_small_icon</item>
+        <item name="iconSize">@dimen/size_button_small_icon</item>
+        <item name="iconTint">@color/icon_default_light</item>
+        <item name="strokeColor">@color/action_border_10</item>
+        <item name="strokeWidth">@dimen/border_width_thin</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_button_small</item>
+        <item name="autoSizeMinTextSize">10sp</item>
+        <item name="autoSizeStepGranularity">1sp</item>
+        <item name="android:lines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Button.Secondary.Small.Inverse" parent="Button.Secondary.Small.Default">
+        <item name="android:textAppearance">@style/Text.Button.Small.Inverse</item>
+        <item name="iconTint">@color/icon_default_dark</item>
+        <item name="strokeColor">@color/action_border_inverse_10</item>
+        <item name="strokeWidth">@dimen/border_width_medium</item>
+    </style>
+    <!--
+    BUTTON TEXT / TERTIARY
+    https://marriott.invisionapp.com/console/Marriott-Native-Library-3.0-ckqn0bo9zges901y4c7y8b9y7/clg2gki3l6gky0197fchpfuur/play
+    -->
+    <style name="Button.Text" parent="Button.Text.Default" />
+
+    <style name="Button.Text.Default" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minHeight">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingTop">@dimen/padding_button_text_top</item>
+        <item name="android:paddingBottom">@dimen/padding_button_text_bottom</item>
+        <item name="android:paddingStart">@dimen/padding_button_text_start</item>
+        <item name="android:paddingEnd">@dimen/padding_button_text_end</item>
+        <item name="android:textAppearance">@style/Text.Button.Small.Default</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:textColor">@null</item>
+        <item name="android:drawableTint">@color/icon_default_light</item>
+        <item name="drawableTint">@color/icon_default_light</item>
+        <item name="iconPadding">0dp</item>
+    </style>
+
+    <style name="Button.Text.Inverse" parent="Button.Text.Default">
+        <item name="android:textAppearance">@style/Text.Button.Small.Inverse</item>
+        <item name="drawableTint">@color/icon_default_dark</item>
+        <item name="android:drawableTint">@color/icon_default_dark</item>
+    </style>
+
+    <!--
+    BUTTON TEXT With Arrow Drawable
+    https://marriott.invisionapp.com/console/Marriott-Native-Library-3.0-ckqn0bo9zges901y4c7y8b9y7/clg2gki3l6gky0197fchpfuur/play
+    -->
+    <style name="Button.Text.Arrow" parent="Button.Text.Arrow.Default" />
+
+    <style name="Button.Text.Arrow.Default" parent="Button.Text.Default">
+        <item name="android:drawableEnd">@drawable/ic_forward_arrow_10</item>
+        <item name="android:drawablePadding">@dimen/space_small</item>
+    </style>
+
+    <style name="Button.Text.Arrow.Inverse" parent="Button.Text.Inverse">
+        <item name="android:drawableEnd">@drawable/ic_forward_arrow_10</item>
+        <item name="android:drawablePadding">@dimen/space_small</item>
+    </style>
+
+    <!--
+    BUTTON TEXT With Chevron Drawable
+    https://www.figma.com/design/6ZjdLDIEbfhpPpWTXi3nLS/Native-App-UI-Kit?node-id=1890-19687&node-type=frame&t=vtoXV7wTm5RPE3RO-0
+    -->
+    <style name="Button.Text.Carrot" parent="Button.Text.Carrot.Default" />
+
+    <style name="Button.Text.Carrot.Default" parent="Button.Text.Default">
+        <item name="android:drawableEnd">@drawable/ic_right_carrot_10</item>
+        <item name="android:drawablePadding">@dimen/space_none</item>
+    </style>
+
+    <style name="Button.Text.Carrot.Inverse" parent="Button.Text.Inverse">
+        <item name="android:drawableEnd">@drawable/ic_right_carrot_10</item>
+        <item name="android:drawablePadding">@dimen/space_none</item>
+    </style>
+
+    <!--
+    BUTTON PRIMARY ROUND
+    https://marriott.invisionapp.com/console/Marriott-Native-Library-3.0-ckqn0bo9zges901y4c7y8b9y7/clb1g7gra09qe013t9413f47x/play
+    -->
+    <style name="Button.Primary.Round" parent="Button.Primary.Round.Default" />
+
+    <style name="Button.Primary.Round.Default" parent="Widget.Material3.Button.UnelevatedButton">
+        <item name="android:gravity">center</item>
+        <item name="android:layout_height">@dimen/size_button_round</item>
+        <item name="android:layout_width">@dimen/size_button_round</item>
+        <item name="android:maxHeight">@dimen/size_button_round</item>
+        <item name="android:maxWidth">@dimen/size_button_round</item>
+        <item name="android:minHeight">@dimen/size_button_round</item>
+        <item name="android:minWidth">@dimen/size_button_round</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="backgroundTint">@color/button_default_3</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">0dp</item>
+        <item name="iconSize">24dp</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.Button.Round</item>
+    </style>
+
+    <style name="Button.Primary.Round.Inverse" parent="Button.Primary.Round.Default">
+        <item name="backgroundTint">@color/button_inverse_3</item>
+    </style>
+
+    <style name="ShapeAppearanceOverlay.Button.Round" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+    <!--
+    BUTTON SECONDARY ROUND
+    https://marriott.invisionapp.com/console/Marriott-Native-Library-3.0-ckqn0bo9zges901y4c7y8b9y7/cldp4o8si02eb01aw307kgt27/play
+    -->
+    <style name="Button.Secondary.Round" parent="Button.Secondary.Round.Default" />
+
+    <style name="Button.Secondary.Round.Default" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:gravity">center</item>
+        <item name="android:layout_height">@dimen/size_button_round</item>
+        <item name="android:layout_width">@dimen/size_button_round</item>
+        <item name="android:maxHeight">@dimen/size_button_round</item>
+        <item name="android:maxWidth">@dimen/size_button_round</item>
+        <item name="android:minHeight">@dimen/size_button_round</item>
+        <item name="android:minWidth">@dimen/size_button_round</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">0dp</item>
+        <item name="iconSize">24dp</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.Button.Round</item>
+        <item name="strokeColor">@color/action_border_10</item>
+        <item name="strokeWidth">@dimen/border_width_thin</item>
+    </style>
+
+    <style name="Button.Secondary.Round.Inverse" parent="Button.Secondary.Round.Default">
+        <item name="strokeColor">@color/action_border_10</item>
+    </style>
+    <!--
+    BUTTON SQUARE
+    https://marriott.invisionapp.com/console/Marriott-Native-Library-3.0-ckqn0bo9zges901y4c7y8b9y7/ckqn0no16a93h01xeva4skdb7/play
+    Note: Per spec, Button Square does not change automatically between light/dark modes.
+    The Inverse style must be explicitly used when needed and is actually the lighter version.
+    -->
+    <style name="Button.Primary.Square" parent="Widget.Material3.Button.UnelevatedButton">
+        <item name="android:gravity">center</item>
+        <item name="android:layout_height">@dimen/size_button_square</item>
+        <item name="android:layout_width">@dimen/size_button_square</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:elevation">@dimen/size_button_square</item>
+        <item name="android:scaleType">centerInside</item>
+        <item name="backgroundTint">@color/overlay_solid</item>
+        <item name="cornerRadius">@dimen/radius_button_square</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">0dp</item>
+        <item name="iconSize">24dp</item>
+        <item name="iconTint">@color/icon_default_inverse</item>
+        <!-- force light theme touch ripple on darker square button -->
+        <item name="android:theme">@style/Theme.Light</item>
+    </style>
+
+    <style name="Button.Primary.Square.Inverse" parent="@style/Button.Primary.Square">
+        <item name="backgroundTint">@color/overlay_solid_inverse</item>
+        <!-- force dark theme touch ripple on lighter square button -->
+        <item name="android:theme">@style/Theme.Dark</item>
+    </style>
+
+    <!--
+    BUTTON OVERLAY
+    https://marriott.invisionapp.com/console/Marriott-Native-Library-3.0-ckqn0bo9zges901y4c7y8b9y7/clhku7qst3r2e018qapu528mn/play
+    -->
+    <style name="Button.Overlay.Filter" parent="Widget.Material3.Button.UnelevatedButton">
+        <item name="android:minHeight">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingTop">@dimen/padding_button_overlay_filter_top</item>
+        <item name="android:paddingBottom">@dimen/padding_button_overlay_filter_bottom</item>
+        <item name="android:paddingStart">@dimen/padding_button_overlay_filter_start</item>
+        <item name="android:paddingEnd">@dimen/padding_button_overlay_filter_end</item>
+        <item name="android:textAppearance">@style/Text.Button.Small.Inverse</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">@null</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:lines">1</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_button_small</item>
+        <item name="autoSizeMinTextSize">10sp</item>
+        <item name="autoSizeStepGranularity">1sp</item>
+        <item name="backgroundTint">@color/overlay_solid</item>
+        <item name="cornerRadius">@dimen/radius_button</item>
+        <item name="iconPadding">@dimen/padding_button_overlay_filter_icon</item>
+        <item name="iconSize">16dp</item>
+        <item name="iconTint">@color/icon_default_inverse</item>
+        <!-- force light theme touch ripple on dark button -->
+        <item name="android:theme">@style/Theme.Light</item>
+    </style>
+
+    <style name="Button.Overlay.Round" parent="Widget.Material3.Button.UnelevatedButton">
+        <item name="android:gravity">center</item>
+        <item name="android:layout_height">@dimen/size_button_overlay_round</item>
+        <item name="android:layout_width">@dimen/size_button_overlay_round</item>
+        <item name="android:maxHeight">@dimen/size_button_overlay_round</item>
+        <item name="android:maxWidth">@dimen/size_button_overlay_round</item>
+        <item name="android:minHeight">@dimen/size_button_overlay_round</item>
+        <item name="android:minWidth">@dimen/size_button_overlay_round</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="backgroundTint">@color/overlay_solid</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">0dp</item>
+        <item name="iconSize">14dp</item>
+        <item name="iconTint">@color/icon_default_inverse</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.Button.Round</item>
+        <!-- force light theme touch ripple on dark button -->
+        <item name="android:theme">@style/Theme.Light</item>
+    </style>
+
+    <!--
+    BUTTON GROUP PRIMARY - unique for Android - used for buttons with complex content
+    https://marriott.invisionapp.com/console/Marriott-Native-Library-3.0-ckqn0bo9zges901y4c7y8b9y7/clb1g7gra09qe013t9413f47x/play
+    https://marriott.invisionapp.com/console/Marriott-Native-Library-3.0-ckqn0bo9zges901y4c7y8b9y7/ckta9ym0406hx012yd0zvc33s/play
+    -->
+    <style name="Button.Primary.Group" parent="Button.Primary.Group.Default" />
+
+    <style name="Button.Primary.Group.Default" parent="Widget.Material3.CardView.Filled">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:clickable">true</item>
+        <item name="android:foreground">?android:attr/selectableItemBackground</item>
+        <item name="android:theme">@style/Theme.Dark</item>
+        <item name="cardBackgroundColor">@color/button_default_3</item>
+        <item name="cardCornerRadius">@dimen/radius_button</item>
+        <item name="cardElevation">@dimen/shadow_none</item>
+        <item name="contentPaddingTop">@dimen/padding_button_primary_top</item>
+        <item name="contentPaddingBottom">@dimen/padding_button_primary_bottom</item>
+        <item name="contentPaddingStart">@dimen/padding_button_primary_start</item>
+        <item name="contentPaddingEnd">@dimen/padding_button_primary_end</item>
+        <item name="contentPaddingLeft">@dimen/padding_button_primary_start</item>
+        <item name="contentPaddingRight">@dimen/padding_button_primary_end</item>
+        <item name="textColor">@color/action_button_group_light</item>
+    </style>
+
+    <style name="Button.Primary.Group.Inverse" parent="Button.Primary.Group.Default">
+        <item name="android:theme">@style/Theme.Light</item>
+        <item name="cardBackgroundColor">@color/button_inverse_3</item>
+        <item name="textColor">@color/action_button_group_dark</item>
+    </style>
+
+    <style name="Button.Primary.Group.Small" parent="Button.Primary.Group.Small.Default" />
+
+    <style name="Button.Primary.Group.Small.Default" parent="Widget.Material3.CardView.Filled">
+        <item name="android:clickable">true</item>
+        <item name="android:foreground">?android:attr/selectableItemBackground</item>
+        <item name="android:theme">@style/Theme.Dark</item>
+        <item name="cardBackgroundColor">@color/button_default_3</item>
+        <item name="cardCornerRadius">@dimen/radius_button</item>
+        <item name="cardElevation">@dimen/shadow_none</item>
+        <item name="contentPaddingTop">@dimen/padding_button_small_top</item>
+        <item name="contentPaddingBottom">@dimen/padding_button_small_bottom</item>
+        <item name="contentPaddingStart">@dimen/padding_button_small_start</item>
+        <item name="contentPaddingEnd">@dimen/padding_button_small_end</item>
+        <item name="contentPaddingLeft">@dimen/padding_button_small_start</item>
+        <item name="contentPaddingRight">@dimen/padding_button_small_end</item>
+        <item name="textColor">@color/action_button_group_light</item>
+        <item name="textStyle">@style/Text.Button.Small.Default</item>
+    </style>
+
+    <style name="Button.Primary.Group.Small.Inverse" parent="Button.Primary.Group.Small.Default">
+        <item name="android:theme">@style/Theme.Light</item>
+        <item name="cardBackgroundColor">@color/button_inverse_3</item>
+        <item name="textColor">@color/action_button_group_dark</item>
+        <item name="textStyle">@style/Text.Button.Small.Inverse</item>
+    </style>
+
+    <!--
+    BUTTON TEXT INPUT
+    https://marriott.invisionapp.com/console/Marriott-Native-Library-3.0-ckqn0bo9zges901y4c7y8b9y7/clpa4buq70ak601929yee7xgp/play
+    -->
+    <style name="Button.TextInput" parent="Button.TextInput.Default" />
+
+    <style name="Button.TextInput.Default" parent="Widget.Material3.CardView.Outlined">
+        <item name="android:clickable">true</item>
+        <item name="android:foreground">?android:attr/selectableItemBackground</item>
+        <!-- force dark theme touch ripple on lighter button -->
+        <item name="android:theme">@style/Theme.Dark</item>
+        <item name="cardBackgroundColor">@color/card_background_light</item>
+        <item name="cardCornerRadius">@dimen/border_radius_lg</item>
+        <item name="cardElevation">@dimen/shadow_none</item>
+        <item name="strokeColor">@color/border_default_light</item>
+        <item name="strokeWidth">@dimen/border_width_thin</item>
+        <item name="buttonIconTint">@color/icon_default_light</item>
+        <item name="hintTextStyle">@style/Text.Body.Small.Alternate.Default</item>
+        <item name="selectionTextStyle">@style/Text.Body.Small.Default</item>
+        <item name="labelTextStyle">@style/Text.Body.XSmall.Default</item>
+        <item name="labelColor">@color/action_tertiary_light</item>
+    </style>
+
+    <style name="Button.TextInput.Inverse" parent="Button.TextInput.Default">
+        <!-- force light theme touch ripple on darker button -->
+        <item name="android:theme">@style/Theme.Light</item>
+        <item name="cardBackgroundColor">@color/card_background_dark</item>
+        <item name="strokeColor">@color/border_default_dark</item>
+        <item name="buttonIconTint">@color/icon_default_dark</item>
+        <item name="hintTextStyle">@style/Text.Body.Small.Alternate.Inverse</item>
+        <item name="selectionTextStyle">@style/Text.Body.Small.Inverse</item>
+        <item name="labelTextStyle">@style/Text.Body.XSmall.Inverse</item>
+        <item name="labelColor">@color/action_tertiary_dark</item>
+    </style>
+
+    <!--
+    BUTTON SEARCH INPUT
+    https://marriott.invisionapp.com/console/Marriott-Native-Library-3.0-ckqn0bo9zges901y4c7y8b9y7/clpa8a8gg03km016j8xeo6yft/play
+    -->
+    <style name="Button.SearchInput" parent="Button.SearchInput.Default" />
+
+    <style name="Button.SearchInput.Default" parent="Widget.Material3.CardView.Outlined">
+        <item name="android:clickable">true</item>
+        <item name="android:foreground">?android:attr/selectableItemBackground</item>
+        <!-- force dark theme touch ripple on lighter button -->
+        <item name="android:theme">@style/Theme.Dark</item>
+        <item name="cardBackgroundColor">@color/card_background_light</item>
+        <item name="cardCornerRadius">@dimen/border_radius_lg</item>
+        <item name="cardElevation">@dimen/shadow_none</item>
+        <item name="strokeColor">@color/border_default_light</item>
+        <item name="strokeWidth">@dimen/border_width_thin</item>
+        <item name="locationTextStyle">@style/Text.Body.Small.Default</item>
+        <item name="optionsTextStyle">@style/Text.Body.XSmall.Alternate.Default</item>
+        <item name="buttonIconTint">@color/icon_default_light</item>
+    </style>
+
+    <style name="Button.SearchInput.Inverse" parent="Button.SearchInput.Default">
+        <!-- force light theme touch ripple on darker button -->
+        <item name="android:theme">@style/Theme.Light</item>
+        <item name="cardBackgroundColor">@color/card_background_dark</item>
+        <item name="strokeColor">@color/border_default_dark</item>
+        <item name="locationTextStyle">@style/Text.Body.Small.Inverse</item>
+        <item name="optionsTextStyle">@style/Text.Body.XSmall.Alternate.Inverse</item>
+        <item name="buttonIconTint">@color/icon_default_dark</item>
+    </style>
+
+    <!--
+    CARD LOYALTY BUTTON
+    https://www.figma.com/design/p3Us55qMaAOyw6aLHsflmh/Check-In-Redesign?node-id=2065-24602&t=wHud8QUd1EcreNck-0
+    -->
+    <style name="CardLoyaltyButton">
+        <item name="cardCornerRadius">@dimen/border_radius_card_default</item>
+        <item name="cardElevation">@dimen/shadow_none</item>
+        <item name="contentPadding">@dimen/space_large</item>
+        <item name="loyalty_button_content_color">@color/action_background_inverse</item>
+        <item name="loyalty_button_icon">@drawable/ic_reward_nightly_upgrade_award_10</item>
+        <item name="loyalty_button_text_style">@style/Text.Body.XSmall</item>
+        <item name="android:foreground">?android:selectableItemBackground</item>
+    </style>
+
+    <style name="CardButtonView" />
+
+    <style name="CardButtonView.Outlined" parent="CardButtonView">
+        <item name="cardCornerRadius">@dimen/border_radius_card_default</item>
+        <item name="cardElevation">@dimen/shadow_none</item>
+        <item name="cardBackgroundColor">@color/card_background</item>
+        <item name="contentPadding">@dimen/space_large</item>
+        <item name="android:foreground">?android:selectableItemBackground</item>
+        <item name="strokeColor">@color/border_default</item>
+        <item name="strokeWidth">@dimen/border_width_thin</item>
+        <item name="card_icon_color">@color/icon_default</item>
+        <item name="card_show_more_icon">@drawable/ic_button_plus_10</item>
+        <item name="card_show_less_icon">@drawable/ic_button_minus_10</item>
+    </style>
+
+    <style name="CardButtonView.Shadowed" parent="CardButtonView">
+        <item name="cardCornerRadius">@dimen/border_radius_card_default</item>
+        <item name="cardElevation">@dimen/shadow_02</item>
+        <item name="cardBackgroundColor">@color/card_background</item>
+        <item name="contentPadding">@dimen/space_large</item>
+        <item name="android:foreground">?android:selectableItemBackground</item>
+        <item name="strokeColor">@color/card_border_default</item>
+        <item name="strokeWidth">@dimen/border_width_thin</item>
+        <item name="card_icon_color">@color/icon_default</item>
+        <item name="card_show_more_icon">@drawable/ic_button_plus_10</item>
+        <item name="card_show_less_icon">@drawable/ic_button_minus_10</item>
+    </style>
+
+    <style name="CardMobileKeySetup">
+        <item name="cardCornerRadius">@dimen/border_radius_card_default</item>
+        <item name="cardElevation">@dimen/shadow_02</item>
+        <item name="cardBackgroundColor">@color/card_background</item>
+        <item name="strokeColor">@color/card_border_default</item>
+        <item name="strokeWidth">@dimen/border_width_thin</item>
+        <item name="card_mobile_key_button_style">@style/Button.Text</item>
+        <item name="card_mobile_key_icon_complete">@drawable/ic_success_10</item>
+        <item name="card_mobile_key_icon_complete_color">@color/icon_action_success</item>
+        <item name="card_mobile_key_icon_incomplete">@drawable/ic_alert_10</item>
+        <item name="card_mobile_key_icon_incomplete_color">@color/error_text</item>
+        <item name="card_mobile_key_background_complete_color">@color/base_background</item>
+        <item name="card_mobile_key_background_incomplete_color">@color/card_background</item>
+        <item name="card_mobile_key_text_color">@color/default_text</item>
+        <item name="card_mobile_key_title_style">@style/Text.SubTitle.Medium</item>
+        <item name="card_mobile_key_subtitle_style">@style/Text.Body.XSmall</item>
+    </style>
+</resources>

@@ -1,0 +1,9 @@
+mutation iOSChinaDeleteCartMutation($cartId: ID!) {
+    commerce {
+        cart {
+            deleteCartById(id: $cartId) {
+                ...iOSChinaDttResponseStatusFragment
+            }
+        }
+    }
+}

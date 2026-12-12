@@ -1,0 +1,9 @@
+mutation androidRegisterMobilePhone($input: RegisterMobilePhoneInput!) {
+    registerMobilePhone(input: $input) {
+        isPhoneUpdated
+        rewardsNumber
+        status {
+            ... responseStatus
+        }
+    }
+}

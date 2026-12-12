@@ -1,0 +1,12 @@
+query androidPropertyMedia($marshaCode : ID!){
+    property(id: $marshaCode) {
+        media {
+            photoGallery {
+                ... MediaGallery
+            }
+            primaryImage {
+                ... ProductImage
+            }
+        }
+    }
+}

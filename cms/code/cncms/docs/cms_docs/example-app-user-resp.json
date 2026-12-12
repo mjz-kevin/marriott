@@ -1,0 +1,635 @@
+{
+  "data": {
+    "customer": {
+      "__typename": "Customer",
+      "mfaOptIn": false,
+      "revisionToken": "UlNWUEY9NCxQUlNOTD0xLFJFVkVOVUU9MSxSQUNDVD0xNzgsUEhPTkU9MSxFTElURU5JR0hUUz0yLE1SS1Q9OTAsTEVWRUw9MCxFTUFJTD0zLENVUlI9MCxOQU1FPTMsQUREUj0zLEFTU09DPTAsUlBQR009MSxFWFBJUj0xLERVQUxDVVJSPTAsQUZGST0wLEVMTklHSFQ9MCxOSUdIVFM9MCxSRVFTVD0wLENNTU5PMj0z",
+      "loyaltyInformation": {
+        "__typename": "LoyaltyInformation",
+        "nightlyUpgradeAwards": {
+          "__typename": "NightlyUpgradeAwards",
+          "available": {
+            "__typename": "NightlyUpgradeAward",
+            "details": []
+          }
+        },
+        "certificates": {
+          "__typename": "LoyaltyCertificateConnection",
+          "edges": [],
+          "total": null
+        },
+        "customerId": "D06E6719349C2F2011AF9D1911630637A.01",
+        "rewards": {
+          "__typename": "Rewards",
+          "achieveLevelReasonCode": "RF",
+          "number": "431108028",
+          "lifetimePoints": null,
+          "currentPointBalance": 318307,
+          "currentPointsBalanceDistribution": null,
+          "currency": {
+            "__typename": "Lookup",
+            "code": "HP",
+            "description": "积分"
+          },
+          "programs": [
+            {
+              "__typename": "RewardProgramType",
+              "code": "HGA",
+              "description": "万豪旅享家"
+            }
+          ],
+          "encryptedNumber": null,
+          "level": {
+            "__typename": "Lookup",
+            "code": "G",
+            "description": "黄金"
+          },
+          "levelType": {
+            "__typename": "Lookup",
+            "code": "GAC",
+            "description": "Gold Elite"
+          },
+          "nextLevel": {
+            "__typename": "Lookup",
+            "code": "P",
+            "description": "白金"
+          },
+          "nextLevelType": {
+            "__typename": "Lookup",
+            "code": "PAC",
+            "description": "Platinum Elite"
+          },
+          "totalRevenue": 226,
+          "otpOverride": null,
+          "partners": [],
+          "enrollmentDate": "2023-01-01",
+          "eliteLifetimeLevel": null,
+          "datePointsExpire": "2022-12-31",
+          "lastQualifyingActivityDate": "2024-03-01",
+          "eliteLifetimeNights": 3,
+          "eliteNightsToAchieveNext": 49,
+          "eliteNightsToRenewCurrent": 24,
+          "fiveStar": null,
+          "vistanaPointsExpired": true,
+          "isExempt": false,
+          "eliteTenure": {
+            "__typename": "RewardEliteTenure",
+            "details": [
+              {
+                "__typename": "RewardEliteLevelTenureType",
+                "years": 1,
+                "code": "elite-gold-tenure",
+                "description": "尊贵级别金卡永久会籍"
+              },
+              {
+                "__typename": "RewardEliteLevelTenureType",
+                "years": 0,
+                "code": "elite-platinum-tenure",
+                "description": "尊贵级别白金卡永久会籍"
+              },
+              {
+                "__typename": "RewardEliteLevelTenureType",
+                "years": 1,
+                "code": "elite-silver-tenure",
+                "description": "尊贵级别银卡永久会籍"
+              }
+            ]
+          },
+          "ambassadorInfo": null
+        },
+        "suiteNightAwards": {
+          "__typename": "SuiteNightAwards",
+          "total": 0,
+          "used": 0,
+          "forfeit": 0,
+          "available": {
+            "__typename": "SuiteNightAward",
+            "count": 0,
+            "details": []
+          },
+          "expired": {
+            "__typename": "SuiteNightAward",
+            "count": 0,
+            "details": []
+          },
+          "guaranteed": 0,
+          "requested": 0
+        },
+        "promotions": {
+          "__typename": "LoyaltyPromotionConnection",
+          "edges": [
+            {
+              "__typename": "LoyaltyPromotionEdge",
+              "node": {
+                "__typename": "LoyaltyPromotion",
+                "earningDescription": null,
+                "hurdleBalance": 1,
+                "hurdleAchieved": 0,
+                "id": "SH26",
+                "isPropertyPromotion": null,
+                "name": "Q1 2026 Global promotion",
+                "sourceOfEnrollment": null,
+                "autoRegistered": false,
+                "earnings": [],
+                "offers": [
+                  {
+                    "__typename": "LoyaltyPromotionOffer",
+                    "id": "SH26A",
+                    "name": "2500 Points HP SEG 01",
+                    "hurdle": {
+                      "__typename": "LoyaltyPromotionHurdle",
+                      "hurdleType": {
+                        "__typename": "Lookup",
+                        "code": "stays",
+                        "label": null,
+                        "description": "住宿",
+                        "enumCode": null
+                      },
+                      "maximumHurdle": 1,
+                      "startDate": "2025-10-25",
+                      "endDate": "2026-05-10"
+                    },
+                    "descriptions": {
+                      "__typename": "PromotionOfferDescriptions",
+                      "promotionId": "SH26",
+                      "offerId": "SH26A",
+                      "name": "",
+                      "descriptions": [
+                        {
+                          "__typename": "PromotionDescription",
+                          "key": "details",
+                          "value": "<p>每次住宿均可赚取2,500点奖励积分，点亮更多旅途精彩。此外，每体验一个新品牌即可获得1个尊贵会籍有效房晚累计奖励。</p>\r\n<ul>\r\n<li>即日起至4月26日完成<strong>注册</strong>。</li>\r\n<li>2月25日至5月10日期间入住即可<strong>赚取</strong>积分。</li>\r\n<li><strong>兑换</strong>免费住宿，探访心仪的酒店品牌与发掘新宠酒店之际，还可提升您的尊贵会籍。</li>\r\n</ul>"
+                        },
+                        {
+                          "__typename": "PromotionDescription",
+                          "key": "max",
+                          "value": "奖励积分"
+                        },
+                        {
+                          "__typename": "PromotionDescription",
+                          "key": "additional.details",
+                          "value": "<p><strong>探索更多精彩：纵览全球非凡品牌。</strong></p>"
+                        },
+                        {
+                          "__typename": "PromotionDescription",
+                          "key": "short",
+                          "value": "<p><strong>5月10日前，每次住宿可赚取2,500点奖励积分+每个品牌1个尊贵会籍有效房晚奖励。</strong></p>"
+                        },
+                        {
+                          "__typename": "PromotionDescription",
+                          "key": "tc",
+                          "value": "<p>须先注册万豪旅享家账户。2026年2月10日凌晨12:00至2026年4月26日晚上11:59期间，登记参与此推广活动的万豪旅享家会员，在75天活动期内，每次合格付费住宿均可赚取2,500点奖励积分。此外，在75天活动期内，您每入住一家不同的合资格酒店品牌，即可获得1个尊贵会籍有效房晚奖励。此推广活动期适用于在2026年2月25日凌晨12:00至2026年5月10日晚上11:59期间完成的合格付费住宿，且仅限通过万豪官方渠道及其他合格渠道预订的住宿，包括但不限于：万豪官网、手机应用程序、参与酒店及客户服务中心。一次“住宿”是指在同一家酒店以合格房价入住一晚或连续多晚，无论入住/退房次数多少、单次预订还是连续房晚分多次预订，均只作一次计算。请知悉，住宿时的酒店须已参与万豪旅享家计划，方属于满足推广活动条款规定的合格住宿。在推广活动期内，会员通过完成合格付费住宿可赚取的奖励积分及尊贵会籍有效房累计晚数量均不设上限。仅在登记参与本推广活动后，并在积分赚取期内完成的合格付费住宿，方可获享相应的奖励积分及尊贵会籍有效房晚累计。在万豪旅享家住宅及别墅系列完成的合格付费住宿，也符合推广活动奖励条件。在万豪旅享家住宅及别墅系列完成的合格付费住宿，其奖励积分及尊贵会籍有效房晚累计将于推广活动积分赚取期结束后至多6周内计入会员账户。奖励兑换住宿（包括“现金+积分”、免费住宿奖励或积分兑换住宿）无资格参与推广活动。大多数第三方在线零售商提供的房价以及指定旅行社房价（即&quot;<a href=\"/loyalty/terms/default.mi#earn\"><strong>非合格房价</strong></a>&quot;）均不符合参与本推广活动的条件。在宝格丽酒店、丽思卡尔顿游轮系列、万豪行政公寓、万豪度假会（业主自住周期间）、Grand Residences by Marriott、Marriott Grand Residence Club、喜来登度假俱乐部、威斯汀度假俱乐部、The Ritz-Carlton Club、瑞吉住客俱乐部和豪华精选住客俱乐部的住宿，均无法通过本推广活动赚取奖励积分或尊贵会籍有效房晚累计。每家酒店每次住宿仅限一间客房，可计入一位会员的推广活动合格付费住宿。2,500点奖励积分将在退房后10个工作日内计入会员账户，并随住宿记录一同显示。每个品牌一次住宿可赚取一个尊贵会籍有效房晚累计，奖励将在推广活动期结束后至多6周内入账。尊贵会籍有效房晚累计将仅计入其入账所在的会员资格年度。选择赚取里程的会员不符合参与本推广活动的条件。万豪国际有限公司及其子公司员工，以及在万豪特许经营、自有、租赁及管理酒店工作的所有其他员工，均有资格参与本推广活动，并可通过合格付费住宿赚取奖励积分及尊贵会籍有效房晚累计。如若万豪怀疑存在任何与交易相关的欺诈活动，则万豪保留自行决定阻止、取消、调整或以其他方式拒绝承认与该推广活动相关交易的权利。如需了解当前参与万豪旅享家计划的酒店列表，请查看<a title=\"/loyalty/earn/hotels.mi\" href=\"/loyalty/earn/hotels.mi\"><strong>万豪旅享家</strong></a>。万豪旅享家计划的所有细则及条款均适用。查看<a title=\"/loyalty/terms/default.mi\" href=\"/loyalty/terms/default.mi\"><strong>细则及条款</strong></a>，了解更多信息。查看<a title=\"http://marriottbonvoy.com.cn/2500andMore\" href=\"http://marriottbonvoy.com.cn/2500andMore\"><strong>http://marriottbonvoy.com.cn/2500andMore</strong></a>或致电888-MARRIOTT (888-627-7468)，了解有关完整详情。</p>\r\n<p>(c) 2026万豪国际集团。版权所有。除非另有说明，所有名称、标志和徽标均属于万豪国际集团或其关联机构的商标。</p>"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "progressTracked": true,
+                "ranking": 6633,
+                "state": {
+                  "__typename": "Lookup",
+                  "code": "RNP",
+                  "description": "注册任何进展"
+                }
+              }
+            },
+            {
+              "__typename": "LoyaltyPromotionEdge",
+              "node": {
+                "__typename": "LoyaltyPromotion",
+                "earningDescription": null,
+                "hurdleBalance": 25,
+                "hurdleAchieved": 0,
+                "id": "DDV8",
+                "isPropertyPromotion": null,
+                "name": "PLATINUM FLAVOR OF ELITE",
+                "sourceOfEnrollment": null,
+                "autoRegistered": false,
+                "earnings": [],
+                "offers": [
+                  {
+                    "__typename": "LoyaltyPromotionOffer",
+                    "id": "DDV8A",
+                    "name": "PLATINUM FLAVOR OF ELITE",
+                    "hurdle": {
+                      "__typename": "LoyaltyPromotionHurdle",
+                      "hurdleType": {
+                        "__typename": "Lookup",
+                        "code": "nights",
+                        "label": null,
+                        "description": "夜跨栏发售",
+                        "enumCode": null
+                      },
+                      "maximumHurdle": 25,
+                      "startDate": "2026-06-02",
+                      "endDate": "2026-12-31"
+                    },
+                    "descriptions": {
+                      "__typename": "PromotionOfferDescriptions",
+                      "promotionId": "DDV8",
+                      "offerId": "DDV8A",
+                      "name": "",
+                      "descriptions": []
+                    }
+                  }
+                ],
+                "progressTracked": true,
+                "ranking": 4649,
+                "state": {
+                  "__typename": "Lookup",
+                  "code": "U",
+                  "description": "未注册"
+                }
+              }
+            },
+            {
+              "__typename": "LoyaltyPromotionEdge",
+              "node": {
+                "__typename": "LoyaltyPromotion",
+                "earningDescription": null,
+                "hurdleBalance": 30,
+                "hurdleAchieved": 0,
+                "id": "PRAP",
+                "isPropertyPromotion": null,
+                "name": "PRA TASTE OF PLAT 2012",
+                "sourceOfEnrollment": null,
+                "autoRegistered": false,
+                "earnings": [
+                  {
+                    "__typename": "LoyaltyPromotionEarning",
+                    "description": "Taste of Elite Platinum"
+                  }
+                ],
+                "offers": [
+                  {
+                    "__typename": "LoyaltyPromotionOffer",
+                    "id": "PRAPA",
+                    "name": "TASTE/ELITE PLAT",
+                    "hurdle": {
+                      "__typename": "LoyaltyPromotionHurdle",
+                      "hurdleType": {
+                        "__typename": "Lookup",
+                        "code": "nights",
+                        "label": null,
+                        "description": "夜跨栏发售",
+                        "enumCode": null
+                      },
+                      "maximumHurdle": 30,
+                      "startDate": "2012-08-01",
+                      "endDate": "2050-01-01"
+                    },
+                    "descriptions": {
+                      "__typename": "PromotionOfferDescriptions",
+                      "promotionId": "PRAP",
+                      "offerId": "PRAPA",
+                      "name": "",
+                      "descriptions": []
+                    }
+                  }
+                ],
+                "progressTracked": true,
+                "ranking": 4044,
+                "state": {
+                  "__typename": "Lookup",
+                  "code": "U",
+                  "description": "未注册"
+                }
+              }
+            }
+          ],
+          "total": 3
+        },
+        "rewardsSummary": {
+          "__typename": "RewardsSummary",
+          "yearly": [
+            {
+              "__typename": "RewardYearlySummary",
+              "nonStayNights": 0,
+              "nonStayNightsDetails": [
+                {
+                  "__typename": "RewardYearlyNonStayNightDetail",
+                  "code": "Promotion",
+                  "description": "推广活动",
+                  "subtotal": 0
+                },
+                {
+                  "__typename": "RewardYearlyNonStayNightDetail",
+                  "code": "Visa",
+                  "description": "“万豪礼赏”信用卡",
+                  "subtotal": 0
+                },
+                {
+                  "__typename": "RewardYearlyNonStayNightDetail",
+                  "code": "Rwd Event",
+                  "description": "万豪活动礼赏",
+                  "subtotal": 0
+                }
+              ],
+              "paidNights": 1,
+              "stayNights": 1,
+              "totalNights": 1,
+              "totalRevenue": 226,
+              "redemptionNights": 0,
+              "year": 2026
+            },
+            {
+              "__typename": "RewardYearlySummary",
+              "nonStayNights": 0,
+              "nonStayNightsDetails": [
+                {
+                  "__typename": "RewardYearlyNonStayNightDetail",
+                  "code": "Promotion",
+                  "description": "推广活动",
+                  "subtotal": 0
+                },
+                {
+                  "__typename": "RewardYearlyNonStayNightDetail",
+                  "code": "Visa",
+                  "description": "“万豪礼赏”信用卡",
+                  "subtotal": 0
+                },
+                {
+                  "__typename": "RewardYearlyNonStayNightDetail",
+                  "code": "Rwd Event",
+                  "description": "万豪活动礼赏",
+                  "subtotal": 0
+                }
+              ],
+              "paidNights": 0,
+              "stayNights": 0,
+              "totalNights": 0,
+              "totalRevenue": null,
+              "redemptionNights": 0,
+              "year": 2025
+            }
+          ]
+        },
+        "programPartners": {
+          "__typename": "ProgramPartners",
+          "associations": null,
+          "coBrands": null,
+          "href": null,
+          "id": null,
+          "links": null,
+          "relationshipList": {
+            "__typename": "ProgramPartnerRelationshipList",
+            "relationships": []
+          }
+        }
+      },
+      "profile": {
+        "__typename": "CustomerProfile",
+        "name": {
+          "__typename": "CustomerName",
+          "fullName": "MARRIOTTCN WECHATG",
+          "givenName": "WECHATG",
+          "surname": "MARRIOTTCN"
+        },
+        "localizedName": null,
+        "localizedLanguage": null,
+        "birthday": "04-30",
+        "gender": {
+          "__typename": "Lookup",
+          "code": "M"
+        },
+        "preferredLanguage": null
+      },
+      "featuresByGroup": {
+        "__typename": "CustomerFeatures",
+        "ancillaryFeatures": [
+          {
+            "__typename": "CustomerFeature",
+            "feature": {
+              "__typename": "CustomerFeatureLookup",
+              "code": "wedding-anniversary"
+            },
+            "value": "2001-01-03"
+          },
+          {
+            "__typename": "CustomerFeature",
+            "feature": {
+              "__typename": "CustomerFeatureLookup",
+              "code": "wedding-anniversary-notes"
+            },
+            "value": null
+          }
+        ],
+        "privacyConsentFeatures": [
+          {
+            "__typename": "CustomerFeature",
+            "feature": {
+              "__typename": "CustomerFeatureLookup",
+              "code": "permission-to-sell-data-ccpa"
+            },
+            "value": "Y"
+          },
+          {
+            "__typename": "CustomerFeature",
+            "feature": {
+              "__typename": "CustomerFeatureLookup",
+              "code": "initial-consent-date"
+            },
+            "value": null
+          },
+          {
+            "__typename": "CustomerFeature",
+            "feature": {
+              "__typename": "CustomerFeatureLookup",
+              "code": "initial-consent-date-country"
+            },
+            "value": null
+          },
+          {
+            "__typename": "CustomerFeature",
+            "feature": {
+              "__typename": "CustomerFeatureLookup",
+              "code": "core-required-consent"
+            },
+            "value": "Y"
+          },
+          {
+            "__typename": "CustomerFeature",
+            "feature": {
+              "__typename": "CustomerFeatureLookup",
+              "code": "core-required-consent-country"
+            },
+            "value": "CN"
+          },
+          {
+            "__typename": "CustomerFeature",
+            "feature": {
+              "__typename": "CustomerFeatureLookup",
+              "code": "personalized-marketing-consent"
+            },
+            "value": null
+          },
+          {
+            "__typename": "CustomerFeature",
+            "feature": {
+              "__typename": "CustomerFeatureLookup",
+              "code": "personalized-marketing-consent-country"
+            },
+            "value": null
+          },
+          {
+            "__typename": "CustomerFeature",
+            "feature": {
+              "__typename": "CustomerFeatureLookup",
+              "code": "allow-targeted-advertising"
+            },
+            "value": null
+          },
+          {
+            "__typename": "CustomerFeature",
+            "feature": {
+              "__typename": "CustomerFeatureLookup",
+              "code": "mi-profile-uoo"
+            },
+            "value": null
+          }
+        ]
+      },
+      "contactInformation": {
+        "__typename": "CustomerContactInformation",
+        "phones": [
+          {
+            "__typename": "CustomerPhone",
+            "country": {
+              "__typename": "Lookup",
+              "code": "AU",
+              "description": "澳大利亚",
+              "enumCode": null,
+              "label": null
+            },
+            "type": {
+              "__typename": "Lookup",
+              "code": "BT",
+              "description": "商务",
+              "enumCode": "BUSINESS",
+              "label": null
+            },
+            "number": "3016962613"
+          }
+        ],
+        "emails": [
+          {
+            "__typename": "CustomerEmailAddress",
+            "address": "QUKJI.QKDXD@MARRIOTT.COM",
+            "primary": true,
+            "suspendEmailCommunications": false
+          }
+        ],
+        "addresses": [
+          {
+            "__typename": "CustomerAddress",
+            "type": "BUSINESS",
+            "primary": true,
+            "isMailable": true,
+            "address": {
+              "__typename": "CustomerAddressDetails",
+              "line1": "10037 BLACK BIRCH DR",
+              "line2": null,
+              "city": "DAYTON",
+              "stateProvince": null,
+              "country": {
+                "__typename": "Lookup",
+                "code": "GB",
+                "description": "英国",
+                "enumCode": null,
+                "label": null
+              },
+              "postalCode": "45458"
+            }
+          }
+        ]
+      },
+      "communicationOptions": [
+        {
+          "__typename": "CustomerCommunicationOption",
+          "type": {
+            "__typename": "Lookup",
+            "code": "PRGRM"
+          },
+          "subscribed": true,
+          "method": {
+            "__typename": "Lookup",
+            "code": "EML"
+          }
+        },
+        {
+          "__typename": "CustomerCommunicationOption",
+          "type": {
+            "__typename": "Lookup",
+            "code": "RSRCH"
+          },
+          "subscribed": false,
+          "method": {
+            "__typename": "Lookup",
+            "code": "ALL"
+          }
+        },
+        {
+          "__typename": "CustomerCommunicationOption",
+          "type": {
+            "__typename": "Lookup",
+            "code": "SRVY"
+          },
+          "subscribed": true,
+          "method": {
+            "__typename": "Lookup",
+            "code": "EML"
+          }
+        },
+        {
+          "__typename": "CustomerCommunicationOption",
+          "type": {
+            "__typename": "Lookup",
+            "code": "GNRL"
+          },
+          "subscribed": false,
+          "method": {
+            "__typename": "Lookup",
+            "code": "POST"
+          }
+        },
+        {
+          "__typename": "CustomerCommunicationOption",
+          "type": {
+            "__typename": "Lookup",
+            "code": "PRTNR"
+          },
+          "subscribed": true,
+          "method": {
+            "__typename": "Lookup",
+            "code": "EML"
+          }
+        },
+        {
+          "__typename": "CustomerCommunicationOption",
+          "type": {
+            "__typename": "Lookup",
+            "code": "TRNS"
+          },
+          "subscribed": false,
+          "method": {
+            "__typename": "Lookup",
+            "code": "SMS"
+          }
+        },
+        {
+          "__typename": "CustomerCommunicationOption",
+          "type": {
+            "__typename": "Lookup",
+            "code": "MRKT"
+          },
+          "subscribed": false,
+          "method": {
+            "__typename": "Lookup",
+            "code": "SMS"
+          }
+        }
+      ],
+      "subscriptions": []
+    }
+  }
+}

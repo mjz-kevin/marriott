@@ -1,0 +1,332 @@
+query IOSChinaLoyaltySubTabQuery(
+    $slug: String!
+    $audience: JSON
+    $previewSecret: String
+) {
+    cncms {
+        serverTime
+        loyaltyPage(slug: $slug, audience: $audience, previewSecret: $previewSecret) {
+            ...LoyaltyPageFragment
+        }
+        moreChoicesPage(slug: $slug, previewSecret: $previewSecret) {
+            ...MoreChoicesPageFragment
+        }
+    }
+}
+
+fragment LoyaltyPageFragment on CNCmsLoyaltyPage {
+    carousel {
+        items {
+            ...HeroBannerBlockFragment
+        }
+    }
+    sections {
+        ...PageNavigationBarBlockFragment
+    }
+}
+
+fragment MoreChoicesPageFragment on CNCmsMoreChoicesPage {
+    title
+    sections {
+        ...OptionCardBlockFragment
+    }
+}
+
+fragment HeroBannerBlockFragment on CNCmsHeroBannerBlock {
+    tags {
+        ...RegularTagBlockFragment
+    }
+    title
+    body
+    image {
+        ...MediaFragment
+    }
+    cta {
+        ...HeroBannerBlockCtaFragment
+    }
+    target
+    endDateTime
+    trackings {
+        ...MerchandiseTrackingBlockFragment
+    }
+}
+
+fragment PageNavigationBarBlockFragment on CNCmsPageNavigationBarBlock {
+    items {
+        ...CampaignPageNavigationItemBlockFragment
+        ...MarketingPageNavigationItemBlockFragment
+    }
+}
+
+fragment OptionCardBlockFragment on CNCmsOptionCardBlock {
+    title
+    icon {
+        ...MediaFragment
+    }
+    target
+    trackings {
+        ...MerchandiseTrackingBlockFragment
+    }
+}
+
+fragment RegularTagBlockFragment on CNCmsRegularTagBlock {
+    icon {
+        ...MediaFragment
+    }
+    text
+}
+
+fragment PointsPerNightTagBlockFragment on CNCmsPointsPerNightTagBlock {
+    icon {
+        ...MediaFragment
+    }
+    pointsPerNight
+    id
+    blockName
+    blockType
+}
+
+fragment AuctionQualifierTagBlockFragment on CNCmsAuctionQualifierTagBlock {
+    icon {
+        ...MediaFragment
+    }
+    entryPoints
+    id
+    blockName
+    blockType
+}
+
+fragment HeroBannerBlockCtaFragment on CNCmsHeroBannerBlock_Cta {
+    text
+    target
+}
+
+fragment MerchandiseTrackingBlockFragment on CNCmsMerchandiseTrackingBlock {
+    lane
+    type
+    msg
+}
+
+fragment PageTrackingBlockFragment on CNCmsPageTrackingBlock {
+    pageName
+    id
+    blockName
+    blockType
+}
+
+fragment CampaignPageNavigationItemBlockFragment on CNCmsCampaignPageNavigationItemBlock {
+    name
+    targetId
+    url
+    trackings {
+        ...PageTrackingBlockFragment
+    }
+}
+
+fragment MarketingPageNavigationItemBlockFragment on CNCmsMarketingPageNavigationItemBlock {
+    name
+    targetId
+    page {
+        ...MarketingPageFragment
+    }
+    trackings {
+        ...PageTrackingBlockFragment
+    }
+}
+
+fragment MarketingPageFragment on CNCmsMarketingPage {
+    sections {
+        ...MarketingSectionBlockFragment
+    }
+    bottomSheet {
+        ...MarketingPageBottomSheetFragment
+    }
+}
+
+fragment MediaFragment on CNCmsMedia {
+    url
+}
+
+fragment MarketingSectionBlockFragment on CNCmsMarketingSectionBlock {
+    icon {
+        ...MediaFragment
+    }
+    title
+    description
+    subSections {
+        ...MarketingSectionBlockSubSectionsFragment
+    }
+    trackings {
+        ...MerchandiseTrackingBlockFragment
+    }
+}
+
+fragment MarketingPageBottomSheetFragment on CNCmsMarketingPage_BottomSheet {
+    title
+    items {
+        ...MarketingPageBottomSheetItemsFragment
+    }
+    termsAndCondition {
+        ...MarketingPageBottomSheetTermsAndConditionFragment
+    }
+    trackings {
+        ...MerchandiseTrackingBlockFragment
+    }
+}
+
+fragment MarketingSectionBlockSubSectionsFragment on CNCmsMarketingSectionBlock_SubSections {
+    title
+    cta {
+        ...MarketingSectionBlockSubSectionsCtaFragment
+    }
+    cardList {
+        ...PromotionCardBlockFragment
+        ...HotelCardBlockFragment
+        ...MiniCardBlockFragment
+        ...VerticalCardBlockFragment
+        ...CircularCardBlockFragment
+        ...CobrandCardBlockFragment
+    }
+    trackings {
+        ...MerchandiseTrackingBlockFragment
+    }
+}
+
+fragment MarketingPageBottomSheetItemsFragment on CNCmsMarketingPage_BottomSheet_Items {
+    icon {
+        ...MediaFragment
+    }
+    title
+    redeemIdentifier
+    body
+    cta {
+        ...MarketingPageBottomSheetItemsCtaFragment
+    }
+}
+
+fragment MarketingSectionBlockSubSectionsCtaFragment on CNCmsMarketingSectionBlock_SubSections_Cta {
+    text
+    target
+}
+
+fragment MarketingPageBottomSheetItemsCtaFragment on CNCmsMarketingPage_BottomSheet_Items_Cta {
+    text
+    target
+}
+
+fragment MarketingPageBottomSheetTermsAndConditionFragment on CNCmsMarketingPage_BottomSheet_TermsAndCondition {
+    title
+    target
+}
+
+fragment PromotionCardBlockFragment on CNCmsPromotionCardBlock {
+    tags {
+        ...RegularTagBlockFragment
+        ...PointsPerNightTagBlockFragment
+        ...AuctionQualifierTagBlockFragment
+    }
+    overline
+    title
+    body
+    image {
+        ...MediaFragment
+    }
+    target
+    ctas {
+        ...PromotionCardBlockCtasFragment
+    }
+    loyaltyStripInd
+    trackings {
+        ...MerchandiseTrackingBlockFragment
+    }
+}
+
+fragment HotelCardBlockFragment on CNCmsHotelCardBlock {
+    hotelCodes {
+        ...HotelCardBlockHotelCodesFragment
+    }
+}
+
+fragment MiniCardBlockFragment on CNCmsMiniCardBlock {
+    style
+    icon {
+        ...MediaFragment
+    }
+    title
+    body
+    miniCardTarget : target {
+        ...MiniCardBlockTargetFragment
+    }
+    trackings {
+        ...MerchandiseTrackingBlockFragment
+    }
+}
+
+fragment VerticalCardBlockFragment on CNCmsVerticalCardBlock {
+    tags {
+        ...RegularTagBlockFragment
+    }
+    image {
+        ...MediaFragment
+    }
+    overline
+    title
+    target
+    trackings {
+        ...MerchandiseTrackingBlockFragment
+    }
+}
+
+fragment CircularCardBlockFragment on CNCmsCircularCardBlock {
+    icon {
+        ...MediaFragment
+    }
+    image {
+        ...MediaFragment
+    }
+    overline
+    title
+    target
+    trackings {
+        ...MerchandiseTrackingBlockFragment
+    }
+}
+
+fragment CobrandCardBlockFragment on CNCmsCobrandCardBlock {
+    title
+    body
+    image {
+        ...MediaFragment
+    }
+    cta {
+        ...CobrandCardBlockCtaFragment
+    }
+    trackings {
+        ...MerchandiseTrackingBlockFragment
+    }
+}
+
+fragment PromotionCardBlockCtasFragment on CNCmsPromotionCardBlock_Ctas {
+    text
+    target
+    id
+}
+
+fragment HotelCardBlockHotelCodesFragment on CNCmsHotelCardBlock_HotelCodes {
+    code
+    trackings {
+        ...MerchandiseTrackingBlockFragment
+    }
+}
+
+fragment MiniCardBlockTargetFragment on CNCmsMiniCardBlock_Target {
+    type
+    value
+}
+
+fragment CobrandCardBlockCtaFragment on CNCmsCobrandCardBlock_Cta {
+    text
+    target
+}
+
+

@@ -1,0 +1,14 @@
+mutation androidUpdateDigitalKeyUsed($input: HotelOpsUpdateDigitalKeyUsedInput!) {
+    hotelOperations {
+        guestServices {
+            updateDigitalKeyUsed(input: $input) {
+                ...AndroidDttResponseStatus
+                ... on HotelOpsUpdateDigitalKeyUsedErrors {
+                    responseErrors: errors {
+                        ...AndroidDttResponseStatus
+                    }
+                }
+            }
+        }
+    }
+}

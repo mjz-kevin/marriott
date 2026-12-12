@@ -1,0 +1,180 @@
+{
+  "configurations" : [
+    {
+      "id" : "80492B18-2A99-41F5-96E7-A65CED9F162E",
+      "name" : "Configuration 1",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "selectedTests" : {
+        "suites" : [
+          {
+            "name" : "ActivateMyAccountSnapshotTest",
+            "testFunctions" : [
+              "activateAccount()",
+              "activateAccountDarkMode()"
+            ]
+          },
+          {
+            "name" : "ChangePasswordSnapshotTest",
+            "testFunctions" : [
+              "changePassword()",
+              "changePasswordDarkMode()"
+            ]
+          },
+          {
+            "name" : "ConfirmYourIdentitySnapshotTest",
+            "testFunctions" : [
+              "confirmIdentity()",
+              "confirmIdentityDarkMode()",
+              "confirmIdentityDarkModeEmail()",
+              "confirmIdentityEmail()"
+            ]
+          },
+          {
+            "name" : "EnrollmentSnapshotTest",
+            "testFunctions" : [
+              "enrollment()",
+              "enrollmentDarkMode()",
+              "testEnrollment()",
+              "testEnrollmentDarkMode()"
+            ]
+          },
+          {
+            "name" : "LookUpMemberNumberSnapshotTest",
+            "testFunctions" : [
+              "lookUpMemberNumber()",
+              "lookUpMemberNumberDarkMode()"
+            ]
+          },
+          {
+            "name" : "NeedHelpSigningInSnapshotTest",
+            "testFunctions" : [
+              "needHelpSigningIn()",
+              "needHelpSigningInDarkMode()"
+            ]
+          },
+          {
+            "name" : "OTPRequiredSnapshotTest",
+            "testFunctions" : [
+              "OTPRequired()",
+              "OTPRequiredDarkMode()"
+            ]
+          },
+          {
+            "name" : "ResetPasswordSnapshotTest",
+            "testFunctions" : [
+              "resetPassword()",
+              "resetPasswordDarkMode()"
+            ]
+          },
+          {
+            "name" : "SignInSnapshotTest",
+            "testFunctions" : [
+              "signIn()",
+              "signInDarkMode()"
+            ]
+          }
+        ],
+        "xctestClasses" : [
+          {
+            "name" : "ActivateMyAccountSnapshotTest",
+            "xctestMethods" : [
+              "testActivateAccount()",
+              "testActivateAccountDarkMode()",
+              "testActivateAccountPassword()"
+            ]
+          },
+          {
+            "name" : "ChangesPasswordSnapshotTest",
+            "xctestMethods" : [
+              "testChangePassword()",
+              "testChangePasswordDarkMode()",
+              "testCompleteChangePassword()"
+            ]
+          },
+          {
+            "name" : "ConfirmYourIdentitySnapshotTest",
+            "xctestMethods" : [
+              "testConfirmIdentity()",
+              "testConfirmIdentityDarkMode()",
+              "testConfirmIdentityDarkModeEmail()",
+              "testConfirmIdentityEmail()",
+              "testConfirmIdentitySMS()"
+            ]
+          },
+          {
+            "name" : "ConsentGateSnapshotTest",
+            "xctestMethods" : [
+              "testConsentGateDarkMode()"
+            ]
+          },
+          {
+            "name" : "EnrollmentSnapshotTest",
+            "xctestMethods" : [
+              "testEnrollment()",
+              "testEnrollmentDarkMode()",
+              "testEnrollmentWithConsent()"
+            ]
+          },
+          {
+            "name" : "LookUpMemberNumberSnapshotTest",
+            "xctestMethods" : [
+              "testLookUpMemberNumber()",
+              "testLookUpMemberNumberDarkMode()"
+            ]
+          },
+          {
+            "name" : "NeedHelpSigningInSnapshotTest",
+            "xctestMethods" : [
+              "testNeedHelpSigningIn()",
+              "testNeedHelpSigningInDarkMode()"
+            ]
+          },
+          {
+            "name" : "OTPRequiredSnapshotTest",
+            "xctestMethods" : [
+              "testOTPRequired()",
+              "testOTPRequiredDarkMode()"
+            ]
+          },
+          {
+            "name" : "ResetPasswordSnapshotTest",
+            "xctestMethods" : [
+              "testResetPassword()",
+              "testResetPasswordByMail()",
+              "testResetPasswordDarkMode()"
+            ]
+          },
+          {
+            "name" : "SignInSnapshotTest",
+            "xctestMethods" : [
+              "testSignIn()",
+              "testSignInDarkMode()"
+            ]
+          },
+          {
+            "name" : "VerificationSnapshotTest",
+            "xctestMethods" : [
+              "testVerifyId()",
+              "testVerifyPhone()"
+            ]
+          }
+        ]
+      },
+      "target" : {
+        "containerPath" : "container:UXLHarnessApp.xcodeproj",
+        "identifier" : "292EFC042D07A6FF005DA5A1",
+        "name" : "UXLHarnessAppTests"
+      }
+    }
+  ],
+  "version" : 1
+}

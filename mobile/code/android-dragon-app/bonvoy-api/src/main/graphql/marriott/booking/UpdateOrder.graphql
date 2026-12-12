@@ -1,0 +1,13 @@
+mutation androidUpdateOrder($input: UpdateOrderLineItemInput!) {
+    updateOrderLineItem(input: $input) {
+        order {
+            id
+            items {
+                id
+            }
+        }
+        status {
+            ...responseStatus
+        }
+    }
+}

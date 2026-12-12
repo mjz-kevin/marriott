@@ -1,0 +1,12 @@
+mutation androidDttAddOrderToProfile($input: CommerceAddOrderToProfileInput!) {
+    commerce {
+        order {
+            addOrderToProfile(input: $input) {
+                ... on CommerceOrder {
+                    id
+                }
+                ...AndroidDttResponseStatus
+            }
+        }
+    }
+}

@@ -1,0 +1,45 @@
+fragment iOSChinaCommerceOrderFragment on CommerceOrder {
+    id
+    orderRevisionNumber
+    totalPricing {
+        grandTotal {
+            ...iOSChinaDttMonetaryAmountFragment
+        }
+    }
+    redemptionDetail {
+        totalPoints
+        totalNumberOfFreeNights
+    }
+    items {
+        id
+        basicInformation {
+            confirmationNumber
+        }
+        nuaInformation {
+            nuaEligibilityStatus {
+                eligibleForNuaUpgrade
+                edges {
+                    node {
+                        id
+                    }
+                }
+            }
+        }
+        itemCategory {
+            ...iOSChinaLookupFragment
+        }
+        totalPricing {
+            grandTotal {
+                ...iOSChinaDttMonetaryAmountFragment
+            }
+        }
+        redemptionDetail {
+            totalPoints
+            totalNumberOfFreeNights
+        }
+        reservationRevisionNumber
+        requestedBy
+        quantity
+        cartLineItemId
+    }
+}

@@ -1,0 +1,49 @@
+# option_key:
+#     action: store    - default is store
+#     default:         - empty is None to Python
+#     required:        - if required is True, do not set default value
+#     help:
+#
+#
+
+app_name:
+  default: mobile
+  #    required: True
+  help: |
+    assign application for test. enum: mobile
+
+app_env:
+  #    required: True
+  default: lle
+  help: |
+    assign application environment for test. enum: lle/prd
+
+app_platform:
+  default: android
+  help: |
+    assign application platform for test.enum: android/ios
+
+trigger:
+  default: debug
+  help: |
+    enum: debug/jenkins
+
+push_result_notification:
+  default: false
+  help: |
+    Push test result card to Teams. enum: true/false
+
+include_domains:
+  default: ""
+  help: |
+    Comma-separated feature folders to run, e.g. demo,commerce. Empty means all.
+
+include_features:
+  default: ""
+  help: |
+    Comma-separated feature filenames to run, e.g. CNAPP-001.feature. Empty means all.
+
+loglevel:
+  default: info
+  help: |
+    Choose between DEBUG/INFO/WARNING/ERROR/CRITICAL. Default is INFO.

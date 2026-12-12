@@ -1,0 +1,23 @@
+query androidAssessCustomerRisks($assessCustomerRiskInput: AssessCustomerRisksInput!){
+    assessCustomerRisks(input: $assessCustomerRiskInput){
+        actionCode{
+            code
+            description
+        }
+        assuranceLevel{
+            code
+            description
+        }
+        authenticationMethods{
+         code
+         description
+      }
+      deviceStatus{
+         code
+         description
+      }
+      id
+      riskScore
+      transactionId
+    }
+}

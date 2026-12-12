@@ -1,0 +1,701 @@
+template:
+  type: Pipeline
+  name: iOS Dragon App
+  identifier: iOS_Dragon_App
+  versionLabel: latest
+  projectIdentifier: cnmobile
+  orgIdentifier: cnexperience
+  spec:
+    properties:
+      ci:
+        codebase:
+          connectorRef: gittemp
+          repoName: ios-dragon-app
+          build: <+input>
+    stages:
+      - parallel:
+          - stage:
+              name: Set Update Summary - Gateway
+              identifier: set_update_summary_gateway
+              description: ""
+              type: Custom
+              spec:
+                environment:
+                  environmentRef: ios_<+<+pipeline.variables.API_BASE_URL>.replaceAll("[^a-zA-Z0-9]+", "_")>
+                  deployToAll: false
+                execution:
+                  steps:
+                    - step:
+                        type: ShellScript
+                        name: Environment Info
+                        identifier: environment_info
+                        spec:
+                          shell: Bash
+                          executionTarget: {}
+                          source:
+                            type: Inline
+                            spec:
+                              script: |
+                                echo 'env.name: <+env.name>'
+                                echo 'env.identifier: <+env.identifier>'
+                                echo 'env.description: <+env.description>'
+                                echo 'env.tags: <+env.tags>'
+                                echo 'env.type: <+env.type>'
+                                ENVIRONMENT='<+env.variables.ENVIRONMENT>'
+                          outputVariables:
+                            - name: ENVIRONMENT
+                              type: String
+                              value: ENVIRONMENT
+                          outputAlias:
+                            key: env
+                            scope: Pipeline
+          - stage:
+              name: Set Update Summary - Appdome
+              identifier: set_update_summary_appdome
+              description: ""
+              type: Custom
+              when:
+                pipelineStatus: Success
+                condition: <+pipeline.variables.applyAppdome> == "true"
+              spec:
+                environment:
+                  deployToAll: false
+                  environmentRef: <+input>
+                  environmentInputs: <+input>
+                execution:
+                  steps:
+                    - step:
+                        type: ShellScript
+                        name: Environment Info
+                        identifier: environment_info
+                        spec:
+                          shell: Bash
+                          executionTarget: {}
+                          source:
+                            type: Inline
+                            spec:
+                              script: |
+                                echo 'env.name: <+env.name>'
+                                echo 'env.identifier: <+env.identifier>'
+                                echo 'env.description: <+env.description>'
+                                echo 'env.tags: <+env.tags>'
+                                echo 'env.type: <+env.type>'
+                          environmentVariables: []
+                          outputVariables: []
+          - stage:
+              name: Get Secrets
+              identifier: Get_Secrets
+              description: ""
+              type: Custom
+              spec:
+                execution:
+                  steps:
+                    - step:
+                        type: ShellScript
+                        name: Get Secrets
+                        identifier: Get_Secrets
+                        spec:
+                          shell: Bash
+                          source:
+                            type: Inline
+                            spec:
+                              script: |-
+                                GITHUB_TOKEN='<+secrets.getValue("org.git_token")>'
+                          outputVariables:
+                            - name: GITHUB_TOKEN
+                              type: String
+                              value: GITHUB_TOKEN
+                          outputAlias:
+                            key: secrets
+                            scope: Pipeline
+              failureStrategies:
+                - onFailure:
+                    errors:
+                      - AllErrors
+                    action:
+                      type: Ignore
+      - stage:
+          name: Build
+          identifier: Build
+          description: ""
+          type: CI
+          spec:
+            cloneCodebase: true
+            platform:
+              os: MacOS
+              arch: Arm64
+            runtime:
+              type: Cloud
+              spec:
+                imageSpec:
+                  imageName: macos-sequoia-xcode-26.2
+            execution:
+              steps:
+                - parallel:
+                    - step:
+                        type: Run
+                        name: Xcode Setup
+                        identifier: Xcode_Setup
+                        spec:
+                          shell: Bash
+                          command: |
+                            set -x
+
+                            sudo xcode-select -s /Applications/Xcode_26.2.app
+                            xcodebuild -version
+
+                            xcrun simctl list runtimes
+
+                            # Skip Package Plugin Validation
+                            defaults write com.apple.dt.Xcode IDESkipPackagePluginFingerprintValidatation -bool YES
+                    - step:
+                        type: GitClone
+                        name: Clone Appdome
+                        identifier: Clone_Appdome
+                        spec:
+                          connectorRef: gittemp
+                          repoName: devops-dragon-tool-appdome
+                          cloneDirectory: devops-dragon-tool-appdome
+                          build:
+                            type: branch
+                            spec:
+                              branch: main
+                        when:
+                          stageStatus: Success
+                          condition: <+pipeline.variables.applyAppdome> == "true"
+                    - step:
+                        type: Run
+                        name: Check Provisioning Profile
+                        identifier: Check_Provisioning_Profile
+                        spec:
+                          shell: Bash
+                          command: |
+                            set -x
+
+                            src="Provisioning Profiles/<+pipeline.variables.provisioningProfile>.mobileprovision"
+                            dst="$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/"
+
+                            security cms -D -i "$src"
+                            mkdir -p "$dst"
+                            cp "$src" "$dst"
+                - step:
+                    type: Run
+                    name: Prepare Keychain
+                    identifier: Prepare_Keychain
+                    spec:
+                      shell: Bash
+                      command: |-
+                        set -x
+
+                        CERTIFICATE_PATH=tmp/certs/distribution_certificate.p12
+
+                        # Reconstruct distribution certificate
+                        mkdir tmp tmp/certs
+                        echo -n <+secrets.getValue("iosDistributionCert")> | base64 -d > $CERTIFICATE_PATH
+
+                        security create-keychain -p "$KEYCHAIN_PASS" $KEYCHAIN_PATH
+                        security set-keychain-settings -lut 21600 $KEYCHAIN_PATH
+                        security unlock-keychain -p "$KEYCHAIN_PASS" $KEYCHAIN_PATH
+
+                        security import $CERTIFICATE_PATH -P "$P12_PASS" -A -t cert -f pkcs12 -k $KEYCHAIN_PATH
+                        security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASS" $KEYCHAIN_PATH
+                        security list-keychain -d user -s $KEYCHAIN_PATH
+                        security default-keychain -s $KEYCHAIN_PATH
+                        security find-identity -p codesigning
+                      envVariables:
+                        P12_PASS: <+secrets.getValue("iosDistributionKey")>
+                        KEYCHAIN_PASS: <+secrets.getValue("iosKeychainPass")>
+                - step:
+                    type: Run
+                    name: Get Private Key
+                    identifier: get_private_key
+                    spec:
+                      shell: Bash
+                      command: |
+                        mkdir -p ./private_keys
+                        echo -n "$ASC_PRIVATE_KEY_64" | base64 -d -o "./private_keys/AuthKey_$ASC_KEY_ID.p8"
+                - step:
+                    type: Run
+                    name: Generate EnvironmentOverride.swift
+                    identifier: Generate_EnvironmentOverride_swift
+                    spec:
+                      shell: Bash
+                      command: |-
+                        envsubst < DragonApp/EnvironmentOverride.swift.envsubst \
+                          | tee DragonApp/EnvironmentOverride.swift
+                      envVariables:
+                        API_CLIENT_ID: <+secrets.getValue("hashicorpvault://Vault_iOS/api/marriott_ios/<+exportedVariables.getValue("pipeline.env.ENVIRONMENT")>#API_CLIENT_ID")>
+                        API_CLIENT_SECRET: <+secrets.getValue("hashicorpvault://Vault_iOS/api/marriott_ios/<+exportedVariables.getValue("pipeline.env.ENVIRONMENT")>#API_CLIENT_SECRET")>
+                        API_CLIENT_ID_CN: <+secrets.getValue("hashicorpvault://Vault_iOS/api/cn_marriott_ios/<+exportedVariables.getValue("pipeline.env.ENVIRONMENT")>#API_CLIENT_ID")>
+                        API_CLIENT_SECRET_CN: <+secrets.getValue("hashicorpvault://Vault_iOS/api/cn_marriott_ios/<+exportedVariables.getValue("pipeline.env.ENVIRONMENT")>#API_CLIENT_SECRET")>
+                        API_BASE_URL: <+pipeline.variables.API_BASE_URL>
+                - step:
+                    type: Run
+                    name: Generate previewSecret.swift
+                    identifier: Generate_previewSecret_swift
+                    spec:
+                      shell: Bash
+                      command: |-
+                        envsubst < Module/ios-dragon-module-discover/Sources/MarriottDiscover/Discover/ViewModels/LoyaltyViewModel+previewSecret.swift.envsubst \
+                          | tee Module/ios-dragon-module-discover/Sources/MarriottDiscover/Discover/ViewModels/LoyaltyViewModel+previewSecret.swift
+                      envVariables:
+                        LOCALCMS_PREVIEWSECRET: <+pipeline.variables.LOCALCMS_PREVIEWSECRET>
+                    when:
+                      stageStatus: Success
+                      condition: <+expression.isResolved(<+pipeline.variables.LOCALCMS_PREVIEWSECRET>)> && <+pipeline.variables.LOCALCMS_PREVIEWSECRET> != ""
+                - stepGroup:
+                    name: Commit Status Pending
+                    identifier: Commit_Status_Pending
+                    template:
+                      templateRef: Create_a_commit_status
+                      versionLabel: latest
+                      templateInputs:
+                        variables:
+                          - name: GITHUB_TOKEN
+                            type: String
+                            value: <+exportedVariables.getValue("pipeline.secrets.GITHUB_TOKEN")>
+                          - name: COMMIT_STATE
+                            type: String
+                            value: pending
+                - step:
+                    type: Run
+                    name: Archive
+                    identifier: Archive
+                    spec:
+                      shell: Bash
+                      command: |-
+                        set -o pipefail
+
+                        if [ -z "$MARKETING_VERSION" ]; then
+                          MARKETING_VERSION=$(
+                            xcodebuild \
+                              -showBuildSettings \
+                              -project DragonApp.xcodeproj \
+                              -configuration <+pipeline.variables.buildConfiguration> \
+                            | grep MARKETING_VERSION \
+                            | grep -E -o '[0-9.]+' \
+                          )
+                        fi
+
+                        xcodebuild \
+                            -project DragonApp.xcodeproj \
+                            -scheme DragonApp \
+                            -archivePath archive/DragonApp.xcarchive \
+                            -sdk iphoneos \
+                            -configuration <+pipeline.variables.buildConfiguration> \
+                            -destination 'generic/platform=iOS' \
+                            -disableAutomaticPackageResolution \
+                            CODE_SIGNING_REQUIRED=NO \
+                            CODE_SIGNING_ALLOWED=NO \
+                            CURRENT_PROJECT_VERSION=<+pipeline.sequenceId> \
+                            MARKETING_VERSION="$MARKETING_VERSION" \
+                            clean archive
+                      outputVariables:
+                        - name: MARKETING_VERSION
+                      outputAlias:
+                        key: buildSettings
+                        scope: Stage
+                - step:
+                    type: Run
+                    name: Sign with Entitlements
+                    identifier: Sign_with_Entitlements
+                    spec:
+                      shell: Bash
+                      command: |-
+                        signingCertificate=$(plutil -extract signingCertificate raw "exportOptions/<+pipeline.variables.exportConfiguration>.plist")
+                        codesign \
+                          --entitlements DragonApp/DragonApp.entitlements \
+                          --sign "$signingCertificate" \
+                          archive/DragonApp.xcarchive/Products/Applications/DragonApp.app
+                - step:
+                    type: Run
+                    name: Export Archive
+                    identifier: Export_Archive
+                    spec:
+                      shell: Bash
+                      command: |-
+                        xcodebuild \
+                            -exportArchive \
+                            -archivePath archive/DragonApp.xcarchive \
+                            -exportOptionsPlist exportOptions/<+pipeline.variables.exportConfiguration>.plist \
+                            -exportPath archive
+                - step:
+                    type: Run
+                    name: Show Package.resolved
+                    identifier: Show_Package_resolved
+                    spec:
+                      shell: Bash
+                      command: cat DragonApp.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+                - step:
+                    type: Run
+                    name: Show IPA
+                    identifier: Show_IPA
+                    spec:
+                      shell: Bash
+                      command: unzip archive/DragonApp.ipa -d archive/DragonApp.ipa.d
+                - step:
+                    type: Run
+                    name: Show Entitlements
+                    identifier: Show_Entitlements
+                    spec:
+                      shell: Bash
+                      command: codesign --display --entitlements - archive/DragonApp.ipa.d/Payload/DragonApp.app
+                - step:
+                    type: Run
+                    name: Apply Appdome
+                    identifier: Apply_Appdome
+                    spec:
+                      shell: Bash
+                      command: |-
+                        python3 -m venv venv
+                        source venv/bin/activate
+                        python3 -m pip install requests
+
+                        if [ ! -f archive/DragonApp_original.ipa ]; then
+                          mv archive/DragonApp.ipa archive/DragonApp_original.ipa
+                        fi
+
+                        python3 devops-dragon-tool-appdome/appdome_api.py --app archive/DragonApp_original.ipa --auto_dev_private_signing --output archive/appdome_sign.sh --provisioning_profiles "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/<+pipeline.variables.provisioningProfile>.mobileprovision"
+                        deactivate
+
+                        signingCertificate=$(plutil -extract signingCertificate raw "exportOptions/<+pipeline.variables.exportConfiguration>.plist")
+                        bash archive/appdome_sign.sh --signer "$signingCertificate" --output archive/DragonApp.ipa
+                      envVariables:
+                        APPDOME_API_KEY: <+input>
+                        APPDOME_TEAM_ID: <+input>
+                        APPDOME_IOS_FS_ID: <+input>
+                    when:
+                      stageStatus: Success
+                      condition: <+pipeline.variables.applyAppdome> == "true" && <+execution.steps.Clone_Appdome.status> == "SUCCEEDED"
+                    failureStrategies:
+                      - onFailure:
+                          errors:
+                            - AllErrors
+                          action:
+                            type: Retry
+                            spec:
+                              retryCount: 1
+                              onRetryFailure:
+                                action:
+                                  type: MarkAsFailure
+                              retryIntervals:
+                                - 1m
+                  contextType: Pipeline
+                - parallel:
+                    - stepGroup:
+                        name: Commit Status Success
+                        identifier: Commit_Status_Success
+                        template:
+                          templateRef: Create_a_commit_status
+                          versionLabel: latest
+                          templateInputs:
+                            variables:
+                              - name: GITHUB_TOKEN
+                                type: String
+                                value: <+exportedVariables.getValue("pipeline.secrets.GITHUB_TOKEN")>
+                              - name: COMMIT_STATE
+                                type: String
+                                value: success
+                    - stepGroup:
+                        name: altool
+                        identifier: altool
+                        steps:
+                          - step:
+                              type: Run
+                              name: Validate App
+                              identifier: validate_app
+                              when:
+                                stageStatus: Success
+                                condition: not <+expression.isResolved(<+pipeline.variables.uploadTo>)> || not <+pipeline.variables.uploadTo.contains("TestFlight")>
+                              spec:
+                                shell: Bash
+                                command: |
+                                  xcrun altool \
+                                    --validate-app \
+                                    -f archive/DragonApp.ipa \
+                                    -t ios \
+                                    --apiKey $ASC_KEY_ID \
+                                    --apiIssuer "<+pipeline.variables.teamAppleId>" \
+                                    2>&1 \
+                                  | tee /dev/stderr \
+                                  | grep -q "VERIFY SUCCEEDED"
+                          - stepGroup:
+                              name: Upload and Process
+                              identifier: Upload_and_Process
+                              when:
+                                stageStatus: Success
+                                condition: <+expression.isResolved(<+pipeline.variables.uploadTo>)> && <+pipeline.variables.uploadTo.contains("TestFlight")>
+                              steps:
+                                - step:
+                                    type: Run
+                                    name: Upload App
+                                    identifier: upload_app
+                                    spec:
+                                      shell: Bash
+                                      command: |
+                                        id=$(
+                                          xcrun altool \
+                                            --upload-app \
+                                            -f archive/DragonApp.ipa \
+                                            -t ios \
+                                            --apiKey $ASC_KEY_ID \
+                                            --apiIssuer "<+pipeline.variables.teamAppleId>" \
+                                            2>&1 \
+                                          | tee /dev/stderr \
+                                          | grep "Delivery UUID:" \
+                                          | grep -E -o '.{8}-.+'
+                                        )
+                                      outputVariables:
+                                        - name: id
+                                      outputAlias:
+                                        key: delivery
+                                        scope: Pipeline
+                                - step:
+                                    type: Run
+                                    name: Wait for Processing
+                                    identifier: wait_for_processing
+                                    spec:
+                                      shell: Bash
+                                      command: |
+                                        xcrun altool \
+                                          --build-status \
+                                          --delivery-id "<+exportedVariables.getValue('pipeline.delivery').id>" \
+                                          --wait \
+                                          --api-key "$ASC_KEY_ID" \
+                                          --api-issuer "<+pipeline.variables.teamAppleId>" \
+                                          2>&1 \
+                                        | tee /dev/stderr \
+                                        | grep -q "BUILD-STATUS: VALID"
+                                - step:
+                                    type: Run
+                                    name: Beta App Store Text
+                                    identifier: Beta_App_Store_Text
+                                    when:
+                                      stageStatus: Success
+                                      condition: <+stage.variables.apple_id> != ""
+                                    spec:
+                                      shell: Bash
+                                      command: |
+                                        mkdir -p app-store-text/beta-$apple_id/upload/IOS
+                                        cat <<EOF | tee app-store-text/beta-$apple_id/upload/IOS/zh-Hans.txt
+                                        "whatsNew" = "Appdome Applied: <+pipeline.variables.applyAppdome>
+                                        Local CMS Preview Enabled: <+<+pipeline.stages.Build.spec.execution.steps.Generate_previewSecret_swift.status> == "SUCCEEDED">
+                                        API Base URL: <+pipeline.variables.API_BASE_URL>
+                                        Commit Ref: $CI_COMMIT_REF
+                                        Commit SHA: $CI_COMMIT_SHA";
+                                        EOF
+
+                                        xcrun altool \
+                                          --apple-id "$apple_id" \
+                                          --bundle-version "<+pipeline.sequenceId>" \
+                                          --bundle-short-version-string "<+exportedVariables.getValue('stage.buildSettings').MARKETING_VERSION>" \
+                                          --platform ios \
+                                          --beta-app-store-text app-store-text \
+                                          --api-key "$ASC_KEY_ID" \
+                                          --api-issuer "<+pipeline.variables.teamAppleId>" \
+                                          --upload
+                    - step:
+                        type: Run
+                        name: Embrace Symbol Uploads
+                        identifier: Embrace_Symbol_Uploads
+                        spec:
+                          shell: Bash
+                          command: |-
+                            set -x
+
+                            curl -sSO https://downloads.embrace.io/embrace_support.zip
+                            unzip embrace_support.zip
+
+                            for dsym in archive/DragonApp.xcarchive/dSYMs/*.dSYM/Contents/Resources/DWARF/*; do
+                              ./upload --dsym "$dsym"
+                            done
+                          envVariables:
+                            EMBRACE_API_TOKEN: <+secrets.getValue("EMBRACE_TOKEN")>
+                            EMBRACE_APP: <+pipeline.variables.EMBRACE_APP>
+                            EMBRACE_APP_VERSION: <+exportedVariables.getValue('stage.buildSettings').MARKETING_VERSION>
+                    - step:
+                        type: ArtifactoryUpload
+                        name: Upload IPA to Artifactory
+                        identifier: Upload_IPA_to_Artifactory
+                        spec:
+                          connectorRef: artifactory
+                          target: <+pipeline.variables.artifactory_repo>/<+org.name>-<+project.name>-ios/<+exportedVariables.getValue('stage.buildSettings').MARKETING_VERSION>/DragonApp-<+pipeline.variables.buildConfiguration><+<+pipeline.variables.applyAppdome>?"-Appdome":"">-<+pipeline.sequenceId>.ipa
+                          sourcePath: archive/DragonApp.ipa
+                        when:
+                          stageStatus: Success
+                          condition: <+expression.isResolved(<+pipeline.variables.uploadTo>)> && <+pipeline.variables.uploadTo.contains("Artifactory")>
+                    - stepGroup:
+                        name: Commit Status Failure
+                        identifier: Commit_Status_Failure
+                        template:
+                          templateRef: Create_a_commit_status
+                          versionLabel: latest
+                          templateInputs:
+                            variables:
+                              - name: GITHUB_TOKEN
+                                type: String
+                                value: <+exportedVariables.getValue("pipeline.secrets.GITHUB_TOKEN")>
+                              - name: COMMIT_STATE
+                                type: String
+                                value: failure
+                        when:
+                          stageStatus: Failure
+                          condition: <+execution.steps.Commit_Status_Pending.status> == "SUCCEEDED"
+                    - step:
+                        type: Run
+                        name: Clear Keychain
+                        identifier: Clear_Keychain
+                        spec:
+                          shell: Bash
+                          command: security delete-keychain "$KEYCHAIN_PATH"
+                        when:
+                          stageStatus: All
+                          condition: <+execution.steps.Prepare_Keychain.status> == "SUCCEEDED"
+          variables:
+            - name: apple_id
+              type: String
+              description: ""
+              required: false
+              value: <+input>
+            - name: MARKETING_VERSION
+              type: String
+              description: ""
+              required: false
+              value: <+input>
+            - name: ASC_PRIVATE_KEY_64
+              type: Secret
+              description: ""
+              required: true
+              value: iosAscPrivateKey
+            - name: ASC_KEY_ID
+              type: Secret
+              description: ""
+              required: true
+              value: iosAscKeyId
+            - name: KEYCHAIN_PATH
+              type: String
+              description: ""
+              required: true
+              value: app-signing.keychain-db
+      - parallel:
+          - stage:
+              name: Artifactory Metadata
+              identifier: Artifactory_Metadata
+              description: ""
+              type: CI
+              when:
+                pipelineStatus: Success
+                condition: <+expression.isResolved(<+pipeline.variables.uploadTo>)> && <+pipeline.variables.uploadTo.contains("Artifactory")>
+              spec:
+                cloneCodebase: false
+                infrastructure:
+                  type: KubernetesDirect
+                  spec:
+                    connectorRef: account.aaddevopsharness
+                    namespace: aad-devops-harness
+                    serviceAccountName: harness-sa
+                    automountServiceAccountToken: true
+                    nodeSelector: {}
+                    os: Linux
+                execution:
+                  steps:
+                    - step:
+                        type: Plugin
+                        name: publish artifact metadata
+                        identifier: publish_artifact_metadata
+                        spec:
+                          connectorRef: account.harnessImage
+                          image: plugins/artifact-metadata-publisher
+                          settings:
+                            file_urls: https://artifactory.marriott.com/artifactory/<+pipeline.stages.Build.spec.execution.steps.Upload_IPA_to_Artifactory.spec.target>
+          - stage:
+              name: TestFlight Metadata
+              identifier: TestFlight_Metadata
+              description: ""
+              type: CI
+              when:
+                pipelineStatus: Success
+                condition: <+expression.isResolved(<+pipeline.variables.uploadTo>)> && <+pipeline.variables.uploadTo.contains("TestFlight")>
+              spec:
+                cloneCodebase: false
+                infrastructure:
+                  type: KubernetesDirect
+                  spec:
+                    connectorRef: account.aaddevopsharness
+                    namespace: aad-devops-harness
+                    serviceAccountName: harness-sa
+                    automountServiceAccountToken: true
+                    nodeSelector: {}
+                    os: Linux
+                execution:
+                  steps:
+                    - step:
+                        type: Plugin
+                        name: publish artifact metadata
+                        identifier: publish_artifact_metadata
+                        spec:
+                          connectorRef: account.harnessImage
+                          image: plugins/artifact-metadata-publisher
+                          settings:
+                            file_urls: https://appstoreconnect.apple.com/teams/<+pipeline.variables.teamAppleId>/apps/<+pipeline.variables.appAppleId>/testflight/ios/<+exportedVariables.getValue('pipeline.delivery').id>
+    variables:
+      - name: API_BASE_URL
+        type: String
+        description: ""
+        required: true
+        value: <+input>
+      - name: LOCALCMS_PREVIEWSECRET
+        type: String
+        description: ""
+        required: false
+        value: <+input>
+      - name: applyAppdome
+        type: String
+        description: ""
+        required: true
+        value: <+input>.selectOneFrom(true,false)
+      - name: uploadTo
+        type: String
+        description: ""
+        required: false
+        value: <+input>.selectManyFrom(Artifactory,TestFlight)
+      - name: artifactory_repo
+        type: String
+        description: ""
+        required: true
+        value: <+input>.selectOneFrom(cnexperience-docker-local,cnexperience-docker-prod-local)
+      - name: buildConfiguration
+        type: String
+        description: ""
+        required: true
+        value: <+input>
+      - name: exportConfiguration
+        type: String
+        description: ""
+        required: false
+        value: <+input>
+      - name: provisioningProfile
+        type: String
+        description: ""
+        required: true
+        value: <+input>
+      - name: profilePath
+        type: String
+        description: ""
+        required: true
+        value: $HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/<+pipeline.variables.exportConfiguration>.mobileprovision
+      - name: teamAppleId
+        type: String
+        description: ""
+        required: true
+        value: <+input>
+      - name: appAppleId
+        type: String
+        description: ""
+        required: true
+        value: <+input>
+      - name: EMBRACE_APP
+        type: String
+        description: Embrace App ID
+        required: true
+        value: <+input>

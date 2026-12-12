@@ -1,0 +1,19 @@
+query iOSChinaShopSuggestionDetailsQuery($placeId: ID!, $sessionId: String) {
+  suggestedPlaceDetails(placeId: $placeId, sessionId:$sessionId) {
+    placeId
+    description
+    types
+    distance
+    location {
+      latitude
+      longitude
+      address
+      city
+      state
+      country
+      countryName
+    }
+    url
+  }
+}
+

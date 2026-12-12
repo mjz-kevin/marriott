@@ -1,0 +1,15 @@
+mutation iOSChinaMutateGuestPersonalInformationMutation($input : UpdateCustomerPersonalInformationInput!){
+	updateCustomerPersonalInformation(input :$input){
+		personalInformation {
+			birthday
+			preferredLanguage {
+				code
+			}
+		}
+
+		status {
+			...iOSChinaLoyaltyResponseStatusFragment
+		}
+	}
+}
+

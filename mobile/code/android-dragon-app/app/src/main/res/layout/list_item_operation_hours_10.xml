@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.booking.sub_features.dining_details.adapter.OperationHoursTileItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/operation_hours_day_text_view"
+            style="@style/Text.Body.XSmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/space_medium"
+            android:text="@{item.days}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.4"
+            tools:text="Mon &amp; Sun" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/operation_hours_text_view"
+            style="@style/Text.Body.XSmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_large"
+            android:layout_marginEnd="@dimen/space_medium"
+            android:layout_marginBottom="@dimen/space_small"
+            android:lineSpacingExtra="10sp"
+            android:text="@{item.hours}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/operation_hours_day_text_view"
+            app:layout_constraintTop_toTopOf="@id/operation_hours_day_text_view"
+            tools:text="7:00 AM - 10: 00 AM\n5:00 PM - 9:30 PM" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

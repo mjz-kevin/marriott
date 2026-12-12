@@ -1,0 +1,71 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.booking.adapter_model.BookingTotalPriceTileItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:focusable="true">
+
+        <View
+            android:id="@+id/item_total_price_divider"
+            style="@style/Divider.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/border_width_thin"
+            android:layout_marginTop="@dimen/space_large"
+            android:background="@color/icon_default"
+            android:visibility="@{item.dividerVisible}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:visibility="gone" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/item_total_price_discount_amount"
+            style="@style/Text.Body.Small.Alternate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:contentDescription="@{item.pointsBeforeDiscountContentDescription}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/item_total_price_divider"
+            app:strikeThrough="@{true}"
+            app:textWithVisibility="@{item.pointsBeforeDiscount}"
+            tools:text="80,000 Points"
+            tools:visibility="gone" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/rate_variations_average_text_view"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="start"
+            android:text="@{item.description}"
+            app:layout_constraintBaseline_toBaselineOf="@id/rate_variations_average_rate_text_view"
+            app:layout_constraintEnd_toStartOf="@id/rate_variations_average_rate_text_view"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:text="Total Stay" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/rate_variations_average_rate_text_view"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:text="@{item.amount}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/item_total_price_discount_amount"
+            app:layout_goneMarginTop="@dimen/space_large"
+            tools:text="332.00 USD" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

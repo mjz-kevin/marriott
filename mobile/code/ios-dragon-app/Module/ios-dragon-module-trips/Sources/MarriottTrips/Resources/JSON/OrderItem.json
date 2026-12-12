@@ -1,0 +1,736 @@
+{
+    "__typename": "CommerceOrder",
+    "id": "445847255935143936",
+    "items": [
+        {
+            "__typename": "CommerceOrderItem",
+            "id": "1",
+            "paymentTrackingId": null,
+            "basicInformation": {
+                "__typename": "CommerceOrderItemBasicInformation",
+                "agent": {
+                    "__typename": "CommerceOrderAgent",
+                    "id": null
+                },
+                "isCancellable": true,
+                "isModifiable": true,
+                "isOta": false,
+                "lengthOfStay": 1,
+                "isRedemption": false,
+                "isCertificateAttached": null,
+                "isSvoOwner": null,
+                "creatorId": "WWWMW",
+                "creatorChannelId": "Accertify",
+                "cancellationNumber": null,
+                "startDate": "2025-05-15",
+                "endDate": "2025-05-16",
+                "confirmationNumber": "80319757",
+                "sourceOfRate": "MARSHA"
+            },
+            "redemptionDetail": null,
+            "productType": {
+                "__typename": "CommerceOrderItemProductTypeHotelRoom",
+                "segments": [
+                    {
+                        "__typename": "CommerceOrderItemProductHotelRoomSegment",
+                        "isSleepingRoom": true,
+                        "product": {
+                            "__typename": "CommerceOrderProductHotelRoom",
+                            "id": "eyJ1bmlxdWVJZCI6IkFPQ18wYzAzYWQ2Yy02OGY5LTQ1ZTQtYTM4Yy1jYzBhYzVhYmM1ZDdfMDAwMSIsInByb3BlcnR5SWQiOiJTRk9EVCIsImN1cnJlbmN5Q29kZSI6IlVTRCIsInJhdGVQbGFuSWQiOiJSTU9DIiwic3RhcnQiOiIyMDI1LTA1LTE1IiwiZW5kIjoiMjAyNS0wNS0xNiIsImd1ZXN0Q291bnRzIjpbeyJjb3VudCI6MX1dLCJpbnZlbnRvcnlEZXRhaWxzIjpbeyJpbnZlbnRvcnlUeXBlQ29kZSI6IkdFTlIiLCJxdWFudGl0eSI6MSwic2xlZXBpbmdSb29tSW5kIjp0cnVlfV19",
+                            "basicInformation": {
+                                "__typename": "CommerceOrderProductHotelRoomBasicInformation",
+                                "type": "GENR"
+                            },
+                            "descriptions": {
+                                "__typename": "CommerceOrderProductHotelRoomDescriptions",
+                                "name": "Guest room",
+                                "description": "1 King"
+                            },
+                            "rate": {
+                                "__typename": "CommerceOrderProductHotelRoomRate",
+                                "isGuestViewable": true,
+                                "ratePlanType": {
+                                    "__typename": "Lookup",
+                                    "code": "24.RPT",
+                                    "description": null,
+                                    "enumCode": null,
+                                    "label": null
+                                }
+                            },
+                            "rateDetails": [
+                                {
+                                    "__typename": "CommerceOrderProductHotelRoomRateDetails",
+                                    "name": null,
+                                    "description": null,
+                                    "startDate": "2025-05-15",
+                                    "fnaTopOffPoints": null,
+                                    "rate": {
+                                        "__typename": "RateAmountCash",
+                                        "amount": {
+                                            "__typename": "MonetaryAmount",
+                                            "amount": 38100,
+                                            "currency": "USD",
+                                            "decimalPoint": 2,
+                                            "isGuestViewable": null
+                                        }
+                                    },
+                                    "isFna": false,
+                                    "isFreeNight": false,
+                                    "marketCode": "12RMOC",
+                                    "ratePlanType": "RMOC",
+                                    "ratePlanTypeDescription": "24.RPT",
+                                    "id": "RMOC"
+                                }
+                            ],
+                            "termsAndConditions": {
+                                "__typename": "HotelRoomTermsAndConditions",
+                                "mustAcceptTermsAndConditions": null,
+                                "verificationRequired": null,
+                                "rules": [
+                                    {
+                                        "__typename": "HotelRoomRule",
+                                        "type": {
+                                            "__typename": "Lookup",
+                                            "code": "RF",
+                                            "description": null,
+                                            "enumCode": null,
+                                            "label": null
+                                        },
+                                        "descriptions": [],
+                                        "nonRefundable": null
+                                    },
+                                    {
+                                        "__typename": "HotelRoomRule",
+                                        "type": {
+                                            "__typename": "Lookup",
+                                            "code": "CP",
+                                            "description": null,
+                                            "enumCode": null,
+                                            "label": null
+                                        },
+                                        "descriptions": [
+                                            "You may cancel your reservation for no charge before 11:59 PM local hotel time on 2025-05-12 (3 day[s] before arrival)."
+                                        ],
+                                        "nonRefundable": null
+                                    },
+                                    {
+                                        "__typename": "HotelRoomRule",
+                                        "type": {
+                                            "__typename": "Lookup",
+                                            "code": "CF",
+                                            "description": null,
+                                            "enumCode": null,
+                                            "label": null
+                                        },
+                                        "descriptions": [
+                                            "Please note that we will assess a fee of 447.68 USD if you must cancel after this deadline.  If you have made a prepayment, we will retain all or part of your prepayment. If not, we will charge your credit card."
+                                        ],
+                                        "nonRefundable": null
+                                    },
+                                    {
+                                        "__typename": "HotelRoomRule",
+                                        "type": {
+                                            "__typename": "Lookup",
+                                            "code": "CPC",
+                                            "description": null,
+                                            "enumCode": null,
+                                            "label": null
+                                        },
+                                        "descriptions": [
+                                            "You may cancel your reservation for no charge before 11:59 PM local hotel time on 2025-05-12 (3 day[s] before arrival).",
+                                            "Please note that we will assess a fee of 447.68 USD if you must cancel after this deadline.  If you have made a prepayment, we will retain all or part of your prepayment. If not, we will charge your credit card."
+                                        ],
+                                        "nonRefundable": null
+                                    },
+                                    {
+                                        "__typename": "HotelRoomRule",
+                                        "type": {
+                                            "__typename": "Lookup",
+                                            "code": "GP",
+                                            "description": null,
+                                            "enumCode": null,
+                                            "label": null
+                                        },
+                                        "descriptions": [],
+                                        "nonRefundable": null
+                                    }
+                                ]
+                            },
+                            "quantity": 1,
+                            "totalPricing": {
+                                "__typename": "CommerceOrderProductHotelRoomTotalPricing",
+                                "feeDetails": [
+                                    {
+                                        "__typename": "CommerceTaxAndFeeDetail",
+                                        "amount": {
+                                            "__typename": "MonetaryAmount",
+                                            "amount": 3000,
+                                            "currency": "USD",
+                                            "decimalPoint": 2,
+                                            "isGuestViewable": null
+                                        },
+                                        "code": "DESTINATION_AMENITY_FEE",
+                                        "description": "Destination Fee"
+                                    },
+                                    {
+                                        "__typename": "CommerceTaxAndFeeDetail",
+                                        "amount": {
+                                            "__typename": "MonetaryAmount",
+                                            "amount": 73,
+                                            "currency": "USD",
+                                            "decimalPoint": 2,
+                                            "isGuestViewable": null
+                                        },
+                                        "code": "CONVENTION_OR_TOURISM_FEE",
+                                        "description": "Convention / Tourism Fee"
+                                    }
+                                ]
+                            },
+                            "guestCount": {
+                                "__typename": "CommerceGuestCount",
+                                "childAges": [],
+                                "numberInParty": 1
+                            }
+                        },
+                        "addOns": [
+                            {
+                                "__typename": "CommerceOrderAddOn",
+                                "id": "SPR001",
+                                "description": "Member Rate",
+                                "category": null,
+                                "requestCode": "M5",
+                                "status": "ON_REQUEST",
+                                "startDate": "2025-05-15",
+                                "endDate": "2025-05-16"
+                            }
+                        ]
+                    }
+                ],
+                "hotelOperations": {
+                    "__typename": "CommerceOrderItemProductHotelOps",
+                    "stay": {
+                        "__typename": "HotelOpsStay",
+                        "checkIn": {
+                            "__typename": "HotelOpsCheckIn",
+                            "estimatedArrivalTime": "00:57:09",
+                            "estimatedArrivalDate": "2025-05-16",
+                            "isLateCheckOutConfirmed": null,
+                            "lateCheckOutTime": null,
+                            "isLateCheckOutRequested": false
+                        },
+                        "checkOut": {
+                            "__typename": "HotelOpsCheckOut",
+                            "departureTime": "11:00:00"
+                        },
+                        "stayStatus": {
+                            "__typename": "HotelOpsStayStatus",
+                            "status": "CHECK_IN_MODIFIABLE",
+                            "reservationStatus": "PRE_ARRIVAL",
+                            "skipTheDeskStatus": "STOP_BY_FRONT_DESK",
+                            "hasGuestSkippedTheDesk": false
+                        },
+                        "eligibilityInfo": {
+                            "__typename": "HotelOpsEligibilityInfo",
+                            "canRequestDigitalKey": true,
+                            "isCheckOutEligible": false,
+                            "isDeviceRegistered": false,
+                            "isHouseKeepingServiceOffered": false,
+                            "isMobileDiningEnabled": true,
+                            "isParkingOfferedAtProperty": false,
+                            "isServiceRequestEnabled": true,
+                            "isCurrencyChangeAllowed": false
+                        },
+                        "houseKeeping": null,
+                        "digitalKeyInfo": {
+                            "__typename": "HotelOpsDigitalKeyInfo",
+                            "vendor": "KABA",
+                            "keyStatus": "ELIGIBLE"
+                        },
+                        "currencyOption": null,
+                        "serviceRequests": {
+                            "__typename": "HotelOpsActiveStayServiceRequestConnection",
+                            "edges": []
+                        },
+                        "digitalRooms": [],
+                        "stayPropertyFeatures": [
+                            {
+                                "__typename": "HotelOpsStayPropertyFeature",
+                                "parkingOptions": [],
+                                "currencyOptions": [
+                                    {
+                                        "__typename": "HotelOpsCurrencyOption",
+                                        "code": "LOC",
+                                        "description": "Local"
+                                    },
+                                    {
+                                        "__typename": "HotelOpsCurrencyOption",
+                                        "code": "NON",
+                                        "description": "None"
+                                    }
+                                ],
+                                "guestServices": {
+                                    "__typename": "HotelOpsServiceConnection",
+                                    "edges": [
+                                        {
+                                            "__typename": "HotelOpsServiceEdge",
+                                            "node": {
+                                                "__typename": "HotelOpsService",
+                                                "isDueDateAllowed": false,
+                                                "code": "BATH_TOWEL",
+                                                "category": {
+                                                    "__typename": "HotelOpsServiceCategoryDetail",
+                                                    "code": "TOWELS",
+                                                    "description": "Towels"
+                                                },
+                                                "isGuestVisible": true,
+                                                "maxCount": 3,
+                                                "minCount": 1,
+                                                "isRequestNoteRequired": false,
+                                                "description": "Bath Towel"
+                                            }
+                                        },
+                                        {
+                                            "__typename": "HotelOpsServiceEdge",
+                                            "node": {
+                                                "__typename": "HotelOpsService",
+                                                "isDueDateAllowed": false,
+                                                "code": "HAND_TOWEL",
+                                                "category": {
+                                                    "__typename": "HotelOpsServiceCategoryDetail",
+                                                    "code": "TOWELS",
+                                                    "description": "Towels"
+                                                },
+                                                "isGuestVisible": true,
+                                                "maxCount": 3,
+                                                "minCount": 1,
+                                                "isRequestNoteRequired": false,
+                                                "description": "Hand Towel"
+                                            }
+                                        },
+                                        {
+                                            "__typename": "HotelOpsServiceEdge",
+                                            "node": {
+                                                "__typename": "HotelOpsService",
+                                                "isDueDateAllowed": false,
+                                                "code": "WASHCLOTH",
+                                                "category": {
+                                                    "__typename": "HotelOpsServiceCategoryDetail",
+                                                    "code": "TOWELS",
+                                                    "description": "Towels"
+                                                },
+                                                "isGuestVisible": true,
+                                                "maxCount": 3,
+                                                "minCount": 1,
+                                                "isRequestNoteRequired": false,
+                                                "description": "Wash Cloth"
+                                            }
+                                        },
+                                        {
+                                            "__typename": "HotelOpsServiceEdge",
+                                            "node": {
+                                                "__typename": "HotelOpsService",
+                                                "isDueDateAllowed": false,
+                                                "code": "BATH_MAT",
+                                                "category": {
+                                                    "__typename": "HotelOpsServiceCategoryDetail",
+                                                    "code": "TOWELS",
+                                                    "description": "Towels"
+                                                },
+                                                "isGuestVisible": true,
+                                                "maxCount": 1,
+                                                "minCount": 1,
+                                                "isRequestNoteRequired": false,
+                                                "description": "Bathmat"
+                                            }
+                                        },
+                                        {
+                                            "__typename": "HotelOpsServiceEdge",
+                                            "node": {
+                                                "__typename": "HotelOpsService",
+                                                "isDueDateAllowed": false,
+                                                "code": "ROBE",
+                                                "category": {
+                                                    "__typename": "HotelOpsServiceCategoryDetail",
+                                                    "code": "TOWELS",
+                                                    "description": "Towels"
+                                                },
+                                                "isGuestVisible": true,
+                                                "maxCount": 4,
+                                                "minCount": 1,
+                                                "isRequestNoteRequired": false,
+                                                "description": "Robe"
+                                            }
+                                        },
+                                        {
+                                            "__typename": "HotelOpsServiceEdge",
+                                            "node": {
+                                                "__typename": "HotelOpsService",
+                                                "isDueDateAllowed": false,
+                                                "code": "CHAT_WITH_US",
+                                                "category": {
+                                                    "__typename": "HotelOpsServiceCategoryDetail",
+                                                    "code": "CHAT_WITH_US",
+                                                    "description": "Chat with Us"
+                                                },
+                                                "isGuestVisible": true,
+                                                "maxCount": 1,
+                                                "minCount": 1,
+                                                "isRequestNoteRequired": false,
+                                                "description": "Chat with Us"
+                                            }
+                                        },
+                                        {
+                                            "__typename": "HotelOpsServiceEdge",
+                                            "node": {
+                                                "__typename": "HotelOpsService",
+                                                "isDueDateAllowed": false,
+                                                "code": "FOAM_PILLOW",
+                                                "category": {
+                                                    "__typename": "HotelOpsServiceCategoryDetail",
+                                                    "code": "BEDDING_AND_PILLOWS",
+                                                    "description": "Bedding and Pillows"
+                                                },
+                                                "isGuestVisible": true,
+                                                "maxCount": 3,
+                                                "minCount": 1,
+                                                "isRequestNoteRequired": false,
+                                                "description": "Foam Pillow"
+                                            }
+                                        },
+                                        {
+                                            "__typename": "HotelOpsServiceEdge",
+                                            "node": {
+                                                "__typename": "HotelOpsService",
+                                                "isDueDateAllowed": false,
+                                                "code": "BLANKET",
+                                                "category": {
+                                                    "__typename": "HotelOpsServiceCategoryDetail",
+                                                    "code": "BEDDING_AND_PILLOWS",
+                                                    "description": "Bedding and Pillows"
+                                                },
+                                                "isGuestVisible": true,
+                                                "maxCount": 3,
+                                                "minCount": 1,
+                                                "isRequestNoteRequired": false,
+                                                "description": "Blanket"
+                                            }
+                                        },
+                                        {
+                                            "__typename": "HotelOpsServiceEdge",
+                                            "node": {
+                                                "__typename": "HotelOpsService",
+                                                "isDueDateAllowed": false,
+                                                "code": "SHEET_SET",
+                                                "category": {
+                                                    "__typename": "HotelOpsServiceCategoryDetail",
+                                                    "code": "BEDDING_AND_PILLOWS",
+                                                    "description": "Bedding and Pillows"
+                                                },
+                                                "isGuestVisible": true,
+                                                "maxCount": 3,
+                                                "minCount": 1,
+                                                "isRequestNoteRequired": false,
+                                                "description": "Sheet Set"
+                                            }
+                                        },
+                                        {
+                                            "__typename": "HotelOpsServiceEdge",
+                                            "node": {
+                                                "__typename": "HotelOpsService",
+                                                "isDueDateAllowed": false,
+                                                "code": "POSITIVE",
+                                                "category": {
+                                                    "__typename": "HotelOpsServiceCategoryDetail",
+                                                    "code": "IN_STAY_SURVEY",
+                                                    "description": "In-Stay Survey"
+                                                },
+                                                "isGuestVisible": false,
+                                                "maxCount": 1,
+                                                "minCount": 1,
+                                                "isRequestNoteRequired": false,
+                                                "description": "Positive"
+                                            }
+                                        },
+                                        {
+                                            "__typename": "HotelOpsServiceEdge",
+                                            "node": {
+                                                "__typename": "HotelOpsService",
+                                                "isDueDateAllowed": false,
+                                                "code": "SOAP",
+                                                "category": {
+                                                    "__typename": "HotelOpsServiceCategoryDetail",
+                                                    "code": "BATH_AMENITIES",
+                                                    "description": "Bath Amenities"
+                                                },
+                                                "isGuestVisible": true,
+                                                "maxCount": 3,
+                                                "minCount": 1,
+                                                "isRequestNoteRequired": false,
+                                                "description": "Soap"
+                                            }
+                                        },
+                                        {
+                                            "__typename": "HotelOpsServiceEdge",
+                                            "node": {
+                                                "__typename": "HotelOpsService",
+                                                "isDueDateAllowed": false,
+                                                "code": "SHAMPOO",
+                                                "category": {
+                                                    "__typename": "HotelOpsServiceCategoryDetail",
+                                                    "code": "BATH_AMENITIES",
+                                                    "description": "Bath Amenities"
+                                                },
+                                                "isGuestVisible": true,
+                                                "maxCount": 3,
+                                                "minCount": 1,
+                                                "isRequestNoteRequired": false,
+                                                "description": "Shampoo"
+                                            }
+                                        },
+                                        {
+                                            "__typename": "HotelOpsServiceEdge",
+                                            "node": {
+                                                "__typename": "HotelOpsService",
+                                                "isDueDateAllowed": false,
+                                                "code": "CONDITIONER",
+                                                "category": {
+                                                    "__typename": "HotelOpsServiceCategoryDetail",
+                                                    "code": "BATH_AMENITIES",
+                                                    "description": "Bath Amenities"
+                                                },
+                                                "isGuestVisible": true,
+                                                "maxCount": 3,
+                                                "minCount": 1,
+                                                "isRequestNoteRequired": false,
+                                                "description": "Conditioner"
+                                            }
+                                        },
+                                        {
+                                            "__typename": "HotelOpsServiceEdge",
+                                            "node": {
+                                                "__typename": "HotelOpsService",
+                                                "isDueDateAllowed": false,
+                                                "code": "BODY_LOTION",
+                                                "category": {
+                                                    "__typename": "HotelOpsServiceCategoryDetail",
+                                                    "code": "BATH_AMENITIES",
+                                                    "description": "Bath Amenities"
+                                                },
+                                                "isGuestVisible": true,
+                                                "maxCount": 2,
+                                                "minCount": 2,
+                                                "isRequestNoteRequired": false,
+                                                "description": "Body Lotion"
+                                            }
+                                        },
+                                        {
+                                            "__typename": "HotelOpsServiceEdge",
+                                            "node": {
+                                                "__typename": "HotelOpsService",
+                                                "isDueDateAllowed": false,
+                                                "code": "DENTAL_KIT",
+                                                "category": {
+                                                    "__typename": "HotelOpsServiceCategoryDetail",
+                                                    "code": "BATH_AMENITIES",
+                                                    "description": "Bath Amenities"
+                                                },
+                                                "isGuestVisible": true,
+                                                "maxCount": 3,
+                                                "minCount": 1,
+                                                "isRequestNoteRequired": false,
+                                                "description": "Dental Kit"
+                                            }
+                                        },
+                                        {
+                                            "__typename": "HotelOpsServiceEdge",
+                                            "node": {
+                                                "__typename": "HotelOpsService",
+                                                "isDueDateAllowed": false,
+                                                "code": "SHAVING_KIT",
+                                                "category": {
+                                                    "__typename": "HotelOpsServiceCategoryDetail",
+                                                    "code": "BATH_AMENITIES",
+                                                    "description": "Bath Amenities"
+                                                },
+                                                "isGuestVisible": true,
+                                                "maxCount": 3,
+                                                "minCount": 1,
+                                                "isRequestNoteRequired": false,
+                                                "description": "Shaving Kit"
+                                            }
+                                        },
+                                        {
+                                            "__typename": "HotelOpsServiceEdge",
+                                            "node": {
+                                                "__typename": "HotelOpsService",
+                                                "isDueDateAllowed": false,
+                                                "code": "BODY_WASH",
+                                                "category": {
+                                                    "__typename": "HotelOpsServiceCategoryDetail",
+                                                    "code": "BATH_AMENITIES",
+                                                    "description": "Bath Amenities"
+                                                },
+                                                "isGuestVisible": true,
+                                                "maxCount": 3,
+                                                "minCount": 1,
+                                                "isRequestNoteRequired": false,
+                                                "description": "Body Wash"
+                                            }
+                                        },
+                                        {
+                                            "__typename": "HotelOpsServiceEdge",
+                                            "node": {
+                                                "__typename": "HotelOpsService",
+                                                "isDueDateAllowed": false,
+                                                "code": "SHOWER_CAP",
+                                                "category": {
+                                                    "__typename": "HotelOpsServiceCategoryDetail",
+                                                    "code": "BATH_AMENITIES",
+                                                    "description": "Bath Amenities"
+                                                },
+                                                "isGuestVisible": true,
+                                                "maxCount": 3,
+                                                "minCount": 1,
+                                                "isRequestNoteRequired": false,
+                                                "description": "Shower Cap"
+                                            }
+                                        },
+                                        {
+                                            "__typename": "HotelOpsServiceEdge",
+                                            "node": {
+                                                "__typename": "HotelOpsService",
+                                                "isDueDateAllowed": false,
+                                                "code": "COMB",
+                                                "category": {
+                                                    "__typename": "HotelOpsServiceCategoryDetail",
+                                                    "code": "BATH_AMENITIES",
+                                                    "description": "Bath Amenities"
+                                                },
+                                                "isGuestVisible": true,
+                                                "maxCount": 3,
+                                                "minCount": 1,
+                                                "isRequestNoteRequired": false,
+                                                "description": "Comb"
+                                            }
+                                        }
+                                    ]
+                                },
+                                "pmsInfo": {
+                                    "__typename": "HotelOpsStayPmsInfo",
+                                    "isPropertyMigrated": true
+                                }
+                            }
+                        ]
+                    },
+                    "digitalKey": {
+                        "__typename": "HotelOpsDigitalKeyErrors"
+                    }
+                }
+            },
+            "guestList": {
+                "__typename": "CommerceOrderGuestList",
+                "primaryGuest": {
+                    "__typename": "CommerceGuestInfo",
+                    "name": {
+                        "__typename": "CommerceGuestName",
+                        "givenName": "LILIANNA",
+                        "surname": "YU"
+                    },
+                    "addresses": [
+                        {
+                            "__typename": "CommerceGuestAddress",
+                            "line1": "11 12TH STREET",
+                            "line2": null,
+                            "countryCode": "US",
+                            "city": "NEW YORK",
+                            "stateProvinceCode": "NY",
+                            "postalCode": "12361",
+                            "type": "HOME"
+                        }
+                    ],
+                    "emails": [
+                        {
+                            "__typename": "CommerceGuestEmail",
+                            "address": "LILIANNA_Y@YOPMAIL.COM"
+                        }
+                    ],
+                    "phones": [
+                        {
+                            "__typename": "CommerceGuestPhone",
+                            "number": {
+                                "__typename": "PhoneNumber",
+                                "number": "4535347686"
+                            }
+                        },
+                        {
+                            "__typename": "CommerceGuestPhone",
+                            "number": {
+                                "__typename": "PhoneNumber",
+                                "number": "00014535347686"
+                            }
+                        }
+                    ],
+                    "rewardsNumber": "523301614"
+                }
+            },
+            "property": {
+                "__typename": "Hotel",
+                "id": "SFODT"
+            },
+            "paymentMethods": [
+                {
+                    "__typename": "CommerceOrderItemPaymentMethod",
+                    "id": "FOP001",
+                    "type": {
+                        "__typename": "CommercePaymentMethodType",
+                        "code": "CreditCard",
+                        "description": null
+                    },
+                    "asPayment": null,
+                    "creditCards": [
+                        {
+                            "__typename": "CommercePaymentCreditCard",
+                            "number": "9236099818641111",
+                            "lastFourDigits": "1111",
+                            "expirationDate": {
+                                "__typename": "CommercePaymentCreditCardExpirationDate",
+                                "month": 3,
+                                "year": 29
+                            },
+                            "type": {
+                                "__typename": "CommercePaymentCreditCardType",
+                                "code": "VISA",
+                                "description": "Visa"
+                            },
+                            "creditCardDescription": null,
+                            "cardHolderName": "Lilianna Yu"
+                        }
+                    ],
+                    "description": null
+                }
+            ],
+            "reservationRevisionNumber": 1,
+            "requestedBy": ""
+        }
+    ],
+    "redemptionDetail": null,
+    "numberOfRooms": 1,
+    "totalPricing": {
+        "__typename": "CommerceOrderTotalPricing",
+        "grandTotal": {
+            "__typename": "MonetaryAmount",
+            "amount": 48366,
+            "currency": "USD",
+            "decimalPoint": 2,
+            "isGuestViewable": null
+        },
+        "taxes": {
+            "__typename": "MonetaryAmount",
+            "amount": 7193,
+            "currency": "USD",
+            "decimalPoint": 2,
+            "isGuestViewable": null
+        }
+    },
+    "orderRevisionNumber": 1
+}

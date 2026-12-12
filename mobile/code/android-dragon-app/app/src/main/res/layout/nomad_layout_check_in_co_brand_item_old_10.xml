@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.DEMTileAction" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.check_in_legacy.adapter.CheckInConfirmationCoBrandItem" />
+    </data>
+
+    <com.marriott.mrt.v10.ui.common.views.MListLinkView
+        android:id="@+id/hotel_bill_privacy_list_link_view"
+        style="@style/MListLink.Type4"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:onClick="@{() -> adapterAction.onItemClicked()}"
+        android:paddingHorizontal="@dimen/space_xlarge"
+        android:paddingTop="@dimen/space_demi_xlarge"
+        android:paddingBottom="@dimen/space_xxlarge"
+        app:bodyText="@{item.bodyText}"
+        app:headerOneText="@{item.headlineText}"
+        app:horizontalDividerVisible="true"
+        app:layout_constraintEnd_toEndOf="@id/end_guideline"
+        app:layout_constraintStart_toStartOf="@id/start_guideline"
+        app:layout_constraintTop_toBottomOf="@+id/hotel_bill_authenticity_divider"
+        app:overlineText="@{item.category}" />
+
+</layout>

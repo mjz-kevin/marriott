@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.view.adapter.model.base.MyAccountLifetimeStatusActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.view.adapter.model.base.MyAccountLifetimeStatusTileItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/space_xxlarge"
+        app:drawableBackground="@{item.backgroundDrawable}">
+
+        <View
+            android:id="@+id/view_divider"
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/border_width_thin"
+            android:visibility="@{item.basicMemberOrNoPointsMember}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/life_time_title_text_view"
+            style="@style/Text.Overline.Alternate"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:gravity="center_vertical"
+            android:maxLines="2"
+            android:paddingVertical="@dimen/space_medium"
+            android:text="@{item.lifeTimeStatusText}"
+            android:textColor="@{item.textColor}"
+            app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/life_time_progress_text_view"
+            app:layout_constraintHorizontal_chainStyle="spread"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="@string/NIGHTS_DETAIL_LIFETIME_STATUS" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/life_time_progress_text_view"
+            style="@style/Button.Text.Arrow"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            android:gravity="center_vertical|end"
+            android:maxLines="1"
+            android:onClick="@{() -> adapterAction.onLifetimeStatusClicked()}"
+            android:text="@string/VIEW_PROGRESS"
+            android:textColor="@{item.textColor}"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:drawableRightColor="@{item.textColor}"
+            app:applyMinTouchTarget="@{true}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/life_time_title_text_view"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <View
+            android:id="@+id/view_divider_bottom"
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/border_width_thin"
+            android:visibility="@{item.basicMemberOrNoPointsMember}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

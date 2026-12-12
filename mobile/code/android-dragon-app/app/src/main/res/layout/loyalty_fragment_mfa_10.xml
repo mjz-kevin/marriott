@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.common.mfa.view_model.MFAViewModel" />
+
+    </data>
+
+    <com.marriott.components.motion.MRTMotionLayout
+        android:id="@+id/collapsableLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/content_background"
+        android:orientation="vertical"
+        app:applyStatusInsetPadding="@{true}"
+        app:layoutDescription="@xml/collapsable_header_scene_10"
+        tools:context=".v10.features.common.mfa.view.MFAFragment">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/anchor_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toTopOf="@id/mfa_send_options_layout"
+            app:layout_constraintTop_toBottomOf="@+id/header_bottom_barrier">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/content_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingBottom="@dimen/space_xlarge"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <include
+                    android:id="@+id/mfa_email_phone_layout"
+                    layout="@layout/loyalty_layout_mfa_authentication_email_phone_10"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:viewModel="@{viewModel}" />
+
+                <include
+                    android:id="@+id/mfa_otp_layout"
+                    layout="@layout/loyalty_layout_mfa_auth_otp_10"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:isVisible="@{!viewModel.viewState.noneVisible &amp;&amp; viewModel.viewState.OTPViewEnabled}"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:viewModel="@{viewModel}" />
+
+                <include
+                    android:id="@+id/mfa_phone_email_not_available_layout"
+                    layout="@layout/loyalty_layout_mfa_auth_phone_email_not_available_10"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:isVisible="@{viewModel.viewState.noneVisible}"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:viewModel="@{viewModel}" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.core.widget.NestedScrollView>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/mfa_send_options_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <View
+                android:id="@+id/mfa_submit_button_divider"
+                style="@style/Divider.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/border_width_thin"
+                android:layout_marginBottom="@dimen/space_large"
+                android:tag="@string/tag_snackbar_anchor"
+                app:layout_constraintBottom_toTopOf="@id/mfa_message_rate_text_view"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/mfa_message_rate_text_view"
+                style="@style/Text.Body.XSmall"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_xlarge"
+                android:layout_marginEnd="@dimen/space_xlarge"
+                android:layout_marginBottom="@dimen/space_large"
+                android:gravity="center_horizontal"
+                android:text="@string/OTP_OPTIONS_SMS_DATA_RATES_MESSAGE_LABEL_TEXT"
+                app:layout_constraintBottom_toTopOf="@+id/mfa_submit_button" />
+
+            <com.marriott.mrt.v10.ui.common.views.MProgressButton
+                android:id="@+id/mfa_submit_button"
+                style="@style/Button.Primary.Group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_xlarge"
+                android:layout_marginEnd="@dimen/space_xlarge"
+                android:layout_marginBottom="@dimen/space_large"
+                android:onClick="@{() -> viewModel.onClickSendCode()}"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:buttonText="@string/OTP_SEND_CODE_BUTTON_TITLE"
+                app:contentDescriptionLoading="@string/OTP_SEND_CODE_LOADING_BUTTON_TITLE"
+                app:isLoading="@{viewModel.viewState.isSubmitButtonLoading}"
+                app:layout_constraintBottom_toBottomOf="@id/mfa_send_barrier"
+                app:layout_goneMarginBottom="@dimen/space_xlarge"
+                app:loadingText="@string/OTP_SEND_CODE_LOADING_BUTTON_TITLE" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mfa_skip_button"
+                style="@style/Button.Text.Arrow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingBottom="@dimen/space_xlarge"
+                android:onClick="@{() -> viewModel.onClickSkip()}"
+                android:text="@string/SKIP_BUTTON_LABEL"
+                android:visibility="@{viewModel.viewState.skippable}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="@id/mfa_submit_button"
+                app:layout_constraintStart_toStartOf="@id/mfa_submit_button"
+                tools:visibility="visible" />
+
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/mfa_send_barrier"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="top"
+                app:constraint_referenced_ids="mfa_skip_button" />
+
+            <androidx.constraintlayout.widget.Group
+                android:id="@+id/mfa_send_options_group"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="@{!viewModel.viewState.noneVisible &amp;&amp; !viewModel.viewState.OTPViewEnabled}"
+                app:constraint_referenced_ids="mfa_submit_button, mfa_message_rate_text_view, mfa_submit_button_divider"
+                tools:visibility="visible" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <include
+            android:id="@+id/included_header_layout"
+            layout="@layout/collapsable_header_layout_10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_medium"
+            android:layout_marginEnd="@dimen/space_medium"
+            app:hideRightButton="@{true}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:onLeftAction="@{() -> viewModel.onClickBackButton()}"
+            app:titleRes="@{viewModel.viewState.headerTitle}" />
+
+    </com.marriott.components.motion.MRTMotionLayout>
+
+</layout>

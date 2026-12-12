@@ -1,0 +1,23 @@
+fragment AmbassadorPersonalInfoLookupsFragment on Lookups {
+  lookups {
+    code
+    description
+    label
+  }
+}
+
+query AndroidGetAmbassadorPersonalInfoPreferencesLookUps(
+  $industryOccupationType: LookupType!
+  $petsType: LookupType!
+  $petsOptionsType: LookupType!
+) {
+  industryOccupationList: lookupsByType(type:$industryOccupationType) {
+    ...AmbassadorPersonalInfoLookupsFragment
+  }
+  petsTypeList: lookupsByType(type:$petsType) {
+    ...AmbassadorPersonalInfoLookupsFragment
+  }
+  petsOptionsList: lookupsByType(type:$petsOptionsType) {
+    ...AmbassadorPersonalInfoLookupsFragment
+  }
+}

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.cobrand.CoBrandBenefitsBulletItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/cobrand_spotlight_bullet_point_text"
+            style="@style/Text.Body.XSmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_large"
+            android:layout_marginTop="@dimen/space_large"
+            android:gravity="fill_vertical"
+            android:maxLines="2"
+            android:text="@{item.description}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/cobrand_spotlight_bullet_point_icon"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Annual Free Night Award every year after your account anniversary" />
+
+        <ImageView
+            android:id="@+id/cobrand_spotlight_bullet_point_icon"
+            android:layout_width="@dimen/space_large"
+            android:layout_height="@dimen/space_large"
+            android:adjustViewBounds="true"
+            android:importantForAccessibility="no"
+            app:drawableBackground="@{item.iconName}"
+            app:backgroundTint="@color/icon_default"
+            app:layout_constraintBottom_toBottomOf="@+id/cobrand_spotlight_bullet_point_text"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/cobrand_spotlight_bullet_point_text"
+            tools:background="@drawable/ic_reward_free_night_certificate_10"
+            tools:backgroundTint="@color/icon_default" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

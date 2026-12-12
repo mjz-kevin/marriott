@@ -1,0 +1,52 @@
+meta {
+  name: dragonGuestCommunicationPreferences
+  type: graphql
+  seq: 2
+}
+
+post {
+  url: https://{{host}}/v1/graph/query/{{requestName}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query dragonGuestCommunicationPreferences($customerId: ID!) {
+  	customer(id: $customerId) {
+  		id
+  		revisionToken
+  		profile {
+  			preferredLanguage {
+  				code
+  				label
+  			}
+  		}
+  		communicationOptions {
+  			type {
+  				label
+  				code
+  			}
+  			subscribed
+  			method {
+  				label
+  				code
+  			}
+  		}
+  		featuresByGroup {
+  			preferencesFeatures {
+  				value
+  				feature {
+  					code
+  				}
+  			}
+  		}
+  	}
+  }
+  
+}
+
+body:graphql:vars {
+  {
+    "customerId": "{{alternateCustomerId}}"
+  }
+}

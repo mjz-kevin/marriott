@@ -1,0 +1,51 @@
+fragment iOSChinaFitnessInformationFragment on Property {
+    fitness {
+        edges {
+            node {
+                id
+                name
+                onProperty
+                url
+                category{
+                    code
+                    description
+                }
+                description
+                featured
+                contactInformation {
+                    address {
+                        city
+                        country {
+                            code
+                            description
+                        }
+                        line1
+                        postalCode
+                        stateProvince
+                    }
+                    emails
+                    phones
+                }
+                distanceDetails {
+                    description
+                    direction
+                    unit {
+                        code
+                        description
+                    }
+                    value
+                }
+                operationHours
+                fitnessDetails{
+                    cardioEquip
+                    classes
+                    equipment
+                    freeWeights
+                    guestPriv
+                    services
+                }
+            }
+        }
+        total
+    }
+}

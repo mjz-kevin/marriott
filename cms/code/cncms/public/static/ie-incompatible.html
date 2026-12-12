@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Browser Incompatible - Marriott CMS</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
+          sans-serif;
+        background: linear-gradient(135deg, #ff9962 0%, #f69457 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 600px;
+        width: 100%;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        padding: 60px 40px;
+        text-align: center;
+      }
+
+      .logo {
+        margin-bottom: 30px;
+      }
+
+      .logo img {
+        max-width: 200px;
+        height: auto;
+      }
+
+      .icon {
+        font-size: 64px;
+        margin-bottom: 20px;
+      }
+
+      h1 {
+        color: #1a1a2e;
+        font-size: 28px;
+        margin-bottom: 16px;
+        font-weight: 600;
+      }
+
+      p {
+        color: #666;
+        font-size: 16px;
+        line-height: 1.6;
+        margin-bottom: 30px;
+      }
+
+      .browser-list {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+      }
+
+      .browser-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        color: #333;
+        padding: 20px;
+        border-radius: 8px;
+        background: #f8f9fa;
+        transition: all 0.3s ease;
+        min-width: 120px;
+      }
+
+      .browser-item:hover {
+        background: #e9ecef;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .browser-icon {
+        font-size: 32px;
+        margin-bottom: 8px;
+      }
+
+      .browser-name {
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .footer {
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid #e9ecef;
+        color: #999;
+        font-size: 12px;
+      }
+
+      @media (max-width: 480px) {
+        .container {
+          padding: 40px 20px;
+        }
+
+        h1 {
+          font-size: 24px;
+        }
+
+        .browser-list {
+          gap: 10px;
+        }
+
+        .browser-item {
+          min-width: 100px;
+          padding: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="logo">
+        <img src="/static/img/marriott-logo.svg" alt="Marriott Logo" />
+      </div>
+
+      <div class="icon">⚠️</div>
+
+      <h1>Browser Not Supported</h1>
+
+      <p>
+        Your browser is not supported. Please use one of the following browsers to access the admin
+        panel.
+      </p>
+
+      <div class="browser-list">
+        <a href="https://www.google.com/chrome/" target="_blank" class="browser-item">
+          <div class="browser-icon">🌐</div>
+          <div class="browser-name">Chrome</div>
+        </a>
+        <a href="https://www.mozilla.org/firefox/" target="_blank" class="browser-item">
+          <div class="browser-icon">🦊</div>
+          <div class="browser-name">Firefox</div>
+        </a>
+        <a href="https://www.microsoft.com/edge" target="_blank" class="browser-item">
+          <div class="browser-icon">🔷</div>
+          <div class="browser-name">Edge</div>
+        </a>
+        <a href="https://www.apple.com/safari/" target="_blank" class="browser-item">
+          <div class="browser-icon">🧭</div>
+          <div class="browser-name">Safari</div>
+        </a>
+      </div>
+
+      <div class="footer">Marriott International &copy; <span id="current-year"></span></div>
+    </div>
+    <script>
+      document.getElementById('current-year').textContent = new Date().getFullYear()
+    </script>
+  </body>
+</html>

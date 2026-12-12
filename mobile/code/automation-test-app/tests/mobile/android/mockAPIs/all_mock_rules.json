@@ -1,0 +1,29 @@
+{
+
+  "mockLowestRateNormalRule": [
+    {
+      "method": "POST",
+      "path": "/v2/queries/lowest-available-rates",
+      "response_file": "lowest-available-rates.json"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/graph/query/androidSearchLowestAvailableRateByGeolocation",
+      "response_file": "android_search_lowest_availlable_rate_by_geolocation.json"
+    }
+  ],
+  "mockRateListSpecialCodeP17": [
+    {
+      "method": "POST",
+      "path": "/v1/graph/query/androidSearchProductsByProperty",
+      "response_file": "rate_list_by_special_code_p17.json"
+    }
+  ],
+  "mockRateListCashAndPoint": [
+    {
+      "method": "POST",
+      "path": "/v1/graph/query/androidSearchProductsByProperty",
+      "response_file": "rate_list_at_cash_and_point.json"
+    }
+  ]
+}

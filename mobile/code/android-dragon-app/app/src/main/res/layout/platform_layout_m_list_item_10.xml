@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/m_list_item_icon_image_view"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginTop="15dp" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/m_list_item_header_one_text_view"
+            style="@style/Text.SubTitle.Large"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:layout_toStartOf="@id/m_list_item_header_two_text_view"
+            android:layout_toEndOf="@id/m_list_item_icon_image_view"
+            tools:text="Lorem ipsum" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/m_list_item_label_text_view"
+            style="@style/Text.Label.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/m_list_item_header_one_text_view"
+            android:layout_alignStart="@id/m_list_item_header_one_text_view"
+            android:layout_marginTop="8dp"
+            tools:text="Lorem ipsum" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/m_list_item_header_two_text_view"
+            style="@style/Text.SubTitle.Large"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            tools:text="1" />
+
+        <View
+            android:id="@+id/m_list_item__divider_view"
+            style="@style/Divider.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/border_width_thin"
+            android:layout_below="@id/m_list_item_label_text_view"
+            android:layout_marginTop="21dp"
+            android:visibility="visible" />
+    </RelativeLayout>
+
+</layout>

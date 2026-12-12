@@ -1,0 +1,13 @@
+fragment iOSChinaFacilitiesInformationFragment on Property {
+    facilitiesAndServices {
+        categoryType {
+            code
+        }
+        description
+        details {
+            key
+            value
+            lookupId
+        }
+    }
+}

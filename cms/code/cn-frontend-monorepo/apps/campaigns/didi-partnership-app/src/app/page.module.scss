@@ -1,0 +1,32 @@
+.page {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  background-image: url('/didi/images/bg-with-car.svg');
+  background-position: center -20px;
+  background-size: 100%;
+}
+
+.pageContent {
+  box-sizing: border-box;
+  margin-block: auto;
+  width: 100%;
+}
+
+/* Horizontal rule between navigation-banner and the first promo-banner (~70% width, centered) */
+.page
+  :global(
+    [data-block='navigation-banner'] + [data-block='promo-banner']
+  )::before {
+  content: '';
+  display: block;
+  width: 70%;
+  max-width: 100%;
+  height: 1px;
+  margin: 1.25rem auto;
+  margin-top: 1.5rem;
+  background-color: #cbd5e1;
+}

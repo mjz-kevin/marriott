@@ -1,0 +1,53 @@
+query androidPropertyAirport($marshaCode : ID!){
+    property(id : $marshaCode){
+        airports {
+            id,
+            attribute,
+            alternativeTransport,
+            complimentaryShuttle,
+            contactNumber{
+                number,
+                type{
+                    code,
+                    description
+                }
+            },
+            distanceDetails {
+                description,
+                direction,
+                unit {
+                    code,
+                    description
+                },
+                value
+            },
+            drivingDirections,
+            fees {
+                details {
+                    amount {
+                        currency,
+                        value,
+                        valueDecimalPoint
+                    },
+                    description,
+                    frequency
+                }
+                type {
+                    code,
+                    description
+                }
+            }
+            hasCourtesyPhone,
+            name,
+            primaryAirport,
+            shuttlePhone,
+            shuttleOperationHours,
+            type {
+                code,
+                description
+            },
+            url,
+            vacationsByMarriottAirport
+        }
+    }
+}

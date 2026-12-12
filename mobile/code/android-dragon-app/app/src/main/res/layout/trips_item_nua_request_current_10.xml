@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.nua.adapter.NUACurrentRoomItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.nua.adapter.NUARequestBaseItem.NUARequestActions" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="@dimen/space_large"
+        android:paddingBottom="@dimen/space_large"
+        android:background="@color/content_background">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/title_text_view"
+            style="@style/Text.SubTitle.Large"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_large"
+            android:text="@string/SNA_REQUEST_CURRENT_HEADER"
+            app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/list_item_sna_current_card_root_view"
+            style="@style/Card.Type1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_large"
+            android:layout_marginBottom="@dimen/space_large"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/title_text_view">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:id="@+id/list_item_sna_current_card_room_image_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/space_xxxlarge"
+                    android:contentDescription="@{item.roomDetails}"
+                    android:scaleType="centerCrop"
+                    app:errorDrawable="@{@drawable/error_image_10}"
+                    app:imageUrl="@{item.imageUrl}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:placeHolderDrawable="@{@drawable/error_image_10}"
+                    tools:src="@drawable/mbop_default_01" />
+
+                <com.marriott.components.skeleton.SkeletonComponent
+                    android:id="@+id/current_image_skeleton_loader"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:visibility="@{item.imageUrl==null}"
+                    app:layout_constraintBottom_toBottomOf="@id/list_item_sna_current_card_room_image_view"
+                    app:layout_constraintEnd_toEndOf="@id/list_item_sna_current_card_room_image_view"
+                    app:layout_constraintStart_toStartOf="@id/list_item_sna_current_card_room_image_view"
+                    app:layout_constraintTop_toTopOf="@id/list_item_sna_current_card_room_image_view"
+                    app:skeleton_background="@color/card_border_default" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/list_item_sna_current_card_room_name_text_view"
+                    style="@style/Text.SubTitle.Small"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:drawableEnd="@drawable/ic_right_arrow_10"
+                    android:drawablePadding="@dimen/space_large"
+                    android:foreground="?android:attr/selectableItemBackground"
+                    android:drawableTint="@color/icon_default"
+                    android:gravity="center_vertical"
+                    android:onClick="@{() -> adapterAction.viewCurrentRoomDetails()}"
+                    android:paddingStart="@dimen/space_demi_xlarge"
+                    android:paddingTop="@dimen/space_large"
+                    android:paddingEnd="@dimen/space_demi_xlarge"
+                    android:paddingBottom="@dimen/space_large"
+                    android:text="@{item.roomDetails}"
+                    app:accessibilityRole="@{@string/BUTTON_ADA}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/list_item_sna_current_card_room_image_view"
+                    tools:text="Guest Room, " />
+
+                <com.marriott.components.skeleton.SkeletonComponent
+                    android:id="@+id/current_details_skeleton_loader"
+                    android:layout_width="0dp"
+                    android:layout_height="6dp"
+                    android:layout_marginStart="@dimen/space_demi_xlarge"
+                    android:visibility="@{item.roomDetails==null}"
+                    app:cardCornerRadius="4dp"
+                    app:layout_constraintBottom_toBottomOf="@id/list_item_sna_current_card_room_name_text_view"
+                    app:layout_constraintStart_toStartOf="@id/list_item_sna_current_card_room_name_text_view"
+                    app:layout_constraintTop_toTopOf="@id/list_item_sna_current_card_room_name_text_view"
+                    app:layout_constraintWidth_percent=".6"
+                    app:skeleton_background="@color/card_border_default" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

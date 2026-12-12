@@ -1,0 +1,55 @@
+# params/20261012-120500_t3_harness-invoke-params.yaml
+# 本次触发交给 harness-invoke 的完整参数集（C3：触发前落盘）
+run_id: cms-cncms-test-main
+trigger: 3
+invoked_skill: harness-invoke
+invoked_path: scripts/stage_run.py     # MCP 的 pipeline.run 无 stage 选择能力，改走 skill 随附的 stage 子集封装
+invoked_at: 2026-10-12T12:05:00+0800
+invoked_by: cicd-agent
+
+profile: cms-test
+
+target_selection:
+  app: cncms
+  target_env: test                     # 不在 high_risk_envs[stg, prod] → 低环境，免人工确认门禁
+
+source:
+  kind: branch
+  ref: main
+  head_sha: f5377692ccd2960c8dbb7335caffb14830a06b6c
+
+pipeline_match:
+  id: cncms_cicd_custom_migration      # 已更正：团队实际在用（runSequence 174）；cncms_cicd_custom 执行数为 0
+  name: cncms-CICD-Migration
+  template: org.CICD@2.1.10-cncms-migration
+  base_url: https://marriott.harness.io
+  org_id: cnexperience
+  project_id: cncms
+
+stage_execution:                       # 来源 env_stages.test，由 22 次历史执行的 stagesExecuted 反查（seq 164/163/162/161 一致）
+  stages: [CI, Setup_CD_App, Setup_CD_Migration, Deploy_Test_Migration, Deploy_Test]
+  excluded: [Deploy_Dev, Deploy_Dev_Migration, Deploy_Staging, Deploy_Staging_Migration,
+             Deploy_Perf, Deploy_Perf_Migration, Deploy_Production, Deploy_Production_Migration]
+  endpoint: POST /pipeline/api/pipeline/execute/{pipelineId}/stages
+
+runtime_inputs:
+  source: input_set testdeploy         # 按环境划分的 input set，本地解析后替换占位符再提交
+  overrides:
+    placeholder_replaced: changeme -> test20261012   # 命中 3 处：CI customtag + 两个 service 的 artifact tag
+    codebase_branch: main
+  unresolved_in_executing_stages: 12   # 均为可选项，与团队历史执行留空的同一批：
+                                       # CI/Setup_CD 的 insert.steps 插入点、chg_number、
+                                       # dynatrace_key_requests、run_events、邮件 cc
+  secrets: none                        # 本次无凭据类输入
+
+high_env:
+  required: false
+  confirmation_record: null
+
+poll:
+  as_resolved_by_skill: true           # 触发后以 Harness MCP 查询执行状态至终态
+
+notes: >-
+  t1/t2 均被拒于建计划阶段（MCP 无法限定 stage 子集），无执行产生。
+  本次经 skill 封装提交 stage 子集；已在 dry-run 中核验 changeme 零残留、
+  branch 正确、生产 stage 被排除。

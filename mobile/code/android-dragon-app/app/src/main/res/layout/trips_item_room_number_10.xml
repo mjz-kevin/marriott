@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.common.adapter_model.RoomNumberItem" />
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.common.adapter_model.RoomNumberItemActions" />
+    </data>
+
+    <com.marriott.mrt.v10.ui.common.views.MListToggleView
+        style="@style/MListToggle.Type1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_xlarge"
+        android:layout_marginEnd="@dimen/space_xlarge"
+        android:layout_marginBottom="@dimen/space_medium"
+        app:onToggleChangedListener="@{(isHidden) -> adapterAction.onRoomNumberToggle(isHidden)}"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:contentDescription="@{@string/MOBILE_KEY_ROOM + item.roomNumber}"
+        app:headerOneText="@string/MOBILE_KEY_ROOM"
+        app:headerTwoText="@{item.roomNumber}"
+        app:isTextHidden="@{item.isHidden}"
+        app:headerTextStyle="@style/Text.SubTitle.XLarge" />
+</layout>

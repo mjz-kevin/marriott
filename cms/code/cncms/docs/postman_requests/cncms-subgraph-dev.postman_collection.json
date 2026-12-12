@@ -1,0 +1,220 @@
+{
+  "info": {
+    "name": "CNCMS Subgraph — Dev",
+    "_postman_id": "cncms-subgraph-dev-0001",
+    "description": "Public Apollo Federation subgraph queries for the CNCMS content API.\n\nEndpoint: {{baseUrl}}/api/subgraph (POST). No authentication is required for published content; each request returns the published version of a page by slug.\n\nEach page query pulls the full document — every block, every union member (selected via inline fragments / named fragments), and full media metadata. Reusable fragments (Media, trackings, tags, cards, promo blocks) are defined at the bottom of each request and only included where used. Schema source: src/federation/generated/subgraph.graphql.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://dxp-dev.marriott.com.cn",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health (version & serverTime)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/subgraph",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "subgraph"
+          ]
+        },
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query Health {\n  cncms {\n    version\n    serverTime\n  }\n}",
+            "variables": "{}"
+          }
+        }
+      }
+    },
+    {
+      "name": "Loyalty Page",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/subgraph",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "subgraph"
+          ]
+        },
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query LoyaltyPage($slug: String!, $audience: JSON) {\n  cncms {\n    loyaltyPage(slug: $slug, audience: $audience) {\n      id title description slug slugLockInd\n      backgroundImage { ...Media }\n      carousel {\n        items { __typename ...HeroBanner }\n        trackings { __typename ...MerchTracking ...PageTracking }\n      }\n      sections { __typename ...PageNavBar }\n    }\n  }\n}\n\nfragment Media on CNCmsMedia {\n  id alt url thumbnailURL filename mimeType filesize width height focalX focalY\n}\n\nfragment MerchTracking on CNCmsMerchandiseTrackingBlock { lane type msg id blockName blockType }\n\nfragment PageTracking on CNCmsPageTrackingBlock { pageName id blockName blockType }\n\nfragment RegularTag on CNCmsRegularTagBlock { icon { ...Media } text trackings { __typename ...MerchTracking ...PageTracking } id blockName blockType }\n\nfragment PointsPerNightTag on CNCmsPointsPerNightTagBlock { icon { ...Media } pointsPerNight trackings { __typename ...MerchTracking ...PageTracking } id blockName blockType }\n\nfragment AuctionQualifierTag on CNCmsAuctionQualifierTagBlock { icon { ...Media } entryPoints trackings { __typename ...MerchTracking ...PageTracking } id blockName blockType }\n\nfragment HeroBanner on CNCmsHeroBannerBlock {\n  tags { __typename ...RegularTag ...PointsPerNightTag ...AuctionQualifierTag }\n  title body\n  image { ...Media }\n  cta { text ctaType target disabled }\n  target endDateTime\n  trackings { __typename ...MerchTracking ...PageTracking }\n  id blockName blockType\n}\n\nfragment PageNavBar on CNCmsPageNavigationBarBlock {\n  items {\n    __typename\n    ... on CNCmsCampaignPageNavigationItemBlock {\n      name targetId url\n      page { id slug title }\n      trackings { __typename ...MerchTracking ...PageTracking }\n      id blockName blockType\n    }\n    ... on CNCmsMarketingPageNavigationItemBlock {\n      name targetId\n      page { id slug title }\n      trackings { __typename ...MerchTracking ...PageTracking }\n      id blockName blockType\n    }\n  }\n  trackings { __typename ...MerchTracking ...PageTracking }\n  id blockName blockType\n}",
+            "variables": "{\n  \"slug\": \"app_daniel_test\",\n  \"audience\": null\n}"
+          }
+        }
+      }
+    },
+    {
+      "name": "Marketing Page",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/subgraph",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "subgraph"
+          ]
+        },
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query MarketingPage($slug: String!, $audience: JSON) {\n  cncms {\n    marketingPage(slug: $slug, audience: $audience) {\n      id title description slug slugLockInd\n      backgroundImage { ...Media }\n      sections { __typename ...MarketingSection }\n      bottomSheet {\n        title\n        items {\n          icon { ...Media }\n          title redeemIdentifier body\n          cta { text ctaType target disabled }\n          id\n        }\n        termsAndCondition { title target }\n        trackings { __typename ...MerchTracking ...PageTracking }\n      }\n    }\n  }\n}\n\nfragment Media on CNCmsMedia {\n  id alt url thumbnailURL filename mimeType filesize width height focalX focalY\n}\n\nfragment MerchTracking on CNCmsMerchandiseTrackingBlock { lane type msg id blockName blockType }\n\nfragment PageTracking on CNCmsPageTrackingBlock { pageName id blockName blockType }\n\nfragment RegularTag on CNCmsRegularTagBlock { icon { ...Media } text trackings { __typename ...MerchTracking ...PageTracking } id blockName blockType }\n\nfragment PointsPerNightTag on CNCmsPointsPerNightTagBlock { icon { ...Media } pointsPerNight trackings { __typename ...MerchTracking ...PageTracking } id blockName blockType }\n\nfragment AuctionQualifierTag on CNCmsAuctionQualifierTagBlock { icon { ...Media } entryPoints trackings { __typename ...MerchTracking ...PageTracking } id blockName blockType }\n\nfragment CampaignCard on CNCmsCampaignCardBlock {\n  title subtitle description\n  campaignCtas: ctas { text ctaType target disabled id }\n  icon { ...Media }\n  image { ...Media }\n  imageLayout descriptionLayout\n  trackings { __typename ...MerchTracking ...PageTracking }\n  id blockName blockType\n}\n\nfragment PromotionCard on CNCmsPromotionCardBlock {\n  tags { __typename ...RegularTag ...PointsPerNightTag ...AuctionQualifierTag }\n  overline title body\n  image { ...Media }\n  target\n  promotionCtas: ctas { text ctaType target disabled id }\n  loyaltyStripInd loyaltyStripText\n  trackings { __typename ...MerchTracking ...PageTracking }\n  id blockName blockType\n}\n\nfragment HotelCard on CNCmsHotelCardBlock {\n  hotelCodes { code trackings { __typename ...MerchTracking ...PageTracking } id }\n  id blockName blockType\n}\n\nfragment MiniCard on CNCmsMiniCardBlock {\n  style icon { ...Media } title body\n  targetGroup: target { type value }\n  trackings { __typename ...MerchTracking ...PageTracking }\n  id blockName blockType\n}\n\nfragment VerticalCard on CNCmsVerticalCardBlock {\n  tags { __typename ...RegularTag ...PointsPerNightTag ...AuctionQualifierTag }\n  image { ...Media } overline title target\n  trackings { __typename ...MerchTracking ...PageTracking }\n  id blockName blockType\n}\n\nfragment CircularCard on CNCmsCircularCardBlock {\n  icon { ...Media } image { ...Media } overline title target\n  trackings { __typename ...MerchTracking ...PageTracking }\n  id blockName blockType\n}\n\nfragment CobrandCard on CNCmsCobrandCardBlock {\n  title body image { ...Media }\n  cta { text ctaType target disabled }\n  trackings { __typename ...MerchTracking ...PageTracking }\n  id blockName blockType\n}\n\nfragment OptionCard on CNCmsOptionCardBlock {\n  title icon { ...Media } target\n  trackings { __typename ...MerchTracking ...PageTracking }\n  id blockName blockType\n}\n\nfragment MarketingSection on CNCmsMarketingSectionBlock {\n  icon { ...Media } title description\n  subSections {\n    title\n    cta { text ctaType target disabled }\n    cardList { __typename ...CampaignCard ...PromotionCard ...HotelCard ...MiniCard ...VerticalCard ...CircularCard ...CobrandCard ...OptionCard }\n    trackings { __typename ...MerchTracking ...PageTracking }\n    id\n  }\n  trackings { __typename ...MerchTracking ...PageTracking }\n  id blockName blockType\n}",
+            "variables": "{\n  \"slug\": \"app_daniel_test_reedem\",\n  \"audience\": null\n}"
+          }
+        }
+      }
+    },
+    {
+      "name": "More Choices Page",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/subgraph",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "subgraph"
+          ]
+        },
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query MoreChoicesPage($slug: String!) {\n  cncms {\n    moreChoicesPage(slug: $slug) {\n      id title description slug slugLockInd\n      backgroundImage { ...Media }\n      sections { __typename ...OptionCard }\n    }\n  }\n}\n\nfragment Media on CNCmsMedia {\n  id alt url thumbnailURL filename mimeType filesize width height focalX focalY\n}\n\nfragment MerchTracking on CNCmsMerchandiseTrackingBlock { lane type msg id blockName blockType }\n\nfragment PageTracking on CNCmsPageTrackingBlock { pageName id blockName blockType }\n\nfragment OptionCard on CNCmsOptionCardBlock {\n  title icon { ...Media } target\n  trackings { __typename ...MerchTracking ...PageTracking }\n  id blockName blockType\n}",
+            "variables": "{\n  \"slug\": \"master\"\n}"
+          }
+        }
+      }
+    },
+    {
+      "name": "Legal Page",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/subgraph",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "subgraph"
+          ]
+        },
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query LegalPage($slug: String!) {\n  cncms {\n    legalPage(slug: $slug) {\n      id title description slug slugLockInd\n      content\n      backgroundImage { ...Media }\n    }\n  }\n}\n\nfragment Media on CNCmsMedia {\n  id alt url thumbnailURL filename mimeType filesize width height focalX focalY\n}",
+            "variables": "{\n  \"slug\": \"fa-l-tiao-kuan-yu-xie-yi\"\n}"
+          }
+        }
+      }
+    },
+    {
+      "name": "JSON Page",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/subgraph",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "subgraph"
+          ]
+        },
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query JsonPage($slug: String!) {\n  cncms {\n    jsonPage(slug: $slug) {\n      id title description slug slugLockInd\n      content\n    }\n  }\n}",
+            "variables": "{\n  \"slug\": \"example-json-page\"\n}"
+          }
+        }
+      }
+    },
+    {
+      "name": "Campaign Template",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/subgraph",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "subgraph"
+          ]
+        },
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query CampaignTemplate($slug: String!, $audience: JSON) {\n  cncms {\n    campaignTemplate(slug: $slug, audience: $audience) {\n      id title description startDate endDate backgroundColor slug slugLockInd\n      backgroundImage { ...Media }\n      pageSections {\n        __typename\n        ...Hero\n        ...CampaignInfoBar\n        ...NavigationBanner\n        ...PromoBanner\n        ...Footer\n      }\n    }\n  }\n}\n\nfragment Media on CNCmsMedia {\n  id alt url thumbnailURL filename mimeType filesize width height focalX focalY\n}\n\nfragment CtaGroup on CNCmsCtaGroup {\n  ctas { text ctaType target disabled id }\n  id blockName blockType\n}\n\nfragment CtaBlock on CNCmsCta {\n  ctaBlocks {\n    __typename\n    ... on CNCmsCtaText { text id blockName blockType }\n    ... on CNCmsCtaButton { ctaText url icon { ...Media } id blockName blockType }\n  }\n  id blockName blockType\n}\n\nfragment Hero on CNCmsHero {\n  variant headline subHeadline\n  images { image { ...Media } id }\n  id blockName blockType\n}\n\nfragment CampaignInfoBar on CNCmsCampaignInfoBar {\n  logo { ...Media }\n  content {\n    __typename\n    ... on CNCmsCampInfoBarText { richText: text id blockName blockType }\n    ... on CNCmsCampInfoBarCta { text ctaType target disabled id blockName blockType }\n  }\n  id blockName blockType\n}\n\nfragment NavigationBanner on CNCmsNavigationBanner {\n  title\n  navItems {\n    __typename\n    ... on CNCmsNavigationItem {\n      anchorId\n      navItemElements {\n        __typename\n        ... on CNCmsNavItmIcn { icon { ...Media } id blockName blockType }\n        ... on CNCmsNavItmTtls {\n          titles {\n            __typename\n            ... on CNCmsNavItmMainTtl { mainTitle id blockName blockType }\n            ... on CNCmsNavItmSubTtl { subTitle id blockName blockType }\n          }\n          id blockName blockType\n        }\n        ... on CNCmsNavItmUrl { url id blockName blockType }\n      }\n      id blockName blockType\n    }\n  }\n  footer {\n    __typename\n    ... on CNCmsCta { ...CtaBlock }\n    ... on CNCmsNavbarFtrNotes { notes id blockName blockType }\n  }\n  id blockName blockType\n}\n\nfragment Disclaimer on CNCmsDisclaimer {\n  heading body display semanticRole collapsible defaultExpanded anchorId lastUpdated\n  id blockName blockType\n}\n\nfragment BenefitCard on CNCmsBenefitCard {\n  tagPlacement tag\n  header { eyebrow title subtitle }\n  benefitBody: body {\n    collapsible defaultExpanded content\n    bodySections { __typename ... on CNCmsBnftCrdIcon { icon { ...Media } id blockName blockType } }\n    cta { text ctaType target disabled }\n  }\n  id blockName blockType\n}\n\nfragment PromoCard on CNCmsPromoCard {\n  variant\n  backgroundImage { ...Media }\n  cardSections {\n    __typename\n    ... on CNCmsPrmCrdCnt { title description id blockName blockType }\n    ... on CNCmsPrmCrdImg { image { ...Media } id blockName blockType }\n    ... on CNCmsCta { ...CtaBlock }\n  }\n  id blockName blockType\n}\n\nfragment PromoTabs on CNCmsPromoTabs {\n  tabs {\n    label\n    target\n    tracking { enabled scope eventName trackImpression trackClick trackingId additionalMetadata }\n    tabContainerSections {\n      __typename\n      ... on CNCmsTabCntTtls { title subtitle id blockName blockType }\n      ... on CNCmsBenefitCard { ...BenefitCard }\n      ... on CNCmsPromoCard { ...PromoCard }\n      ... on CNCmsPrmTabsRtxt { description id blockName blockType }\n      ... on CNCmsPrmTabsImg { image { ...Media } id blockName blockType }\n    }\n    id\n  }\n  id blockName blockType\n}\n\nfragment CouponCard on CNCmsCouponCard {\n  code\n  cta { __typename ... on CNCmsCtaGroup { ...CtaGroup } }\n  couponCardContent {\n    __typename\n    ... on CNCmsCpnCrdDesc { description id blockName blockType }\n    ... on CNCmsCpnCrdAmt { currency amount description id blockName blockType }\n    ... on CNCmsCpnCrdLbl { label id blockName blockType }\n  }\n  id blockName blockType\n}\n\nfragment PromoHeader on CNCmsPromoHeader {\n  backgroundImage { ...Media }\n  titleBlocks {\n    __typename\n    ... on CNCmsPrmHdrTtl { titleGroup { icon { ...Media } title } id blockName blockType }\n    ... on CNCmsPrmHdrSub { subtitleGroup { icon { ...Media } subtitle } id blockName blockType }\n  }\n  id blockName blockType\n}\n\nfragment PromoContent on CNCmsPromoContent {\n  layoutType\n  backgroundImage { ...Media }\n  ctaGroup { __typename ... on CNCmsCtaGroup { ...CtaGroup } }\n  promoContentSections {\n    __typename\n    ... on CNCmsPromoCard { ...PromoCard }\n    ... on CNCmsBenefitCard { ...BenefitCard }\n    ... on CNCmsPromoImage { image { ...Media } id blockName blockType }\n    ... on CNCmsPromoTabs { ...PromoTabs }\n    ... on CNCmsCouponCard { ...CouponCard }\n    ... on CNCmsDisclaimer { ...Disclaimer }\n  }\n  id blockName blockType\n}\n\nfragment PromoFooter on CNCmsPromoFooter {\n  promoFooterSections {\n    __typename\n    ... on CNCmsCtaGroup { ...CtaGroup }\n    ... on CNCmsDisclaimer { ...Disclaimer }\n  }\n  id blockName blockType\n}\n\nfragment PromoBanner on CNCmsPromoBanner {\n  promoBannerSections {\n    __typename\n    ... on CNCmsPromoHeader { ...PromoHeader }\n    ... on CNCmsPromoContent { ...PromoContent }\n    ... on CNCmsPromoFooter { ...PromoFooter }\n  }\n  id blockName blockType\n}\n\nfragment Footer on CNCmsFooter {\n  footerSections {\n    __typename\n    ... on CNCmsFooterBackgroundImage { backgroundImage { ...Media } id blockName blockType }\n    ... on CNCmsFooterImage { image { ...Media } id blockName blockType }\n    ... on CNCmsFooterDisclaimerText { disclaimerText id blockName blockType }\n    ... on CNCmsCtaGroup { ...CtaGroup }\n  }\n  id blockName blockType\n}",
+            "variables": "{\n  \"slug\": \"member-day1\",\n  \"audience\": null\n}"
+          }
+        }
+      }
+    }
+  ]
+}

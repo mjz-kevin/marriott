@@ -1,0 +1,621 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2960F4252D6FFAE100741CB5 /* MBoxes in Frameworks */ = {isa = PBXBuildFile; productRef = 2960F4242D6FFAE100741CB5 /* MBoxes */; };
+		29EB9F0B2D6E3FBE00C849B8 /* MBoxes in Frameworks */ = {isa = PBXBuildFile; productRef = 29EB9F0A2D6E3FBE00C849B8 /* MBoxes */; };
+		AA1EBFB62EE7BEA700D6B8F7 /* AEPCore in Frameworks */ = {isa = PBXBuildFile; productRef = AA1EBFB52EE7BEA700D6B8F7 /* AEPCore */; };
+		AA1EBFB82EE7BEA700D6B8F7 /* AEPIdentity in Frameworks */ = {isa = PBXBuildFile; productRef = AA1EBFB72EE7BEA700D6B8F7 /* AEPIdentity */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		29EB9EDE2D6E3F5700C849B8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29EB9EC52D6E3F5600C849B8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 29EB9ECC2D6E3F5600C849B8;
+			remoteInfo = MBoxHarness;
+		};
+		29EB9EE82D6E3F5700C849B8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29EB9EC52D6E3F5600C849B8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 29EB9ECC2D6E3F5600C849B8;
+			remoteInfo = MBoxHarness;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		29EB9ECD2D6E3F5600C849B8 /* MBoxHarness.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MBoxHarness.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		29EB9EDD2D6E3F5700C849B8 /* MBoxHarnessTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MBoxHarnessTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		29EB9EE72D6E3F5700C849B8 /* MBoxHarnessUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MBoxHarnessUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		29EB9ECF2D6E3F5600C849B8 /* MBoxHarness */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MBoxHarness;
+			sourceTree = "<group>";
+		};
+		29EB9EE02D6E3F5700C849B8 /* MBoxHarnessTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MBoxHarnessTests;
+			sourceTree = "<group>";
+		};
+		29EB9EEA2D6E3F5700C849B8 /* MBoxHarnessUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MBoxHarnessUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		29EB9ECA2D6E3F5600C849B8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA1EBFB62EE7BEA700D6B8F7 /* AEPCore in Frameworks */,
+				2960F4252D6FFAE100741CB5 /* MBoxes in Frameworks */,
+				29EB9F0B2D6E3FBE00C849B8 /* MBoxes in Frameworks */,
+				AA1EBFB82EE7BEA700D6B8F7 /* AEPIdentity in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		29EB9EDA2D6E3F5700C849B8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		29EB9EE42D6E3F5700C849B8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		29EB9EC42D6E3F5600C849B8 = {
+			isa = PBXGroup;
+			children = (
+				29EB9ECF2D6E3F5600C849B8 /* MBoxHarness */,
+				29EB9EE02D6E3F5700C849B8 /* MBoxHarnessTests */,
+				29EB9EEA2D6E3F5700C849B8 /* MBoxHarnessUITests */,
+				29EB9ECE2D6E3F5600C849B8 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		29EB9ECE2D6E3F5600C849B8 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				29EB9ECD2D6E3F5600C849B8 /* MBoxHarness.app */,
+				29EB9EDD2D6E3F5700C849B8 /* MBoxHarnessTests.xctest */,
+				29EB9EE72D6E3F5700C849B8 /* MBoxHarnessUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		29EB9ECC2D6E3F5600C849B8 /* MBoxHarness */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 29EB9EF12D6E3F5700C849B8 /* Build configuration list for PBXNativeTarget "MBoxHarness" */;
+			buildPhases = (
+				29EB9EC92D6E3F5600C849B8 /* Sources */,
+				29EB9ECA2D6E3F5600C849B8 /* Frameworks */,
+				29EB9ECB2D6E3F5600C849B8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				29EB9ECF2D6E3F5600C849B8 /* MBoxHarness */,
+			);
+			name = MBoxHarness;
+			packageProductDependencies = (
+				29EB9F0A2D6E3FBE00C849B8 /* MBoxes */,
+				2960F4242D6FFAE100741CB5 /* MBoxes */,
+				AA1EBFB52EE7BEA700D6B8F7 /* AEPCore */,
+				AA1EBFB72EE7BEA700D6B8F7 /* AEPIdentity */,
+			);
+			productName = MBoxHarness;
+			productReference = 29EB9ECD2D6E3F5600C849B8 /* MBoxHarness.app */;
+			productType = "com.apple.product-type.application";
+		};
+		29EB9EDC2D6E3F5700C849B8 /* MBoxHarnessTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 29EB9EF42D6E3F5700C849B8 /* Build configuration list for PBXNativeTarget "MBoxHarnessTests" */;
+			buildPhases = (
+				29EB9ED92D6E3F5700C849B8 /* Sources */,
+				29EB9EDA2D6E3F5700C849B8 /* Frameworks */,
+				29EB9EDB2D6E3F5700C849B8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				29EB9EDF2D6E3F5700C849B8 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				29EB9EE02D6E3F5700C849B8 /* MBoxHarnessTests */,
+			);
+			name = MBoxHarnessTests;
+			packageProductDependencies = (
+			);
+			productName = MBoxHarnessTests;
+			productReference = 29EB9EDD2D6E3F5700C849B8 /* MBoxHarnessTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		29EB9EE62D6E3F5700C849B8 /* MBoxHarnessUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 29EB9EF72D6E3F5700C849B8 /* Build configuration list for PBXNativeTarget "MBoxHarnessUITests" */;
+			buildPhases = (
+				29EB9EE32D6E3F5700C849B8 /* Sources */,
+				29EB9EE42D6E3F5700C849B8 /* Frameworks */,
+				29EB9EE52D6E3F5700C849B8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				29EB9EE92D6E3F5700C849B8 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				29EB9EEA2D6E3F5700C849B8 /* MBoxHarnessUITests */,
+			);
+			name = MBoxHarnessUITests;
+			packageProductDependencies = (
+			);
+			productName = MBoxHarnessUITests;
+			productReference = 29EB9EE72D6E3F5700C849B8 /* MBoxHarnessUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		29EB9EC52D6E3F5600C849B8 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1620;
+				LastUpgradeCheck = 1620;
+				TargetAttributes = {
+					29EB9ECC2D6E3F5600C849B8 = {
+						CreatedOnToolsVersion = 16.2;
+					};
+					29EB9EDC2D6E3F5700C849B8 = {
+						CreatedOnToolsVersion = 16.2;
+						TestTargetID = 29EB9ECC2D6E3F5600C849B8;
+					};
+					29EB9EE62D6E3F5700C849B8 = {
+						CreatedOnToolsVersion = 16.2;
+						TestTargetID = 29EB9ECC2D6E3F5600C849B8;
+					};
+				};
+			};
+			buildConfigurationList = 29EB9EC82D6E3F5600C849B8 /* Build configuration list for PBXProject "MBoxHarness" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 29EB9EC42D6E3F5600C849B8;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				2960F4232D6FFAE100741CB5 /* XCLocalSwiftPackageReference "../../ios-dragon-library-mboxes" */,
+				AA1EBFB42EE7BEA700D6B8F7 /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 29EB9ECE2D6E3F5600C849B8 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				29EB9ECC2D6E3F5600C849B8 /* MBoxHarness */,
+				29EB9EDC2D6E3F5700C849B8 /* MBoxHarnessTests */,
+				29EB9EE62D6E3F5700C849B8 /* MBoxHarnessUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		29EB9ECB2D6E3F5600C849B8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		29EB9EDB2D6E3F5700C849B8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		29EB9EE52D6E3F5700C849B8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		29EB9EC92D6E3F5600C849B8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		29EB9ED92D6E3F5700C849B8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		29EB9EE32D6E3F5700C849B8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		29EB9EDF2D6E3F5700C849B8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 29EB9ECC2D6E3F5600C849B8 /* MBoxHarness */;
+			targetProxy = 29EB9EDE2D6E3F5700C849B8 /* PBXContainerItemProxy */;
+		};
+		29EB9EE92D6E3F5700C849B8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 29EB9ECC2D6E3F5600C849B8 /* MBoxHarness */;
+			targetProxy = 29EB9EE82D6E3F5700C849B8 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		29EB9EEF2D6E3F5700C849B8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		29EB9EF02D6E3F5700C849B8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		29EB9EF22D6E3F5700C849B8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"MBoxHarness/Preview Content\"";
+				DEVELOPMENT_TEAM = JTJ7BB989W;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.marriott.china.ios.mbox;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		29EB9EF32D6E3F5700C849B8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"MBoxHarness/Preview Content\"";
+				DEVELOPMENT_TEAM = JTJ7BB989W;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.marriott.china.ios.mbox;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		29EB9EF52D6E3F5700C849B8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = JTJ7BB989W;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.marriott.china.ios.mboxTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MBoxHarness.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MBoxHarness";
+			};
+			name = Debug;
+		};
+		29EB9EF62D6E3F5700C849B8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = JTJ7BB989W;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.marriott.china.ios.mboxTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MBoxHarness.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MBoxHarness";
+			};
+			name = Release;
+		};
+		29EB9EF82D6E3F5700C849B8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = JTJ7BB989W;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.marriott.china.ios.mboxUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = MBoxHarness;
+			};
+			name = Debug;
+		};
+		29EB9EF92D6E3F5700C849B8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = JTJ7BB989W;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.marriott.china.ios.mboxUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = MBoxHarness;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		29EB9EC82D6E3F5600C849B8 /* Build configuration list for PBXProject "MBoxHarness" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				29EB9EEF2D6E3F5700C849B8 /* Debug */,
+				29EB9EF02D6E3F5700C849B8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		29EB9EF12D6E3F5700C849B8 /* Build configuration list for PBXNativeTarget "MBoxHarness" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				29EB9EF22D6E3F5700C849B8 /* Debug */,
+				29EB9EF32D6E3F5700C849B8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		29EB9EF42D6E3F5700C849B8 /* Build configuration list for PBXNativeTarget "MBoxHarnessTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				29EB9EF52D6E3F5700C849B8 /* Debug */,
+				29EB9EF62D6E3F5700C849B8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		29EB9EF72D6E3F5700C849B8 /* Build configuration list for PBXNativeTarget "MBoxHarnessUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				29EB9EF82D6E3F5700C849B8 /* Debug */,
+				29EB9EF92D6E3F5700C849B8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		2960F4232D6FFAE100741CB5 /* XCLocalSwiftPackageReference "../../ios-dragon-library-mboxes" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "../../ios-dragon-library-mboxes";
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		AA1EBFB42EE7BEA700D6B8F7 /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/adobe/aepsdk-core-ios";
+			requirement = {
+				kind = exactVersion;
+				version = 5.5.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2960F4242D6FFAE100741CB5 /* MBoxes */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MBoxes;
+		};
+		29EB9F0A2D6E3FBE00C849B8 /* MBoxes */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MBoxes;
+		};
+		AA1EBFB52EE7BEA700D6B8F7 /* AEPCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA1EBFB42EE7BEA700D6B8F7 /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */;
+			productName = AEPCore;
+		};
+		AA1EBFB72EE7BEA700D6B8F7 /* AEPIdentity */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA1EBFB42EE7BEA700D6B8F7 /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */;
+			productName = AEPIdentity;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 29EB9EC52D6E3F5600C849B8 /* Project object */;
+}

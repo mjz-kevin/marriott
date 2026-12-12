@@ -1,0 +1,33 @@
+query androidDttTrips($customerId: ID!, $statuses: [CommerceOrderSearchStatusInput!], $limit: Int, $offset: Int) {
+    customer(id: $customerId) {
+        ordersByStatus(statuses: $statuses, limit: $limit, offset: $offset) {
+            ... on CommerceOrderConnection {
+                total
+                edges {
+                    node {
+                        id
+                        items {
+                            id
+                            basicInformation {
+                                confirmationNumber
+                                cancellationNumber
+                                startDate
+                                endDate
+                                status {
+                                    code
+                                    description
+                                }
+                            }
+                            property {
+                                ... on Hotel {
+                                    id
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            ...AndroidDttResponseStatus
+        }
+    }
+}

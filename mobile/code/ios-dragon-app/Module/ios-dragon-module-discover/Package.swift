@@ -1,0 +1,83 @@
+// swift-tools-version: 6.1
+// The swift-tools-version declares the minimum version of Swift required to build this package.
+
+import Foundation
+import PackageDescription
+
+
+// Define package name and supported platforms
+let packageName: String = "MarriottDiscover"
+let supportedPlatforms: [PackageDescription.SupportedPlatform] = [
+    .iOS(.v18)
+]
+
+// Source dependencies: Use source
+let sourceDependencies: [PackageDescription.Package.Dependency] = [
+    .package(path: "../ios-dragon-library-commonui"),
+    .package(path: "../ios-dragon-library-commondata"),
+    .package(path: "../ios-dragon-library-mboxes")
+]
+let sourceTargetDependencies: [PackageDescription.Target.Dependency] = [
+    .product(name: "CommonUI", package: "ios-dragon-library-commonui"),
+    .product(name: "MBoxes", package: "ios-dragon-library-mboxes"),
+    .product(name: "CommonData", package: "ios-dragon-library-commondata"),
+]
+
+// Binary dependencies: Use binary frameworks
+let binaryDependencies: [PackageDescription.Package.Dependency] = [
+    .package(url: "https://@git.marriott.com/cnexperience/ios-dragon-library-commonui-spm.git", branch: "main"),
+    .package(url: "https://@git.marriott.com/cnexperience/ios-dragon-library-mboxes-spm.git", branch: "main"),
+    .package(url: "https://@git.marriott.com/cnexperience/ios-dragon-library-commondata-spm.git", branch: "main"),
+]
+let binaryTargetDependencies: [PackageDescription.Target.Dependency] = [
+    .product(name: "CommonUI", package: "ios-dragon-library-commonui-spm"),
+    .product(name: "MBoxes", package: "ios-dragon-library-mboxes-spm"),
+    .product(name: "CommonData", package: "ios-dragon-library-commondata-spm"),
+]
+
+// External dependencies: Used with both source and binary build types
+var packageDependencies: [PackageDescription.Package.Dependency] = []
+var targetDependencies: [PackageDescription.Target.Dependency] = []
+
+// Check for binary flag in environment
+let envBool: (String?) -> Bool = { env in
+    guard let env else { return false }
+    return env.lowercased() == "true"
+}
+
+// Setting the following env variable will try and use the binaryDependencies packages.
+let useBinary = envBool(ProcessInfo.processInfo.environment["USE_BINARY_FRAMEWORKS"])
+
+// Assign dependencies
+var packageProduct: [PackageDescription.Product] = []
+if useBinary {
+    packageProduct = [
+        .library(name: packageName, type: .dynamic, targets: [packageName])
+    ]
+    packageDependencies.append(contentsOf: binaryDependencies)
+    targetDependencies.append(contentsOf: binaryTargetDependencies)
+} else {
+    packageProduct = [
+        .library(name: packageName, targets: [packageName])
+    ]
+    packageDependencies.append(contentsOf: sourceDependencies)
+    targetDependencies.append(contentsOf: sourceTargetDependencies)
+}
+
+// Construct package based on build type
+let package = Package(
+    name: packageName,
+    defaultLocalization: "zh-Hans",
+    platforms: supportedPlatforms,
+    products: packageProduct,
+    dependencies: packageDependencies,
+    targets: [
+        .target(name: packageName,
+                dependencies: targetDependencies,
+                resources: [.process("Resources")]
+               ),
+        .testTarget(name: "\(packageName)Tests",
+                    dependencies: [PackageDescription.Target.Dependency(stringLiteral: packageName)]
+                   )
+    ]
+)

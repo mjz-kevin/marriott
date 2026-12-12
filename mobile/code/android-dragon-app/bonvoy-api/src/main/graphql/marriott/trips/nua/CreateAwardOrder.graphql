@@ -1,0 +1,7 @@
+mutation androidCreateAwardOrder($input: OrderLineItemAwardRequestsInput!) {
+    createOrderLineItemAwardRequests(input: $input) {
+        status {
+            ...responseStatus
+        }
+    }
+}

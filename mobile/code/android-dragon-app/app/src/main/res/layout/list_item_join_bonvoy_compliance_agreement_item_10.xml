@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.sign_in.sub_features.join.adapter_items.AgreementConsentItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.loyalty.sign_in.sub_features.join.adapter_items.AgreementConsentAction" />
+
+        <import type="android.view.View" />
+
+        <import type="android.text.TextUtils" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/space_xlarge"
+        android:paddingVertical="@dimen/border_width_medium"
+        app:colorBackground="@{item.bgColor}">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/join_privacy_consents_content_view"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/space_large"
+            android:lineHeight="@dimen/text_size_body_large"
+            android:lineSpacingExtra="8sp"
+            android:onClick="@{() -> adapterAction.onConsentCheckClicked(item.agreeConsentType)}"
+            android:paddingTop="@dimen/space_small"
+            android:text="@{item.content}"
+            android:textColor="@{item.textColor}"
+            android:textAppearance="@{item.textStyle}"
+            app:autoSizeTextType="none"
+            app:layout_constraintBottom_toTopOf="@id/join_privacy_consents_terms_view"
+            app:layout_constraintEnd_toStartOf="@+id/join_privacy_consents_check_box_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:textSizeRes="@{item.textSize}"
+            tools:text="@string/KOREAN_CONSENT_ALL_SUBTITLE"
+            tools:textAppearance="@style/Text.Body.XSmall"/>
+
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/join_privacy_consents_check_box_view"
+            style="@style/Input.CheckBox"
+            android:layout_width="@dimen/space_demi_xlarge"
+            android:layout_height="@dimen/space_demi_xlarge"
+            android:buttonTint="@{item.checkBoxColor}"
+            android:checked="@{item.checked}"
+            android:onClick="@{() -> adapterAction.onConsentCheckClicked(item.agreeConsentType)}"
+            android:padding="3dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0"
+            tools:visibility="visible" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/join_privacy_consents_terms_view"
+            style="@style/Text.Body.XSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawableEnd="@drawable/ic_forward_arrow_10"
+            android:drawablePadding="@dimen/space_small"
+            android:onClick="@{() -> adapterAction.onConsentTermClicked(item.agreeConsentType,item.termsUrl,item.checked)}"
+            android:paddingTop="@dimen/space_medium"
+            android:paddingBottom="@dimen/space_large"
+            android:text="@string/KOREAN_CONSENT_VIEW_TERMS_TEXT"
+            android:visibility="@{TextUtils.isEmpty(item.termsUrl) ? View.GONE : View.VISIBLE}"
+            app:accessibilityRole="@{@string/LINK_ROLE_ADA}"
+            app:autoSizeTextType="none"
+            app:layout_constraintBottom_toTopOf="@id/join_privacy_consents_divider"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/join_privacy_consents_content_view"
+            tools:visibility="visible" />
+
+        <View
+            android:id="@+id/join_privacy_consents_divider"
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/border_width_thin"
+            android:visibility="@{item.showDivider ? View.VISIBLE : View.GONE}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/join_privacy_consents_terms_view"
+            app:layout_goneMarginTop="@dimen/space_large" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

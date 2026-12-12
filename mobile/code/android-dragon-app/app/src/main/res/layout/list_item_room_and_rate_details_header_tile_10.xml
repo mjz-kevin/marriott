@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.booking.adapter_model.RoomsAndRatesDetailsHeaderTileItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/space_demi_xlarge">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/room_and_rate_detail_hotel_name_title_text_view"
+            style="@style/Text.Overline"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            android:text="@{item.hotelName}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="The London EDITION" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/room_and_rate_detail_hotel_info_subtitle_text_view"
+            style="@style/Text.SubTitle.Large"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/room_and_rate_detail_hotel_name_title_text_view"
+            app:textWithVisibility="@{item.hotelInfoTextTitle}"
+            tools:text="Member Rate" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/room_and_rate_detail_hotel_info_description_text_view"
+            style="@style/Text.Body.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/room_and_rate_detail_hotel_info_subtitle_text_view"
+            app:textWithVisibility="@{item.hotelInfoTextDescription}"
+            tools:text="Prepay in full, non-refundable, no changes , see rate details" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

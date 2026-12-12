@@ -1,0 +1,15 @@
+mutation androidUpdateUserPreferences($payload: UpdateCustomerPreferencesInput!) {
+    updateCustomerPreferences(input: $payload) {
+        status {
+            ...responseStatus
+        }
+        preferences {
+            id
+            category {
+                code
+                description
+            }
+            description
+        }
+    }
+}

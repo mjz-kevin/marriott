@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="HardcodedText">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.common.debug.sub_features.adobe_overrides.view_model.AdobeOverridesViewModel" />
+    </data>
+
+    <com.marriott.components.motion.MRTMotionLayout
+        android:id="@+id/collapsableLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/content_background"
+        android:orientation="vertical"
+        app:layoutDescription="@xml/collapsable_header_scene_10">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/anchor_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toTopOf="@id/param_button_divider"
+            app:layout_constraintTop_toBottomOf="@+id/header_bottom_barrier">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingVertical="@dimen/space_xlarge">
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Overline"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="@dimen/space_xlarge"
+                    android:paddingEnd="@dimen/space_xlarge"
+                    android:text="General Parameters" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/param_alt_cust_text_input"
+                    style="@style/Input.TextInputLayout.Clear"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:hint="Alt Customer Id"
+                    android:paddingStart="@dimen/space_xlarge"
+                    android:paddingEnd="@dimen/space_xlarge">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/param_alt_cust_text_edit"
+                        style="@style/Input.TextInputEditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:imeOptions="actionNext"
+                        android:inputType="text"
+                        android:text="@{viewModel.viewState.altCustomerId}"
+                        app:textWatcher="@{viewModel.onAltIdChanged}"
+                        tools:text="3839292894920.1923" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/param_property_text_input"
+                    style="@style/Input.TextInputLayout.Clear"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:hint="Property Code"
+                    android:paddingStart="@dimen/space_xlarge"
+                    android:paddingEnd="@dimen/space_xlarge">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/param_property_text_edit"
+                        style="@style/Input.TextInputEditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:imeOptions="actionNext"
+                        android:inputType="text"
+                        android:text="@{viewModel.viewState.propertyCode}"
+                        app:textWatcher="@{viewModel.onPropertyCodeChanged}"
+                        tools:text="3839292894920.1923" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/param_ip_address_drop_down"
+                    style="@style/Input.TextInputLayout.DropdownMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:hint="IP Address Location"
+                    android:paddingStart="@dimen/space_xlarge"
+                    android:paddingEnd="@dimen/space_xlarge">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/param_ip_address_text_view"
+                        style="@style/Input.AutoCompleteTextView.DropdownMenu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:dropDownItemList="@{viewModel.viewState.ipAddressList}"
+                        app:selectedPosition="@={viewModel.ipAddressIndex}" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/param_member_level_drop_down"
+                    style="@style/Input.TextInputLayout.DropdownMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:hint="Member Level"
+                    android:paddingStart="@dimen/space_xlarge"
+                    android:paddingEnd="@dimen/space_xlarge">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/param_member_level_text_view"
+                        style="@style/Input.AutoCompleteTextView.DropdownMenu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:dropDownItemList="@{viewModel.viewState.memberLevels}"
+                        app:selectedPosition="@={viewModel.memberLevelIndex}" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/param_country_code_drop_down"
+                    style="@style/Input.TextInputLayout.DropdownMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:hint="@string/EDIT_GUEST_INFO_COUNTRY_TITLE"
+                    android:paddingStart="@dimen/space_xlarge"
+                    android:paddingEnd="@dimen/space_xlarge">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/param_country_code_text_view"
+                        style="@style/Input.AutoCompleteTextView.DropdownMenu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:dropDownItemList="@{viewModel.viewState.countryCodes}"
+                        app:selectedPosition="@={viewModel.countryIndex}" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/param_language_code_drop_down"
+                    style="@style/Input.TextInputLayout.DropdownMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:hint="Language"
+                    android:paddingStart="@dimen/space_xlarge"
+                    android:paddingEnd="@dimen/space_xlarge">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/param_language_code_text_view"
+                        style="@style/Input.AutoCompleteTextView.DropdownMenu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:dropDownItemList="@{viewModel.viewState.languageCodes}"
+                        app:selectedPosition="@={viewModel.languageIndex}" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Overline"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xlarge"
+                    android:paddingStart="@dimen/space_xlarge"
+                    android:paddingEnd="@dimen/space_xlarge"
+                    android:text="Co-Brand Parameters" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/param_currency_code_drop_down"
+                    style="@style/Input.TextInputLayout.DropdownMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:hint="Currency"
+                    android:paddingStart="@dimen/space_xlarge"
+                    android:paddingEnd="@dimen/space_xlarge">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/param_currency_code_text_view"
+                        style="@style/Input.AutoCompleteTextView.DropdownMenu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:dropDownItemList="@{viewModel.viewState.currencyCode}"
+                        app:selectedPosition="@={viewModel.currencyIndex}" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/param_rpc_text_input"
+                    style="@style/Input.TextInputLayout.Clear"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:hint="RPC Code"
+                    android:paddingStart="@dimen/space_xlarge"
+                    android:paddingEnd="@dimen/space_xlarge">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/param_rpc_text_edit"
+                        style="@style/Input.TextInputEditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:imeOptions="actionNext"
+                        android:inputType="text"
+                        android:text="@{viewModel.viewState.rpcCode}"
+                        app:textWatcher="@{viewModel.onRPCCodeChanged}"
+                        tools:text="3839292894920.1923" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/param_spcl_message_text_input"
+                    style="@style/Input.TextInputLayout.Clear"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:hint="Special Message"
+                    android:paddingStart="@dimen/space_xlarge"
+                    android:paddingEnd="@dimen/space_xlarge">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/param_spcl_message_text_edit"
+                        style="@style/Input.TextInputEditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:imeOptions="actionNext"
+                        android:inputType="text"
+                        android:text="@{viewModel.viewState.specialMessage}"
+                        app:textWatcher="@{viewModel.onSpecialMessageChanged}"
+                        tools:text="3839292894920.1923" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/param_offer_code_text_input"
+                    style="@style/Input.TextInputLayout.Clear"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:hint="Offer Code"
+                    android:paddingStart="@dimen/space_xlarge"
+                    android:paddingEnd="@dimen/space_xlarge">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/param_offer_code_text_edit"
+                        style="@style/Input.TextInputEditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:imeOptions="actionNext"
+                        android:inputType="text"
+                        android:text="@{viewModel.viewState.offerCode}"
+                        app:textWatcher="@{viewModel.onOfferCodeChanged}"
+                        tools:text="3839292894920.1923" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/param_ecid_text_input"
+                    style="@style/Input.TextInputLayout.Clear"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_demi_xlarge"
+                    android:hint="ECID"
+                    android:paddingStart="@dimen/space_xlarge"
+                    android:paddingEnd="@dimen/space_xlarge">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/param_ecid_text_edit"
+                        style="@style/Input.TextInputEditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:imeOptions="actionNext"
+                        android:inputType="text"
+                        android:text="@{viewModel.viewState.ecid}"
+                        app:textWatcher="@{viewModel.onECIDChanged}"
+                        tools:text="3839292894920.1923" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <View
+            android:id="@+id/param_button_divider"
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/border_width_thin"
+            android:layout_marginBottom="@dimen/space_large"
+            app:layout_constraintBottom_toTopOf="@id/param_button_container"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/param_button_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/space_demi_xlarge"
+            android:tag="@string/tag_snackbar_anchor"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/adobe_param_save"
+                style="@style/Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_xlarge"
+                android:layout_marginBottom="@dimen/space_medium"
+                android:onClick="@{() -> viewModel.saveEdits()}"
+                android:text="@string/GENERAL_SAVE_BUTTON"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/adobe_param_reset"
+                style="@style/Button.Secondary.Large"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_large"
+                android:onClick="@{() -> viewModel.resetEverything()}"
+                android:text="Clear All"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/adobe_param_save" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <include
+            android:id="@+id/included_header_layout"
+            layout="@layout/collapsable_header_layout_10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_medium"
+            android:layout_marginEnd="@dimen/space_medium"
+            app:hideRightButton="@{true}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:onLeftAction="@{() -> viewModel.navigateBack()}"
+            app:title="@{viewModel.viewState.title}" />
+
+    </com.marriott.components.motion.MRTMotionLayout>
+</layout>

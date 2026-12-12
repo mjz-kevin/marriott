@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.sna.view.SuiteNightAwardsItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/content_background"
+        android:paddingStart="@dimen/space_xlarge"
+        android:paddingTop="@dimen/space_demi_xlarge"
+        android:paddingEnd="@dimen/space_xlarge"
+        android:paddingBottom="@dimen/space_demi_xlarge">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/sna_list_item_date_text_view"
+            style="@style/Text.Overline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@{item.issueDate}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Dec 31, 2019" />
+
+        <ImageView
+            android:id="@+id/sna_list_item_icon_image_view"
+            android:layout_width="@dimen/space_xlarge"
+            android:layout_height="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_medium"
+            android:src="@drawable/ic_suite_night_awards_10"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/sna_list_item_date_text_view"
+            app:tint="@color/icon_default" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/sna_list_item_header_text_view"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_large"
+            android:layout_marginTop="@dimen/space_medium"
+            android:text="@{item.snaDescription}"
+            app:layout_constraintStart_toEndOf="@+id/sna_list_item_icon_image_view"
+            app:layout_constraintTop_toBottomOf="@+id/sna_list_item_date_text_view"
+            tools:text="Lorem ipsum" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/sna_list_item_label_text_view"
+            style="@style/Text.Body.Small.Alternate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_large"
+            android:layout_marginTop="@dimen/space_medium"
+            android:text="@{item.expiryDate}"
+            app:layout_constraintStart_toEndOf="@+id/sna_list_item_icon_image_view"
+            app:layout_constraintTop_toBottomOf="@+id/sna_list_item_header_text_view"
+            tools:text="Lorem ipsum" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

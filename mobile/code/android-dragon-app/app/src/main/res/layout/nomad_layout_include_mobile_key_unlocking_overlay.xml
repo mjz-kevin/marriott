@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="nestedViewModel"
+            type="com.marriott.mrt.v10.features.trips.sub_features.mobile_key.card.key_card.view_model.MobileKeyUnlockNestedViewModel" />
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.trips.sub_features.mobile_key.card.key_card.view_model.MobileKeyBottomSheetViewModel" />
+    </data>
+
+    <merge tools:parentTag="androidx.constraintlayout.widget.ConstraintLayout">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/overlay_wrapper"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:alpha="0"
+            android:clickable="false"
+            android:clipChildren="false"
+            android:focusable="false"
+            android:visibility="invisible">
+
+            <View
+                android:id="@+id/overlay_bg"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:alpha="0"
+                android:background="@color/base_background"
+                android:visibility="invisible" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/room_number_constraint_layout"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent"
+                android:paddingHorizontal="@dimen/space_xlarge"
+                android:paddingVertical="@dimen/space_medium"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.0">
+
+                <!-- this is the room number toggle -->
+                <com.marriott.mrt.v10.ui.common.views.MListToggleView
+                    android:id="@+id/room_number_item"
+                    style="@style/MListToggle.Type1"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@{@string/MOBILE_KEY_ROOM}"
+                    android:paddingHorizontal="@dimen/space_large"
+                    android:paddingVertical="12dp"
+                    android:translationZ="10dp"
+                    app:headerOneText="@string/MOBILE_KEY_ROOM"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:onToggleChangedListener="@{(isHidden) -> viewModel.onRoomNumberToggle(isHidden)}"
+                    app:roomNumber="@{viewModel.viewState.roomNumber}"
+                    app:textHidden="@{viewModel.viewState.roomNumberHidden}"
+                    tools:layout_height="68dp" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <com.marriott.mrt.v10.features.trips.sub_features.mobile_key.card.key_card.view.RadialWaveLayout
+                android:id="@+id/radial_wave_layout"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:importantForAccessibility="no"
+                app:layout_constraintBottom_toBottomOf="@+id/overlay_key_card"
+                app:layout_constraintEnd_toEndOf="@id/overlay_key_card"
+                app:layout_constraintStart_toStartOf="@id/overlay_key_card"
+                app:layout_constraintTop_toTopOf="@id/overlay_key_card" />
+
+            <com.marriott.mrt.v10.features.trips.sub_features.mobile_key.card.key_card.view.MobileKeyUnlockingCardView
+                android:id="@+id/overlay_key_card"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_xlarge"
+                android:layout_marginTop="@dimen/space_medium"
+                app:brandCode="@{nestedViewModel.viewState.brandCode}"
+                app:brandName="@{nestedViewModel.viewState.brandName}"
+                app:hasUniqueLogo="@{nestedViewModel.viewState.hasUniqueLogo}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/room_number_constraint_layout"
+                app:propertyCode="@{nestedViewModel.viewState.propertyCode}" />
+
+            <!-- this is the button list -->
+            <com.google.android.material.textview.MaterialTextView
+                style="@style/Button.Text.Arrow"
+                android:id="@+id/overlay_mobile_key_tutorial_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/MOBILE_KEY_UNLOCKING_TUTORIAL"
+                android:visibility="gone"
+                android:onClick="@{() -> nestedViewModel.onClickMobileKeyTutorial()}"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:layout_constraintBottom_toTopOf="@+id/overlay_call_front_desk_button"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginBottom="@dimen/space_large"
+                />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/overlay_call_front_desk_button"
+                style="@style/Button.Secondary.Large"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_xlarge"
+                android:visibility="gone"
+                android:layout_marginBottom="@dimen/space_medium"
+                android:onClick="@{() -> nestedViewModel.onClickCallFrontDesk()}"
+                android:text="@string/MOBILE_KEY_UNLOCKING_CALL_DESK"
+                app:layout_constraintBottom_toTopOf="@+id/overlay_cancel_button"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                tools:ignore="HardcodedText" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/overlay_cancel_button"
+                style="@style/Button.Primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_xlarge"
+                android:layout_marginBottom="@dimen/space_large"
+                android:onClick="@{() -> nestedViewModel.onClickCancel()}"
+                android:text="@string/LANGUAGE_SELECTION_DIALOG_CANCEL_BUTTON"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                tools:ignore="HardcodedText" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </merge>
+</layout>

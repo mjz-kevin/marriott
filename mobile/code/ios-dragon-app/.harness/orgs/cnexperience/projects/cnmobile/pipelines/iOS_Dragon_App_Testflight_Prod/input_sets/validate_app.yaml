@@ -1,0 +1,47 @@
+inputSet:
+  name: Validate App
+  tags: {}
+  identifier: validate_app
+  orgIdentifier: cnexperience
+  projectIdentifier: cnmobile
+  pipeline:
+    identifier: iOS_Dragon_App_Testflight_Prod
+    template:
+      templateInputs:
+        properties:
+          ci:
+            codebase:
+              build:
+                type: branch
+                spec:
+                  branch: develop
+        stages:
+          - stage:
+              identifier: Build
+              type: CI
+              spec:
+                execution:
+                  steps:
+                    - step:
+                        identifier: Apply_Appdome
+                        type: Run
+                        spec:
+                          envVariables:
+                            APPDOME_IOS_FS_ID: 4fa10dee-27f7-4760-a6d5-0546de4a7c50
+              variables:
+                - name: MARKETING_VERSION
+                  type: String
+                  value: "99.9"
+        variables:
+          - name: API_BASE_URL
+            type: String
+            value: https://gatewaydsapprd.marriott.com/v1/graph
+          - name: LOCALCMS_PREVIEWSECRET
+            type: String
+            value: ""
+          - name: applyAppdome
+            type: String
+            value: "true"
+          - name: uploadTo
+            type: String
+            value: ""

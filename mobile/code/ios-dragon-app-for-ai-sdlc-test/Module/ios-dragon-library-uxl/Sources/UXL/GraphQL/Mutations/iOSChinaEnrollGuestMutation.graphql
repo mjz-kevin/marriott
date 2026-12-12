@@ -1,0 +1,28 @@
+mutation iOSChinaEnrollGuestMutation($input: EnrollCustomerInlineInput!) {
+  enrollCustomerInline(input: $input) {
+	... on EnrollCustomerInlineSuccessResponse {
+	  accessToken
+	  customer {
+		id
+	  }
+	  rewardsNumber
+	  expiresIn
+	  idToken
+	  refreshToken
+	  rewardsNumber
+	  scope
+	  tokenType
+	  promotionAssociatedStatus {
+		  ...iOSChinaUXLResponseStatusFragment
+	  }
+	  associateOrderToProfile {
+		orderAssociatedStatus {
+			...iOSChinaUXLResponseStatusFragment
+
+		}
+	  }
+	}
+	...iOSChinaUXLResponseStatusFragment
+
+  }
+}

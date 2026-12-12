@@ -1,0 +1,80 @@
+appEnv:
+- name: APP_PORT
+  value: "3000"
+- name: PUBLIC_SERVER_URL
+  value: https://cncms.cnexp-cncms-stg.perf-sh.ali.marriott.com
+- name: CORS_ALLOWED_HOSTS
+  value: https://cncms.cnexp-cncms-stg.perf-sh.ali.marriott.com,https://studio.apollographql.com
+- name: NODE_ENV
+  value: development
+- name: LOG_LEVEL
+  value: info
+- name: LOG_FORMAT
+  value: pretty
+- name: REDIS_KEY_PREFIX
+  value: cncms:v1
+- name: REDIS_DB_NAMESPACE
+  value: cncms
+- name: PREVIEW_SECRET
+  valueFrom:
+    secretKeyRef:
+      key: PREVIEW_SECRET
+      name: stg-cncms
+- name: PAYLOAD_SECRET
+  valueFrom:
+    secretKeyRef:
+      key: PAYLOAD_SECRET
+      name: stg-cncms
+- name: DATABASE_URL
+  valueFrom:
+    secretKeyRef:
+      key: DATABASE_URL_SZ
+      name: stg-cncms
+- name: REDIS_URL
+  valueFrom:
+    secretKeyRef:
+      key: REDIS_URL_SZ
+      name: stg-cncms
+
+# FIXME: 2026-04-28 turn off probe for now, ask dev team for actual endpoint
+appReadinessProbe:
+  enabled: false
+appLivenessProbe:
+  enabled: false
+
+job:
+  enabled: true
+  name: cncms-db-migrate
+  ttlSecondsAfterFinished: 600
+  command: ['/bin/sh', '-c']
+  args:
+    - |
+      pnpm run migration:apply
+
+vault:
+  enabled: true
+  namespace: cnexp-cncms-stg
+  endpoint: "auth/cncms-nonprod/login"
+  engine_type: kv-v2
+  # credential_provider is the secret engine mount path (usually `${project-name}-${environment}`)
+  # secret_path is the secret path in secret engine
+  # here means the secret will be found in this path in vault
+  # cnpartnerch-nonprod/dev/partnership-service
+  credential_provider: "cncms-nonprod"
+  secret_path: "stg/cncms"
+  kube_namespace: "cnexp-cncms-stg"
+  vaultAuthRef: cncms-nonprod-auth
+
+certManager:
+  enabled: false
+
+appProxy:
+  enabled: false
+
+servicemesh:
+  enabled: false
+  ambient:
+    enabled: false
+
+ingress:
+  enabled: false

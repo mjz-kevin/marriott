@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.cobrand.CoBrandBenefitsSpotlightItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cobrand_spotlight_offer_root_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="@dimen/space_demi_xlarge"
+        android:paddingBottom="@dimen/space_xlarge"
+        android:importantForAccessibility="no">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cobrand_spotlight_offer_card_view"
+            style="@style/Card.Type1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/space_demi_xlarge"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/cobrand_loyalty_offer_image_view"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cobrand_spotlight_views_container"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginBottom="@dimen/space_large"
+                android:focusable="false">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/cobrand_spotlight_header_layout"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="68dp"
+                    android:layout_marginTop="@dimen/space_large"
+                    android:layout_marginEnd="@dimen/space_large"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/cobrand_spotlight_offer_headline_text_view"
+                        style="@style/Text.SubTitle.Medium"
+                        android:layout_width="wrap_content"
+                        android:layout_height="0dp"
+                        android:maxLines="2"
+                        android:text="@{item.headlineText}"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:text="Earn 185,000 Bonus Points" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/cobrand_spotlight_offer_body_text_view"
+                        style="@style/Text.Body.XSmall"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_small"
+                        android:gravity="top|fill_vertical"
+                        android:lines="2"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/cobrand_spotlight_offer_headline_text_view"
+                        tools:text="Unlock Your Trip &amp; More Benefits" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                <androidx.constraintlayout.widget.Group
+                    android:id="@+id/cobrand_spotlight_bullet_point_group_layout"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:animateLayoutChanges="true"
+                    app:constraint_referenced_ids="cobrand_spotlight_bullet_point_top_divider,cobrand_spotlight_bullet_point_header_text,cobrand_bullets_list_view,cobrand_spotlight_bullet_point_bottom_divider,cobrand_spotlight_terms_text,cobrand_spotlight_offer_expire_text,cobrand_spotlight_apply_now_button,cobrand_spotlight_click_view"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:visibility="gone" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/cobrand_spotlight_offer_ribbon_constraints"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent">
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <View
+                    android:id="@+id/cobrand_spotlight_bullet_point_top_divider"
+                    style="@style/Divider.Horizontal"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/border_width_thin"
+                    android:layout_marginStart="@dimen/space_demi_xlarge"
+                    android:layout_marginTop="@dimen/space_medium"
+                    android:layout_marginEnd="@dimen/space_demi_xlarge"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/cobrand_spotlight_header_layout" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/cobrand_spotlight_bullet_point_header_text"
+                    style="@style/Text.Label.XSmall.Alternate"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_demi_xlarge"
+                    android:layout_marginTop="@dimen/space_large"
+                    android:layout_marginEnd="@dimen/space_demi_xlarge"
+                    android:gravity="center"
+                    android:text="@{item.sectionHeaderText}"
+                    app:layout_constraintEnd_toEndOf="@+id/cobrand_spotlight_bullet_point_top_divider"
+                    app:layout_constraintStart_toStartOf="@+id/cobrand_spotlight_bullet_point_top_divider"
+                    app:layout_constraintTop_toBottomOf="@+id/cobrand_spotlight_bullet_point_top_divider"
+                    tools:text="Marriott Bonvoy Brilliant Card by American Express" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/cobrand_bullets_list_view"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    app:layout_constraintBottom_toTopOf="@+id/cobrand_spotlight_bullet_point_bottom_divider"
+                    app:layout_constraintEnd_toEndOf="@+id/cobrand_spotlight_bullet_point_top_divider"
+                    app:layout_constraintStart_toStartOf="@+id/cobrand_spotlight_bullet_point_top_divider"
+                    app:layout_constraintTop_toBottomOf="@+id/cobrand_spotlight_bullet_point_header_text"
+                    tools:itemCount="6"
+                    tools:listitem="@layout/upsell_cobrand_bullet_item" />
+
+                <View
+                    android:id="@+id/cobrand_spotlight_bullet_point_bottom_divider"
+                    style="@style/Divider.Horizontal"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/border_width_thin"
+                    android:layout_marginTop="@dimen/space_large"
+                    app:layout_constraintEnd_toEndOf="@+id/cobrand_spotlight_bullet_point_top_divider"
+                    app:layout_constraintStart_toStartOf="@+id/cobrand_spotlight_bullet_point_top_divider"
+                    app:layout_constraintTop_toBottomOf="@+id/cobrand_bullets_list_view" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/cobrand_spotlight_terms_text"
+                    style="@style/Text.Body.XSmall.Alternate"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_medium"
+                    android:gravity="center"
+                    android:text="@{item.termsAndConditionsText}"
+                    app:layout_constraintEnd_toEndOf="@+id/cobrand_spotlight_bullet_point_top_divider"
+                    app:layout_constraintStart_toStartOf="@+id/cobrand_spotlight_bullet_point_top_divider"
+                    app:layout_constraintTop_toBottomOf="@id/cobrand_spotlight_apply_now_button"
+                    tools:text="Terms apply." />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/cobrand_spotlight_offer_expire_text"
+                    style="@style/Text.Label.XSmall.Alternate"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_medium"
+                    android:layout_marginBottom="@dimen/space_large"
+                    android:gravity="center"
+                    android:text="@{item.sectionFooterText}"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="@+id/cobrand_spotlight_bullet_point_top_divider"
+                    app:layout_constraintStart_toStartOf="@+id/cobrand_spotlight_bullet_point_top_divider"
+                    app:layout_constraintTop_toBottomOf="@+id/cobrand_spotlight_terms_text"
+                    tools:text="Offer Ends May 1, 2024" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/cobrand_spotlight_apply_now_button"
+                    style="@style/Button.Primary.Medium"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_large"
+                    android:text="@{item.callToActionText}"
+                    app:layout_constraintEnd_toEndOf="@+id/cobrand_spotlight_bullet_point_bottom_divider"
+                    app:layout_constraintStart_toStartOf="@+id/cobrand_spotlight_bullet_point_bottom_divider"
+                    app:layout_constraintTop_toBottomOf="@+id/cobrand_spotlight_bullet_point_bottom_divider"
+                    tools:text="Apply Now" />
+
+                <View
+                    android:id="@+id/cobrand_spotlight_click_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/cobrand_spotlight_bullet_point_bottom_divider" />
+
+                <View
+                    android:id="@+id/cobrand_expanded_click_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:focusable="true"
+                    app:accessibilityRole="@{@string/COLLAPSED_ADA}"
+                    app:layout_constraintBottom_toBottomOf="@id/cobrand_spotlight_bullet_point_bottom_divider"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <ImageView
+                android:id="@+id/cobrand_spotlight_offer_ribbon_image_view"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/space_medium"
+                android:layout_gravity="bottom"
+                android:adjustViewBounds="true"
+                android:elevation="@dimen/shadow_03"
+                android:focusable="false"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                android:src="@{item.ribbonColorResourceId}"
+                android:visibility="@{item.loyaltyOffer}"
+                tools:background="#B94600" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <ImageView
+            android:id="@+id/cobrand_loyalty_offer_image_view"
+            android:layout_width="80dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_large"
+            android:contentDescription="@{item.imageAltTag}"
+            android:elevation="@dimen/shadow_03"
+            android:focusable="true"
+            app:imageUrl="@{item.imageUrl}"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/cobrand_spotlight_offer_card_view"
+            tools:src="@drawable/ic_card_art_marriott_visa_10" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

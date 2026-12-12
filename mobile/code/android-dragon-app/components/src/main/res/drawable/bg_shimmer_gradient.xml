@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- specify the width of the gradient -->
+    <item
+        android:width="184dp"
+        android:gravity="center">
+        <!-- extend the gradient so it fills the height after rotation -->
+        <inset
+            android:insetTop="-80dp"
+            android:insetBottom="-80dp">
+            <!-- rotate the gradient - angle attribute only supports 45deg increments -->
+            <rotate android:fromDegrees="-26.43">
+                <shape android:shape="rectangle">
+                    <gradient
+                        android:angle="0"
+                        android:centerColor="#59FFFFFF"
+                        android:endColor="@android:color/transparent"
+                        android:startColor="@android:color/transparent"
+                        android:type="linear" />
+                </shape>
+            </rotate>
+        </inset>
+    </item>
+</layer-list>

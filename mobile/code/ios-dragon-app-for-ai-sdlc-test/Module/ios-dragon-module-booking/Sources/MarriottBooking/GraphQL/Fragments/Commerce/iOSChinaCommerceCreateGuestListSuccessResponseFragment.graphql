@@ -1,0 +1,6 @@
+fragment iOSChinaCommerceCreateGuestListSuccessResponseFragment on CommerceCreateGuestListSuccessResponse {
+    guests {
+        ...iOSChinaCommerceCreateGuestInfoFragment
+        ...iOSChinaDttResponseStatusFragment
+    }
+}

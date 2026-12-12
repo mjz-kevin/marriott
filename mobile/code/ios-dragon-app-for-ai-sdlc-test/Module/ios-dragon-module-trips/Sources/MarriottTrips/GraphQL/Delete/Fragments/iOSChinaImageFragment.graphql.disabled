@@ -1,0 +1,50 @@
+# fragment iOSChinaTripsCommerceProductImageFragment on CommerceProductImage {
+#   imageSrc
+#   imageUrls {
+#     ...iOSChinaTripsImageRenditionFragment
+#   }
+#   isPrimary
+#   caption
+#   alternateDescription
+#   title
+#   marketingCaption
+#   defaultImage
+# }
+
+# fragment iOSChinaTripsProductImageFragment on ProductImage {
+#   id
+#   imageSrc
+#   imageUrls {
+#     ...iOSChinaTripsImageRenditionFragment
+#   }
+#   isPrimary
+#   propertyId
+#   title
+#   sortOrder
+#   caption
+# }
+
+fragment iOSChinaTripsOutletImageFragment on OutletImage {
+  isPrimary
+  imageSrc
+  imageUrls {
+    ...iOSChinaTripsImageRenditionFragment
+  }
+}
+
+# fragment iOSChinaTripsImageRenditionFragment on ImageRendition {
+#   panoramicHorizontal
+#   panoramicVertical
+#   wideHorizontal
+#   wideVertical
+#   featureHorizontal
+#   featureVertical
+#   classicHorizontal
+#   classicVertical
+#   standardHorizontal
+#   standardVertical
+#   square
+#   deviceSmall
+#   flex
+# }
+

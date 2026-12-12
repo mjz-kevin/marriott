@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.home.view_model.adapter_model.TripsTabItem" />
+    </data>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/trips_tab_item_recycler_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingTop="@dimen/space_medium"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:setTileItems="@{item.viewState.tripsList}"
+        tools:listitem="@layout/trips_item_lazy_current_trip_10" />
+
+</layout>

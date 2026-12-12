@@ -1,0 +1,8 @@
+mutation androidActivateCustomer($activateCustomerInput: ActivateCustomerInput!) {
+    activateCustomer(input: $activateCustomerInput) {
+        rewardsNumber
+        status {
+            ...responseStatus
+        }
+    }
+}

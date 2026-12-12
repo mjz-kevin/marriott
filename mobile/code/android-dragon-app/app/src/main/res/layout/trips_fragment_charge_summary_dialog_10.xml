@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.trips.sub_features.charge_summary.view_model.ChargeSummaryViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/message_dialog_summary_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/header_bottom_barrier">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/start_header_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_begin="@dimen/space_xlarge" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/end_header_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_end="@dimen/space_xlarge" />
+
+        <ImageView
+            android:id="@+id/message_dialog_grab_bar_imageview"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:importantForAccessibility="no"
+            android:src="@drawable/drag_bar_image"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/message_dialog_close_imageview"
+            style="@style/ImageView.Close"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/BACK_ADA"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:onClick="@{() -> viewModel.onButtonPressed(true)}"
+            android:padding="@dimen/space_large"
+            android:layout_marginTop="@dimen/space_large"
+            android:layout_marginEnd="@dimen/space_large"
+            android:src="@drawable/ic_close_10"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/message_dialog_title_textview"
+            style="@style/Text.Title.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            android:gravity="start"
+            android:text="@{viewModel.viewState.titleRes}"
+            app:layout_constraintEnd_toStartOf="@id/end_header_guideline"
+            app:layout_constraintStart_toEndOf="@id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@id/message_dialog_close_imageview"
+            app:layout_constraintBottom_toTopOf="@id/message_dialog_body_textview"
+            tools:text="Message Dialog Title" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/message_dialog_body_textview"
+            style="@style/Text.Body.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:gravity="start"
+            android:text="@{viewModel.viewState.bodyRes}"
+            android:visibility="@{viewModel.viewState.bodyRes != null}"
+            app:layout_constraintEnd_toStartOf="@id/end_header_guideline"
+            app:layout_constraintStart_toEndOf="@id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@id/message_dialog_title_textview"
+            tools:text="Message Dialog Subtitle " />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/message_dialog_details_recycler_view"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintEnd_toStartOf="@id/end_header_guideline"
+            app:layout_constraintStart_toEndOf="@id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@id/message_dialog_body_textview"
+            app:setTileItems="@{viewModel.viewState.detailsListItems}"
+            tools:itemCount="3" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/line_item_charge_one_skeleton"
+            android:layout_width="200dp"
+            android:layout_height="10dp"
+            android:layout_marginTop="20dp"
+            android:visibility="@{viewModel.viewState.detailsListItems.empty}"
+            app:cardCornerRadius="@dimen/border_radius_sm"
+            app:layout_constraintStart_toEndOf="@id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@id/message_dialog_body_textview"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/line_item_charge_two_skeleton"
+            android:layout_width="300dp"
+            android:layout_height="10dp"
+            android:layout_marginTop="9dp"
+            android:visibility="@{viewModel.viewState.detailsListItems.empty}"
+            app:cardCornerRadius="@dimen/border_radius_sm"
+            app:layout_constraintStart_toEndOf="@id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@id/line_item_charge_one_skeleton"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/line_item_charge_three_skeleton"
+            android:layout_width="200dp"
+            android:layout_height="10dp"
+            android:layout_marginTop="9dp"
+            android:layout_marginBottom="@dimen/space_demi_xlarge"
+            android:visibility="@{viewModel.viewState.detailsListItems.empty}"
+            app:cardCornerRadius="@dimen/border_radius_sm"
+            app:layout_constraintStart_toEndOf="@id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@id/line_item_charge_two_skeleton"
+            app:layout_constraintBottom_toTopOf="@id/message_dialog_footer"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/message_dialog_footer"
+            style="@style/Text.Body.XSmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xlarge"
+            android:layout_marginBottom="@dimen/space_xxlarge"
+            android:text="@{viewModel.viewState.buttonRes}"
+            app:layout_constraintTop_toBottomOf="@id/message_dialog_details_recycler_view"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/end_header_guideline"
+            app:layout_constraintStart_toStartOf="@+id/start_header_guideline"
+            tools:text="Changes in taxes or fees implemented after booking will affect the total room price." />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

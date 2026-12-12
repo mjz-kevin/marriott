@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.common.cn_browse_mode.view_model.adapter.BenefitItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.common.cn_browse_mode.view_model.BrowseModeAction" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/quick_action_constraint_layout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:onClick="@{()-> adapterAction.onClicked()}"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/quick_action_card_view"
+            style="@style/Card.Type5"
+            android:layout_width="wrap_content"
+            android:layout_height="76dp"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:minWidth="76dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:touchPaddingBottom="@{@dimen/space_xlarge}">
+
+            <ImageView
+                android:id="@+id/quick_action_icon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@{item.imageRes}"
+                app:tint="@color/accent_10" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/quick_action_card_text_view"
+            style="@style/Text.Body.XSmall"
+            android:layout_width="92dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:gravity="center_horizontal"
+            android:importantForAccessibility="no"
+            android:text="@{item.titleString}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/quick_action_card_view"
+            tools:text="Complimentary In-Room Wi-Fi" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

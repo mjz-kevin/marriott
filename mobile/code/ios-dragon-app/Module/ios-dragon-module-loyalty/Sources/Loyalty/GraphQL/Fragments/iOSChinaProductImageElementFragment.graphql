@@ -1,0 +1,8 @@
+fragment iOSChinaProductImageElementFragment on ProductImageConnection {
+    edges {
+        node {
+            ...iOSChinaDacImageElementFragment
+        }
+    }
+    description
+}

@@ -1,0 +1,10 @@
+query androidEAARefreshAccessToken($input: RefreshAccessTokenInput) {
+    refreshAccessToken(input: $input) {
+        accessToken
+        idToken
+        expiresIn
+        status {
+            ...responseStatus
+        }
+    }
+}

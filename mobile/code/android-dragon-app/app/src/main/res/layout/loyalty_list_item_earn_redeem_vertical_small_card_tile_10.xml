@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.account_hub.earn_redeem_pages.view_model.adapter_model.EarnRedeemVerticalSmallCardTileItem" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Card.Type1"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:onClick="@{()-> item.itemActionCallback.onEarnRedeemVerticalSmallCardItemClicked(item)}"
+        app:index="@{item.itemIndex}"
+        app:loadMoreResId="@{R.string.IMAGE_GALLERY_SWIPE_TO_LOAD_MORE_ADA}"
+        app:size="@{item.totalCards}"
+        app:stringResId="@{R.string.BOOKING_HOME_CARD_ADA_FORMAT}"
+        app:tileDescription="@{item.tileDescription}"
+        tools:layout_height="228dp"
+        tools:layout_width="148dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/earn_redeem_vertical_small_card_image_view"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                app:errorDrawableRes="@{R.drawable.default_image_blank_10}"
+                app:glideImageUrl="@{item.imageUrl}"
+                app:layout_constraintHeight_percent=".62"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:skeletonLoader="@{skeletonImageView}"
+                tools:src="@drawable/mbop_default_01" />
+
+            <com.marriott.components.skeleton.SkeletonComponent
+                android:id="@+id/skeleton_image_view"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:importantForAccessibility="no"
+                app:cardCornerRadius="@dimen/border_radius_card_sharp"
+                app:layout_constraintBottom_toBottomOf="@id/earn_redeem_vertical_small_card_image_view"
+                app:layout_constraintEnd_toEndOf="@id/earn_redeem_vertical_small_card_image_view"
+                app:layout_constraintStart_toStartOf="@id/earn_redeem_vertical_small_card_image_view"
+                app:layout_constraintTop_toTopOf="@id/earn_redeem_vertical_small_card_image_view"
+                app:skeleton_background="@color/card_border_default" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/earn_redeem_vertical_small_card_offer_text_view"
+                style="@style/Text.Label.Overlay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_large"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:placeholderQuantityWithVisibility="@{item.offerBannerValue}"
+                app:pluralsResourceId="@{R.plurals.HOTEL_OFFER_BANNER_TEXT}"
+                tools:text="3 Offers" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/earn_redeem_vertical_small_card_title_text_view"
+                style="@style/Text.SubTitle.Small"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:background="@color/card_background"
+                android:ellipsize="end"
+                android:gravity="bottom"
+                android:includeFontPadding="false"
+                android:maxLines="2"
+                android:paddingHorizontal="@dimen/space_large"
+                android:paddingTop="@dimen/space_large"
+                android:text="@{item.title}"
+                app:autoSizeTextType="@integer/auto_text_size_enabled"
+                app:layout_constraintBottom_toTopOf="@id/earn_redeem_vertical_small_card_body_text_view"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/earn_redeem_vertical_small_card_image_view"
+                app:layout_constraintVertical_chainStyle="packed"
+                tools:text="Marriott Hotels\n test" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/earn_redeem_vertical_small_card_body_text_view"
+                style="@style/Text.Body.XSmall.Alternate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_small"
+                android:layout_marginBottom="@dimen/space_medium"
+                android:maxLines="2"
+                android:paddingHorizontal="@dimen/space_large"
+                android:paddingBottom="@dimen/space_xlarge"
+                app:autoSizeTextType="@integer/auto_text_size_enabled"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/earn_redeem_vertical_small_card_title_text_view"
+                app:textWithVisibility="@{item.subTitle}"
+                tools:text="@string/POINTS_EARNED" />
+
+            <FrameLayout
+                android:id="@+id/bottom_image_guide_view"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layout_constraintBottom_toBottomOf="@id/earn_redeem_vertical_small_card_image_view"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/white_section_barrier"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="top"
+                app:constraint_referenced_ids="bottom_image_guide_view, earn_redeem_vertical_small_card_title_text_view" />
+
+            <ImageView
+                android:id="@+id/earn_redeem_vertical_small_card_icon_image_view"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_large"
+                android:layout_marginBottom="@dimen/space_medium"
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no"
+                android:scaleType="centerInside"
+                android:src="@{item.hotelLogoImageRes}"
+                app:layout_constraintBottom_toTopOf="@id/white_section_barrier"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintWidth_percent=".37"
+                tools:src="@drawable/ic_brand_autograph_10" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+</layout>

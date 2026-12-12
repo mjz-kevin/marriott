@@ -1,0 +1,27 @@
+query androidUserCorporateRelationshipInformation($customerId: ID!) {
+    customer(id: $customerId) {
+        qualifiedRateValidation {
+            ... on QualifiedRateValidation {
+                corporate @contentError {
+                    ... on QrvCorporateParticipant {
+                        corporatePartner @contentError {
+                            ... on QrvCorporatePartner {
+                                companyName
+                                emailDomainValidated
+                            }
+
+                            ... on ResponseError {
+                                code
+                                errors {
+                                    code
+                                    message
+                                }
+                                httpStatus
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

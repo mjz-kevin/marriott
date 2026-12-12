@@ -1,0 +1,108 @@
+template:
+  name: cicd_build
+  identifier: cicd_build
+  orgIdentifier: cnexperience
+  type: StepGroup
+  tags: {}
+  spec:
+    stageType: CI
+    steps:
+      - parallel:
+          - step:
+              name: restore_cache
+              identifier: restore_cache
+              template:
+                templateRef: account.restore_cache_npm
+                versionLabel: 2.0.0
+                templateInputs:
+                  type: RestoreCacheS3
+                  spec:
+                    key: <+input>
+          - step:
+              name: "PR Pending "
+              identifier: PR_Pending_Statys
+              template:
+                templateRef: account.PR_Decorations
+                versionLabel: 1.0.1
+                templateInputs:
+                  type: Run
+                  spec:
+                    envVariables:
+                      statuses: PENDING
+                      names: UnitTest, aqua_scan
+            contextType: StepGroupTemplate
+          - step:
+              name: dockerfile_lint
+              identifier: dockerfile_lint
+              template:
+                templateRef: account.Dockerfile_Lint
+                versionLabel: 1.1.4
+                templateInputs:
+                  type: Run
+                  spec:
+                    envVariables:
+                      DOCKERFILE: <+input>
+                      DOCKERFILENAME: <+input>
+          - step:
+              name: Base Image Check
+              identifier: Base_Image_Check
+              template:
+                templateRef: account.Base_Image_Check
+                versionLabel: 1.0.0
+                templateInputs:
+                  type: Run
+                  spec:
+                    envVariables:
+                      DOCKERFILE: <+input>
+                      DOCKERFILENAME: <+input>
+      - step:
+          name: Unit Tests
+          identifier: unit_test
+          type: Run
+          spec:
+            connectorRef: <+variable.org.dockerconnector>
+            image: artifactory.marriott.com/icd/icd-baseimages-node:22.22.0-bookworm-slim
+            shell: Sh
+            envVariables:
+              ARTIFACTORY_TOKEN: <+secrets.getValue("org.artifactory_token")>
+            command: |-
+              set -e
+              cd /harness
+              if [ ! -f pnpm-lock.yaml ]; then echo "pnpm-lock.yaml not found at repo root"; exit 1; fi
+              export NPM_CONFIG_USERCONFIG=/harness/.npmrc.ci
+              trap 'rm -f "$NPM_CONFIG_USERCONFIG"' EXIT
+              printf 'registry=https://artifactory.marriott.com/artifactory/api/npm/npm/\n' > "$NPM_CONFIG_USERCONFIG"
+              printf '//artifactory.marriott.com/artifactory/api/npm/npm/:_authToken=%s\n' "$ARTIFACTORY_TOKEN" >> "$NPM_CONFIG_USERCONFIG"
+              printf 'always-auth=true\n' >> "$NPM_CONFIG_USERCONFIG"
+              export COREPACK_HOME=/tmp/corepack
+              mkdir -p "$COREPACK_HOME/bin"
+              corepack enable --install-directory "$COREPACK_HOME/bin" pnpm
+              export PATH="$COREPACK_HOME/bin:$PATH"
+              pnpm --version
+              pnpm i --frozen-lockfile --ignore-scripts
+              pnpm exec nx test @marriott/campaign-renderer --ci
+      - parallel:
+          - step:
+              name: save_cache
+              identifier: save_cache
+              template:
+                templateRef: account.save_cache_npm
+                versionLabel: 2.0.0
+                templateInputs:
+                  type: SaveCacheS3
+                  spec:
+                    key: <+input>
+                    sourcePaths: <+input>
+          - step:
+              name: PR Decorations
+              identifier: PR_Decorations
+              template:
+                templateRef: account.PR_Decorations
+                versionLabel: 1.0.1
+                templateInputs:
+                  type: Run
+                  spec:
+                    envVariables:
+                      statuses: <+stepGroup.steps.unit_test.steps.status.output.outputVariables.status>
+                      names: UnitTest
+  versionLabel: 1.0.17-campaign

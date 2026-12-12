@@ -1,0 +1,9 @@
+query androidAmexPrefill($customerId: ID!, $returnUrl: String!) {
+    customer(id: $customerId) {
+        coBrand {
+            amexPrefill(returnUrl: $returnUrl) {
+                returnUrl
+            }
+        }
+    }
+}

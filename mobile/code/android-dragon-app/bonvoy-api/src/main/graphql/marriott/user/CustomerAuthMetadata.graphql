@@ -1,0 +1,6 @@
+query androidCustomerAuthMetadata($rewardNumber: String!){
+    customerAuthMetadata(rewardNumber: $rewardNumber){
+        isAccountActivated
+        isMobileAuthEnabled
+    }
+}

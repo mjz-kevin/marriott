@@ -1,0 +1,13 @@
+mutation androidCreateDigitalCheckOut($input: HotelOpsCreateDigitalCheckOutInput!) {
+    hotelOperations {
+        guestServices {
+            createDigitalCheckOut(input: $input) {
+                ... on HotelOpsCreateDigitalCheckOutResponseErrors {
+                    errors {
+                        ...AndroidDttResponseStatus
+                    }
+                }
+            }
+        }
+    }
+}

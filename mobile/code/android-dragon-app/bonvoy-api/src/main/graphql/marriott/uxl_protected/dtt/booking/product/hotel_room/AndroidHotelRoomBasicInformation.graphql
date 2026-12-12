@@ -1,0 +1,41 @@
+fragment AndroidHotelRoomBasicInformation on HotelRoomBasicInformation {
+    actualRoomsAvailable
+    category {
+        ...AndroidLookup
+    }
+    description
+    endDate
+    freeCancellationUntil
+    isMembersOnly
+    isRedemption
+    isRepresentativeRoom
+    lengthOfStay
+    longDescription
+    name
+    productStatus
+    ratePlan {
+        qualifiedRateRestriction {
+            guestAltCustIdPresentedInd
+            guestAuthorizedInd
+            rateRestrictedInd
+            restrictedRateType
+            rrvServiceAvailableInd
+        }
+        date
+        marketCode
+        ratePlanCode
+        ratePlanType
+    }
+    roomsAvailable
+    roomsRequested
+    sourceOfRate
+    startDate
+    type
+    inventoryTypeNames {
+        channelDescriptions {
+            text
+            type
+        }
+        channelId
+    }
+}

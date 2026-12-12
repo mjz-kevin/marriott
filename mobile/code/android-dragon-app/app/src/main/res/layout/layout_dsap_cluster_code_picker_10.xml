@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/space_demi_xlarge">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/dsap_cluster_code_name_text_view"
+            style="@style/Text.Body.Small.Alternate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="AKAQA = "
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/dsap_cluster_code_text_input_layout"
+            style="@style/Input.TextInputLayout.Clear"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/space_small"
+            app:hintEnabled="false"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/dsap_cluster_code_name_text_view">
+
+            <com.google.android.material.textfield.TextInputEditText
+                style="@style/Input.TextInputEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="None"
+                android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textview.MaterialTextView
+            style="@style/Text.Body.XSmall.Alternate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/space_small"
+            android:text="Example: qa1"
+            app:layout_constraintStart_toStartOf="@+id/dsap_cluster_code_text_input_layout"
+            app:layout_constraintTop_toBottomOf="@+id/dsap_cluster_code_text_input_layout" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

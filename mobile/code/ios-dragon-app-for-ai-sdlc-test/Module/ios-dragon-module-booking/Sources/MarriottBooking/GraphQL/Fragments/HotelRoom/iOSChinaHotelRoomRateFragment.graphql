@@ -1,0 +1,40 @@
+fragment iOSChinaHotelRoomRateFragment on HotelRoomRate {
+    description
+    name
+    rateModes {
+        ...iOSChinaHotelRoomRateModesCashFragment
+        ...iOSChinaHotelRoomRateModesPointsFragment
+        ...iOSChinaHotelRoomRateModesCashAndPointsFragment
+        ...iOSChinaHotelRoomRateModesPointsPlusCashUpgradeFragment
+    }
+}
+
+fragment iOSChinaHotelRoomRateModesCashFragment on HotelRoomRateModesCash {
+    averageNightlyRatePerUnit {
+        ...iOSChinaRateAmountCashFragment
+    }
+    firstNightPerUnit {
+        ...iOSChinaRateAmountCashFragment
+    }
+    subtotalPerUnit {
+        ...iOSChinaRateAmountCashFragment
+    }
+}
+
+fragment iOSChinaHotelRoomRateModesCashAndPointsFragment on HotelRoomRateModesCashAndPoints {
+    cashAndPointsPerUnit {
+        ...iOSChinaRateAmountCashAndPointsFragment
+    }
+}
+
+fragment iOSChinaHotelRoomRateModesPointsFragment on HotelRoomRateModesPoints {
+    pointsPerUnit {
+        ...iOSChinaRateAmountPointsFragment
+    }
+}
+
+fragment iOSChinaHotelRoomRateModesPointsPlusCashUpgradeFragment on HotelRoomRateModesPointsPlusCashUpgrade {
+    pointsPlusCashUpgradePerUnit {
+        ...iOSChinaRateAmountCashAndPointsFragment
+    }
+}

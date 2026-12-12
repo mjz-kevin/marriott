@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/shared_wishlist_10"
+    app:startDestination="@id/createNewWishListFragment">
+
+    <dialog
+        android:id="@+id/createNewWishListFragment"
+        android:name="com.marriott.mrt.v10.features.wishlist.create_wishlist.view.CreateWishListFragment"
+        android:label="CreateWishListFragment">
+        <argument
+            android:name="propertyId"
+            app:argType="string" />
+        <argument
+            android:name="wishListId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="wishlistMode"
+            android:defaultValue="VIEW"
+            app:argType="com.marriott.mrt.v10.core.persistence.models.wishlist.WishListMode" />
+        <argument
+            android:name="propertyIds"
+            android:defaultValue="@null"
+            app:argType="string[]"
+            app:nullable="true" />
+        <argument
+            android:name="isChangeClicked"
+            android:defaultValue="false"
+            app:argType="boolean" />
+        <argument
+            android:name="isCreateNewWishList"
+            android:defaultValue="false"
+            app:argType="boolean" />
+    </dialog>
+
+</navigation>

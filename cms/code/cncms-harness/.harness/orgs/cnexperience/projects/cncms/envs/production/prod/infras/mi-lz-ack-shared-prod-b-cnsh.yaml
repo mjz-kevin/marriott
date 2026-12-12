@@ -1,0 +1,13 @@
+infrastructureDefinition:
+  name: mi-lz-ack-shared-prod-b-cnsh
+  identifier: milzacksharedprodbcnsh
+  orgIdentifier: cnexperience
+  projectIdentifier: cncms
+  environmentRef: prod
+  deploymentType: Kubernetes
+  type: KubernetesDirect
+  spec:
+    connectorRef: mi_lz_ack_shared_prod_b_cnsh
+    namespace: cnexp-cncms-prod
+    releaseName: <+service.name>
+  allowSimultaneousDeployments: false

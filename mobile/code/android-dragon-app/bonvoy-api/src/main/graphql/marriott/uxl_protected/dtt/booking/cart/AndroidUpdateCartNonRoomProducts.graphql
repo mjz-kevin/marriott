@@ -1,0 +1,16 @@
+mutation androidUpdateCartNonRoomProducts($input: CommerceUpdateCartAddOnsInput!) {
+    commerce {
+        cart {
+            updateCartAddOns(input: $input) {
+                ...AndroidCommerceUpdateCartNonRoomProducts
+                ...AndroidDttResponseStatus
+            }
+        }
+    }
+}
+
+fragment AndroidCommerceUpdateCartNonRoomProducts on CommerceUpdateCartAddOns {
+    cart {
+        ...AndroidCommerceCart
+    }
+}

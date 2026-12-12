@@ -1,0 +1,26 @@
+template:
+  name: Approval
+  identifier: Approval
+  versionLabel: 1.0.2-cncms-no-autoreject
+  type: Step
+  orgIdentifier: cnexperience
+  description: Fork of account.Approval 1.0.2 with isAutoRejectEnabled false so concurrent stg/perf approvals can coexist (IDCN-545).
+  tags: {}
+  spec:
+    type: HarnessApproval
+    name: ApprovalRequired
+    identifier: ApprovalRequired
+    spec:
+      approvalMessage: Please review the following information and approve the pipeline progression
+      includePipelineExecutionHistory: true
+      isAutoRejectEnabled: false
+      approvers:
+        userGroups:
+          - account.<+org.name>_<+project.name>_release_manager
+        minimumCount: 1
+        disallowPipelineExecutor: false
+      approverInputs: []
+    timeout: 1d
+    when:
+      stageStatus: Success
+      condition: (!(<+project.identifier>.toLowerCase().contains("eks_gitops")) && ((<+env.type> == "Production") || ((<+env.type> != "Production") && !(<+env.identifier>.toLowerCase().contains("dev")) && !(<+env.identifier>.toLowerCase().contains("test")))))

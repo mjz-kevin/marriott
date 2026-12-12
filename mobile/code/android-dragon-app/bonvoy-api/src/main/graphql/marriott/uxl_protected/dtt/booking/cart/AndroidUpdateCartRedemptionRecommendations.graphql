@@ -1,0 +1,16 @@
+mutation androidUpdateCartRedemptionRecommendations($cartId: ID!, $input: [CommerceUpdateCartRedemptionRecommendationsInput!]!) {
+    commerce {
+        cart {
+            updateCartRedemptionRecommendations(cartId: $cartId, input: $input) {
+                ...AndroidCommerceUpdateCartRedemptionRecommendationsResults
+                ...AndroidDttResponseStatus
+            }
+        }
+    }
+}
+
+fragment AndroidCommerceUpdateCartRedemptionRecommendationsResults on CommerceUpdateCartRedemptionRecommendationsResults {
+    cart {
+        ...AndroidCommerceCart
+    }
+}

@@ -1,0 +1,1305 @@
+directive @link(url: String, as: String, for: link__Purpose, import: [link__Import]) on SCHEMA
+
+directive @key(fields: federation__FieldSet!, resolvable: Boolean = true) on OBJECT | INTERFACE
+
+directive @federation__requires(fields: federation__FieldSet!) on FIELD_DEFINITION
+
+directive @federation__provides(fields: federation__FieldSet!) on FIELD_DEFINITION
+
+directive @external(reason: String) on OBJECT | FIELD_DEFINITION
+
+directive @federation__tag(name: String!) on FIELD_DEFINITION | OBJECT | INTERFACE | UNION | ARGUMENT_DEFINITION | SCALAR | ENUM | ENUM_VALUE | INPUT_OBJECT | INPUT_FIELD_DEFINITION | SCHEMA
+
+directive @federation__extends on OBJECT | INTERFACE
+
+directive @shareable on OBJECT | FIELD_DEFINITION
+
+directive @federation__inaccessible on FIELD_DEFINITION | OBJECT | INTERFACE | UNION | ARGUMENT_DEFINITION | SCALAR | ENUM | ENUM_VALUE | INPUT_OBJECT | INPUT_FIELD_DEFINITION
+
+directive @federation__override(from: String!, label: String) on FIELD_DEFINITION
+
+directive @federation__composeDirective(name: String) on SCHEMA
+
+directive @federation__interfaceObject on OBJECT
+
+directive @federation__authenticated on FIELD_DEFINITION | OBJECT | INTERFACE | SCALAR | ENUM
+
+directive @federation__requiresScopes(scopes: [[federation__Scope!]!]!) on FIELD_DEFINITION | OBJECT | INTERFACE | SCALAR | ENUM
+
+directive @federation__policy(policies: [[federation__Policy!]!]!) on FIELD_DEFINITION | OBJECT | INTERFACE | SCALAR | ENUM
+
+directive @federation__context(name: String!) on INTERFACE | OBJECT | UNION
+
+directive @federation__fromContext(field: federation__ContextFieldValue) on ARGUMENT_DEFINITION
+
+directive @federation__cost(weight: Int!) on ARGUMENT_DEFINITION | ENUM | FIELD_DEFINITION | INPUT_FIELD_DEFINITION | OBJECT | SCALAR
+
+directive @federation__listSize(assumedSize: Int, slicingArguments: [String!], sizedFields: [String!], requireOneSlicingArgument: Boolean = true) on FIELD_DEFINITION
+
+"""
+A date-time string at UTC, such as 2007-12-03T10:15:30Z, compliant with the `date-time` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar.
+"""
+scalar DateTime
+
+"""
+The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
+"""
+scalar JSON
+
+"""
+A field whose value conforms to the standard internet email address format as specified in HTML Spec: https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address.
+"""
+scalar EmailAddress
+
+type Query {
+  cncms: CNCmsQuery!
+  _entities(representations: [_Any!]!): [_Entity]!
+  _service: _Service!
+}
+
+type CNCmsQuery {
+  version: String!
+  serverTime: DateTime!
+  campaignTemplate(slug: String!, previewSecret: String): CNCmsCampTemplate
+  loyaltyPage(slug: String!, audience: JSON, previewSecret: String): CNCmsLoyaltyPage
+  marketingPage(slug: String!, audience: JSON, previewSecret: String): CNCmsMarketingPage
+  moreChoicesPage(slug: String!, previewSecret: String): CNCmsMoreChoicesPage
+  moreChoicesPages(limit: Int, page: Int, sort: String): CNCmsPaginatedMoreChoicesPages!
+  pageLayout(slug: String!, previewSecret: String): CNCmsPageLayout
+  pageLayouts(limit: Int, page: Int, sort: String): CNCmsPaginatedPageLayouts!
+  legalPage(slug: String!, previewSecret: String): CNCmsLegalPage
+}
+
+type CNCmsCampTemplate {
+  id: Int!
+  title: String
+  description: String
+  startDate: DateTime
+  endDate: DateTime
+  backgroundImage(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  backgroundColor: String
+  pageSections: [CNCmsCampTemplate_PageSections!]
+  slug: String
+  slugLockInd: Boolean
+  createdBy(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsUser
+  submittedBy(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsUser
+  workflowStatus: CNCmsCampTemplate_workflowStatus
+  updatedAt: DateTime
+  createdAt: DateTime
+  _status: CNCmsCampTemplate__status
+}
+
+type CNCmsBenefitCard {
+  tagPlacement: CNCmsBenefitCard_tagPlacement
+  tag(depth: Int): JSON
+  header: CNCmsBenefitCard_Header
+  body: CNCmsBenefitCard_Body
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsBenefitCard_Body {
+  collapsible: Boolean
+  defaultExpanded: Boolean
+  content(depth: Int): JSON
+  bodySections: [CNCmsBenefitCard_Body_BodySections!]
+  cta: CNCmsBenefitCard_Body_Cta
+}
+
+union CNCmsBenefitCard_Body_BodySections = CNCmsBnftCrdIcon
+
+type CNCmsBenefitCard_Body_Cta {
+  text: String
+  ctaType: CNCmsBenefitCard_Body_Cta_ctaType
+  target: String
+  disabled: Boolean
+}
+
+enum CNCmsBenefitCard_Body_Cta_ctaType {
+  button
+  link
+}
+
+type CNCmsBenefitCard_Header {
+  eyebrow(depth: Int): JSON
+  title(depth: Int): JSON
+  subtitle(depth: Int): JSON
+}
+
+enum CNCmsBenefitCard_tagPlacement {
+  topLeft
+  topRight
+  bottomLeft
+  bottomRight
+}
+
+type CNCmsBnftCrdIcon {
+  icon(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsCampaignInfoBar {
+  logo(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  content: [CNCmsCampaignInfoBar_Content!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+union CNCmsCampaignInfoBar_Content = CNCmsCampInfoBarText | CNCmsCampInfoBarCta
+
+type CNCmsCampInfoBarCta {
+  text: String
+  ctaType: CNCmsCampInfoBarCta_ctaType
+  target: String
+  disabled: Boolean
+  id: String
+  blockName: String
+  blockType: String
+}
+
+enum CNCmsCampInfoBarCta_ctaType {
+  button
+  link
+}
+
+type CNCmsCampInfoBarText {
+  text(depth: Int): JSON
+  id: String
+  blockName: String
+  blockType: String
+}
+
+enum CNCmsCampTemplate__status {
+  draft
+  published
+}
+
+union CNCmsCampTemplate_PageSections = CNCmsHero | CNCmsCampaignInfoBar | CNCmsNavigationBanner | CNCmsPromoBanner | CNCmsFooter
+
+enum CNCmsCampTemplate_workflowStatus {
+  draft
+  awaitingReview
+  inReview
+  approved
+  published
+}
+
+type CNCmsCouponCard {
+  code: String
+  cta: [CNCmsCouponCard_Cta!]
+  couponCardContent: [CNCmsCouponCard_CouponCardContent!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+union CNCmsCouponCard_CouponCardContent = CNCmsCpnCrdDesc | CNCmsCpnCrdAmt | CNCmsCpnCrdLbl
+
+union CNCmsCouponCard_Cta = CNCmsCtaGroup
+
+type CNCmsCpnCrdAmt {
+  currency: CNCmsCpnCrdAmt_currency
+  amount: String
+  description(depth: Int): JSON
+  id: String
+  blockName: String
+  blockType: String
+}
+
+enum CNCmsCpnCrdAmt_currency {
+  CNY
+  USD
+  EUR
+  GBP
+  AUD
+  CAD
+  CHF
+  JPY
+}
+
+type CNCmsCpnCrdDesc {
+  description(depth: Int): JSON
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsCpnCrdLbl {
+  label(depth: Int): JSON
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsCta {
+  ctaBlocks: [CNCmsCta_CtaBlocks!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+union CNCmsCta_CtaBlocks = CNCmsCtaText | CNCmsCtaButton
+
+type CNCmsCtaButton {
+  ctaText: String
+  url: String
+  icon(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsCtaGroup {
+  ctas: [CNCmsCtaGroup_Ctas!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsCtaGroup_Ctas {
+  text: String
+  ctaType: CNCmsCtaGroup_Ctas_ctaType
+  target: String
+  disabled: Boolean
+  id: String
+}
+
+enum CNCmsCtaGroup_Ctas_ctaType {
+  button
+  link
+}
+
+type CNCmsCtaText {
+  text(depth: Int): JSON
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsDisclaimer {
+  heading: String
+  body(depth: Int): JSON
+  display: CNCmsDisclaimer_display
+  semanticRole: CNCmsDisclaimer_semanticRole
+  collapsible: Boolean
+  defaultExpanded: Boolean
+  anchorId: String
+  lastUpdated: DateTime
+  id: String
+  blockName: String
+  blockType: String
+}
+
+enum CNCmsDisclaimer_display {
+  finePrint
+  notice
+  callout
+}
+
+enum CNCmsDisclaimer_semanticRole {
+  disclaimer
+  note
+  footnote
+}
+
+enum CNCmsFallbackLocaleInputType {
+  zh
+  none
+}
+
+type CNCmsFooter {
+  footerSections: [CNCmsFooter_FooterSections!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+union CNCmsFooter_FooterSections = CNCmsFooterBackgroundImage | CNCmsFooterImage | CNCmsFooterDisclaimerText | CNCmsCtaGroup
+
+type CNCmsFooterBackgroundImage {
+  backgroundImage(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsFooterDisclaimerText {
+  disclaimerText(depth: Int): JSON
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsFooterImage {
+  image(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsHero {
+  variant: CNCmsHero_variant
+  headline: String
+  subHeadline: String
+  images: [CNCmsHero_Images!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsHero_Images {
+  image(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  id: String
+}
+
+enum CNCmsHero_variant {
+  default
+  centered
+  withCountdown
+}
+
+enum CNCmsLocaleInputType {
+  zh
+}
+
+type CNCmsMedia {
+  id: Int!
+  alt: String
+  prefix: String
+  updatedAt: DateTime
+  createdAt: DateTime
+  url: String
+  thumbnailURL: String
+  filename: String
+  mimeType: String
+  filesize: Float
+  width: Float
+  height: Float
+  focalX: Float
+  focalY: Float
+}
+
+type CNCmsNavbarFtrNotes {
+  notes(depth: Int): JSON
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsNavigationBanner {
+  title(depth: Int): JSON
+  navItems: [CNCmsNavigationBanner_NavItems!]
+  footer: [CNCmsNavigationBanner_Footer!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+union CNCmsNavigationBanner_Footer = CNCmsCta | CNCmsNavbarFtrNotes
+
+union CNCmsNavigationBanner_NavItems = CNCmsNavigationItem
+
+type CNCmsNavigationItem {
+  anchorId: String
+  navItemElements: [CNCmsNavigationItem_NavItemElements!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+union CNCmsNavigationItem_NavItemElements = CNCmsNavItmIcn | CNCmsNavItmTtls | CNCmsNavItmUrl
+
+type CNCmsNavItmIcn {
+  icon(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsNavItmMainTtl {
+  mainTitle(depth: Int): JSON
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsNavItmSubTtl {
+  subTitle(depth: Int): JSON
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsNavItmTtls {
+  titles: [CNCmsNavItmTtls_Titles!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+union CNCmsNavItmTtls_Titles = CNCmsNavItmMainTtl | CNCmsNavItmSubTtl
+
+type CNCmsNavItmUrl {
+  url: String
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsPrmCrdCnt {
+  title: String
+  description(depth: Int): JSON
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsPrmCrdImg {
+  image(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsPrmHdrSub {
+  subtitleGroup: CNCmsPrmHdrSub_SubtitleGroup
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsPrmHdrSub_SubtitleGroup {
+  icon(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  subtitle: String
+}
+
+type CNCmsPrmHdrTtl {
+  titleGroup: CNCmsPrmHdrTtl_TitleGroup
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsPrmHdrTtl_TitleGroup {
+  icon(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  title: String
+}
+
+type CNCmsPrmTabsImg {
+  image(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsPrmTabsRtxt {
+  description(depth: Int): JSON
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsPromoBanner {
+  promoBannerSections: [CNCmsPromoBanner_PromoBannerSections!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+union CNCmsPromoBanner_PromoBannerSections = CNCmsPromoHeader | CNCmsPromoContent | CNCmsPromoFooter
+
+type CNCmsPromoCard {
+  variant: CNCmsPromoCard_variant
+  backgroundImage(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  cardSections: [CNCmsPromoCard_CardSections!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+union CNCmsPromoCard_CardSections = CNCmsPrmCrdCnt | CNCmsPrmCrdImg | CNCmsCta
+
+enum CNCmsPromoCard_variant {
+  vertical
+  horizontal
+}
+
+type CNCmsPromoContent {
+  layoutType: CNCmsPromoContent_layoutType
+  backgroundImage(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  ctaGroup: [CNCmsPromoContent_CtaGroup!]
+  promoContentSections: [CNCmsPromoContent_PromoContentSections!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+union CNCmsPromoContent_CtaGroup = CNCmsCtaGroup
+
+enum CNCmsPromoContent_layoutType {
+  carousel
+  grid
+}
+
+union CNCmsPromoContent_PromoContentSections = CNCmsPromoCard | CNCmsBenefitCard | CNCmsPromoImage | CNCmsPromoTabs | CNCmsCouponCard | CNCmsDisclaimer
+
+type CNCmsPromoFooter {
+  promoFooterSections: [CNCmsPromoFooter_PromoFooterSections!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+union CNCmsPromoFooter_PromoFooterSections = CNCmsCtaGroup | CNCmsDisclaimer
+
+type CNCmsPromoHeader {
+  backgroundImage(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  titleBlocks: [CNCmsPromoHeader_TitleBlocks!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+union CNCmsPromoHeader_TitleBlocks = CNCmsPrmHdrTtl | CNCmsPrmHdrSub
+
+type CNCmsPromoImage {
+  image(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsPromoTabs {
+  tabs: [CNCmsPromoTabs_Tabs!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsPromoTabs_Tabs {
+  label: String
+  tabContainerSections: [CNCmsPromoTabs_Tabs_TabContainerSections!]
+  id: String
+}
+
+union CNCmsPromoTabs_Tabs_TabContainerSections = CNCmsTabCntTtls | CNCmsBenefitCard | CNCmsPromoCard | CNCmsPrmTabsRtxt | CNCmsPrmTabsImg
+
+type CNCmsRbacPermission {
+  id: Int!
+  key: String!
+  collection: String!
+  action: CNCmsRbacPermission_action!
+  scope: String
+  description: String
+  updatedAt: DateTime
+  createdAt: DateTime
+}
+
+enum CNCmsRbacPermission_action {
+  create
+  read
+  update
+  delete
+  submit
+  recall
+  approve
+  publish
+  unpublish
+}
+
+type CNCmsRbacRole {
+  id: Int!
+  name: String!
+  slug: String!
+  slugLockInd: Boolean
+  permissions(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): [CNCmsRbacPermission!]
+  isDefault: Boolean
+  updatedAt: DateTime
+  createdAt: DateTime
+}
+
+type CNCmsTabCntTtls {
+  title: String
+  subtitle: String
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsUser {
+  id: Int!
+  eid: String!
+  firstName: String
+  lastName: String
+  roles(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): [CNCmsRbacRole!]
+  isAdmin: Boolean
+  updatedAt: DateTime
+  createdAt: DateTime
+  email: EmailAddress!
+  resetPasswordToken: String
+  resetPasswordExpiration: DateTime
+  salt: String
+  hash: String
+  loginAttempts: Float
+  lockUntil: DateTime
+  sessions: [CNCmsUser_Sessions!]
+}
+
+type CNCmsUser_Sessions {
+  id: String
+  createdAt: DateTime
+  expiresAt: DateTime
+}
+
+type CNCmsLoyaltyPage {
+  id: Int!
+  title: String
+  description: String
+  carousel: CNCmsLoyaltyPage_Carousel
+  sections: [CNCmsLoyaltyPage_Sections!]
+  backgroundImage(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  slug: String
+  slugLockInd: Boolean
+  createdBy(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsUser
+  submittedBy(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsUser
+  workflowStatus: CNCmsLoyaltyPage_workflowStatus
+  updatedAt: DateTime
+  createdAt: DateTime
+  _status: CNCmsLoyaltyPage__status
+}
+
+type CNCmsAuctionQualifierTagBlock {
+  icon(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  entryPoints: Float
+  trackings: [CNCmsAuctionQualifierTagBlock_Trackings!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+union CNCmsAuctionQualifierTagBlock_Trackings = CNCmsMerchandiseTrackingBlock | CNCmsPageTrackingBlock
+
+type CNCmsCampaignCardBlock {
+  title: String
+  subtitle: String
+  description: String
+  ctas: [CNCmsCampaignCardBlock_Ctas!]
+  icon(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  image(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  imageLayout: CNCmsCampaignCardBlock_imageLayout
+  descriptionLayout: CNCmsCampaignCardBlock_descriptionLayout
+  trackings: [CNCmsCampaignCardBlock_Trackings!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsCampaignCardBlock_Ctas {
+  text: String
+  ctaType: CNCmsCampaignCardBlock_Ctas_ctaType
+  target: String
+  disabled: Boolean
+  id: String
+}
+
+enum CNCmsCampaignCardBlock_Ctas_ctaType {
+  button
+  link
+}
+
+enum CNCmsCampaignCardBlock_descriptionLayout {
+  inner
+  outer
+}
+
+enum CNCmsCampaignCardBlock_imageLayout {
+  center
+  background
+}
+
+union CNCmsCampaignCardBlock_Trackings = CNCmsMerchandiseTrackingBlock | CNCmsPageTrackingBlock
+
+type CNCmsCampaignPageNavigationItemBlock {
+  name: String
+  targetId: String
+  url: String
+  page(draft: Boolean, locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsCampTemplate
+  trackings: [CNCmsCampaignPageNavigationItemBlock_Trackings!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+union CNCmsCampaignPageNavigationItemBlock_Trackings = CNCmsMerchandiseTrackingBlock | CNCmsPageTrackingBlock
+
+type CNCmsCircularCardBlock {
+  icon(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  image(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  overline: String
+  title: String
+  target: String
+  trackings: [CNCmsCircularCardBlock_Trackings!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+union CNCmsCircularCardBlock_Trackings = CNCmsMerchandiseTrackingBlock | CNCmsPageTrackingBlock
+
+type CNCmsCobrandCardBlock {
+  title: String
+  body: String
+  image(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  cta: CNCmsCobrandCardBlock_Cta
+  trackings: [CNCmsCobrandCardBlock_Trackings!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsCobrandCardBlock_Cta {
+  text: String
+  ctaType: CNCmsCobrandCardBlock_Cta_ctaType
+  target: String
+  disabled: Boolean
+}
+
+enum CNCmsCobrandCardBlock_Cta_ctaType {
+  button
+  link
+}
+
+union CNCmsCobrandCardBlock_Trackings = CNCmsMerchandiseTrackingBlock | CNCmsPageTrackingBlock
+
+type CNCmsHeroBannerBlock {
+  tags: [CNCmsHeroBannerBlock_Tags!]
+  title: String
+  body: String
+  image(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  cta: CNCmsHeroBannerBlock_Cta
+  target: String
+  endDateTime: DateTime
+  trackings: [CNCmsHeroBannerBlock_Trackings!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsHeroBannerBlock_Cta {
+  text: String
+  ctaType: CNCmsHeroBannerBlock_Cta_ctaType
+  target: String
+  disabled: Boolean
+}
+
+enum CNCmsHeroBannerBlock_Cta_ctaType {
+  button
+  link
+}
+
+union CNCmsHeroBannerBlock_Tags = CNCmsRegularTagBlock | CNCmsPointsPerNightTagBlock | CNCmsAuctionQualifierTagBlock
+
+union CNCmsHeroBannerBlock_Trackings = CNCmsMerchandiseTrackingBlock | CNCmsPageTrackingBlock
+
+type CNCmsHotelCardBlock {
+  hotelCodes: [CNCmsHotelCardBlock_HotelCodes!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsHotelCardBlock_HotelCodes {
+  code: String
+  trackings: [CNCmsHotelCardBlock_HotelCodes_Trackings!]
+  id: String
+}
+
+union CNCmsHotelCardBlock_HotelCodes_Trackings = CNCmsMerchandiseTrackingBlock | CNCmsPageTrackingBlock
+
+enum CNCmsLoyaltyPage__status {
+  draft
+  published
+}
+
+type CNCmsLoyaltyPage_Carousel {
+  items: [CNCmsLoyaltyPage_Carousel_Items!]
+  trackings: [CNCmsLoyaltyPage_Carousel_Trackings!]
+}
+
+union CNCmsLoyaltyPage_Carousel_Items = CNCmsHeroBannerBlock
+
+union CNCmsLoyaltyPage_Carousel_Trackings = CNCmsMerchandiseTrackingBlock | CNCmsPageTrackingBlock
+
+union CNCmsLoyaltyPage_Sections = CNCmsPageNavigationBarBlock
+
+enum CNCmsLoyaltyPage_workflowStatus {
+  draft
+  awaitingReview
+  inReview
+  approved
+  published
+}
+
+type CNCmsMarketingPage {
+  id: Int!
+  title: String
+  description: String
+  sections: [CNCmsMarketingPage_Sections!]
+  bottomSheet: CNCmsMarketingPage_BottomSheet
+  backgroundImage(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  slug: String
+  slugLockInd: Boolean
+  createdBy(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsUser
+  submittedBy(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsUser
+  workflowStatus: CNCmsMarketingPage_workflowStatus
+  updatedAt: DateTime
+  createdAt: DateTime
+  _status: CNCmsMarketingPage__status
+}
+
+enum CNCmsMarketingPage__status {
+  draft
+  published
+}
+
+type CNCmsMarketingPage_BottomSheet {
+  title: String
+  items: [CNCmsMarketingPage_BottomSheet_Items!]
+  termsAndCondition: CNCmsMarketingPage_BottomSheet_TermsAndCondition
+  trackings: [CNCmsMarketingPage_BottomSheet_Trackings!]
+}
+
+type CNCmsMarketingPage_BottomSheet_Items {
+  icon(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  title: String
+  redeemIdentifier: String
+  body: JSON
+  cta: CNCmsMarketingPage_BottomSheet_Items_Cta
+  id: String
+}
+
+type CNCmsMarketingPage_BottomSheet_Items_Cta {
+  text: String
+  ctaType: CNCmsMarketingPage_BottomSheet_Items_Cta_ctaType
+  target: String
+  disabled: Boolean
+}
+
+enum CNCmsMarketingPage_BottomSheet_Items_Cta_ctaType {
+  button
+  link
+}
+
+type CNCmsMarketingPage_BottomSheet_TermsAndCondition {
+  title: String
+  target: String
+}
+
+union CNCmsMarketingPage_BottomSheet_Trackings = CNCmsMerchandiseTrackingBlock | CNCmsPageTrackingBlock
+
+union CNCmsMarketingPage_Sections = CNCmsMarketingSectionBlock
+
+enum CNCmsMarketingPage_workflowStatus {
+  draft
+  awaitingReview
+  inReview
+  approved
+  published
+}
+
+type CNCmsMarketingPageNavigationItemBlock {
+  name: String
+  targetId: String
+  page(draft: Boolean, locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMarketingPage
+  trackings: [CNCmsMarketingPageNavigationItemBlock_Trackings!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+union CNCmsMarketingPageNavigationItemBlock_Trackings = CNCmsMerchandiseTrackingBlock | CNCmsPageTrackingBlock
+
+type CNCmsMarketingSectionBlock {
+  icon(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  title: String
+  description: String
+  subSections: [CNCmsMarketingSectionBlock_SubSections!]
+  trackings: [CNCmsMarketingSectionBlock_Trackings!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsMarketingSectionBlock_SubSections {
+  title: String
+  cta: CNCmsMarketingSectionBlock_SubSections_Cta
+  cardList: [CNCmsMarketingSectionBlock_SubSections_CardList!]
+  trackings: [CNCmsMarketingSectionBlock_SubSections_Trackings!]
+  id: String
+}
+
+union CNCmsMarketingSectionBlock_SubSections_CardList = CNCmsCampaignCardBlock | CNCmsPromotionCardBlock | CNCmsHotelCardBlock | CNCmsMiniCardBlock | CNCmsVerticalCardBlock | CNCmsCircularCardBlock | CNCmsCobrandCardBlock | CNCmsOptionCardBlock
+
+type CNCmsMarketingSectionBlock_SubSections_Cta {
+  text: String
+  ctaType: CNCmsMarketingSectionBlock_SubSections_Cta_ctaType
+  target: String
+  disabled: Boolean
+}
+
+enum CNCmsMarketingSectionBlock_SubSections_Cta_ctaType {
+  button
+  link
+}
+
+union CNCmsMarketingSectionBlock_SubSections_Trackings = CNCmsMerchandiseTrackingBlock | CNCmsPageTrackingBlock
+
+union CNCmsMarketingSectionBlock_Trackings = CNCmsMerchandiseTrackingBlock | CNCmsPageTrackingBlock
+
+type CNCmsMerchandiseTrackingBlock {
+  lane: String
+  type: String
+  msg: String
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsMiniCardBlock {
+  style: CNCmsMiniCardBlock_style
+  icon(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  title: String
+  body: String
+  target: CNCmsMiniCardBlock_Target
+  trackings: [CNCmsMiniCardBlock_Trackings!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+enum CNCmsMiniCardBlock_style {
+  white
+  coral
+  green
+  blue
+  yellow
+}
+
+type CNCmsMiniCardBlock_Target {
+  type: CNCmsMiniCardBlock_Target_type
+  value: String
+}
+
+enum CNCmsMiniCardBlock_Target_type {
+  openDeeplink
+  openBottomSheet
+}
+
+union CNCmsMiniCardBlock_Trackings = CNCmsMerchandiseTrackingBlock | CNCmsPageTrackingBlock
+
+type CNCmsOptionCardBlock {
+  title: String
+  icon(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  target: String
+  trackings: [CNCmsOptionCardBlock_Trackings!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+union CNCmsOptionCardBlock_Trackings = CNCmsMerchandiseTrackingBlock | CNCmsPageTrackingBlock
+
+type CNCmsPageNavigationBarBlock {
+  items: [CNCmsPageNavigationBarBlock_Items!]
+  trackings: [CNCmsPageNavigationBarBlock_Trackings!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+union CNCmsPageNavigationBarBlock_Items = CNCmsCampaignPageNavigationItemBlock | CNCmsMarketingPageNavigationItemBlock
+
+union CNCmsPageNavigationBarBlock_Trackings = CNCmsMerchandiseTrackingBlock | CNCmsPageTrackingBlock
+
+type CNCmsPageTrackingBlock {
+  pageName: String
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsPointsPerNightTagBlock {
+  icon(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  pointsPerNight: Float
+  trackings: [CNCmsPointsPerNightTagBlock_Trackings!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+union CNCmsPointsPerNightTagBlock_Trackings = CNCmsMerchandiseTrackingBlock | CNCmsPageTrackingBlock
+
+type CNCmsPromotionCardBlock {
+  tags: [CNCmsPromotionCardBlock_Tags!]
+  overline: String
+  title: String
+  body: String
+  image(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  target: String
+  ctas: [CNCmsPromotionCardBlock_Ctas!]
+  loyaltyStripInd: Boolean
+  loyaltyStripText: String
+  trackings: [CNCmsPromotionCardBlock_Trackings!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsPromotionCardBlock_Ctas {
+  text: String
+  ctaType: CNCmsPromotionCardBlock_Ctas_ctaType
+  target: String
+  disabled: Boolean
+  id: String
+}
+
+enum CNCmsPromotionCardBlock_Ctas_ctaType {
+  button
+  link
+}
+
+union CNCmsPromotionCardBlock_Tags = CNCmsRegularTagBlock | CNCmsPointsPerNightTagBlock | CNCmsAuctionQualifierTagBlock
+
+union CNCmsPromotionCardBlock_Trackings = CNCmsMerchandiseTrackingBlock | CNCmsPageTrackingBlock
+
+type CNCmsRegularTagBlock {
+  icon(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  text: String
+  trackings: [CNCmsRegularTagBlock_Trackings!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+union CNCmsRegularTagBlock_Trackings = CNCmsMerchandiseTrackingBlock | CNCmsPageTrackingBlock
+
+type CNCmsVerticalCardBlock {
+  tags: [CNCmsVerticalCardBlock_Tags!]
+  image(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  overline: String
+  title: String
+  target: String
+  trackings: [CNCmsVerticalCardBlock_Trackings!]
+  id: String
+  blockName: String
+  blockType: String
+}
+
+union CNCmsVerticalCardBlock_Tags = CNCmsRegularTagBlock | CNCmsPointsPerNightTagBlock | CNCmsAuctionQualifierTagBlock
+
+union CNCmsVerticalCardBlock_Trackings = CNCmsMerchandiseTrackingBlock | CNCmsPageTrackingBlock
+
+type CNCmsMoreChoicesPage {
+  id: Int!
+  title: String
+  description: String
+  backgroundImage(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  sections: [CNCmsMoreChoicesPage_Sections!]
+  slug: String
+  slugLockInd: Boolean
+  createdBy(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsUser
+  submittedBy(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsUser
+  workflowStatus: CNCmsMoreChoicesPage_workflowStatus
+  updatedAt: DateTime
+  createdAt: DateTime
+  _status: CNCmsMoreChoicesPage__status
+}
+
+enum CNCmsMoreChoicesPage__status {
+  draft
+  published
+}
+
+union CNCmsMoreChoicesPage_Sections = CNCmsOptionCardBlock
+
+enum CNCmsMoreChoicesPage_workflowStatus {
+  draft
+  awaitingReview
+  inReview
+  approved
+  published
+}
+
+type CNCmsPageLayout {
+  id: Int!
+  title: String
+  slug: String
+  sections: [CNCmsPageLayout_Sections!]
+  createdBy(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsUser
+  submittedBy(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsUser
+  workflowStatus: CNCmsPageLayout_workflowStatus
+  updatedAt: DateTime
+  createdAt: DateTime
+  _status: CNCmsPageLayout__status
+}
+
+type CNCmsDidiCallToActionButtonBlock {
+  label: String
+  url: String
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsDidiPerkCardBlock {
+  cardName: String
+  memberLevels: [CNCmsDidiPerkCardBlock_memberLevels!]
+  validDays: Float
+  primaryColor: CNCmsDidiPerkCardBlock_primaryColor
+  id: String
+  blockName: String
+  blockType: String
+}
+
+enum CNCmsDidiPerkCardBlock_memberLevels {
+  member
+  silver
+  gold
+  platinum
+  titanium
+  ambassador
+}
+
+enum CNCmsDidiPerkCardBlock_primaryColor {
+  purple
+  gold
+  dark
+  blue
+  teal
+}
+
+type CNCmsDidiPerkCardListBlock {
+  listType: CNCmsDidiPerkCardListBlock_listType
+  items: [CNCmsDidiPerkCardListBlock_Items!]!
+  id: String
+  blockName: String
+  blockType: String
+}
+
+union CNCmsDidiPerkCardListBlock_Items = CNCmsDidiPerkCardBlock
+
+enum CNCmsDidiPerkCardListBlock_listType {
+  carousel
+  list
+}
+
+enum CNCmsPageLayout__status {
+  draft
+  published
+}
+
+union CNCmsPageLayout_Sections = CNCmsRichTextBlock | CNCmsDidiPerkCardBlock | CNCmsDidiPerkCardListBlock | CNCmsDidiCallToActionButtonBlock
+
+enum CNCmsPageLayout_workflowStatus {
+  draft
+  awaitingReview
+  inReview
+  approved
+  published
+}
+
+type CNCmsRichTextBlock {
+  content(depth: Int): JSON
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type CNCmsLegalPage {
+  id: Int!
+  title: String
+  description: String
+  content(depth: Int): JSON
+  backgroundImage(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsMedia
+  slug: String
+  slugLockInd: Boolean
+  createdBy(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsUser
+  submittedBy(locale: CNCmsLocaleInputType, fallbackLocale: CNCmsFallbackLocaleInputType): CNCmsUser
+  workflowStatus: CNCmsLegalPage_workflowStatus
+  updatedAt: DateTime
+  createdAt: DateTime
+  _status: CNCmsLegalPage__status
+}
+
+enum CNCmsLegalPage__status {
+  draft
+  published
+}
+
+enum CNCmsLegalPage_workflowStatus {
+  draft
+  awaitingReview
+  inReview
+  approved
+  published
+}
+
+type CNCmsPaginatedMoreChoicesPages {
+  docs: [CNCmsMoreChoicesPage]!
+  totalDocs: Int!
+  limit: Int!
+  totalPages: Int!
+  page: Int!
+  pagingCounter: Int!
+  hasPrevPage: Boolean!
+  hasNextPage: Boolean!
+  prevPage: Int
+  nextPage: Int
+}
+
+type CNCmsPaginatedPageLayouts {
+  docs: [CNCmsPageLayout]!
+  totalDocs: Int!
+  limit: Int!
+  totalPages: Int!
+  page: Int!
+  pagingCounter: Int!
+  hasPrevPage: Boolean!
+  hasNextPage: Boolean!
+  prevPage: Int
+  nextPage: Int
+}
+
+enum link__Purpose {
+  """
+  `SECURITY` features provide metadata necessary to securely resolve fields.
+  """
+  SECURITY
+
+  """
+  `EXECUTION` features provide metadata necessary for operation execution.
+  """
+  EXECUTION
+}
+
+scalar link__Import
+
+scalar federation__FieldSet
+
+scalar federation__Scope
+
+scalar federation__Policy
+
+scalar federation__ContextFieldValue
+
+scalar _Any
+
+type _Service {
+  sdl: String
+}
+
+union _Entity = CNCmsCampTemplate | CNCmsLegalPage | CNCmsLoyaltyPage | CNCmsMarketingPage | CNCmsMedia | CNCmsMoreChoicesPage | CNCmsPageLayout | CNCmsRbacPermission | CNCmsRbacRole | CNCmsUser

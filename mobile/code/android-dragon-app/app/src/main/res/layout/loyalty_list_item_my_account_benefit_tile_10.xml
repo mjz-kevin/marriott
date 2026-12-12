@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.sub_features.view.adapter.model.benefits.BenefitTileItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.DEMTileAction" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.marriott.components.skeleton.SkeletonComponent
+            android:id="@+id/benefits_tile_skeleton_component"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/space_xxlarge"
+            android:visibility="@{item.isLoading}"
+            app:cardCornerRadius="@dimen/shadow_03"
+            app:layout_constraintTop_toTopOf="parent"
+            app:skeleton_background="@color/card_border_default" />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Card.Type9"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/space_xxlarge"
+            android:onClick="@{() -> adapterAction.onItemClicked()}"
+            android:visibility="@{!item.isLoading}"
+            app:cardBackgroundColor="@android:color/transparent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:minHeight="@dimen/space_xxlarge">
+
+                <ImageView
+                    android:id="@+id/benefit_tile_card_icon_image_view"
+                    android:layout_width="@dimen/space_demi_xlarge"
+                    android:layout_height="@dimen/space_demi_xlarge"
+                    android:layout_marginStart="@dimen/space_large"
+                    android:gravity="center_vertical"
+                    app:imageUrl="@{item.imageUrl}"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:tint="@{item.tint}"
+                    tools:src="@drawable/ic_card_art_diners_club_10" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/benefit_tile_benefit_text_view"
+                    style="@style/Text.Label.XSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/shadow_02"
+                    android:layout_marginEnd="@dimen/shadow_03"
+                    android:maxLines="2"
+                    android:text="@{item.benefitText}"
+                    android:textColor="@{item.textColor}"
+                    app:layout_constrainedWidth="true"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/benefit_tile_card_icon_image_view"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:text="Receive automatic Marriott Bonvoy Silver test djfkljdfladsjf fafa" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

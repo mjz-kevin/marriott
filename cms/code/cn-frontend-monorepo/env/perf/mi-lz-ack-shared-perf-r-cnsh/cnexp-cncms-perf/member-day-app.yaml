@@ -1,0 +1,68 @@
+appEnv:
+  - name: CN_CMS_SUBGRAPH_URL
+    value: https://dxp-stg.marriott.com.cn/api/subgraph
+  - name: MEMBER_DAY_STATIC_SLUGS
+    value: member-day1
+  - name: MEMBER_DAY_PUBLIC_BASE_PATH
+    value: /member-day
+  - name: MEMBER_DAY_REVALIDATE_SECRET
+    valueFrom:
+      secretKeyRef:
+        key: MEMBER_DAY_REVALIDATE_SECRET
+        name: perf-member-day
+  - name: MEMBER_DAY_PREVIEW_SECRET
+    valueFrom:
+      secretKeyRef:
+        key: MEMBER_DAY_PREVIEW_SECRET
+        name: perf-member-day
+  - name: MEMBER_DAY_DRAFT_MODE_SECRET
+    valueFrom:
+      secretKeyRef:
+        key: MEMBER_DAY_DRAFT_MODE_SECRET
+        name: perf-member-day
+
+appReadinessProbe:
+  enabled: false
+
+appLivenessProbe:
+  enabled: false
+
+vault:
+  enabled: true
+  namespace: cnexp-cncms-perf
+  endpoint: "auth/cncms-nonprod/login"
+  engine_type: kv-v2
+  credential_provider: "cncms-nonprod"
+  secret_path: "perf/member-day"
+  kube_namespace: "cnexp-cncms-perf"
+  vaultAuthRef: cncms-nonprod-auth
+
+appResources:
+  limits:
+    noCpuLimit: true
+    memory: 3096Mi
+  requests:
+    cpu: 200m
+    memory: 1024Mi
+autoscaling:
+  apiVersion: autoscaling/v2
+  enabled: true
+  maxReplicas: 5
+  minReplicas: 1
+  targetCPUUtilizationPercentage: 70
+
+ingress:
+  backendProtocol: http
+  enabled: true
+  hostname: member-day.cnexp-cncms-perf.perf-sh.ali.marriott.com
+  port: 3000
+  sslPassthrough: false
+  tlsDisabled: false
+
+appImage:
+  port: 3000
+  containerPort: 3000
+  targetPort: 3000
+
+nameOverride: member-day
+fullnameOverride: member-day

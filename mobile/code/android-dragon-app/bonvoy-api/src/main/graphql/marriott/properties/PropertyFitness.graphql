@@ -1,0 +1,53 @@
+query androidPropertyFitness($marshaCode : ID!){
+    property(id : $marshaCode){
+        fitness {
+            edges {
+                node {
+                    id,
+                    name,
+                    onProperty,
+                    url,
+                    category{
+                        code,
+                        description
+                    },
+                    description,
+                    featured,
+                    fitnessDetails{
+                        cardioEquip,
+                        classes,
+                        contactInformation {
+                            address {
+                                city,
+                                country {
+                                    code,
+                                    description
+                                },
+                                line1,
+                                postalCode,
+                                stateProvince
+                            },
+                            emails,
+                            phones
+                        },
+                        distanceDetails {
+                            description,
+                            direction,
+                            unit {
+                                code,
+                                description
+                            },
+                            value
+                        },
+                        equipment,
+                        freeWeights,
+                        guestPriv,
+                        operationHours,
+                        services
+                    }
+                }
+            }
+            total
+        }
+    }
+}

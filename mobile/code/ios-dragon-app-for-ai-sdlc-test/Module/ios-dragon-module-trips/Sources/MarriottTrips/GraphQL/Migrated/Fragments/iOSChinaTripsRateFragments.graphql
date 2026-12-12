@@ -1,0 +1,42 @@
+fragment iOSChinaTripsMonetaryAmountValuesFragment on MonetaryAmountValues {
+  locale {
+    ...iOSChinaTripsMonetaryAmountFragment
+  }
+  origin {
+    ...iOSChinaTripsMonetaryAmountFragment
+  }
+}
+
+fragment iOSChinaTripsRateAmountFragment on RateAmount {
+  rateMode {
+    ...iOSChinaTripsLookupFragment
+  }
+  rateUnit {
+    ...iOSChinaTripsLookupFragment
+  }
+  amount {
+    ...iOSChinaTripsMonetaryAmountValuesFragment
+  }
+  fees {
+    ...iOSChinaTripsMonetaryAmountValuesFragment
+  }
+  taxes {
+    ...iOSChinaTripsMonetaryAmountValuesFragment
+  }
+  totalAmount {
+    ...iOSChinaTripsMonetaryAmountValuesFragment
+  }
+  points
+  pointsSaved
+  freeNights
+  freeNightsPoints
+  isSeasonalRedemption
+  pointsToPurchase
+  amountPlusMandatoryFees {
+    ...iOSChinaTripsMonetaryAmountValuesFragment
+  }
+  mandatoryFees {
+    ...iOSChinaTripsMonetaryAmountValuesFragment
+  }
+  nonFreeNightPoints
+}

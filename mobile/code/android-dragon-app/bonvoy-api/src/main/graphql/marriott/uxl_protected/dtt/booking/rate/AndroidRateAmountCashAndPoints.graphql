@@ -1,0 +1,10 @@
+fragment AndroidRateAmountCashAndPoints on RateAmountCashAndPoints {
+    amount {
+        ...AndroidDttMonetaryAmount
+    }
+    freeNights
+    freeNightsPoints
+    isSeasonalRedemption
+    points
+    pointsSaved
+}

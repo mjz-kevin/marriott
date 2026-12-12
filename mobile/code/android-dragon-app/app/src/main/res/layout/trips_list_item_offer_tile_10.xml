@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.booking.sub_features.hotel_details.view_model.adapter_model.HotelDetailsOfferTileItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.booking.sub_features.hotel_details.view_model.adapter_model.HotelDetailsOfferTileActions" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/offer_tile_card_view"
+        style="@style/Card.Type1"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="@dimen/space_large"
+        android:focusable="true"
+        android:importantForAccessibility="yes"
+        android:contentDescription="@{item.tileContentDescription}"
+        android:onClick="@{() -> adapterAction.onOfferTileClicked(item.offerId, item.fallbackImageRes)}"
+        app:accessibilityRole="@{@string/BUTTON_ADA}"
+        tools:layout_height="300dp"
+        tools:layout_width="312dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingBottom="@dimen/space_demi_xlarge">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/offer_label_text_view"
+                style="@style/Text.SubTitle.Large"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_demi_xlarge"
+                android:paddingTop="@dimen/space_medium"
+                android:ellipsize="end"
+                android:gravity="center_vertical"
+                android:importantForAccessibility="no"
+                android:maxLines="3"
+                android:text="@{item.label}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                tools:text="NYC: Get 5,000 bonus points per stay" />
+
+            <ImageView
+                android:id="@+id/offer_period_text_image_view"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_marginStart="@dimen/space_demi_xlarge"
+                android:src="@drawable/ic_tag_10"
+                android:importantForAccessibility="no"
+                app:layout_constraintBottom_toTopOf="@+id/offer_label_text_view"
+                app:layout_constraintStart_toStartOf="parent"
+                app:tint="@color/neutral_40" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/offer_period_text_view"
+                style="@style/Text.Body.XSmall.Alternate"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/line_height_overline"
+                android:layout_marginEnd="@dimen/space_demi_xlarge"
+                android:importantForAccessibility="no"
+                android:paddingStart="@dimen/space_small"
+                android:text="@{item.offerCategory}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/offer_period_text_image_view"
+                app:layout_constraintBottom_toTopOf="@+id/offer_label_text_view"
+                tools:text="MEMBER EXCLUSIVE" />
+
+            <ImageView
+                android:id="@+id/offer_image_view"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:importantForAccessibility="no"
+                android:layout_marginBottom="@dimen/space_large"
+                android:scaleType="centerCrop"
+                app:imageUrl="@{item.imageUrl}"
+                app:errorDrawableRes="@{item.fallbackImageRes}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toTopOf="@+id/offer_period_text_view"
+                tools:src="@drawable/mbop_default_01" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+</layout>

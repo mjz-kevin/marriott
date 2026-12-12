@@ -1,0 +1,10 @@
+mutation iOSChinaUpdateCartRedemptionRecommendations($cartId: ID!, $input: [CommerceUpdateCartRedemptionRecommendationsInput!]!) {
+    commerce {
+        cart {
+            updateCartRedemptionRecommendations(cartId: $cartId, input: $input) {
+                ...iOSChinaCommerceUpdateCartRedemptionRecommendationsResults
+                ...iOSChinaDttResponseStatusFragment
+            }
+        }
+    }
+}

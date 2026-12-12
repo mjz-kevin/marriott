@@ -1,0 +1,88 @@
+.footer {
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.footnote {
+  margin-top: 30px;
+  font-size: 14px;
+  color: #64748b;
+  white-space: pre-line;
+  display: flex;
+  width: 100%;
+  flex-direction: row;
+  justify-content: space-around;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.ctaBtn {
+  margin-top: 20px;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.ddLinkBtn {
+  width: auto;
+  min-height: 40px;
+  border-radius: 100px;
+  background-color: #1c1c1c;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  cursor: pointer;
+
+  .linkLabel {
+    font-size: 14px;
+    font-weight: 500;
+
+    text-transform: uppercase;
+    line-height: 100%;
+  }
+}
+
+.ddLinkInactiveBtn {
+  background-color: #c4c4c4;
+  pointer-events: none;
+}
+
+.spinnerContainer {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.errContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 24px;
+
+  p {
+    font-size: 12px;
+    max-width: 180px;
+  }
+}
+
+.modalContent {
+  max-width: var(--container-max-width, 440px);
+}
+
+.ctaText {
+  display: flex;
+  align-items: center;
+  color: rgba(28, 28, 28, 1);
+  gap: 6px;
+  font-weight: 500;
+}

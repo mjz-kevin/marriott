@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.account_hub.earn_redeem_pages.view_model.adapter_model.EarnRedeemMoreMenuTileItem" />
+    </data>
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <View
+            android:id="@+id/more_divider_view"
+            style="@style/Divider.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/space_medium"
+            android:visibility="@{item.headerDividerVisible}"
+            app:layout_constraintBottom_toTopOf="@id/earn_redeem_more_layout"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/earn_redeem_more_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="@dimen/space_xlarge"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/more_divider_view">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/earn_redeem_more_title_text_view"
+                style="@style/Text.SubTitle.Large"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="@dimen/space_demi_xlarge"
+                android:focusable="true"
+                android:gravity="center_vertical|start"
+                app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+                app:layout_constraintBottom_toTopOf="@id/item_layout"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:textResIdWithVisibility="@{item.categoryTitle}"
+                tools:layout_marginTop="@dimen/space_demi_xlarge"
+                tools:text="@string/MENU_OPTION_MORE"
+                tools:visibility="visible" />
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/item_layout"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/earn_redeem_more_title_text_view">
+
+                <com.marriott.mrt.v10.ui.common.views.MListLinkView
+                    android:id="@+id/earn_redeem_more_mlistlinkview"
+                    style="@style/MListLink.Type3"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{() -> item.action.invoke(item)}"
+                    android:paddingVertical="@dimen/space_medium"
+                    app:alignStartImageToHeader="true"
+                    app:endImageIcon="@drawable/ic_arrow_right_10"
+                    app:headerOneText="@{item.menuTitle}"
+                    app:horizontalDividerVisible="@{item.dividerVisible}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:startImageIcon="@{item.menuStartIcon}" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

@@ -1,0 +1,9 @@
+query androidLowestAvailableRateByLocation($limit: Int!, $offset: Int!, $search: LowestAvailableRatesLocationSearchInput!, $sort: LowestAvailableRatesSearchSort!){
+
+    searchLowestAvailableRatesByLocation(limit: $limit, offset: $offset, search: $search, sort: $sort){
+        ...LARSearchConnection
+        status {
+            ...responseStatus
+        }
+    }
+}

@@ -1,0 +1,55 @@
+.root {
+  box-sizing: border-box;
+  width: 100%;
+  --promo-carousel-gutter: 40px;
+  margin-top: 20px;
+}
+
+.embla__viewport {
+  overflow: hidden;
+  padding: 0 30px;
+}
+
+.embla__container {
+  display: flex;
+  gap: 20px;
+}
+
+.embla__slide {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 20px;
+}
+
+.dot {
+  box-sizing: border-box;
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #cbd5e1;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+
+  &:hover {
+    background: #94a3b8;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #64748b;
+    outline-offset: 2px;
+  }
+}
+
+.dotActive {
+  background: #575b6e;
+  transform: scale(1.2);
+}

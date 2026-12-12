@@ -1,0 +1,21 @@
+fragment LowestAvailableRateAmount on RateAmount {
+    rateMode{
+        code
+        description
+    }
+    freeNights
+    points
+    pointsSaved
+    amount {
+        ...MonetaryAmountValues
+    }
+    totalAmount {
+        ...MonetaryAmountValues
+    }
+    amountPlusMandatoryFees {
+        ...MonetaryAmountValues
+    }
+    mandatoryFees {
+        ...MonetaryAmountValues
+    }
+}

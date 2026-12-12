@@ -1,0 +1,8 @@
+fragment amountFields on MonetaryAmountValues {
+    origin {
+        ...currencyFields
+    }
+    locale {
+        ...currencyFields
+    }
+}

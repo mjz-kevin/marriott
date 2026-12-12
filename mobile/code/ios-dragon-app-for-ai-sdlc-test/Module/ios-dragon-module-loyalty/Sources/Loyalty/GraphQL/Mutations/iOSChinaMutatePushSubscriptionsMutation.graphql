@@ -1,0 +1,22 @@
+mutation iOSChinaMutatePushSubscriptionsMutation($input: UpdateCustomerSubscriptionsInput!) {
+	updateCustomerSubscriptions(input: $input) {
+		status {
+			... on ResponseStatus {
+				code
+				httpStatus
+				messages {
+					dev {
+						id
+						field
+						message
+					}
+					user {
+						id
+						field
+						message
+					}
+				}
+			}
+		}
+	}
+}

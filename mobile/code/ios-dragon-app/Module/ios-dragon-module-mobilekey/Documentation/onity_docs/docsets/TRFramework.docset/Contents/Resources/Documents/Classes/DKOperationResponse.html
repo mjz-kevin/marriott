@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>DKOperationResponse Class Reference</title>
+    <link rel="stylesheet" type="text/css" href="../css/jazzy.css" />
+    <link rel="stylesheet" type="text/css" href="../css/highlight.css" />
+    <meta charset='utf-8'>
+    <script src="../js/jquery.min.js" defer></script>
+    <script src="../js/jazzy.js" defer></script>
+    
+  </head>
+  <body>
+    <a name="//apple_ref/objc/Class/DKOperationResponse" class="dashAnchor"></a>
+    <a title="DKOperationResponse Class Reference"></a>
+    <header>
+      <div class="content-wrapper">
+        <p><a href="../index.html">TRFramework 4.5.1</a> (100% documented)</p>
+      </div>
+    </header>
+    <div class="content-wrapper">
+      <p id="breadcrumbs">
+        <a href="../index.html">TRFramework Reference</a>
+        <img id="carat" src="../img/carat.png" alt=""/>
+        DKOperationResponse Class Reference
+      </p>
+    </div>
+    <div class="content-wrapper">
+      <nav class="sidebar">
+        <ul class="nav-groups">
+          <li class="nav-group-name">
+            <a href="../Categories.html">Categories</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Categories/NSData%28DKFrameworkNSDataExtensions%29.html">NSData(DKFrameworkNSDataExtensions)</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Categories/NSError%28TRFramework%29.html">NSError(TRFramework)</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Classes.html">Classes</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Classes/DKAuditLogRecord.html">DKAuditLogRecord</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKClaimModuleRequest.html">DKClaimModuleRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKClaimModuleResponse">DKClaimModuleResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKCoreData.html">DKCoreData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKFrameworkConfig.html">DKFrameworkConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKKeychain.html">DKKeychain</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKModuleAccessHours.html">DKModuleAccessHours</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKModuleAdvertisement.html">DKModuleAdvertisement</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKModuleClaimProfile.html">DKModuleClaimProfile</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKModuleSession.html">DKModuleSession</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKModuleTimeWindow.html">DKModuleTimeWindow</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKOperationAuthentication.html">DKOperationAuthentication</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKOperationRequest.html">DKOperationRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKOperationResponse.html">DKOperationResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKOwnerPermission.html">DKOwnerPermission</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKPrimaryOpenRequest.html">DKPrimaryOpenRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKPrimaryOpenResponse">DKPrimaryOpenResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKReadAuditLogRequest.html">DKReadAuditLogRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKReadAuditLogResponse.html">DKReadAuditLogResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKReadConfigRequest">DKReadConfigRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKReadConfigResponse.html">DKReadConfigResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKRemoteRebootRequest.html">DKRemoteRebootRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKRemoteRebootResponse">DKRemoteRebootResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKReturnModuleRequest.html">DKReturnModuleRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKReturnModuleResponse">DKReturnModuleResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKSecondaryOpenRequest.html">DKSecondaryOpenRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKSecondaryOpenResponse.html">DKSecondaryOpenResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKStringPair.html">DKStringPair</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKTimedAccess.html">DKTimedAccess</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKTracking.html">DKTracking</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/DKWriteConfigRequest.html">DKWriteConfigRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes.html#/c:objc(cs)DKWriteConfigResponse">DKWriteConfigResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRBeacon.html">TRBeacon</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRBrokerConfig.html">TRBrokerConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRComponentVersion.html">TRComponentVersion</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRDevice.html">TRDevice</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRDeviceFlashRequest.html">TRDeviceFlashRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRDeviceInstallRequest.html">TRDeviceInstallRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRDeviceName.html">TRDeviceName</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRDiscoveryRequest.html">TRDiscoveryRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRFirmwareImage.html">TRFirmwareImage</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRFirmwareSet.html">TRFirmwareSet</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRFlashImageProgress.html">TRFlashImageProgress</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRFramework.html">TRFramework</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRHostSession.html">TRHostSession</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRLogEntry.html">TRLogEntry</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRMetering.html">TRMetering</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TROwner.html">TROwner</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRPayloadRequest.html">TRPayloadRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Classes/TRSyncRequest.html">TRSyncRequest</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Constants.html">Constants</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@DKFrameworkConfigKeyBleCommSetupTimeout">DKFrameworkConfigKeyBleCommSetupTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@DKFrameworkConfigKeyBleConnectAttempts">DKFrameworkConfigKeyBleConnectAttempts</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@DKFrameworkConfigKeyBleConnectTimeout">DKFrameworkConfigKeyBleConnectTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@DKFrameworkConfigKeyBleMessageTimeout">DKFrameworkConfigKeyBleMessageTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@DKFrameworkConfigKeyServerCommTimeout">DKFrameworkConfigKeyServerCommTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkAutoSyncEndedNotification">TRFrameworkAutoSyncEndedNotification</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkBluetoothStateChangedNotification">TRFrameworkBluetoothStateChangedNotification</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigAutosyncEnabled">TRFrameworkConfigAutosyncEnabled</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigBrokerCommSetupTimeout">TRFrameworkConfigBrokerCommSetupTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigBrokerConnectAttempts">TRFrameworkConfigBrokerConnectAttempts</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigBrokerConnectTimeout">TRFrameworkConfigBrokerConnectTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigBrokerMessageTimeout">TRFrameworkConfigBrokerMessageTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigKeychainAccessLevel">TRFrameworkConfigKeychainAccessLevel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigPassiveScanningEnabled">TRFrameworkConfigPassiveScanningEnabled</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkConfigServerCommTimeout">TRFrameworkConfigServerCommTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkVersionNumber">TRFrameworkVersionNumber</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRFrameworkVersionString">TRFrameworkVersionString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRSyncNotificationKeySyncRequest">TRSyncNotificationKeySyncRequest</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@TRSyncNotificationKeyTriggeredFrom">TRSyncNotificationKeyTriggeredFrom</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kDKKeychainErrorDomain">kDKKeychainErrorDomain</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kDefaultPostFlashDiscoveryDelay">kDefaultPostFlashDiscoveryDelay</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kDefaultPostFlashTimeout">kDefaultPostFlashTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kFlashNow">kFlashNow</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kFlashStartDelayMax">kFlashStartDelayMax</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kFlashStartDelayMin">kFlashStartDelayMin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kIntentTypeMaxLength">kIntentTypeMaxLength</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultAllowDupBeacons">kTRDiscoveryRequestDefaultAllowDupBeacons</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultBeaconLoggingMode">kTRDiscoveryRequestDefaultBeaconLoggingMode</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultIncludeUnclaimedModules">kTRDiscoveryRequestDefaultIncludeUnclaimedModules</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultIntentToOpenRssi">kTRDiscoveryRequestDefaultIntentToOpenRssi</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultIntentToOpenTime">kTRDiscoveryRequestDefaultIntentToOpenTime</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultOutOfRangeTimeout">kTRDiscoveryRequestDefaultOutOfRangeTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultRssiAverageParam">kTRDiscoveryRequestDefaultRssiAverageParam</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultRssiFilterLevel">kTRDiscoveryRequestDefaultRssiFilterLevel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultRssiOutOfRangeFilterLevel">kTRDiscoveryRequestDefaultRssiOutOfRangeFilterLevel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRDiscoveryRequestDefaultUpdateFrequency">kTRDiscoveryRequestDefaultUpdateFrequency</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkBrokerAdvertisementConstant">kTRFrameworkBrokerAdvertisementConstant</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkBrokerAdvertisementMicrosecondsConstant">kTRFrameworkBrokerAdvertisementMicrosecondsConstant</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultAutosyncEnabled">kTRFrameworkDefaultAutosyncEnabled</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultBrokerCommSetupTimeout">kTRFrameworkDefaultBrokerCommSetupTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultBrokerConnectAttempts">kTRFrameworkDefaultBrokerConnectAttempts</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultBrokerConnectTimeout">kTRFrameworkDefaultBrokerConnectTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultBrokerMessageTimeout">kTRFrameworkDefaultBrokerMessageTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultCredentialSyncFrequency">kTRFrameworkDefaultCredentialSyncFrequency</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultInvalidFrameAckLimit">kTRFrameworkDefaultInvalidFrameAckLimit</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultInventoryApiUrl">kTRFrameworkDefaultInventoryApiUrl</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultNoDeviceOnScanSyncDelay">kTRFrameworkDefaultNoDeviceOnScanSyncDelay</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkDefaultServerCommTimeout">kTRFrameworkDefaultServerCommTimeout</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkErrorDomain">kTRFrameworkErrorDomain</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkInvalidApiCallMethodKey">kTRFrameworkInvalidApiCallMethodKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkInvalidApiCallReasonKey">kTRFrameworkInvalidApiCallReasonKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkInvalidParamKey">kTRFrameworkInvalidParamKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkInvalidParamReasonKey">kTRFrameworkInvalidParamReasonKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkKeyboxSessionTimeKey">kTRFrameworkKeyboxSessionTimeKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Constants.html#/c:@kTRFrameworkUnderlyingErrorCodeKey">kTRFrameworkUnderlyingErrorCodeKey</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Enums.html">Enumerations</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Enums/DKAuthorizationAction.html">DKAuthorizationAction</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/DKClaimModuleRequestState.html">DKClaimModuleRequestState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/DKDownloadType.html">DKDownloadType</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/DKInstallOpenType.html">DKInstallOpenType</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/DKReturnModuleRequestState.html">DKReturnModuleRequestState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRBeaconLoggingMode.html">TRBeaconLoggingMode</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRDeviceConnectionState.html">TRDeviceConnectionState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRFeature.html">TRFeature</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRFlashImageState.html">TRFlashImageState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRFlashState.html">TRFlashState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRFrameworkError.html">TRFrameworkError</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRInstallState.html">TRInstallState</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Enums/TRSyncType.html">TRSyncType</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Protocols.html">Protocols</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Protocols/TRLocationProvider.html">TRLocationProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Protocols/TRSyncGeoLocationProvider.html">TRSyncGeoLocationProvider</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Type%20Definitions.html">Type Definitions</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKClaimModuleCompletionBlock">DKClaimModuleCompletionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKClaimModuleProgressBlock">DKClaimModuleProgressBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKPrimaryOpenBlock">DKPrimaryOpenBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKReadAuditLogCompletionBlock">DKReadAuditLogCompletionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:DKReadAuditLogRequest.h@T@DKReadAuditLogProgressBlock">DKReadAuditLogProgressBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKReadConfigBlock">DKReadConfigBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKRemoteRebootCompletionBlock">DKRemoteRebootCompletionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKReturnModuleCompletionBlock">DKReturnModuleCompletionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKReturnModuleProgressBlock">DKReturnModuleProgressBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKSecondaryOpenBlock">DKSecondaryOpenBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@DKWriteConfigBlock">DKWriteConfigBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@TRDeviceBlock">TRDeviceBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRFramework.h@T@TRDeviceOperationBlock">TRDeviceOperationBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestDeviceEnteredIntentRegionBlock">TRDiscoveryRequestDeviceEnteredIntentRegionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestDeviceExitedIntentRegionBlock">TRDiscoveryRequestDeviceExitedIntentRegionBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestErrorEncounteredBlock">TRDiscoveryRequestErrorEncounteredBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestNearbyDevicesChangedBlock">TRDiscoveryRequestNearbyDevicesChangedBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestScanEndedBlock">TRDiscoveryRequestScanEndedBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestScanStartedBlock">TRDiscoveryRequestScanStartedBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestShouldAuthenticateBlock">TRDiscoveryRequestShouldAuthenticateBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRDiscoveryRequest.h@T@TRDiscoveryRequestShouldConnectBlock">TRDiscoveryRequestShouldConnectBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Type%20Definitions.html#/c:TRSyncRequest.h@T@TRSyncCompletedCallback">TRSyncCompletedCallback</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Functions.html">Functions</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@DKAuthorizationActionToString">DKAuthorizationActionToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@DKClaimModuleRequestStateToString">DKClaimModuleRequestStateToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@DKDownloadTypeToString">DKDownloadTypeToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@DKReturnModuleRequestStateToString">DKReturnModuleRequestStateToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@TRBeaconLoggingModeToString">TRBeaconLoggingModeToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@TRDeviceConnectionStateToString">TRDeviceConnectionStateToString</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Functions.html#/c:@F@TRFeatureToString">TRFeatureToString</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <article class="main-content">
+        <section>
+          <section class="section">
+            <h1>DKOperationResponse</h1>
+              <div class="declaration">
+                <div class="language">
+                  
+                  <pre class="highlight objective_c"><code><span class="k">@interface</span> <span class="nc">DKOperationResponse</span> <span class="p">:</span> <span class="nc">NSObject</span></code></pre>
+
+                </div>
+              </div>
+            <p>Base class for operation response objects.</p>
+
+          </section>
+          <section class="section task-group-section">
+            <div class="task-group">
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)DKOperationResponse(py)request"></a>
+                    <a name="//apple_ref/objc/Property/request" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)DKOperationResponse(py)request">request</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The <code><a href="../Classes/DKOperationRequest.html">DKOperationRequest</a></code> used for this operation</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">nonnull</span><span class="p">)</span> <span class="n"><a href="../Classes/DKOperationRequest.html">DKOperationRequest</a></span> <span class="o">*</span><span class="n">request</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)DKOperationResponse(py)error"></a>
+                    <a name="//apple_ref/objc/Property/error" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)DKOperationResponse(py)error">error</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The error that ended the operation</p>
+
+<p>The following table describes possible <code><a href="../Type%20Definitions/TRFrameworkError.html">TRFrameworkError</a></code>&lsquo;s that can be returned from any operation on a
+DirectKey™ Module. To get the <code><a href="../Type%20Definitions/TRFrameworkError.html">TRFrameworkError</a></code>, use <code><a href="../Categories/NSError%28TRFramework%29.html#/c:objc(cs)NSError%28TRFramework%29(py)trErrorCode">-[NSError trErrorCode]</a></code></p>
+
+<table class="striped">
+<tr>
+<th>Error</th>
+<th>Code</th>
+<th>Reason</th>
+<th>Resolution</th>
+</tr>
+<tr>
+<td><code><a href="../Enums/TRFrameworkError.html#/c:@EA@TRFrameworkError@TRFrameworkErrorApiNotInitialized">TRFrameworkErrorApiNotInitialized</a></code></td>
+<td>0x01</td>
+<td>Returned if an open operation is attempted prior to authorizing the framework.</td>
+<td>Verify that the framework has been authorized prior to attempting a module operation. Apps can call <code><a href="../Classes/TRFramework.html#/c:objc(cs)TRFramework(py)isAuthorized">TRFramework.isAuthorized</a></code>
+to check whether or not the framework has been authorized.</td>
+</tr>
+<tr>
+<td><code><a href="../Enums/TRFrameworkError.html#/c:@EA@TRFrameworkError@TRFrameworkErrorDeviceActive">TRFrameworkErrorDeviceActive</a></code></td>
+<td>0x06</td>
+<td>
+Returned when an operation with a TRDevice is already in progress using a different permission.
+The following underlying errors cause this:<br>
+<ul>
+<li>0x9A28 - The module session is already locked.</li>
+</ul>
+</td>
+<td>Wait until the other operation is complete and try again.  Or optionally cancel any ongoing operations with that <code><a href="../Classes/TRDevice.html">TRDevice</a></code> and try again.</td>
+</tr>
+<tr>
+<td><code><a href="../Enums/TRFrameworkError.html#/c:@EA@TRFrameworkError@TRFrameworkErrorDeviceCommunicationFailure">TRFrameworkErrorDeviceCommunicationFailure</a></code></td>
+<td>0x08</td>
+<td>
+Returned when a recoverable error was returned by the DirectKey™ module or underlying BTLE implementation.
+The following underlying errors cause this:<br>
+<ul>
+<li>0x9010 - The DirectKey™ module has rejected a command due to the packet counter not increasing.</li>
+<li>0x9011 - The DirectKey™ module has rejected a command due to the checksum being incorrect.</li>
+<li>0x9028 - The DirectKey™ module has rejected a command.</li>
+<li>0x9086 - The DirectKey™ module failed to communicate with the host lock.</li>
+<li>0x90FF - An unexpected error occurred between the DirectKey™ and the host lock.</li>
+<li>0x9A01 - The framework was unable to read the nonce to initiate a secure connection.</li>
+<li>0x9A02 - The framework did not receive the minimum number of bytes for a valid response from a DirectKey™ module.</li>
+<li>0x9A03 - A message response from the DirectKey™ module was rejected by the framework.</li>
+<li>0x9A06 - The framework failed to parse a response from a module.</li>
+<li>0x9A11 - The framework received an empty response from a module.</li>
+<li>0x9A12 - The DirectKey™ module did not respond to a command within 30 seconds.</li>
+<li>0x9A32 - The framework rejected a response from a module because a message checksum did not match.</li>
+<li>0x9A33 - The framework rejected a response from a module because the message packet counter was wrong.</li>
+<li>0x9A35 - A tethering request was made, but no tethering ID is returned.</li>
+</ul>
+</td>
+<td>There are multiple underlying causes that will result in this error, from things like BTLE communication errors from platform API’s, to Module-Host communication problems.    Retry the operation.  If the error persists, log and report.</td>
+</tr>
+<tr>
+<td><code><a href="../Enums/TRFrameworkError.html#/c:@EA@TRFrameworkError@TRFrameworkErrorDeviceConnectionFailure">TRFrameworkErrorDeviceConnectionFailure</a></code></td>
+<td>0x11</td>
+<td>
+A failure occurred while making a BTLE connection or during service discovery or characteristic setup.
+The following underlying errors cause this:<br>
+<ul>
+<li>0x9A21 - The BLE connection attempt timed out.</li>
+<li>0x9A2F - The BLE connection failed.</li>
+<li>0x9A2A - BLE service discovery failed.</li>
+<li>0x9A28 - BLE characteristic discovery completes with an error</li>
+<li>0x9A2D - BLE service not found.  Service discovery was successful but the DirectKey™ services were not available.</li>
+<li>0x9A2E - BLE characteristic not found.</li>
+<li>0x9A34 - A tethering timeout occurred.</li>
+<li>0x9A36 - The framework fails to encrypt a frame to send</li>
+<li>0x9A37 - The framework fails to decrypt a received frame</li>
+</ul>
+</td>
+<td>The framework automatically tries up to five times to make a connection before a timeout failure is triggered.</td>
+</tr>
+<tr>
+<td><code><a href="../Enums/TRFrameworkError.html#/c:@EA@TRFrameworkError@TRFrameworkErrorDeviceCredentialsNotFound">TRFrameworkErrorDeviceCredentialsNotFound</a></code></td>
+<td>0x12</td>
+<td>
+The framework could not find credentials for a device in local storage.  This typically happens if a calling app holds onto a TRDevice object across a sync when a permission gets removed.
+The following underlying errors cause this:<br>
+<ul>
+<li>0x9A13 - The credential could not be loaded from local storage.</li>
+<li>0x9A23 - The credential user&rsquo;s crypto secrets could not be loaded from local storage.</li>
+</ul>
+</td>
+<td>Re-sync and try the operation again.</td>
+</tr>
+<tr>
+<td><code><a href="../Enums/TRFrameworkError.html#/c:@EA@TRFrameworkError@TRFrameworkErrorBTLENotSupported">TRFrameworkErrorBTLENotSupported</a></code></td>
+<td>0x14</td>
+<td>Returned if BTLE is not supported on the physical device.</td>
+<td>There is no recovery option, the app will not be able to use the BTLE related functionality of TRFramework.</td>
+</tr>
+<tr>
+<td><code><a href="../Enums/TRFrameworkError.html#/c:@EA@TRFrameworkError@TRFrameworkErrorBTLEOff">TRFrameworkErrorBTLEOff</a></code></td>
+<td>0x15</td>
+<td>Returned if Bluetooth has been disabled by the user.</td>
+<td>Inform the user that Bluetooth needs to be enabled and try again.  If the platform allows (such as Android), calling apps can programmatically turn on Bluetooth.  On platforms like iOS, an actual user has to go into settings to enable it.</td>
+</tr>
+<tr>
+<td><code><a href="../Enums/TRFrameworkError.html#/c:@EA@TRFrameworkError@TRFrameworkErrorBTLEDisconnected">TRFrameworkErrorBTLEDisconnected</a></code></td>
+<td>0x16</td>
+<td>
+The BTLE connection was lost during data transmission with the DirectKey™ module.
+The following underlying errors cause this:<br>
+<ul>
+<li>0x9A17 - The BLE connection was lost.</li>
+</ul>
+</td>
+<td>Retry the operation.</td>
+</tr>
+<tr>
+<td><code><a href="../Enums/TRFrameworkError.html#/c:@EA@TRFrameworkError@TRFrameworkErrorTimeValidationFailed">TRFrameworkErrorTimeValidationFailed</a></code></td>
+<td>0x17</td>
+<td>
+The DirectKey™ module enforces the key and permission validity.  When this error happens it is usually because the framework has not done a full or credential sync and the permissions have expired, or if a time based permission is used, the time for that permission has passed.
+The following underlying errors cause this:<br>
+<ul>
+<li>0x9027 - The credential user is expired.</li>
+<li>0x9076 - The credential is expired.</li>
+<li>0x904B - The DirectKey™ module failed a time zone validation.</li>
+</ul>
+</td>
+<td>Perform a credential or full sync to refresh credentials and try again.</td>
+</tr>
+<tr>
+<td><code><a href="../Enums/TRFrameworkError.html#/c:@EA@TRFrameworkError@TRFrameworkErrorInvalidParam">TRFrameworkErrorInvalidParam</a></code></td>
+<td>0x18</td>
+<td>
+The calling application has passed an invalid parameter to the method.  Inspect the userInfo property in
+the NSError object for additional information.
+Possible reasons for this error:<br>
+<ul>
+<li>If the request was created with a <code><a href="../Classes/TRDevice.html">TRDevice</a></code> object that did not come from discovery.</li>
+<li>If the request was created with null <code><a href="../Classes/DKOperationAuthentication.html">DKOperationAuthentication</a></code></li>
+<li>If there is no credential for the <code><a href="../Classes/TRDevice.html">TRDevice</a></code>.</li>
+<li>If the <code><a href="../Classes/DKOperationRequest.html#/c:objc(cs)DKOperationRequest(py)intentType">DKOperationRequest.intentType</a></code> field is longer than 12 characters.</li>
+<li>If the module does not accept module code, and module code is provided.</li>
+<li>If the module does not accept access code, and an access code is provided.</li>
+</ul>
+</td>
+<td>Address the underlying reason and try again.<br><br>NOTE: This class of error is something that should always be able to be addressed during dev time.</td>
+</tr>
+<tr>
+<td><code><a href="../Enums/TRFrameworkError.html#/c:@EA@TRFrameworkError@TRFrameworkErrorAuthorizationInvalidated">TRFrameworkErrorAuthorizationInvalidated</a></code></td>
+<td>0x19</td>
+<td>
+Coming from a DirectKey™ module operation, this error should not happen as long as the permissions are setup properly on the server, but there are some underlying DirectKey™ module error codes that we map to this for safe coding.
+The following underlying errors cause this:<br>
+<ul>
+<li>0x9042 - The DirectKey™ Module rejected the identification cookie.</li>
+<li>0x9043 - The DirectKey™ Module rejected the configuration cookie.</li>
+<li>0x9046 - There was a copy protection violation.</li>
+<li>0x9A07 - The framework was unable to find a credential cryptographic element in local storage.</li>
+<li>0x9A0B - The framework was unable to load the credential from local storage.</li>
+<li>0x9A30 - There were too many consecutive invalid frame ack responses.</li>
+<li>0x9A08 - The framework was unable to find a credential cryptographic element in local storage.</li>
+<li>0x9A09 - The framework was unable to find a credential cryptographic element in local storage.</li>
+<li>0x9025 - The DirectKey™ Module rejected the identification cookie signature.</li>
+<li>0x9A31 - (Only for NextGen modules) - The module signature was rejected.</li>
+</ul>
+</td>
+<td>Re-authorize the framework.</td>
+</tr>
+<tr>
+<td><code><a href="../Enums/TRFrameworkError.html#/c:@EA@TRFrameworkError@TRFrameworkErrorIncorrectPinCode">TRFrameworkErrorIncorrectPinCode</a></code></td>
+<td>0x23</td>
+<td>
+An incorrect pin code was used.
+The following underlying errors cause this:<br>
+<ul>
+<li>0x9071 - An incorrect PIN code was used.</li>
+<li>0x9073 - An incorrect Programming code was used.</li>
+</ul>
+</td>
+<td>Verify the correct pin code is used and try the operation again.</td>
+</tr>
+<tr>
+<td><code><a href="../Enums/TRFrameworkError.html#/c:@EA@TRFrameworkError@TRFrameworkErrorBrokerLockout">TRFrameworkErrorBrokerLockout</a></code></td>
+<td>0x25</td>
+<td>
+Too many incorrect PIN codes have been tried.
+The following underlying errors cause this:<br>
+<ul>
+<li>0x9041 - Wait 15 minutes and try again.</li>
+<li>0x9074 - Too many bad codes have been entered.</li>
+<li>0x9075 - Too many Obtain Key codes have been attempted.</li>
+*
+</ul>
+</td>
+<td>The DirectKey™ module is in a 15 minute locket. Wait 15 minutes and try again.</td>
+</tr>
+<tr>
+<td><code><a href="../Enums/TRFrameworkError.html#/c:@EA@TRFrameworkError@TRFrameworkErrorBrokerMaintenanceRequired">TRFrameworkErrorBrokerMaintenanceRequired</a></code></td>
+<td>0x26</td>
+<td>
+The DirectKey™ module requires maintenance.
+The following underlying errors cause this:<br>
+<ul>
+<li>0x9080 - Low battery.</li>
+<li>0x90F0 - The Card Dispenser (Host) is empty and can not issue a card.</li>
+<li>0x90F1 - The Card Dispenser (Host) is Jammed and needs attention.</li>
+<li>0x90F2 - The Card Dispenser (Host) Shutter has an error and a card can not be issued.</li>
+<li>0x90F3 - The Card Dispenser (Host) is rejecting commands or there is a programming error or internal error to the Dispenser.</li>
+<li>0x90F4 - The Card Dispenser (Host) has no Response.</li>
+<li>0x90F5 - The Card Dispenser (Host) has an error reading or writing to a card.</li>
+<li>0x90F6 - The Card Dispenser (Host) has an internal sensor error that makes it inoperable and requires diagnosis.</li>
+<li>0x90F7 - The Card Dispenser (Host) has a power supply problem.</li>
+<li>0x90F8 - The Card Dispenser (Host) has some other error than one of the above.</li>
+<li>0x90DC - The host lock is busy processing another command.</li>
+</ul>
+</td>
+<td>There are several underlying causes of this, but none that the TRFramework or apps using TRFramework can resolve. These errors require someone trained in the Direct Key Toolkit to diagnose and fix. Investigate with Direct Key Toolkit.</td>
+</tr>
+<tr>
+<td><code><a href="../Enums/TRFrameworkError.html#/c:@EA@TRFrameworkError@TRFrameworkErrorUserCancelled">TRFrameworkErrorUserCancelled</a></code></td>
+<td>0x0B</td>
+<td>
+Returned when the user cancels a device operation.
+The following underlying errors cause this:<br>
+<ul>
+<li>0x9AFE - The operation was cancelled.</li>
+</ul>
+</td>
+<td>Try again.</td>
+</tr>
+<tr>
+<td><code><a href="../Enums/TRFrameworkError.html#/c:@EA@TRFrameworkError@TRFrameworkErrorUndefinedDeviceFailure">TRFrameworkErrorUndefinedDeviceFailure</a></code></td>
+<td>0x29</td>
+<td>Unmapped error codes from the DirectKey™ module resolve to this error. These are
+errors that should not happen during the normal course of operation. The underlying
+error will give a 0x90xx code that caused the error.</td>
+<td>Try again. If the error persists, log and report.</td>
+</tr>
+<tr>
+<td><code><a href="../Enums/TRFrameworkError.html#/c:@EA@TRFrameworkError@TRFrameworkErrorIncorrectModuleCode">TRFrameworkErrorIncorrectModuleCode</a></code></td>
+<td>0x33</td>
+<td>
+An incorrect module code was used.
+The following underlying errors cause this:<br>
+<ul>
+<li>0x9072 - An incorrect module code was used.</li>
+</ul>
+</td>
+<td>Verify the correct module code is used and try the operation again.</td>
+</tr>
+<tr>
+<td><code><a href="../Enums/TRFrameworkError.html#/c:@EA@TRFrameworkError@TRFrameworkErrorUndefined">TRFrameworkErrorUndefined</a></code></td>
+<td>0xFFFF</td>
+<td>There are many internal checks while performing BTLE operations, and if any of these fail, this error is returned.  These are all considering ‘safety coding’ and should not be encountered by users of the framework.</td>
+<td>If this error is persistent, inspect the underlying error code and report the problem to Supra/Onity developer support.</td>
+</tr>
+</table>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSError</span> <span class="o">*</span><span class="n">error</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)DKOperationResponse(py)operationTracking"></a>
+                    <a name="//apple_ref/objc/Property/operationTracking" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)DKOperationResponse(py)operationTracking">operationTracking</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The <code><a href="../Classes/DKTracking.html">DKTracking</a></code> record for this operation</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n"><a href="../Classes/DKTracking.html">DKTracking</a></span> <span class="o">*</span><span class="n">operationTracking</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)DKOperationResponse(py)extraTrackings"></a>
+                    <a name="//apple_ref/objc/Property/extraTrackings" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)DKOperationResponse(py)extraTrackings">extraTrackings</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>A list of additional <code><a href="../Classes/DKTracking.html">DKTracking</a></code> that were read or generated during the operation</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">@property</span> <span class="p">(</span><span class="n">nonatomic</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">nullable</span><span class="p">)</span> <span class="n">NSArray</span><span class="o">&lt;</span><span class="n"><a href="../Classes/DKTracking.html">DKTracking</a></span> <span class="o">*&gt;</span> <span class="o">*</span><span class="n">extraTrackings</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)DKOperationResponse(im)init"></a>
+                    <a name="//apple_ref/objc/Method/-init" class="dashAnchor"></a>
+                    <a class="token discouraged" href="#/c:objc(cs)DKOperationResponse(im)init">-init</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="aside aside-unavailable">
+                        <p class="aside-title">Unavailable</p>
+                        
+                      </div>
+                      <div class="abstract">
+                        <p>Direct initialization is unavailable.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">nonnull</span> <span class="n">instancetype</span><span class="p">)</span><span class="n">init</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)DKOperationResponse(im)device"></a>
+                    <a name="//apple_ref/objc/Method/-device" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)DKOperationResponse(im)device">-device</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>The <code><a href="../Classes/TRDevice.html">TRDevice</a></code> used for this operation</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="n">nonnull</span> <span class="n"><a href="../Classes/TRDevice.html">TRDevice</a></span> <span class="o">*</span><span class="p">)</span><span class="n">device</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        
+                        <!--
+                      	-->
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </section>
+        <section id="footer">
+          <br>
+          <img src="../carrier.png"\>
+          <br>
+          <br>
+          Carrier Proprietary and Confidential<br><br>&copy; 2023 Carrier. All rights reserved.<br><br>
+        </section>
+      </article>
+    </div>
+  </body>
+</html>

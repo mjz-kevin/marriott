@@ -1,0 +1,42 @@
+{
+  "schemaNamespace" : "MobileKeyUXLGraph",
+  "input" : {
+    "operationSearchPaths" : [
+      "Sources/MarriottMobileKey/GraphQL/**/*.graphql"
+    ],
+    "schemaSearchPaths" : [
+      "schema.graphqls"
+    ],
+    "excludes": [
+      "**/_Legacy/**",
+      "HarnessApp/**"
+    ]
+  },
+  "output" : {
+    "testMocks" : {
+      "none" : {}
+    },
+    "schemaTypes" : {
+      "path" : "./Sources/MarriottMobileKey/GraphQL/Generated",
+      "moduleType" : {
+        "embeddedInTarget": {
+            "name": "MarriottMobileKey",
+            "accessModifier": "public"
+        }
+      }
+    },
+    "operations" : {
+      "inSchemaModule" : {
+      }
+    }
+  },
+  "options": {
+      "pruneGeneratedFiles": true,
+      "appendSchemaTypeFilenameSuffix": true,
+      "selectionSetInitializers": {
+            "namedFragments": true,
+            "operations": true
+      },
+      "reduceGeneratedSchemaTypes": true
+  }
+}

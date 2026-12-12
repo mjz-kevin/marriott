@@ -1,0 +1,34 @@
+fragment iOSChinaCommerceCartItemRedemptionDetailsFragment on CommerceCartItemRedemptionDetails {
+    awardDetails {
+        awardNumber
+        awardPointsValue
+        awardTypeCode
+        description
+        expirationDate
+        isSelected
+        numberOfNightsCovered
+        redemptionQuantity
+        shortDescription
+        topOff {
+            description
+            points
+            shortDescription
+        }
+    }
+    isAwardsAvailable
+    pointsPurchaseInfo {
+        additionalPointsRequiredCost {
+            ...iOSChinaDttMonetaryAmountFragment
+        }
+        additionalPointsRequiredRounded
+        canUserPurchasePoints
+        isFullPoints
+        pointPurchaseIncrementUnit
+        pointPurchaseIncrementUnitCost {
+            ...iOSChinaDttMonetaryAmountFragment
+        }
+        totalPointsCost
+    }
+    pointsRequiredToRedeem
+    totalNumberOfFreeNights
+}

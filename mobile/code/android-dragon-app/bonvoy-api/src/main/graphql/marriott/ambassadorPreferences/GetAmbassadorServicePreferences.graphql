@@ -1,0 +1,31 @@
+query androidGetAmbassadorPreferences($customerId: ID!) {
+  customer(id: $customerId) {
+    id
+    featuresByGroup {
+      ambassadorPreferences {
+        bestContactTimes {
+          contactTimes {
+            code
+            value
+          }
+        }
+        contactMethod {
+          code
+          value
+        }
+        favoriteBusinessBrands {
+          businessBrands {
+            code
+            value
+          }
+        }
+        favoriteLeisureBrands {
+          leisureBrands {
+            code
+            value
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+query iOSChinaPropertyContactlessFeaturesQuery($propertyIds: [ID]!) {
+    contactlessFeatures(propertyIds: $propertyIds) {
+        propertyCode
+        mobileKeyEnabled
+    }
+}

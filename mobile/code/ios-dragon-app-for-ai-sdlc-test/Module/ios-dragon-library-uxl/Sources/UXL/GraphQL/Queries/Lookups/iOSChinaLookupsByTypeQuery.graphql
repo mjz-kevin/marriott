@@ -1,0 +1,8 @@
+query iOSChinaLookupsByTypeQuery($types: [LookupType!]!) {
+    lookupsByTypes(types: $types) {
+        label
+        lookups {
+            ...iOSChinaUXLLookupFragment
+        }
+    }
+}

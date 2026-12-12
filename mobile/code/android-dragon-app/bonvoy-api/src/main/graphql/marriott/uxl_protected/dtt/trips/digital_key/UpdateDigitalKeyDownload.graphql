@@ -1,0 +1,15 @@
+mutation androidUpdateDigitalKeyDownload($input: HotelOpsUpdateDigitalKeyDownloadInput!) {
+    hotelOperations {
+        guestServices {
+            updateDigitalKeyDownload(input: $input) {
+                ...AndroidDttResponseStatus
+                ... on HotelOpsUpdateDigitalKeyDownloadErrors {
+                    responseErrors: errors {
+                        ...AndroidDttResponseStatus
+                    }
+                }
+            }
+        }
+    }
+}
+

@@ -1,0 +1,36 @@
+query androidCalendarSearchByProperty($search: CalendarSearchByPropertyInput!) {
+    search {
+        calendarSearchByProperty(search: $search) {
+            edges {
+                node {
+                    startDate
+                    endDate
+                    rateModes {
+                        lowestAverageRate {
+                            amount {
+                                currency
+                                amount
+                                decimalPoint
+                            }
+                        }
+                        totalRate {
+                            amount {
+                                currency
+                                amount
+                                decimalPoint
+                            }
+                        }
+                        pointsPerQuantity {
+                            points
+                        }
+                    }
+
+                }
+            }
+            status {
+                ...AndroidDttResponseStatus
+            }
+            total
+        }
+    }
+}

@@ -1,0 +1,12 @@
+fragment iOSChinaShopResponseStatusFragment on ResponseStatus {
+	code
+	httpStatus
+	errors {
+		code
+		message
+	}
+	warnings {
+		code
+		message
+	}
+}

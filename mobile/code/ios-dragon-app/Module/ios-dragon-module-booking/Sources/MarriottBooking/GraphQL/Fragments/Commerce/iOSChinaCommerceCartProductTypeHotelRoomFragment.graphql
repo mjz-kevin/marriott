@@ -1,0 +1,69 @@
+fragment iOSChinaCommerceCartProductTypeHotelRoomFragment on CommerceCartProductTypeHotelRoom {
+    startDate
+    endDate
+    segments {
+        id
+        isSleepingRoom
+        addOns {
+            requestCode
+            startDate
+            endDate
+            description
+            status
+            category {
+                code
+            }
+        }
+        availableAddOns {
+            ... on HotelRoomAvailableAddOns {
+                id
+                addOns {
+                    id
+                    description
+                    category {
+                        code
+                        description
+                    }
+                    startDate
+                    endDate
+                    status {
+                        code
+                    }
+                }
+            }
+        }
+        product {
+            ...iOSChinaCommerceCartProductHotelRoomFragment
+            ...iOSChinaHotelRoomNrpAddOnsFragment
+        }
+    }
+}
+
+fragment iOSChinaCommerceCartProductHotelRoomFragment on CommerceCartProductHotelRoom {
+    acceptedPaymentMethods {
+        ...iOSChinaHotelRoomAcceptedPaymentMethodFragment
+    }
+    rateDetails {
+        startDate
+        endDate
+        isRedemption
+        isFna
+        isFreeNight
+        fnaTopOffPoints
+        isPointSaver
+        rate {
+            ...iOSChinaRateAmountCashFragment
+            ...iOSChinaRateAmountCashAndPointsFragment
+            ...iOSChinaRateAmountPointsFragment
+        }
+    }
+    totalPricing {
+        feeDetails {
+            amount {
+                ...iOSChinaDttMonetaryAmountFragment
+            }
+            code
+            description
+        }
+    }
+}

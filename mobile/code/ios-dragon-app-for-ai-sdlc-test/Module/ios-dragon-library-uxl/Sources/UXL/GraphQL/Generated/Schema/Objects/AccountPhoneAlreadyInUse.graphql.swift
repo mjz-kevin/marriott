@@ -1,0 +1,13 @@
+// @generated
+// This file was automatically generated and should not be edited.
+
+import ApolloAPI
+
+public extension UXLGraph.Objects {
+  /// If the phone number retrieved from the entered details, is already associated with an existing active account
+  nonisolated static let AccountPhoneAlreadyInUse = ApolloAPI.Object(
+    typename: "AccountPhoneAlreadyInUse",
+    implementedInterfaces: [UXLGraph.Interfaces.ResponseStatus.self],
+    keyFields: nil
+  )
+}

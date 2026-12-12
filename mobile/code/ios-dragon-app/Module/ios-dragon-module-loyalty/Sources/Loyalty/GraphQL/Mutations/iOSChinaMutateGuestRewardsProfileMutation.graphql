@@ -1,0 +1,19 @@
+mutation iOSChinaMutateGuestRewardsProfileMutation($input: UpdateLoyaltyRewardsInput!) {
+  updateLoyaltyRewards(input: $input) {
+	revisionToken
+	rewards {
+		currency {
+			...iOSChinaCodeLookupFragment
+		}
+		partners {
+			code
+			account
+			description
+			preferred
+		}
+	}
+	status {
+	  ...iOSChinaStatusFragment
+	}
+  }
+}

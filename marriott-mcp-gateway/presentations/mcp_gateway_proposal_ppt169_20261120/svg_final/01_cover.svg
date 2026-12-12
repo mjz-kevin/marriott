@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="&quot;Microsoft YaHei&quot;, Arial, sans-serif" data-pptx-page-role="cover">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <polygon points="0,0 10,5 0,10" fill="#7FD6FF"/>
+    </marker>
+  </defs>
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#F2F4F7"/>
+  <rect id="cover-band" data-pptx-role="decoration" x="0" y="0" width="1280" height="480" fill="#00338D"/>
+
+  <g id="cover-title" data-pptx-bounds="60 84 632 330">
+    <rect x="64" y="88" width="6" height="320" fill="#00B8F5"/>
+    <text x="100" y="114" font-size="16" font-weight="bold" fill="#00B8F5" letter-spacing="2">MARRIOTT MCP GATEWAY · 方案调研</text>
+    <text x="96" y="222" font-size="64" font-weight="bold" fill="#FFFFFF">装一个 MCP，</text>
+    <text x="96" y="304" font-size="64" font-weight="bold" fill="#FFFFFF">接入<tspan fill="#00B8F5">所有内部系统</tspan></text>
+    <text x="100" y="364" font-size="22" fill="#C9D9F0">一个 AI 专用 token，每次调用都能追溯到申请人</text>
+    <text x="100" y="400" font-size="18" fill="#C9D9F0">调研背景 · 方案设计 · AI 身份 · 可行性验证 · 工作排期</text>
+  </g>
+
+  <g id="cover-schematic" data-pptx-bounds="712 104 512 352">
+    <rect x="720" y="232" width="112" height="96" fill="#FFFFFF" fill-opacity="0.12"/>
+    <text x="776" y="270" font-size="14" fill="#C9D9F0" text-anchor="middle">入口</text>
+    <text x="776" y="298" font-size="18" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Cursor</text>
+    <line x1="832" y1="280" x2="868" y2="280" stroke="#7FD6FF" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+    <rect x="872" y="124" width="200" height="300" fill="#FFFFFF" fill-opacity="0.06" stroke="#C9D9F0" stroke-width="1"/>
+    <text x="972" y="164" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle">MCP Gateway</text>
+    <rect x="896" y="196" width="152" height="56" fill="#FFFFFF" fill-opacity="0.12"/>
+    <text x="972" y="231" font-size="18" fill="#FFFFFF" text-anchor="middle">AI 专用 token</text>
+    <rect x="896" y="264" width="152" height="56" fill="#FFFFFF" fill-opacity="0.12"/>
+    <text x="972" y="299" font-size="18" fill="#FFFFFF" text-anchor="middle">工具适配</text>
+    <rect x="896" y="332" width="152" height="56" fill="#FFFFFF" fill-opacity="0.12"/>
+    <text x="972" y="367" font-size="18" fill="#FFFFFF" text-anchor="middle">审计日志</text>
+    <g stroke="#7FD6FF" stroke-width="1.5">
+      <line x1="1072" y1="176" x2="1104" y2="176" marker-end="url(#arrowBlue)"/>
+      <line x1="1072" y1="248" x2="1104" y2="248" marker-end="url(#arrowBlue)"/>
+      <line x1="1072" y1="320" x2="1104" y2="320" marker-end="url(#arrowBlue)"/>
+      <line x1="1072" y1="392" x2="1104" y2="392" marker-end="url(#arrowBlue)"/>
+    </g>
+    <text x="1162" y="134" font-size="14" fill="#C9D9F0" text-anchor="middle">REST API</text>
+    <g fill="#FFFFFF" fill-opacity="0.12">
+      <rect x="1108" y="152" width="108" height="48"/><rect x="1108" y="224" width="108" height="48"/>
+      <rect x="1108" y="296" width="108" height="48"/><rect x="1108" y="368" width="108" height="48"/>
+    </g>
+    <!-- icon: tabler-outline/server-2 -->
+  <g transform="translate(1118, 166) scale(0.833333)" fill="none" stroke="#00B8F5" stroke-width="2">
+    <path d="M3 7a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-2" />
+    <path d="M3 15a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -2" />
+    <path d="M7 8l0 .01" />
+    <path d="M7 16l0 .01" />
+    <path d="M11 8h6" />
+    <path d="M11 16h6" />
+  </g>
+    <!-- icon: simple-icons/github -->
+  <g transform="translate(1118, 238) scale(0.833333)" fill="#FFFFFF">
+    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+  </g>
+    <!-- icon: simple-icons/atlassian -->
+  <g transform="translate(1118, 310) scale(0.833333)" fill="#FFFFFF">
+    <path d="M7.12 11.084a.683.683 0 00-1.16.126L.075 22.974a.703.703 0 00.63 1.018h8.19a.678.678 0 00.63-.39c1.767-3.65.696-9.203-2.406-12.52zM11.434.386a15.515 15.515 0 00-.906 15.317l3.95 7.9a.703.703 0 00.628.388h8.19a.703.703 0 00.63-1.017L12.63.38a.664.664 0 00-1.196.006z"/>
+  </g>
+    <!-- icon: simple-icons/figma -->
+  <g transform="translate(1118, 382) scale(0.833333)" fill="#FFFFFF">
+    <path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/>
+  </g>
+    <g font-size="14" font-weight="bold" fill="#FFFFFF">
+      <text x="1144" y="181">Harness</text><text x="1144" y="253">GitHub</text>
+      <text x="1144" y="325">Atlassian</text><text x="1144" y="397">Figma</text>
+    </g>
+  </g>
+
+  <g id="agenda" data-pptx-bounds="60 504 1164 104">
+    <line x1="64" y1="532" x2="1216" y2="532" stroke="#C9D2DD" stroke-width="1"/>
+    <g font-size="14" font-weight="bold" fill="#5B6675">
+      <text x="64" y="566" fill="#005EB8">01</text><text x="296" y="566">02</text><text x="528" y="566">03</text><text x="760" y="566">04</text><text x="992" y="566">05</text>
+    </g>
+    <g font-size="18" fill="#1B1F24">
+      <text x="64" y="594" fill="#005EB8" font-weight="bold">调研背景</text><text x="296" y="594">方案设计</text><text x="528" y="594">AI 身份</text><text x="760" y="594">可行性验证</text><text x="992" y="594">工作排期</text>
+    </g>
+  </g>
+
+  <g id="footer" data-pptx-bounds="60 650 1164 40">
+    <text x="64" y="676" font-size="14" fill="#5B6675">研发效能 · 2026-11</text>
+    <text x="1216" y="676" font-size="14" fill="#5B6675" text-anchor="end">汇报时长 10 分钟</text>
+  </g>
+</svg>

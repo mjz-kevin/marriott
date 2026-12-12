@@ -1,0 +1,12 @@
+query iOSChinaRefreshAccessTokenQuery($input: RefreshAccessTokenInput!) {
+  refreshAccessToken(input: $input) {
+	accessToken
+	scope
+	idToken
+	tokenType
+	expiresIn
+	status {
+		...iOSChinaUXLResponseStatusFragment
+	}
+  }
+}

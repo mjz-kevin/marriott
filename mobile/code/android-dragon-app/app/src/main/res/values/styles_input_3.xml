@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+    All Input styles are defined here to align with the UI Marriott Library
+    https://marriott.invisionapp.com/d/main#/projects/prototypes/18791497
+    -->
+    <!--
+    CHECK BOX
+    https://marriott.invisionapp.com/d/main#/console/18791497/395095878/preview
+    -->
+    <style name="Input.CheckBox" parent="Input.CheckBox.Light" />
+
+    <style name="Input.CheckBox.Light" parent="Widget.Material3.CompoundButton.CheckBox">
+        <item name="android:textAppearance">@style/Text.Button.Small.Default</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="buttonIconTint">@color/neutral_10</item>
+        <item name="buttonTint">@color/checkbox_light_3</item>
+    </style>
+
+    <style name="Input.CheckBox.Dark" parent="Input.CheckBox.Light">
+        <item name="android:textAppearance">@style/Text.Button.Small.Inverse</item>
+        <item name="buttonIconTint">@color/neutral_55</item>
+        <item name="buttonTint">@color/checkbox_dark_3</item>
+    </style>
+    <!--
+    RADIO BUTTON
+    https://marriott.invisionapp.com/d/main#/console/18791497/395095879/preview
+    -->
+    <style name="Input.RadioButton" parent="Input.RadioButton.Light" />
+
+    <style name="Input.RadioButton.Light" parent="Widget.Material3.CompoundButton.RadioButton">
+        <item name="android:textAppearance">@style/Text.Button.Small.Default</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="buttonTint">@color/radiobutton_light_3</item>
+    </style>
+
+    <style name="Input.RadioButton.Dark" parent="Input.RadioButton.Light">
+        <item name="android:textAppearance">@style/Text.Button.Small.Inverse</item>
+        <item name="buttonTint">@color/radiobutton_dark_3</item>
+    </style>
+
+    <!--
+    TOGGLE RADIO BUTTON
+    https://marriott.invisionapp.com/console/Marriott-Native-Library-3.0-ckqn0bo9zges901y4c7y8b9y7/ckufp357e01nq0149gz916owx/play
+    -->
+    <style name="Input.RadioButton.Toggle" parent="Input.RadioButton.Toggle.Light" />
+
+    <style name="Input.RadioButton.Toggle.Light" parent="Widget.Material3.CompoundButton.RadioButton">
+        <item name="android:textAppearance">@style/Text.Overline</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:backgroundTint">@color/toggle_radiobutton_light_10</item>
+        <item name="android:textColor">@color/text_toggle_radio_button_light_10</item>
+    </style>
+
+    <style name="Input.RadioButton.Toggle.Dark" parent="Input.RadioButton.Toggle.Light">
+        <item name="android:textAppearance">@style/Text.Overline.Inverse</item>
+        <item name="android:backgroundTint">@color/toggle_radiobutton_dark_10</item>
+        <item name="android:textColor">@color/text_toggle_radio_button_dark_10</item>
+    </style>
+
+    <!--
+    M-CONTROL-TOGGLE
+    https://www.figma.com/design/p3Us55qMaAOyw6aLHsflmh/Check-In-Redesign?node-id=2065-24758&t=udgKiYqtMw8aqfqA-0
+    -->
+    <style name="ControlToggleView">
+        <item name="control_toggle_group_bg">@drawable/bg_control_toggle_radio_group_10</item>
+        <item name="control_toggle_button_bg">@drawable/bg_control_toggle_radio_button_10</item>
+        <item name="control_toggle_label_text_color">@color/control_toggle_text_color_10</item>
+        <item name="control_toggle_label_style">@style/Text.Button.Small</item>
+    </style>
+
+    <!--
+    SWITCH
+    https://marriott.invisionapp.com/d/main#/console/18791497/395095880/preview
+    -->
+
+    <!-- Used to override the accent color which can only be done through the theme. -->
+    <style name="Theme.LightDark.Switch" parent="Theme.LightDark">
+        <item name="colorAccent">@color/switch_thumb_light_3</item>
+    </style>
+
+    <style name="Input.Switch" parent="Input.Switch.Light" />
+
+    <style name="Input.Switch.Light" parent="Widget.MaterialComponents.CompoundButton.Switch">
+        <!-- TODO - Use the Material3 parent and make necessary tweaks when UX is ready for the new Switch UI -->
+        <!--   style name="Input.Switch.Light" parent="Widget.Material3.CompoundButton.MaterialSwitch"> -->
+        <item name="android:textAppearance">@style/Text.Button.Small.Default</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="thumbTint">@color/switch_thumb_light_3</item>
+        <item name="trackTint">@color/switch_track_light_3</item>
+        <item name="android:theme">@style/Theme.LightDark.Switch</item>
+
+    </style>
+
+    <style name="Input.Switch.Dark" parent="Input.Switch.Light">
+        <item name="android:textAppearance">@style/Text.Button.Small.Inverse</item>
+        <item name="thumbTint">@color/switch_thumb_dark_3</item>
+        <item name="trackTint">@color/switch_track_dark_3</item>
+        <item name="android:theme">@style/Theme.LightDark.Switch</item>
+    </style>
+    <!--
+    SLIDER
+    https://marriott.invisionapp.com/d/main#/console/18791497/395095876/preview
+    -->
+    <style name="Input.Slider" parent="Input.Slider.Light" />
+
+    <style name="Input.Slider.Light" parent="Widget.Material3.Slider.Legacy">
+        <item name="android:textAppearance">@style/Text.Button.Small.Default</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="thumbColor">@color/slider_thumb_light_3</item>
+        <item name="trackColorActive">@color/slider_track_active_light_3</item>
+        <item name="trackColorInactive">@color/slider_track_inactive_light_3</item>
+    </style>
+
+    <style name="Input.Slider.Dark" parent="Input.Slider.Light">
+        <item name="android:textAppearance">@style/Text.Button.Small.Inverse</item>
+        <item name="thumbColor">@color/slider_thumb_dark_3</item>
+        <item name="trackColorActive">@color/slider_track_active_dark_3</item>
+        <item name="trackColorInactive">@color/slider_track_inactive_dark_3</item>
+    </style>
+    <!--
+    TEXT INPUT LAYOUT
+    https://marriott.invisionapp.com/d/main#/console/18791497/395095386/preview
+    -->
+    <!-- STANDARD TEXT INPUT -->
+    <style name="Input.TextInputLayout" parent="Input.TextInputLayout.Light" />
+
+    <style name="Input.TextInputLayout.Light" parent="Widget.Material3.TextInputLayout.FilledBox">
+        <!-- error text -->
+        <item name="errorTextAppearance">@style/Text.Error.XSmall.Default</item>
+        <item name="errorTextColor">@null</item>
+        <item name="errorIconDrawable">@drawable/ic_alert_large_10</item>
+        <item name="errorIconTint">@color/error_text_light</item>
+        <!-- hint text floating - allCaps is ignored by view -->
+        <item name="boxCollapsedPaddingTop">3dp</item>
+        <item name="hintTextAppearance">@style/Text.Body.XSmall.Alternate.Default</item>
+        <item name="hintTextColor">@null</item>
+        <!-- hint text -->
+        <item name="android:textColorHint">@color/text_hint_form_input_light_10</item>
+        <!-- end icon -->
+        <item name="endIconTint">@color/action_light_10</item>
+        <!-- underline -->
+        <item name="boxStrokeColor">@color/text_input_layout_box_stroke_color_light_10</item>
+        <item name="boxStrokeErrorColor">@color/error_text_light</item>
+        <item name="boxStrokeWidth">2dp</item>
+        <item name="boxStrokeWidthFocused">3dp</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="Input.TextInputLayout.Dark" parent="Input.TextInputLayout.Light">
+        <!-- error text -->
+        <item name="errorTextAppearance">@style/Text.Error.XSmall.Inverse</item>
+        <item name="errorIconTint">@color/error_text_dark</item>
+        <!-- hint text floating - allCaps is ignored by view -->
+        <item name="hintTextAppearance">@style/Text.Body.XSmall.Alternate.Inverse</item>
+        <!-- hint text -->
+        <item name="android:textColorHint">@color/text_hint_form_input_dark_10</item>
+        <!-- end icon -->
+        <item name="endIconTint">@color/action_dark_10</item>
+        <!-- underline -->
+        <item name="boxStrokeColor">@color/text_input_layout_box_stroke_color_dark_10</item>
+        <item name="boxStrokeErrorColor">@color/error_text_dark</item>
+    </style>
+
+    <!-- CLEAR TEXT INPUT -->
+    <style name="Input.TextInputLayout.Clear" parent="Input.TextInputLayout.Clear.Light" />
+
+    <style name="Input.TextInputLayout.Clear.Light" parent="Input.TextInputLayout.Light">
+        <item name="endIconMode">clear_text</item>
+        <item name="endIconTint">@color/text_input_icon_clear_light_10</item>
+    </style>
+
+    <style name="Input.TextInputLayout.Clear.Dark" parent="Input.TextInputLayout.Dark">
+        <item name="endIconMode">clear_text</item>
+        <item name="endIconTint">@color/text_input_icon_clear_dark_10</item>
+    </style>
+
+    <!-- PASSWORD TEXT INPUT -->
+    <style name="Input.TextInputLayout.Password" parent="Input.TextInputLayout.Password.Light" />
+
+    <style name="Input.TextInputLayout.Password.Light" parent="Input.TextInputLayout.Light">
+        <item name="endIconMode">password_toggle</item>
+        <item name="endIconDrawable">@drawable/ic_password_visibility_10</item>
+    </style>
+
+    <style name="Input.TextInputLayout.Password.Dark" parent="Input.TextInputLayout.Dark">
+        <item name="endIconMode">password_toggle</item>
+        <item name="endIconDrawable">@drawable/ic_password_visibility_10</item>
+    </style>
+
+    <!-- TEXT INPUT EDIT TEXT -->
+    <style name="Input.TextInputEditText" parent="Input.TextInputEditText.Light" />
+
+    <style name="Input.TextInputEditText.Light" parent="Widget.Design.TextInputEditText">
+        <item name="android:textAppearance">@style/Text.FormInput.Large.Default</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">@null</item>
+        <item name="android:textColorHint">@color/text_hint_form_input_light_10</item>
+        <item name="android:textCursorDrawable">@drawable/bg_textinput_cursor</item>
+        <!-- remove extra start/end padding on bottom line  -->
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <!-- remove box background -->
+        <item name="backgroundColor">@android:color/transparent</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+    </style>
+
+    <style name="Input.TextInputEditText.Dark" parent="Input.TextInputEditText.Light">
+        <item name="android:textAppearance">@style/Text.FormInput.Large.Inverse</item>
+        <item name="android:textColorHint">@color/text_hint_form_input_dark_10</item>
+    </style>
+    <!--
+    EXPOSED DROPDOWN MENU - TEXT INPUT LAYOUT
+    https://marriott.invisionapp.com/d/main#/console/18791497/395095386/preview
+    -->
+    <!-- STANDARD DROPDOWN -->
+    <style name="Input.TextInputLayout.DropdownMenu" parent="Input.TextInputLayout.DropdownMenu.Light" />
+
+    <style name="Input.TextInputLayout.DropdownMenu.Light" parent="Widget.Material3.TextInputLayout.FilledBox.ExposedDropdownMenu">
+        <!-- error text -->
+        <item name="errorTextAppearance">@style/Text.Error.Small</item>
+        <item name="errorTextColor">@null</item>
+        <!-- hint text floating - allCaps is ignored by view -->
+        <item name="boxCollapsedPaddingTop">3dp</item>
+        <item name="hintTextAppearance">@style/Text.Body.XSmall.Alternate.Default</item>
+        <item name="hintTextColor">@null</item>
+        <!-- hint text -->
+        <item name="android:textColorHint">@color/text_hint_form_input_light_10</item>
+        <!-- end icon -->
+        <item name="endIconDrawable">@drawable/ic_dropdown_arrow_10</item>
+        <item name="endIconTint">@color/action_light_10</item>
+        <!-- underline -->
+        <item name="boxStrokeColor">@color/text_input_layout_box_stroke_color_light_10</item>
+        <item name="boxStrokeErrorColor">@color/error_text_light</item>
+        <item name="boxStrokeWidth">2dp</item>
+        <item name="boxStrokeWidthFocused">3dp</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <!-- no underline per FSD-49256 -->
+    <style name="Input.TextInputLayout.DropdownMenu.Light.NoUnderLine">
+        <item name="boxStrokeWidth">0dp</item>
+        <item name="boxStrokeWidthFocused">0dp</item>
+    </style>
+
+    <style name="Input.TextInputLayout.DropdownMenu.Dark" parent="Input.TextInputLayout.DropdownMenu.Light">
+        <!-- hint text floating - allCaps is ignored by view -->
+        <item name="hintTextAppearance">@style/Text.Body.XSmall.Alternate.Inverse</item>
+        <!-- hint text -->
+        <item name="android:textColorHint">@color/text_hint_form_input_dark_10</item>
+        <!-- end icon -->
+        <item name="endIconTint">@color/action_dark_10</item>
+        <!-- underline -->
+        <item name="boxStrokeColor">@color/text_input_layout_box_stroke_color_dark_10</item>
+        <item name="boxStrokeErrorColor">@color/error_text_dark</item>
+    </style>
+
+    <style name="Input.AutoCompleteTextView.DropdownMenu" parent="Input.AutoCompleteTextView.DropdownMenu.Light" />
+
+    <style name="Input.AutoCompleteTextView.DropdownMenu.Light" parent="@style/Widget.Material3.AutoCompleteTextView.FilledBox">
+        <!-- block text input -->
+        <item name="android:inputType">none</item>
+        <!-- remove box background -->
+        <item name="backgroundColor">@android:color/transparent</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+        <!-- remove extra start/end padding on bottom line  -->
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <!-- selected text appearance -->
+        <item name="android:textAppearance">@style/Text.FormInput.Large.Default</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">@null</item>
+    </style>
+
+    <style name="Input.AutoCompleteTextView.DropdownMenu.Dark" parent="Input.AutoCompleteTextView.DropdownMenu.Light">
+        <!-- selected text appearance -->
+        <item name="android:textAppearance">@style/Text.FormInput.Large.Inverse</item>
+    </style>
+
+    <!-- DIVIDER DROPDOWN - unique  for Android - underline matches divider style -->
+    <style name="Input.TextInputLayout.DropdownMenu.Divider" parent="Input.TextInputLayout.DropdownMenu.Divider.Light" />
+
+    <style name="Input.TextInputLayout.DropdownMenu.Divider.Light" parent="Input.TextInputLayout.DropdownMenu.Light">
+        <!-- underline -->
+        <item name="boxStrokeColor">@color/text_input_layout_box_stroke_color_divider_light_10
+        </item>
+        <item name="boxStrokeWidth">@dimen/border_width_thin</item>
+        <item name="boxStrokeWidthFocused">3dp</item>
+    </style>
+
+    <style name="Input.TextInputLayout.DropdownMenu.Divider.Dark" parent="Input.TextInputLayout.DropdownMenu.Dark">
+        <!-- underline -->
+        <item name="boxStrokeColor">@color/text_input_layout_box_stroke_color_divider_dark_10</item>
+        <item name="boxStrokeWidth">@dimen/border_width_thin</item>
+        <item name="boxStrokeWidthFocused">3dp</item>
+    </style>
+
+    <!-- HINT DISABLED DROPDOWN - unique for Android - removes floating hint -->
+    <style name="Input.TextInputLayout.DropdownMenu.HintDisabled" parent="Input.TextInputLayout.DropdownMenu.HintDisabled.Light" />
+
+    <style name="Input.TextInputLayout.DropdownMenu.HintDisabled.Light" parent="Input.TextInputLayout.DropdownMenu.Light">
+        <!-- disable floating hint -->
+        <item name="hintEnabled">false</item>
+    </style>
+
+    <style name="Input.TextInputLayout.DropdownMenu.HintDisabled.Dark" parent="Input.TextInputLayout.DropdownMenu.Dark">
+        <!-- disable floating hint -->
+        <item name="hintEnabled">false</item>
+    </style>
+
+    <style name="Input.TextInputLayout.DropdownMenu.Divider.HintDisabled" parent="Input.TextInputLayout.DropdownMenu.Divider.HintDisabled.Light" />
+
+    <style name="Input.TextInputLayout.DropdownMenu.Divider.HintDisabled.Light" parent="Input.TextInputLayout.DropdownMenu.Divider.Light">
+        <!-- disable floating hint -->
+        <item name="hintEnabled">false</item>
+    </style>
+
+    <style name="Input.TextInputLayout.DropdownMenu.Divider.HintDisabled.Dark" parent="Input.TextInputLayout.DropdownMenu.Divider.Dark">
+        <!-- disable floating hint -->
+        <item name="hintEnabled">false</item>
+    </style>
+
+    <style name="Input.AutoCompleteTextView.DropdownMenu.HintDisabled" parent="Input.AutoCompleteTextView.DropdownMenu.HintDisabled.Light" />
+
+    <style name="Input.AutoCompleteTextView.DropdownMenu.HintDisabled.Light" parent="Input.AutoCompleteTextView.DropdownMenu.Light">
+        <!-- remove hint space - https://github.com/material-components/material-components-android/issues/1113 -->
+        <item name="android:paddingTop">5dp</item>
+    </style>
+
+    <style name="Input.AutoCompleteTextView.DropdownMenu.HintDisabled.Dark" parent="Input.AutoCompleteTextView.DropdownMenu.Dark">
+        <!-- remove hint space - https://github.com/material-components/material-components-android/issues/1113 -->
+        <item name="android:paddingTop">5dp</item>
+    </style>
+
+    <!-- SUBTITLE DROPDOWN - unique for Android - sets selected text style to subtitle  -->
+    <style name="Input.AutoCompleteTextView.DropdownMenu.SubTitle" parent="Input.AutoCompleteTextView.DropdownMenu.SubTitle.Light" />
+
+    <style name="Input.AutoCompleteTextView.DropdownMenu.SubTitle.Light" parent="Input.AutoCompleteTextView.DropdownMenu.Light">
+        <item name="android:textAppearance">@style/Text.SubTitle.Large.Default</item>
+    </style>
+
+    <style name="Input.AutoCompleteTextView.DropdownMenu.SubTitle.Dark" parent="Input.AutoCompleteTextView.DropdownMenu.Dark">
+        <item name="android:textAppearance">@style/Text.SubTitle.Large.Inverse</item>
+    </style>
+
+    <style name="Input.AutoCompleteTextView.DropdownMenu.SubTitle.HintDisabled" parent="Input.AutoCompleteTextView.DropdownMenu.SubTitle.HintDisabled.Light" />
+
+    <style name="Input.AutoCompleteTextView.DropdownMenu.SubTitle.HintDisabled.Light" parent="Input.AutoCompleteTextView.DropdownMenu.SubTitle.Light">
+        <!-- remove hint space - https://github.com/material-components/material-components-android/issues/1113 -->
+        <item name="android:paddingTop">5dp</item>
+    </style>
+
+    <style name="Input.AutoCompleteTextView.DropdownMenu.SubTitle.HintDisabled.Dark" parent="Input.AutoCompleteTextView.DropdownMenu.SubTitle.Dark">
+        <!-- remove hint space - https://github.com/material-components/material-components-android/issues/1113 -->
+        <item name="android:paddingTop">5dp</item>
+    </style>
+</resources>

@@ -1,0 +1,8 @@
+mutation androidUpdateCustomerAuthPreference($input: UpdateCustomerAuthPreferenceInput!) {
+    updateCustomerAuthPreference(input: $input) {
+        status {
+            ...responseStatus
+        }
+        mfaOptIn
+    }
+}

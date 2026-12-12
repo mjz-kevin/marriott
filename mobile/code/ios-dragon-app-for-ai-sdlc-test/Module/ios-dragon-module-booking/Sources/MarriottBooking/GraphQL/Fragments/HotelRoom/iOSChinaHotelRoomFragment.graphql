@@ -1,0 +1,24 @@
+fragment iOSChinaHotelRoomFragment on HotelRoom {
+	id
+	availabilityAttributes {
+		...iOSChinaHotelRoomAvailabilityAttributesFragment
+	}
+	totalPricing {
+		...iOSChinaHotelRoomTotalPricingFragment
+	}
+	basicInformation {
+		...iOSChinaHotelRoomBasicInformationFragment
+	}
+	rates {
+		...iOSChinaHotelRoomRateFragment
+	}
+	roomDetails {
+		...iOSChinaHotelRoomRoomDetailsFragment
+	}
+	roomAttributes {
+		...iOSChinaHotelRoomAttributeFragment
+	}
+	rateDetails {
+		...iOSChinaHotelRoomRateDetailsFragment
+	}
+}

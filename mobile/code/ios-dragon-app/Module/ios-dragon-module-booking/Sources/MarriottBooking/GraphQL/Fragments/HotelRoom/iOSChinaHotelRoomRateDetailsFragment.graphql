@@ -1,0 +1,51 @@
+fragment iOSChinaHotelRoomRateDetailsFragment on HotelRoomRateDetails {
+    awardPointTotal
+    commissionable
+    description
+    fnaTopOffPoints
+    housingRestricted
+    id
+    isFreeNight
+    isMembersOnly
+    isRedemption
+    lengthOfStay
+    marketCode
+    miniHotelCode
+    name
+    rateModes {
+        ...iOSChinaHotelRoomRateDetailsRateModesCashFragment
+        ...iOSChinaHotelRoomRateDetailsRateModesCashAndPointsFragment
+        ...iOSChinaHotelRoomRateDetailsRateModesPointsFragment
+        ...iOSChinaHotelRoomRateDetailsRateModesPointsPlusCashUpgradeFragment
+    }
+    ratePlanType {
+        ...iOSChinaLookupFragment
+    }
+    startDate
+}
+
+fragment iOSChinaHotelRoomRateDetailsRateModesCashFragment on HotelRoomRateDetailsRateModesCash {
+    roomRate {
+        amount {
+            ...iOSChinaDttMonetaryAmountFragment
+        }
+    }
+}
+
+fragment iOSChinaHotelRoomRateDetailsRateModesCashAndPointsFragment on HotelRoomRateDetailsRateModesCashAndPoints {
+    cashAndPointsPerUnit {
+        ...iOSChinaRateAmountCashAndPointsFragment
+    }
+}
+
+fragment iOSChinaHotelRoomRateDetailsRateModesPointsFragment on HotelRoomRateDetailsRateModesPoints {
+    pointsPerUnit {
+        ...iOSChinaRateAmountPointsFragment
+    }
+}
+
+fragment iOSChinaHotelRoomRateDetailsRateModesPointsPlusCashUpgradeFragment on HotelRoomRateDetailsRateModesPointsPlusCashUpgrade {
+    pointsPlusCashUpgradePerUnit {
+        ...iOSChinaRateAmountCashAndPointsFragment
+    }
+}

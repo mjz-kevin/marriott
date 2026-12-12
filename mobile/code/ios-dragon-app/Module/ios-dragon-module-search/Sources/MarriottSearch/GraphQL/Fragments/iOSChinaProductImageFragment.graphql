@@ -1,0 +1,8 @@
+fragment iOSChinaShopProductImageFragment on ProductImageConnection {
+	edges {
+		node {
+			...iOSChinaShopDacImageFragment
+		}
+	}
+	description
+}

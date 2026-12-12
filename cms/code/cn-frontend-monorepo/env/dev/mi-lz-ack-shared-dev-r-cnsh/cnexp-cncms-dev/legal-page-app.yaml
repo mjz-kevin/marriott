@@ -1,0 +1,65 @@
+appEnv:
+  - name: CN_CMS_SUBGRAPH_URL
+    value: https://dxp-dev.marriott.com.cn/api/subgraph
+  - name: LEGAL_PAGE_STATIC_SLUGS
+    value: personal-information-collection;product-articles;program-terms-and-conditions;terms;china-mainland-privacy-policy-abstract;china-mainland-privacy-policy
+  - name: LEGAL_PAGE_PUBLIC_BASE_PATH
+    value: /legal-pages
+  - name: LEGAL_PAGE_REVALIDATE_SECRET
+    valueFrom:
+      secretKeyRef:
+        key: LEGAL_PAGE_REVALIDATE_SECRET
+        name: dev-legal-page
+  - name: LEGAL_PAGE_PREVIEW_SECRET
+    valueFrom:
+      secretKeyRef:
+        key: LEGAL_PAGE_PREVIEW_SECRET
+        name: dev-legal-page
+  - name: LEGAL_PAGE_DRAFT_MODE_SECRET
+    valueFrom:
+      secretKeyRef:
+        key: LEGAL_PAGE_DRAFT_MODE_SECRET
+        name: dev-legal-page
+
+appReadinessProbe:
+  enabled: false
+
+appLivenessProbe:
+  enabled: false
+
+vault:
+  enabled: true
+  namespace: cnexp-cncms-dev
+  endpoint: 'auth/cncms-nonprod/login'
+  engine_type: kv-v2
+  credential_provider: 'cncms-nonprod'
+  secret_path: 'dev/legal-page'
+  kube_namespace: 'cnexp-cncms-dev'
+  vaultAuthRef: cncms-nonprod-auth
+
+certManager:
+  enabled: true
+
+appProxy:
+  enabled: false
+
+servicemesh:
+  enabled: true
+  ambient:
+    enabled: true
+
+ingress:
+  backendProtocol: http
+  enabled: true
+  hostname: legal-page.cnexp-cncms-dev.dev.ali.marriott.com
+  port: 3000
+  sslPassthrough: false
+  tlsDisabled: false
+
+appImage:
+  port: 3000
+  containerPort: 3000
+  targetPort: 3000
+
+nameOverride: legal-page
+fullnameOverride: legal-page

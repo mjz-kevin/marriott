@@ -1,0 +1,9 @@
+fragment iOSChinaProductSearchByPropertyConnectionFragment on ProductSearchByPropertyConnection {
+	total
+	edges {
+		node {
+			id
+			...iOSChinaHotelRoomFragment
+		}
+	}
+}

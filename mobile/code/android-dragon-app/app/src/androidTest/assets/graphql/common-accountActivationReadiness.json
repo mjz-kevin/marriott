@@ -1,0 +1,18 @@
+{
+	"data": {
+		"accountActivationReadiness": {
+			"__typename": "AccountAlreadyActive",
+			"code": "PROFILE_ALREADY_ACTIVATED_ERROR",
+			"httpStatus": 422,
+			"messages": [{
+				"user": {
+					"type": null,
+					"id": null,
+					"field": "profile.uniqueid.already.activated",
+					"message": "您所输入的会员编号已激活。请登录或<a href=\"/forgotPassword.mi\">重设您的密码</a>。",
+					"details": null
+				}
+			}]
+		}
+	}
+}

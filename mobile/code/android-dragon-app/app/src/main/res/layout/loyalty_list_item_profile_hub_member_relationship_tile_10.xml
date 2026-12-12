@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.account_hub.profile_hub.viewModel.adapter_model.ProfileHubMemberRelationshipTileItem" />
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.loyalty.account_hub.profile_hub.viewModel.adapter_model.ProfileHubMemberRelationshipTileActions" />
+    </data>
+
+    <LinearLayout
+        android:id="@+id/profile_hub_root_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/profile_hub_relationship_linear_parent_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:contentDescription="@{item.contentDescription}"
+            android:gravity="center_vertical|start"
+            android:onClick="@{() -> item.setLifetimeStatusItemClick()}"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/space_large"
+            android:paddingVertical="@dimen/space_medium">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/profile_hub_relationship_text_view"
+                style="@style/Text.Body.XSmall.Inverse"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:drawablePadding="@dimen/space_medium"
+                android:gravity="center_vertical|start"
+                android:importantForAccessibility="no"
+                android:maxLines="1"
+                android:paddingEnd="@dimen/space_medium"
+                android:textColor="@color/base_20"
+                app:drawableStart="@{item.relationshipImage}"
+                app:drawableTint="@color/base_20"
+                app:textWithVisibility="@{item.relationshipText}"
+                tools:drawableStart="@drawable/ic_lifetime_10"
+                tools:drawableTint="@color/black"
+                tools:text="Lifetime Progress"
+                tools:textColor="@color/black"
+                tools:visibility="visible" />
+
+            <LinearLayout
+                android:id="@+id/profile_hub_relationship_linear_button_layout"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_vertical|end"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/profile_hub_total_nights_text_button"
+                    style="@style/Button.Text.Arrow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:drawableEnd="@drawable/ic_arrow_right_small_10"
+                    android:onClick="@{() -> adapterAction.onTotalNightsClicked()}"
+                    android:text="@{item.totalNights}"
+                    android:textColor="@color/base_20"
+                    app:accessibilityRole="@{@string/BUTTON_ADA}"
+                    app:drawableTint="@color/base_20"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:text="212 Nights"
+                    tools:textColor="@color/black"
+                    tools:visibility="visible" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <com.google.android.material.divider.MaterialDivider
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/border_width_thin"
+            android:visibility="@{item.isDividerVisible}"
+            app:dividerColor="#1AEEEEEE"
+            tools:visibility="visible" />
+    </LinearLayout>
+</layout>

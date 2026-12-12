@@ -1,0 +1,20 @@
+fragment iOSChinaDttMonetaryAmountFragment on MonetaryAmount {
+    amount
+    currency
+    decimalPoint
+}
+
+fragment iOSChinaAmountFieldsFragment on MonetaryAmountValues {
+    origin {
+        ...iOSChinaDttMonetaryAmountFragment
+    }
+    locale {
+        ...iOSChinaDttMonetaryAmountFragment
+    }
+}
+
+fragment iOSChinaCodeDescriptionFieldsFragment on Lookup {
+    code
+    description
+}
+

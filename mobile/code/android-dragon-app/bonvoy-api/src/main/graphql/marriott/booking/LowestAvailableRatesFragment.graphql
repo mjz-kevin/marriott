@@ -1,0 +1,19 @@
+fragment LowestAvailableRate on LowestAvailableRate {
+    startDate
+    endDate
+    lengthOfStay
+    rateCategory{
+        type {
+            description
+            code
+        }
+        value
+    }
+    rateAmounts {
+        ...LowestAvailableRateAmount
+    }
+    status {
+        code
+        description
+    }
+}

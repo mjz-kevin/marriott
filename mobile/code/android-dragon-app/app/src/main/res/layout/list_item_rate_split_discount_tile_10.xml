@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.marriott.mrt.R" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.booking.adapter_model.RateSplitDiscountTileItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:focusable="true">
+
+        <View
+            android:id="@+id/rate_variations_divider"
+            style="@style/Divider.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/border_width_thin"
+            android:visibility="@{item.dividerVisible}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/item_rate_split_discount_date"
+            style="@style/Text.Label.Small.Alternate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:layout_marginEnd="@dimen/space_large"
+            android:ellipsize="end"
+            android:maxLines="2"
+            app:layout_constraintEnd_toStartOf="@+id/item_rate_split_discount_original_cost"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/rate_variations_divider"
+            app:text="@{item.date}"
+            tools:text="Jan 23 - 24" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/item_rate_split_discount_original_cost"
+            style="@style/Text.Label.Small.Alternate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:contentDescription="@{item.originalRateContentDescription}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/rate_variations_divider"
+            app:strikeThrough="@{item.discountAmount != null}"
+            app:text="@{item.originalRate}"
+            tools:text="35,000 Points" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/item_rate_split_discount_reason"
+            style="@style/Text.Body.XSmall.Alternate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:layout_marginEnd="@dimen/space_large"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text="@{item.discountReason}"
+            android:visibility="@{item.discountAmount != null}"
+            app:layout_constraintEnd_toStartOf="@+id/item_rate_split_discount_amount"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/item_rate_split_discount_date"
+            tools:text="@string/SUMMARY_CHARGES_DISCOUNT_AWARD_USED" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/item_rate_split_discount_amount"
+            style="@style/Text.Body.XSmall.Alternate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:contentDescription="@{item.discountAmountContentDescription}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/item_rate_split_discount_original_cost"
+            app:placeholderValueWithVisibility="@{item.discountAmount}"
+            app:stringResourceId="@{R.string.SUMMARY_CHARGES_DISCOUNT_TEXT}"
+            tools:text="-25,000 Points" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/item_rate_split_discount_actual_cost_label"
+            style="@style/Text.Body.XSmall.Alternate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:layout_marginEnd="@dimen/space_large"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text="@{item.actualAmountLabel}"
+            android:visibility="@{item.actualAmount != null}"
+            app:layout_constraintEnd_toStartOf="@+id/item_rate_split_discount_actual_cost"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/item_rate_split_discount_reason"
+            tools:text="@string/SUMMARY_CHARGES_UPGRADE_COST" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/item_rate_split_discount_actual_cost"
+            style="@style/Text.Body.XSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@{item.actualAmountContentDescription}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/item_rate_split_discount_amount"
+            app:textWithVisibility="@{item.actualAmount}"
+            tools:text="10,000 Points" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

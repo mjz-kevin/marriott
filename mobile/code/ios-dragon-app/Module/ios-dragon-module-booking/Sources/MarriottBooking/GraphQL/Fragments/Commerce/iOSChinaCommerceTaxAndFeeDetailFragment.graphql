@@ -1,0 +1,7 @@
+fragment iOSChinaCommerceTaxAndFeeDetailFragment on CommerceTaxAndFeeDetail {
+    code
+    description
+    amount {
+        ...iOSChinaDttMonetaryAmountFragment
+    }
+}

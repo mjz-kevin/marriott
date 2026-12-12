@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="labelText" format="string" />
+    <attr name="isLoading" format="boolean" />
+
+    <declare-styleable name="DottedProgressBar">
+        <attr name="progressDotColor" format="color" />
+        <attr name="progressDotRadius" format="dimension" />
+        <attr name="progressDotBounceRadius" format="dimension" />
+        <attr name="progressDotSpacing" format="dimension" />
+        <attr name="progressNumberOfDots" format="integer" />
+        <attr name="isBouncingProgress" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="MListCommonAttributes">
+        <attr name="headingText" format="string|reference" />
+        <attr name="bodyText" format="string|reference" />
+        <attr name="bodyTextStyle" format="reference" />
+        <attr name="horizontalDividerVisible" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="MListSwitchView">
+        <attr name="headingText" />
+        <attr name="bodyText" />
+        <attr name="imageIcon" format="reference" />
+        <attr name="controlSwitchChecked" format="boolean" />
+        <attr name="horizontalDividerVisible" />
+        <attr name="contentDescriptionSwitch" format="string" />
+    </declare-styleable>
+
+    <declare-styleable name="MListLinkView">
+        <attr name="overlineText" format="string|reference" />
+        <attr name="bodyText" />
+        <attr name="headerOneText" format="string|reference" />
+        <attr name="headerTwoText" format="string|reference" />
+        <attr name="badgeCounterNumber" format="integer" />
+        <attr name="textLabelText" format="string|reference" />
+        <attr name="textBodyTextStyle" format="reference" />
+        <attr name="headerOneStyle" format="reference" />
+        <attr name="startImageIcon" format="reference" />
+        <attr name="endImageIcon" format="reference" />
+        <attr name="horizontalDividerVisible" />
+        <attr name="badgeVisible" format="boolean" />
+        <attr name="contentDescriptionBadge" format="string" />
+        <attr name="startImageIconTintColor" format="reference" />
+        <attr name="centerAlignImageToHeaderBodyLabel" format="boolean" />
+        <attr name="alignStartImageToHeader" format="boolean" />
+        <attr name="mrtAutoTextSizeType" format="integer" />
+        <attr name="mrtMaxLines" format="integer" />
+        <attr name="bodyTextMaxLines" format="integer" />
+        <attr name="bodyPaddingTop" format="reference" />
+    </declare-styleable>
+
+    <declare-styleable name="MImageListLinkView">
+        <attr name="headerText" format="string|reference" />
+        <attr name="descriptionText" format="string|reference" />
+        <attr name="tertiaryButtonText" format="string|reference" />
+        <attr name="headerStyle" format="reference" />
+        <attr name="headerClickable" format="boolean" />
+        <attr name="descriptionStyle" format="reference" />
+        <attr name="imageUrl" format="string|reference" />
+        <attr name="imageRes" format="reference" />
+        <attr name="imageSize" format="dimension" />
+        <attr name="startImageIcon" />
+        <attr name="endImageIcon" />
+        <attr name="horizontalDividerVisible" />
+    </declare-styleable>
+
+    <declare-styleable name="MListToggleView">
+        <attr name="headerOneText" />
+        <attr name="headerTwoText" />
+        <attr name="headerTextStyle" format="reference" />
+        <attr name="contentDescriptionHidden" format="string" />
+        <attr name="contentDescriptionToggleToHide" format="string" />
+        <attr name="contentDescriptionToggleToShow" format="string" />
+        <attr name="startImageIcon" />
+        <attr name="isTextHidden" format="boolean" />
+        <attr name="imageIconTintColor" format="reference" />
+    </declare-styleable>
+
+    <declare-styleable name="RewardsLevelArcView">
+        <attr name="rewards_meter_color" format="color" />
+        <attr name="rewards_meter_fill_color" format="color" />
+        <attr name="rewards_meter_no_points_color" format="color" />
+        <attr name="rewards_meter_min_value" format="integer" />
+        <attr name="rewards_meter_max_value" format="integer" />
+        <attr name="rewards_meter_value" format="integer" />
+        <attr name="rewards_meter_text_color" format="color" />
+    </declare-styleable>
+
+    <declare-styleable name="RewardsLevelArcRedesignView">
+        <attr name="redesign_rewards_meter_color" format="color" />
+        <attr name="redesign_rewards_meter_fill_color" format="color" />
+        <attr name="redesign_rewards_meter_no_points_color" format="color" />
+        <attr name="redesign_rewards_meter_min_value" format="integer" />
+        <attr name="redesign_rewards_meter_max_value" format="integer" />
+        <attr name="redesign_rewards_meter_value" format="integer" />
+        <attr name="redesign_rewards_meter_text_color" format="color" />
+    </declare-styleable>
+
+    <declare-styleable name="MSideBySideTextView">
+        <attr name="titleText" format="string|reference" />
+        <attr name="valueText" format="string|reference" />
+        <attr name="titleStyle" format="reference" />
+        <attr name="valueStyle" format="reference" />
+        <attr name="contentDescriptionTitle" format="string|reference" />
+        <attr name="contentDescriptionValue" format="string|reference" />
+    </declare-styleable>
+
+    <declare-styleable name="MProgressBar">
+        <attr name="title" format="string" />
+        <attr name="progress" format="integer" />
+        <attr name="limit" format="integer" />
+        <attr name="drawable" format="reference" />
+    </declare-styleable>
+    <declare-styleable name="MListItemView">
+        <attr name="header1Text" format="string" />
+        <attr name="header2Text" format="string" />
+        <attr name="labelText" />
+        <attr name="header1Style" format="reference" />
+        <attr name="header2Style" format="reference" />
+        <attr name="labelStyle" format="reference" />
+        <attr name="icon" format="reference" />
+        <attr name="dividerVisibility" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="MProgressButton">
+        <attr name="buttonText" format="string" />
+        <attr name="buttonStartText" format="string" />
+        <attr name="buttonEndText" format="string" />
+        <attr name="loadingText" format="string" />
+        <attr name="contentDescriptionLoading" format="string" />
+        <attr name="textColor" format="color" />
+        <attr name="textStyle" format="reference" />
+        <attr name="isLoading" />
+        <attr name="buttonMaxWidth" format="dimension" />
+    </declare-styleable>
+
+    <declare-styleable name="MListInlineAddressView">
+        <attr name="addressOverlineText" format="string" />
+        <attr name="addressHeader1Text" format="reference" />
+        <attr name="addressHeader2Text" format="reference" />
+        <attr name="addressHeader1Style" format="reference" />
+        <attr name="addressHeader2Style" format="reference" />
+        <attr name="addressHeader2BrandCode" format="reference" />
+        <attr name="addressDividerVisibility" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="MChipFilter">
+        <attr name="chipCounter" format="integer" />
+        <attr name="chipLabel" format="string" />
+        <attr name="chipActivatedText" format="string" />
+        <attr name="chipIconDescription" format="string" />
+        <attr name="chipIconImage" format="reference" />
+        <attr name="chipEndIconImage" format="reference" />
+        <attr name="chipRemoveStrokeColor" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="MQuickActionCard">
+        <attr name="actionIcon" format="reference" />
+        <attr name="actionTitle" format="string" />
+        <attr name="actionBrandCode" format="string" />
+        <attr name="actionPrimary" format="boolean" />
+        <attr name="actionIconTintColor" format="reference" />
+        <attr name="actionTextStyle" format="reference" />
+        <attr name="actionCardBackgroundColor" format="reference" />
+    </declare-styleable>
+
+    <declare-styleable name="MTextInputButton">
+        <attr name="buttonIcon" format="reference" />
+        <attr name="buttonIconTint" />
+        <attr name="selectionText" format="string" />
+        <attr name="selectionTextStyle" format="reference" />
+        <attr name="hintText" format="string" />
+        <attr name="hintTextStyle" format="reference" />
+        <attr name="labelText" />
+        <attr name="labelTextStyle" format="reference" />
+        <attr name="labelColor" format="reference" />
+        <attr name="showLabel" format="boolean" />
+        <attr name="isLoading" />
+        <!-- enables support for tools attributes -->
+        <attr name="android:text" />
+    </declare-styleable>
+
+    <declare-styleable name="MSearchInputButton">
+        <attr name="locationText" format="string" />
+        <attr name="locationTextStyle" format="reference" />
+        <attr name="optionsText" format="string" />
+        <attr name="optionsTextStyle" format="reference" />
+        <attr name="buttonIconTint" />
+        <attr name="isLoading" />
+    </declare-styleable>
+
+    <declare-styleable name="CardCenteredView">
+        <attr name="cardCenteredHeaderStyle" format="reference" />
+        <attr name="cardCenteredHeader" format="string" />
+        <attr name="cardCenteredSubtitleBodyStyle" format="reference" />
+        <attr name="cardCenteredBody" format="string" />
+        <attr name="cardCenteredButtonText" format="string" />
+        <attr name="isButtonPrimary" format="boolean" />
+        <attr name="cardCenteredButtonStylePrimarySmall" format="reference" />
+        <attr name="cardCenteredButtonStyleWithArrow" format="reference" />
+    </declare-styleable>
+
+</resources>

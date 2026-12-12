@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.loyalty.sign_in.sub_features.join.adapter_items.BodyConsentLinkItem" />
+    </data>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:autoSizeTextType="none"
+        android:lineHeight="@dimen/text_size_body_large"
+        android:lineSpacingExtra="8sp"
+        android:paddingHorizontal="@dimen/space_xlarge"
+        android:paddingTop="@dimen/border_radius_sm"
+        android:paddingBottom="@dimen/border_width_medium"
+        android:text="@{item.content}"
+        android:textColor="@{item.textColor}"
+        app:linkContent="@{item.content}"
+        app:linkList="@{item.linkList}"
+        app:onHyperlinkClick="@{item::onHyperlinkClick}"
+        android:textAppearance="@{item.textStyle}"
+        tools:text="@string/KOREAN_CONSENT_ALL_SUBTITLE"
+        tools:textAppearance="@style/Text.Body.XSmall"/>
+
+</layout>

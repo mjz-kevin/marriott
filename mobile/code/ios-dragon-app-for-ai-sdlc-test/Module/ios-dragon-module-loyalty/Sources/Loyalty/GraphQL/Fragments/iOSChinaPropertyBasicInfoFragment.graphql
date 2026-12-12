@@ -1,0 +1,53 @@
+fragment iOSChinaPropertyBasicInfoFragment on Hotel {
+    id
+    basicInformation {
+        name
+        brand {
+            id
+        }
+        hasFitness
+        hasGolf
+        hasSpa
+        resort
+        latitude
+        longitude
+
+    }
+    policies {
+        petsAllowed
+    }
+    contactInformation {
+        address {
+            city
+            stateProvince {
+                code
+            }
+            country {
+                code
+            }
+        }
+    }
+    reviews {
+        numberOfReviews {
+            count
+            ratingSummary {
+                rating
+            }
+        }
+    }
+    media {
+      primaryImage {
+        edges {
+          node {
+            imageUrls {
+              classicHorizontal
+            }
+            imageSrc
+            title
+            caption
+            isPrimary
+          }
+        }
+      }
+    }
+}

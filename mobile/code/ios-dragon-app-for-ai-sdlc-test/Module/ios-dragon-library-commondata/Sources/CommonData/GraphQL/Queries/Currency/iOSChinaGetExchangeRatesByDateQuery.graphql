@@ -1,0 +1,7 @@
+query iOSChinaGetExchangeRatesByDateQuery($date: String) {
+  exchangeRatesByDate(date: $date) {
+    outputCurrencyDecimalPoint
+    outputCurrencyExchangeRate
+    outputCurrencyISOCode
+  }
+}

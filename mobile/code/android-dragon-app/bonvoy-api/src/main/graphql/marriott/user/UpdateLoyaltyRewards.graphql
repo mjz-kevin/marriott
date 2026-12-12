@@ -1,0 +1,7 @@
+mutation androidUpdateLoyaltyRewards($input: UpdateLoyaltyRewardsInput!) {
+    updateLoyaltyRewards(input: $input) {
+        status {
+            ... responseStatus
+        }
+    }
+}

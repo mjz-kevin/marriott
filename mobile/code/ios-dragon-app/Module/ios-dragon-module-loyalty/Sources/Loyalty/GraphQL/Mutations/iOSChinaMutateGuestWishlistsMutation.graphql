@@ -1,0 +1,7 @@
+mutation iOSChinaMutateGuestWishlistsMutation($input: CreateCustomerWishlistInput!) {
+  createCustomerWishlist(input: $input) {
+    status {
+      ...iOSChinaStatusFragment
+    }
+  }
+}

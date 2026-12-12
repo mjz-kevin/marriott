@@ -1,0 +1,15 @@
+fragment responseStatus on ResponseStatus{
+    code
+    httpStatus
+    messages {
+        dev {
+            ...responseMessage
+        }
+        user {
+            ...responseMessage
+        }
+        ops {
+            ...responseMessage
+        }
+    }
+}

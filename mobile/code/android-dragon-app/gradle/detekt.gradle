@@ -1,0 +1,28 @@
+/**
+ * Detekt Code Analysis
+ */
+apply plugin: 'io.gitlab.arturbosch.detekt'
+
+detekt {
+    buildUponDefaultConfig = true
+    allRules = true
+    parallel = true
+    ignoreFailures = false
+    autoCorrect = false
+    source = files(projectDir)
+    baseline = file("$projectDir/detekt/baseline.xml")
+    config = files("$rootDir/config/detekt/detekt.yml")
+}
+
+tasks.named('detekt') {
+    exclude '**/build/**'
+    exclude '**/generated/**'
+    exclude '**/generated/source/**'
+    exclude '**/generated/ksp/**'
+    exclude '**/generated/captures/**'
+}
+
+dependencies {
+    detektPlugins(project(":detekt"))
+    detektPlugins libs.detekt.formatting
+}

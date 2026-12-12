@@ -1,0 +1,71 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.base.CarouselBaseTileActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.ui.common.recycler_view.adapter_model.base.CarouselBaseTileListItem" />
+    </data>
+
+    <merge>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/carousel_header_with_view_all_tile_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xlarge"
+            android:visibility="@{item.viewAllCarouselHeader}"
+            tools:visibility="visible">
+
+            <View
+                android:id="@+id/carousel_header_divider_view"
+                style="@style/Divider.Horizontal"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/border_width_thin"
+                android:layout_marginBottom="@dimen/space_large"
+                android:visibility="@{item.showHeaderDivider}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/carousel_header_title_text_view"
+                style="@style/Text.Overline"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/space_xlarge"
+                android:maxLines="2"
+                android:paddingVertical="@dimen/space_large"
+                android:text="@{item.categoryTitleText}"
+                android:visibility="@{item.includeHeader}"
+                app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+                app:layout_constraintEnd_toStartOf="@id/carousel_header_view_all_button"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/carousel_header_divider_view"
+                tools:text="Promotions" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/carousel_header_view_all_button"
+                style="@style/Button.Text.Arrow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:onClick="@{()->adapterAction.onViewAllClicked(item.tileItemType)}"
+                android:paddingVertical="@dimen/space_large"
+                android:text="@string/VIEW_ALL_TITLE"
+                android:visibility="@{item.viewAllVisibility}"
+                app:accessibilityRole="@{@string/BUTTON_ADA}"
+                app:applyMinTouchTarget="@{true}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/carousel_header_divider_view" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </merge>
+
+</layout>

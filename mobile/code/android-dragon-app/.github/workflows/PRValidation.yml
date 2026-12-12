@@ -1,0 +1,157 @@
+name: PR Validation
+
+on:
+  workflow_dispatch:
+  # pull_request:
+  #   types: [synchronize, opened, reopened, ready_for_review]
+  #   branches:
+  #     - dev
+  #     - 'release_v**'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  secretKeyFile: secret_android_api_keys.json
+  vaultNameSpace: 'bonvoy-app-prod'
+  vaultSecretGroup: 'bonvoy-android'
+jobs:
+  Skip_Validation_If_PR_in_Draft:
+    name: Check if PR is in Draft
+    runs-on: [ self-hosted, AWS-Mac-Silicon-Android ]
+    timeout-minutes: 1
+    steps:
+      - name: Draft PR
+        id: draft_pr
+        run: |
+          if [ "${{github.event.pull_request.draft}}" == "true" ] ; then
+            echo "Your pull request is currently in draft. We will not execute the validation until it is open. You're good to go.".
+            echo "::notice title=DRAFT PR::Your pull request is currently in draft. We will not execute the validation until it is open. You're good to go."
+             echo "draft=true" >> $GITHUB_OUTPUT
+          else
+            echo "draft=false" >> $GITHUB_OUTPUT
+          fi
+    outputs:
+        draft: ${{ steps.draft_pr.outputs.draft }}
+  Validate_Files:
+    name: Check Files if PR Validation is Required
+    needs: Skip_Validation_If_PR_in_Draft
+    if :  ${{ needs.Skip_Validation_If_PR_in_Draft.outputs.draft == 'false' }}
+    runs-on: [ self-hosted, AWS-Mac-Silicon-Android ]
+    steps:
+      - name: Check out Branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth : 0
+      - name: Fetch ${{ github.event.pull_request.base.ref }} Branch
+        run: git fetch origin ${{ github.event.pull_request.base.ref }} --prune
+
+      - name: Check Files for Validation
+        id: check_validation
+        run: |
+          if [ -f ".github/scripts/check_code_changes.sh" ]; then
+            echo " Required script file exists"
+            .github/scripts/check_code_changes.sh -b remotes/origin/${{ github.event.pull_request.base.ref }} -p origin/${{ github.event.pull_request.head.ref }} -e "kt,java,xml,aar,jar,graphql,gradle,properties,pro,toml"
+          else
+            echo "::error::Required script file doesn't exist"
+            echo "validated=true" >> $GITHUB_OUTPUT
+          fi
+    outputs:
+       validation: ${{ steps.check_validation.outputs.validated }}
+  PR_Validation:
+    name: Validate PR
+    runs-on: [ self-hosted, AWS-Mac-Silicon-Android ]
+    needs: Validate_Files
+    #if : needs.Validate_Files.output.validated == true
+    if :  ${{ needs.Validate_Files.outputs.validation == 'true' }}
+    steps:
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 16
+
+      - name: Check out Branch
+        uses: actions/checkout@v4
+
+      - name: set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Local Setup JDK
+        run: |
+          .github/scripts/add-jdk-certs.sh
+           echo "Target Branch : ${{ github.event.pull_request.base.ref }}"
+           echo "PR Branch : ${{ github.event.pull_request.head.ref }}"
+
+      - name: Setup Android SDK
+        uses: mobile/setup-android@main
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Install PIP Upgrades
+        run: |
+          pip3 install requests
+
+      - name: Update Branch from Target
+        run: |
+          python3 .github/scripts/branch_update.py --target_branch ${{ github.event.pull_request.base.ref }}
+
+      - name: Perform Package Size Checks
+        run: |
+          echo "Perform Size Checks..."
+          python3 .github/scripts/check-asset-size.py --cpath ${{github.workspace}} ${{vars.APP_SIZE_RESTRICTIONS}}
+
+      - name: Call Vault to fetch API Secrets
+        run: |
+          ${{github.workspace}}/.github/scripts/VaultSecret.sh -r ${{ secrets.VAULT_ROLE_ID }} -s ${{ secrets.VAULT_SECRET_ID }} -n ${{env.vaultNameSpace}} -S ${{env.vaultSecretGroup}} -o ${{env.secretKeyFile}}
+
+      - name: Perform Detekt Static Code Analysis
+        id: detekt_step
+        run: ./gradlew clean detektAll
+
+      - name: Process Detekt Results
+        uses: github/codeql-action/upload-sarif@v2
+        if: success() || failure()
+        with:
+          sarif_file: build/reports/detekt/detekt.sarif
+          category: analysis
+
+      - name: Perform Unit Test Check
+        id: unit_test_step
+        if: steps.detekt_step.outcome == 'success'
+        run: ./gradlew jacocoCoverage
+
+      - name: Publish Unit Test Report
+        uses: mobile/action-junit-report@v3
+        if: success() || failure()
+        with:
+          report_paths: '**/build/test-results/*/TEST-*.xml'
+
+      - name: Add Unit Test Coverage
+        uses: mobile/jacoco-report@v1.6.1
+        with:
+          paths: ${{ github.workspace }}/**/build/coverage-report/jacocoTestReport.xml
+          token: ${{ github.token }}
+          update-comment: true
+          title: Code Coverage Report
+          min-coverage-overall: 10
+          min-coverage-changed-files: 50
+          pass-emoji: ':+1:'
+          fail-emoji: ':-1:'
+          continue-on-error: true
+
+      - name: Perform Lint Check
+        id: lint_step
+        if: ${{ (steps.unit_test_step.outcome == 'success') && (steps.detekt_step.outcome == 'success')}}
+        run: ./gradlew clean lintOneTstDebug --no-build-cache
+
+      - name: Format Lint Results
+        uses: github/codeql-action/upload-sarif@v2
+        if: ${{ (steps.unit_test_step.outcome == 'success') && (steps.detekt_step.outcome == 'success') && (steps.lint_step.outcome == 'success')}}
+        with:
+          sarif_file: app/build/reports/lint-results-oneTstDebug.sarif
+          category: lint

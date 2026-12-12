@@ -1,0 +1,7 @@
+mutation iOSChinaMutateAmbassadorPersonalInfoPreferencesMutation($input: SaveCustomerPreferencePersonalInfoInput!) {
+    saveCustomerPersonalInfoPreferences(input: $input) {
+        status {
+            ...iOSChinaLoyaltyResponseStatusFragment
+        }
+    }
+}

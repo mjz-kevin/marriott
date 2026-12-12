@@ -1,0 +1,44 @@
+mutation androidAddGiftCard($input: CommercePaymentGiftCardAddCardInput!) {
+    commerce {
+        payment {
+            giftcard {
+                addCard(input: $input)  @contentError(
+                    options: {
+                        overrides: [
+                            {
+                                codesToReplace: ["fallback"]
+                                replaceWithCode: "LOY-MOB-GC-404"
+                            }
+                        ]
+                    }
+                ) {
+                    ... on CommercePaymentGiftCardAddCardSuccess {
+                        cards {
+                            edges {
+                                node {
+                                    cardCurrency
+                                    cardCurrencyCode
+                                    cardISO
+                                    cardStatus
+                                    certificateBalance
+                                    certificateExpirationDate
+                                    hasHoldNotLost
+                                    isStoredValue
+                                    serialNumber
+                                }
+                            }
+                        }
+                    }
+                    ... on ResponseError {
+                        code
+                        httpStatus
+                        errors {
+                            code
+                            message
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

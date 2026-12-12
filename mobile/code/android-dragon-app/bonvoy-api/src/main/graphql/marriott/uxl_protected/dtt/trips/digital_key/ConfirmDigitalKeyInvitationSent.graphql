@@ -1,0 +1,14 @@
+mutation androidConfirmDigitalKeyInvitationSent($input: HotelOpsConfirmDigitalKeyInvitationSentInput!) {
+    hotelOperations {
+        guestServices {
+            confirmDigitalKeyInvitationSent(input: $input) {
+                ...AndroidDttResponseStatus
+                ... on HotelOpsConfirmDigitalKeyInvitationSentErrors {
+                    responseErrors: errors {
+                        ...AndroidDttResponseStatus
+                    }
+                }
+            }
+        }
+    }
+}

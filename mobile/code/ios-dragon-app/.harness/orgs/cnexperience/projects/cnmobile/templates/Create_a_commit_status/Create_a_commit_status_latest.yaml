@@ -1,0 +1,45 @@
+template:
+  name: Create a commit status
+  identifier: Create_a_commit_status
+  versionLabel: latest
+  type: StepGroup
+  projectIdentifier: cnmobile
+  orgIdentifier: cnexperience
+  tags: {}
+  spec:
+    stageType: CI
+    variables:
+      - name: GITHUB_TOKEN
+        type: String
+        description: ""
+        required: true
+        value: <+input>
+      - name: COMMIT_STATE
+        type: String
+        description: ""
+        required: true
+        value: <+input>.allowedValues(error,failure,pending,success)
+    steps:
+      - step:
+          type: Run
+          name: Create a commit status
+          identifier: Create_a_commit_status
+          spec:
+            shell: Bash
+            command: |-
+              export HTTPS_PROXY=$HARNESS_HTTPS_PROXY
+              curl \
+                -v --no-progress-meter --fail-with-body \
+                -H 'Accept: application/vnd.github+json' \
+                -H 'Authorization: Bearer <+stepGroup.variables.GITHUB_TOKEN>' \
+                -H 'X-GitHub-Api-Version: 2022-11-28' \
+                "https://git.marriott.com/api/v3/repos/<+org.name>/<+pipeline.repo>/statuses/$CI_COMMIT_SHA" \
+                -d '{"state":"<+stepGroup.variables.COMMIT_STATE>","context":"Harness Pipeline","description":"configuration: <+pipeline.variables.buildConfiguration>","target_url":"<+pipeline.executionUrl>"}'
+          when:
+            stageStatus: All
+    failureStrategies:
+      - onFailure:
+          errors:
+            - AllErrors
+          action:
+            type: Ignore

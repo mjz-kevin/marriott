@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="&quot;Microsoft YaHei&quot;, Arial, sans-serif" data-pptx-page-role="content">
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#F2F4F7"/>
+  <rect id="header-band" data-pptx-role="decoration" x="0" y="0" width="1280" height="200" fill="#00338D"/>
+
+  <g id="header" data-pptx-bounds="60 48 900 140">
+    <rect x="64" y="58" width="6" height="128" fill="#00B8F5"/>
+    <text x="88" y="76" font-size="16" font-weight="bold" fill="#00B8F5">04 可行性验证</text>
+    <text x="88" y="134" font-size="38" font-weight="bold" fill="#FFFFFF">REST API 方式可行：4 个系统都支持个人凭证</text>
+    <text x="88" y="176" font-size="22" fill="#C9D9F0">Jira、Confluence、Harness、GitHub、Figma 均已用本人凭证实测</text>
+  </g>
+
+  <g id="chapter-tracker" data-pptx-bounds="984 56 240 48">
+    <line x1="1000" y1="70" x2="1200" y2="70" stroke="#5C7AB8" stroke-width="2"/>
+    <g fill="#C9D9F0"><circle cx="1000" cy="70" r="6"/><circle cx="1050" cy="70" r="6"/><circle cx="1100" cy="70" r="6"/></g>
+    <circle cx="1150" cy="70" r="6" fill="#00B8F5"/>
+    <circle cx="1200" cy="70" r="6" fill="#FFFFFF" stroke="#5C7AB8" stroke-width="2"/>
+    <g font-size="14" fill="#C9D9F0" text-anchor="middle">
+      <text x="1000" y="96">背景</text><text x="1050" y="96">方案</text><text x="1100" y="96">身份</text><text x="1150" y="96" fill="#00B8F5">可行性</text><text x="1200" y="96">排期</text>
+    </g>
+  </g>
+
+  <g id="prototype-results" data-pptx-bounds="60 212 448 360">
+    <text x="64" y="232" font-size="16" font-weight="bold" fill="#5B6675">原型实测（真实凭证）</text>
+    <rect x="64" y="248" width="436" height="316" fill="#FFFFFF"/>
+    <!-- icon: tabler-outline/circle-check -->
+  <g transform="translate(84, 270) scale(1.16667)" fill="none" stroke="#00A3A1" stroke-width="2">
+    <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+    <path d="M9 12l2 2l4 -4" />
+  </g>
+    <!-- icon: tabler-outline/circle-check -->
+  <g transform="translate(84, 370) scale(1.16667)" fill="none" stroke="#00A3A1" stroke-width="2">
+    <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+    <path d="M9 12l2 2l4 -4" />
+  </g>
+    <!-- icon: tabler-outline/circle-check -->
+  <g transform="translate(84, 470) scale(1.16667)" fill="none" stroke="#00A3A1" stroke-width="2">
+    <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+    <path d="M9 12l2 2l4 -4" />
+  </g>
+    <g font-size="18" font-weight="bold" fill="#1B1F24">
+      <text x="124" y="291">Jira / Confluence 查询成功</text>
+      <text x="124" y="391">Harness、GitHub、Figma 查询成功</text>
+      <text x="124" y="491">每次调用都写审计日志</text>
+    </g>
+    <g font-size="14" fill="#5B6675">
+      <text x="124" y="317">用本人 Atlassian API token 调 REST API</text>
+      <text x="124" y="417">本人凭证调用；Harness 查到 54 条流水线</text>
+      <text x="124" y="517" font-family="Consolas, &quot;Microsoft YaHei&quot;, monospace">sub · agent · tool · outcome</text>
+    </g>
+  </g>
+
+  <g id="auth-matrix" data-pptx-bounds="524 212 700 360">
+    <text x="532" y="232" font-size="16" font-weight="bold" fill="#5B6675">各系统 REST API 接入方式</text>
+    <rect x="532" y="248" width="684" height="48" fill="#FFFFFF"/>
+    <g font-size="16" font-weight="bold" fill="#1B1F24">
+      <text x="548" y="278">系统</text><text x="680" y="278">个人凭证</text><text x="880" y="278">REST 调用方式</text><text x="1158" y="278" text-anchor="middle">状态</text>
+    </g>
+    <g stroke="#C9D2DD" stroke-width="1">
+      <line x1="532" y1="362" x2="1216" y2="362"/><line x1="532" y1="428" x2="1216" y2="428"/>
+      <line x1="532" y1="494" x2="1216" y2="494"/><line x1="532" y1="560" x2="1216" y2="560"/>
+    </g>
+    <g font-size="16" font-weight="bold" fill="#1B1F24">
+      <text x="548" y="335">Harness</text><text x="548" y="401">GitHub 企业版</text><text x="548" y="467">Atlassian</text><text x="548" y="533">Figma</text>
+    </g>
+    <g font-size="16" fill="#4A5563">
+      <text x="680" y="335">API Key</text><text x="680" y="401">PAT</text>
+      <text x="680" y="467">邮箱 + API token</text><text x="680" y="533">PAT</text>
+      <text x="880" y="335">x-api-key 请求头</text><text x="880" y="401">Bearer · GHES API</text>
+      <text x="880" y="467">Basic 认证</text><text x="880" y="533">X-Figma-Token 请求头</text>
+    </g>
+    <rect x="1112" y="312" width="92" height="32" fill="#00A3A1"/>
+    <rect x="1112" y="378" width="92" height="32" fill="#00A3A1"/>
+    <rect x="1112" y="444" width="92" height="32" fill="#00A3A1"/>
+    <rect x="1112" y="510" width="92" height="32" fill="#00A3A1"/>
+    <g font-size="14" font-weight="bold" fill="#1B1F24" text-anchor="middle">
+      <text x="1158" y="333" fill="#FFFFFF">已实测</text><text x="1158" y="399" fill="#FFFFFF">已实测</text>
+      <text x="1158" y="465" fill="#FFFFFF">已实测</text><text x="1158" y="531" fill="#FFFFFF">已实测</text>
+    </g>
+  </g>
+
+  <g id="conclusion" data-pptx-bounds="60 584 1164 52">
+    <rect x="64" y="588" width="1152" height="44" fill="#FFFFFF"/>
+    <rect x="64" y="588" width="4" height="44" fill="#005EB8"/>
+    <text x="88" y="617" font-size="18" fill="#1B1F24"><tspan font-weight="bold" fill="#005EB8">结论</tspan>　4 个系统都能用个人凭证直连 REST，无需代管 OAuth；工作量主要在逐个实现工具</text>
+  </g>
+
+  <g id="footer" data-pptx-bounds="60 640 1164 44">
+    <line x1="64" y1="648" x2="1216" y2="648" stroke="#C9D2DD" stroke-width="1"/>
+    <text x="64" y="676" font-size="14" fill="#5B6675">来源：原型实测（各系统本人真实凭证）</text>
+    <text x="1216" y="676" font-size="14" fill="#5B6675" text-anchor="end">04</text>
+  </g>
+</svg>

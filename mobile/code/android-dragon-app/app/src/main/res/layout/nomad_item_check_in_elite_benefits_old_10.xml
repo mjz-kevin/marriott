@@ -1,0 +1,145 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.check_in_legacy.adapter.CheckInEliteBenefitsItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/check_in_elite_background"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/space_xlarge"
+        android:importantForAccessibility="no"
+        android:paddingBottom="@dimen/space_xlarge"
+        tools:background="@drawable/ic_member_card_platinum_10">
+
+        <androidx.constraintlayout.widget.Group
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="@{item.showComplimentaryUpgrade}"
+            app:constraint_referenced_ids="check_in_elite_upgrade_title, check_in_elite_upgrade_subtitle" />
+
+        <androidx.constraintlayout.widget.Group
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="@{item.showLateCheckOut}"
+            app:constraint_referenced_ids="check_in_elite_late_checkout_title, check_in_elite_late_checkout_subtitle" />
+
+        <androidx.constraintlayout.widget.Group
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="@{item.showArrivalGift}"
+            app:constraint_referenced_ids="check_in_elite_arrival_gift_subtitle, check_in_elite_arrival_gift_title" />
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_star_10"
+            app:layout_constraintEnd_toStartOf="@id/end_header_guideline"
+            app:layout_constraintTop_toTopOf="@+id/check_in_elite_benefits_level"
+            app:tint="@color/icon_default_inverse" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/end_header_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_end="@dimen/space_xlarge" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/start_header_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_begin="@dimen/space_xlarge" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/check_in_elite_benefits_level"
+            style="@style/Text.Overline.Alternate.Inverse"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            android:text="@{item.eliteBenefitsTitle}"
+            app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+            app:layout_constraintStart_toStartOf="@+id/start_header_guideline"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Elite Benefit" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/check_in_elite_upgrade_title"
+            style="@style/Text.SubTitle.Large.Inverse"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xlarge"
+            android:text="@string/STAY_CHECK_IN_ELITE_UPGRADE_TITLE"
+            app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+            app:layout_constraintEnd_toStartOf="@id/end_header_guideline"
+            app:layout_constraintStart_toEndOf="@id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/check_in_elite_benefits_level" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/check_in_elite_upgrade_subtitle"
+            style="@style/Text.Body.Small.Inverse"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:text="@string/STAY_CHECK_IN_ELITE_REWARDS_UPGRADE_SUBTITLE"
+            app:layout_constraintEnd_toStartOf="@id/end_header_guideline"
+            app:layout_constraintStart_toEndOf="@id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/check_in_elite_upgrade_title" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/check_in_elite_late_checkout_title"
+            style="@style/Text.SubTitle.Large.Inverse"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            android:text="@string/STAY_CHECK_IN_ELITE_REWARDS_REQUEST_LATE_CHECKOUT_TITLE"
+            app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+            app:layout_constraintEnd_toStartOf="@id/end_header_guideline"
+            app:layout_constraintStart_toEndOf="@id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/check_in_elite_upgrade_subtitle" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/check_in_elite_late_checkout_subtitle"
+            style="@style/Text.Body.Small.Inverse"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:text="@{item.lateCheckoutMessage}"
+            app:layout_constraintEnd_toStartOf="@id/end_header_guideline"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toEndOf="@id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/check_in_elite_late_checkout_title"
+            tools:text="@string/STAY_CHECK_IN_BENEFITS_PLAT_LCO_MESSAGE" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/check_in_elite_arrival_gift_title"
+            style="@style/Text.SubTitle.Large.Inverse"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_large"
+            android:text="@string/STAY_CHECK_IN_ELITE_REWARDS_ARRIVAL_GIFT_TITLE"
+            app:accessibilityRole="@{@string/HEADER_ROLE_ADA}"
+            app:layout_constraintEnd_toStartOf="@id/end_header_guideline"
+            app:layout_constraintStart_toEndOf="@id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/check_in_elite_late_checkout_subtitle" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/check_in_elite_arrival_gift_subtitle"
+            style="@style/Text.Body.Small.Inverse"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:text="@{item.welcomeGiftMessage}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/end_header_guideline"
+            app:layout_constraintStart_toEndOf="@id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/check_in_elite_arrival_gift_title" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

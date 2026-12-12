@@ -1,0 +1,114 @@
+query androidPropertyBasicInformation($marshaCode : ID!, $useDacMedia: Boolean = false){
+    property(id : $marshaCode){
+        ...PropertyBasicInformation
+    }
+    contactlessFeatures(propertyIds: [$marshaCode]) {
+        ...ContactlessFeatures
+    }
+}
+
+fragment PropertyBasicInformation on Property {
+    id
+    basicInformation {
+        bookable
+        category
+        currency
+        gmtOffset
+        hasSpa
+        hasGolf
+        hasFitness
+        hasUniquePropertyLogo
+        latitude
+        longitude
+        legalName
+        maxNumberInRooms
+        numberOfRooms
+        name
+        newProperty
+        openingDate
+        participateRewards
+        resort
+        roomRenovation
+        isMax
+        descriptions {
+            text
+            type {
+                code
+                description
+            }
+        }
+        brand {
+            id
+            name
+        }
+    }
+    contactInformation {
+        address {
+            city
+            country {
+                code
+                description
+            }
+            line1
+            postalCode
+            stateProvince {
+                code
+                description
+            }
+        }
+        contactNumbers {
+            phoneNumber {
+                original
+            }
+            type {
+                code
+                description
+            }
+        }
+    }
+    reviews {
+        numberOfReviews {
+            count
+            ratingSummary {
+                rating
+            }
+        }
+    }
+    acceptedPaymentMethods {
+        acceptedPaymentMethods {
+            asGuarantee
+            asPayment
+            type {
+                code
+                description
+            }
+        }
+        creditcards {
+            code
+            description
+        }
+    }
+    matchingSearchFacets {
+        dimension {
+            code
+        }
+    }
+    ... on Hotel {
+        media {
+            photoTour @skip(if: $useDacMedia) {
+                ...HotelPhotoTour
+            }
+            photoGallery @include(if: $useDacMedia) {
+                ...MediaGallery
+            }
+            primaryImage @include(if: $useDacMedia) {
+                ... ProductImage
+            }
+        }
+    }
+}
+
+fragment ContactlessFeatures on PropertyContactlessFeatures {
+    propertyCode
+    mobileKeyEnabled
+}

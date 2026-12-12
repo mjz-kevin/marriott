@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="headlineText"
+            type="String" />
+
+        <variable
+            name="bodyText"
+            type="String" />
+
+        <variable
+            name="imageUrl"
+            type="String" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Card.Type9"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <RelativeLayout
+            android:id="@+id/rl_parent_layout"
+            android:layout_width="wrap_content"
+            android:layout_height="184dp">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                app:imageUrl="@{imageUrl}"
+                android:scaleType="fitXY"
+                tools:src="@drawable/mbop_default_01" />
+
+            <RelativeLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_large"
+                android:layout_marginEnd="@dimen/space_large"
+                android:layout_marginBottom="@dimen/space_demi_xlarge"
+                android:layout_alignParentBottom="true"
+                android:layout_gravity="bottom">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/card_image_with_two_text_headline_text_view"
+                    style="@style/Text.SubTitle.Large.Inverse"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@{headlineText}"
+                    tools:text="Earn Points for Dining" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Text.Body.Small.Inverse"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:textWithVisibility="@{bodyText}"
+                    android:layout_marginTop="@dimen/space_medium"
+                    android:layout_below="@+id/card_image_with_two_text_headline_text_view"
+                    tools:text="Dine at 11,000+ U.S. restaurants with Eat Around Town by Marriott Bonvoy." />
+            </RelativeLayout>
+        </RelativeLayout>
+    </com.google.android.material.card.MaterialCardView>
+</layout>

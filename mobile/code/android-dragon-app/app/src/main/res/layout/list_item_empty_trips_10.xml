@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.trips.sub_features.home.view_model.adapter_model.EmptyTripsItemActions" />
+
+        <variable
+            name="item"
+            type="com.marriott.mrt.v10.features.trips.sub_features.home.view_model.adapter_model.EmptyTripsItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/trips_empty_constraint_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/base_background"
+        android:paddingBottom="@dimen/space_large">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/trips_empty_header_text_view"
+            style="@style/Text.Body.XSmall.Alternate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_xlarge"
+            android:gravity="bottom|center_horizontal"
+            android:visibility="@{item.headerVisibility}"
+            android:text="@{item.headerTextResourceId}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="@string/POINT_EARNING_WARNING" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/start_header_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintGuide_begin="@{item.guidelineMargin}" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/image_barrier"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="trips_empty_header_text_view, start_header_guideline" />
+
+        <ImageView
+            android:id="@+id/trips_empty_state_image_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="@dimen/space_medium"
+            android:src="@drawable/ic_trips_sign_in_all_tab_still_10"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/image_barrier" />
+
+        <View
+            android:id="@+id/trips_view_card"
+            style="@style/Card.Type8"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginStart="@dimen/space_xlarge"
+            android:layout_marginTop="@dimen/space_large"
+            android:layout_marginEnd="@dimen/space_xlarge"
+            app:layout_constraintBottom_toBottomOf="@+id/space"
+            app:layout_constraintTop_toBottomOf="@+id/trips_empty_state_image_view" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/trips_description_text_view"
+            style="@style/Text.Body.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="55dp"
+            android:maxLines="3"
+            android:layout_marginTop="@dimen/space_large"
+            android:layout_marginEnd="55dp"
+            android:gravity="center_horizontal"
+            android:text="@{item.mainTextResourceId}"
+            app:layout_constraintEnd_toEndOf="@+id/trips_view_card"
+            app:layout_constraintStart_toStartOf="@id/trips_view_card"
+            app:layout_constraintTop_toTopOf="@+id/trips_view_card"
+            tools:text="You have no Past trips. When you do, they'll appear here." />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/trips_book_button"
+            style="@style/Button.Primary.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> adapterAction.onBookTripClicked()}"
+            android:layout_marginTop="@dimen/space_medium"
+            android:paddingStart="@dimen/space_large"
+            android:paddingTop="@dimen/space_medium"
+            android:paddingEnd="@dimen/space_large"
+            android:paddingBottom="@dimen/space_medium"
+            android:text="@string/BOOK_A_TRIP_BUTTON_TITLE"
+            app:layout_constraintEnd_toEndOf="@+id/trips_view_card"
+            app:layout_constraintStart_toStartOf="@id/trips_view_card"
+            app:layout_constraintTop_toBottomOf="@+id/trips_description_text_view" />
+
+        <androidx.constraintlayout.widget.Group
+            android:id="@+id/main_content_group"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="@{item.mainContentVisibility}"
+            tools:visibility="visible"
+            app:constraint_referenced_ids="trips_empty_state_image_view, trips_view_card, trips_description_text_view, trips_book_button" />
+
+        <Space
+            android:id="@+id/space"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/space_large"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/trips_book_button" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/trips_missing_text_view"
+            style="@style/Text.Label.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/space_small"
+            android:gravity="center_horizontal"
+            android:maxLines="1"
+            android:text="@{item.footerTextResourceId}"
+            android:layout_marginTop="@dimen/space_xlarge"
+            app:layout_constraintTop_toBottomOf="@id/trips_view_card"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:text="@string/TRIPS_MISSING_SOMETHING_LABEL" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/trips_looks_missing_stay_text_view"
+            style="@style/Button.Text.Arrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@{item.subFooterTextResourceId}"
+            android:visibility="@{item.subFooterVisibility}"
+            android:paddingTop="@dimen/space_small"
+            android:onClick="@{() -> adapterAction.onMissingTripLinkClicked(item.tripsTabPosition)}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/trips_missing_text_view"
+            tools:text="@string/TRIPS_FIND_A_MISSING_STAY_BUTTON_TITLE" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

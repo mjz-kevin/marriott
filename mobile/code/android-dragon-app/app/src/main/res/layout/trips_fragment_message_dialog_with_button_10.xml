@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.marriott.mrt.v10.features.common.message_dialog.view_model.MessageDialogWithButtonViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/message_dialog_with_button_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/header_bottom_barrier">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/start_header_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_begin="@dimen/space_xlarge" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/end_header_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_end="@dimen/space_xlarge" />
+
+        <ImageView
+            android:id="@+id/message_dialog_grab_bar_imageview"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:importantForAccessibility="no"
+            android:src="@drawable/drag_bar_image"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/message_dialog_close_imageview"
+            style="@style/ImageView.Close"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/BACK_ADA"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:onClick="@{() -> viewModel.onButtonPressed(false)}"
+            android:padding="@dimen/space_large"
+            android:layout_marginTop="@dimen/space_large"
+            android:layout_marginStart="@dimen/space_large"
+            android:src="@drawable/ic_close_10"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/message_dialog_title_textview"
+            style="@style/Text.SubTitle.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="start"
+            app:layout_constraintEnd_toStartOf="@id/end_header_guideline"
+            app:layout_constraintStart_toEndOf="@id/message_dialog_close_imageview"
+            app:layout_constraintTop_toTopOf="@id/message_dialog_close_imageview"
+            app:layout_constraintBottom_toBottomOf="@id/message_dialog_close_imageview"
+            android:text="@{viewModel.viewState.titleRes}"
+            tools:text="Message Dialog Title" />
+
+        <View
+            android:id="@+id/message_dialog_divider"
+            style="@style/Divider.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/border_width_thin"
+            android:layout_marginBottom="@dimen/space_demi_xlarge"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/message_dialog_close_imageview" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/message_dialog_body_textview"
+            style="@style/Text.Body.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_demi_xlarge"
+            android:gravity="start"
+            android:text="@{viewModel.viewState.bodyRes}"
+            app:layout_constraintEnd_toStartOf="@id/end_header_guideline"
+            app:layout_constraintStart_toEndOf="@id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@id/message_dialog_divider"
+            tools:text="Message Dialog Subtitle " />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/message_dialog_details_recycler_view"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintEnd_toStartOf="@id/end_header_guideline"
+            app:layout_constraintStart_toEndOf="@id/start_header_guideline"
+            app:layout_constraintTop_toBottomOf="@id/message_dialog_body_textview"
+            app:setTileItems="@{viewModel.viewState.detailsListItems}"
+            tools:itemCount="3"
+            tools:listitem="@layout/platform_item_bullet_tile_10" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/message_dialog_button"
+            style="@style/Button.Primary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xlarge"
+            android:layout_marginBottom="@dimen/space_demi_xlarge"
+            android:onClick="@{() -> viewModel.onButtonPressed(viewModel.viewState.buttonRes)}"
+            android:text="@{viewModel.viewState.buttonRes}"
+            app:accessibilityRole="@{@string/BUTTON_ADA}"
+            app:layout_constraintTop_toBottomOf="@id/message_dialog_details_recycler_view"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/end_header_guideline"
+            app:layout_constraintStart_toStartOf="@+id/start_header_guideline"
+            app:layout_goneMarginBottom="@dimen/space_demi_xlarge"
+            tools:text="Allow" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

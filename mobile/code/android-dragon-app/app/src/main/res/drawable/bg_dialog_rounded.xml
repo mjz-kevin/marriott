@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="@dimen/app_margin"
+    android:insetTop="@dimen/app_margin"
+    android:insetRight="@dimen/app_margin"
+    android:insetBottom="@dimen/app_margin">
+    <shape android:shape="rectangle">
+        <solid android:color="@color/content_background" />
+        <corners
+            android:bottomLeftRadius="@dimen/border_radius_lg"
+            android:bottomRightRadius="@dimen/border_radius_lg"
+            android:topLeftRadius="@dimen/border_radius_lg"
+            android:topRightRadius="@dimen/border_radius_lg" />
+        <stroke
+            android:width="@dimen/border_width_thin"
+            android:color="@color/card_border_default" />
+    </shape>
+</inset>

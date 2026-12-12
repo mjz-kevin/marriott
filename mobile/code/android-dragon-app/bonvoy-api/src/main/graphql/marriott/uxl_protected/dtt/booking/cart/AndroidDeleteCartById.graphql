@@ -1,0 +1,9 @@
+mutation androidDeleteCart($cartId: ID!) {
+    commerce {
+        cart {
+            deleteCartById(id: $cartId) {
+                ...AndroidDttResponseStatus
+            }
+        }
+    }
+}

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="adapterAction"
+            type="com.marriott.mrt.v10.features.wishlist.wishListDetails.adapter.WishlistDetailsEmptyTileAction" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/wishlist_empty_constraint_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/content_background">
+
+        <ImageView
+            android:id="@+id/wishlist_empty_state_image_view"
+            android:layout_width="match_parent"
+            android:layout_height="260dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_wishlist_details_empty_illustration_10"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            style="@style/Card.Type8"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:paddingBottom="@dimen/space_large"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/wishlist_empty_state_image_view">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/wishlist_empty_state_header_text_view"
+                style="@style/Text.Body.Small"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="@dimen/space_large"
+                android:gravity="center"
+                android:text="@string/WISHLIST_DETAILS_EMPTY_STATE_MESSAGE"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="@string/WISHLIST_DETAILS_EMPTY_STATE_MESSAGE" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/empty_state_start_browsing_button"
+                style="@style/Button.Primary.Small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_large"
+                android:onClick="@{() -> adapterAction.onClickStartBrowsing()}"
+                app:clickAnimation="@{true}"
+                android:text="@string/WISHLIST_EMPTY_STATE_CTA_TEXT"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/wishlist_empty_state_header_text_view" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

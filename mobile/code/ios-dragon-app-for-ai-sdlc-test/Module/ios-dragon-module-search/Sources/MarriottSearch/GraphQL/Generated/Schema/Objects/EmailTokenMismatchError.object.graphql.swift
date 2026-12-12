@@ -1,0 +1,13 @@
+// @generated
+// This file was automatically generated and should not be edited.
+
+import ApolloAPI
+
+public extension ShopUXLGraph.Objects {
+  /// This error occurs when expired revisionToken/eTag value is passed in update customer contact info request
+  static let EmailTokenMismatchError = ApolloAPI.Object(
+    typename: "EmailTokenMismatchError",
+    implementedInterfaces: [ShopUXLGraph.Interfaces.ResponseStatus.self],
+    keyFields: nil
+  )
+}

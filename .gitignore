@@ -1,0 +1,55 @@
+.DS_Store
+*~
+
+# Dependencies & virtualenvs
+node_modules/
+.pnpm-store/
+.venv/
+venv/
+
+# Build / cache / coverage
+dist/
+build/
+.next/
+out/
+coverage/
+*.lcov
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# iOS / Android / Xcode artifacts
+DerivedData/
+**/DerivedData*/
+*.xcuserstate
+xcuserdata/
+.gradle/
+local.properties
+*.apk
+*.aab
+*.ipa
+
+# AI SDLC local temp (includes SPM checkouts)
+**/.ai-sdlc/**/tmp/
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+**/credentials*.json
+**/*secret*
+!**/*secret*.example*
+
+# IDE
+.idea/
+*.swp
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Logs
+*.log
+npm-debug.log*

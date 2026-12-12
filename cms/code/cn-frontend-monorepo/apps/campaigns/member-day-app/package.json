@@ -1,0 +1,21 @@
+{
+  "name": "@marriott/member-day-app",
+  "version": "0.0.1",
+  "private": true,
+  "dependencies": {
+    "@marriott/member-day-components": "workspace:*",
+    "@marriott/shared-cms-renderer": "workspace:*",
+    "next": "16.2.11",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "nx": {
+    "tags": [
+      "scope:campaigns",
+      "type:app"
+    ],
+    "implicitDependencies": [
+      "@marriott/member-day-components"
+    ]
+  }
+}
